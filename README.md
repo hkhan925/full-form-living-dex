@@ -116,20 +116,75 @@ have passed.
 
 ## Web app
 
-Nothing needs installing on the host but a container runtime:
+Search a Pokémon and it shows every position it occupies — one per dex it
+appears in, which is the answer the Gen 8/9 DLC problem actually needs. Or don't
+search at all and page through the boxes one at a time.
+
+### Running it
+
+Nothing needs installing on the host but a container runtime.
+
+**Start it** (first run builds the image, which takes a minute):
 
 ```bash
-podman-compose up --build
+podman-compose up -d --build
 ```
 
-Then open <http://localhost:5173>. Docker works the same way
-(`docker compose up --build`). Editing anything under `web/src` reloads live —
-`node_modules` lives in the image, so the host stays free of a Node install.
+Then open <http://localhost:5173>.
 
-Running it directly instead needs Node and pnpm:
+**Stop it:**
+
+```bash
+podman-compose down
+```
+
+**Watch the logs:**
+
+```bash
+podman-compose logs -f web
+```
+
+Docker works identically — substitute `docker compose` for `podman-compose`.
+
+If the Podman VM is not running yet, start it once per boot:
+
+```bash
+podman machine start
+```
+
+**When to rebuild.** Anything under `web/src` and `data/layouts` is bind-mounted
+and reloads live, so ordinary work needs no rebuild. Re-run `up -d --build`
+after changing `index.html`, `web/public/`, or dependencies.
+
+### Running it without a container
+
+Needs Node and pnpm on the host:
 
 ```bash
 cd web && pnpm install && pnpm dev
+```
+
+### On a phone
+
+The dev server already listens on all interfaces and the port is published, so
+any device on the same Wi-Fi can reach it at `http://<your-computer-ip>:5173`.
+Windows blocks that by default; allow it once, from an **admin** PowerShell:
+
+```powershell
+New-NetFirewallRule -DisplayName "livingdex 5173" -Direction Inbound -Protocol TCP -LocalPort 5173 -Action Allow -Profile Private
+```
+
+Open that address in Safari, then **Share → Add to Home Screen**. The app ships
+a web manifest and icons, so it installs as a standalone app with its own icon
+and no browser chrome. The layout is responsive, tap targets meet the 44px
+minimum, and it pads around the notch and home indicator.
+
+This needs the computer awake and on the same network. To use it anywhere,
+build the static bundle and host it — `pnpm build` emits a fully static `dist/`
+with no server behind it:
+
+```bash
+cd web && pnpm build
 ```
 
 Search a Pokémon and it shows every position it occupies — one per dex it
@@ -137,6 +192,9 @@ appears in, which is the answer the Gen 8/9 DLC problem actually needs. The
 whole box renders with the target highlighted and its neighbours drawn, so you
 can confirm against the box on your screen rather than trusting a number.
 
+- **Browse or search.** The box viewer pages through every box with ‹ › or a
+  slider, labelled with the dex section it belongs to; tap any slot to identify
+  it. Searching just jumps the same viewer to the right box.
 - **Grouped results.** A dex number expands to between 1 and 63 entries;
   groups collapse to a one-line span and only fetch sprites when opened.
 - **Box width toggle** — 6 wide as the mainline games draw it, 5 wide as

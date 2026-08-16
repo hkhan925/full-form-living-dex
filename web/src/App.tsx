@@ -6,11 +6,6 @@ import { boxOf, type BoxWidth } from "./grid";
 import { search } from "./search";
 import { DEX_LABELS, GAMES, type GameId, type Layout } from "./types";
 
-interface Selection {
-  box: number;
-  positions: number[];
-}
-
 export default function App() {
   const [gameId, setGameId] = useState<GameId>("legends-za");
   const [layout, setLayout] = useState<Layout | null>(null);
@@ -18,7 +13,10 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [offset, setOffset] = useState(0);
   const [width, setWidth] = useState<BoxWidth>(6);
-  const [selection, setSelection] = useState<Selection | null>(null);
+
+  // The box on screen. Browsing moves it; searching jumps it.
+  const [viewBox, setViewBox] = useState(1);
+  const [highlight, setHighlight] = useState<number[]>([]);
 
   const game = GAMES.find((g) => g.id === gameId)!;
 
@@ -29,7 +27,8 @@ export default function App() {
       if (!live) return;
       setLayout(l);
       setLoading(false);
-      setSelection(null);
+      setViewBox(1);
+      setHighlight([]);
     });
     return () => {
       live = false;
@@ -41,31 +40,34 @@ export default function App() {
     [layout, query],
   );
 
-  // Selecting nothing yet? Show the first hit so an answer is always visible.
-  const firstGroup = results?.groups[0];
-  const active: Selection | null =
-    selection ??
-    (firstGroup
-      ? {
-          box: boxOf(firstGroup.entries[0].position + offset * 30),
-          positions: firstGroup.entries.map((e) => e.position + offset * 30),
-        }
-      : null);
+  const boxCount = useMemo(() => {
+    if (!layout) return 1;
+    const last = layout.sections[layout.sections.length - 1];
+    return last.end_box + offset;
+  }, [layout, offset]);
 
-  const highlight = useMemo(
-    () => new Set(active?.positions ?? []),
-    [active],
-  );
+  // A search jumps the view to its first hit; clearing it leaves you where you
+  // are, so the box you were reading does not vanish under you.
+  useEffect(() => {
+    const first = results?.groups[0];
+    if (!first) {
+      setHighlight([]);
+      return;
+    }
+    const positions = first.entries.map((e) => e.position + offset * 30);
+    setHighlight(positions);
+    setViewBox(boxOf(positions[0]));
+  }, [results, offset]);
+
+  const highlightSet = useMemo(() => new Set(highlight), [highlight]);
 
   return (
     <div className="app">
       <header className="masthead">
-        <div>
-          <h1 className="masthead__title">Full Form Living Dex</h1>
-          <p className="masthead__sub">
-            Where a Pokémon actually goes once every form has a slot
-          </p>
-        </div>
+        <h1 className="masthead__title">Full Form Living Dex</h1>
+        <p className="masthead__sub">
+          Where a Pokémon actually goes once every form has a slot
+        </p>
       </header>
 
       <nav className="games">
@@ -89,23 +91,14 @@ export default function App() {
       <div className="controls">
         <input
           className="controls__search"
-          placeholder="Search a Pokémon — or a dex number"
+          placeholder="Search a Pokémon — or just browse the boxes"
           value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setSelection(null);
-          }}
+          onChange={(e) => setQuery(e.target.value)}
           autoFocus
         />
         <label className="controls__field">
           <span>Offset</span>
-          <select
-            value={offset}
-            onChange={(e) => {
-              setOffset(Number(e.target.value));
-              setSelection(null);
-            }}
-          >
+          <select value={offset} onChange={(e) => setOffset(Number(e.target.value))}>
             {[0, 1, 2, 3, 4, 5].map((n) => (
               <option key={n} value={n}>
                 {n} {n === 1 ? "box" : "boxes"}
@@ -131,7 +124,15 @@ export default function App() {
         <>
           <div className="sections">
             {layout.sections.map((s) => (
-              <div key={s.dex} className="sections__item">
+              <button
+                key={s.dex}
+                className="sections__item"
+                onClick={() => {
+                  setHighlight([]);
+                  setViewBox(s.start_box + offset);
+                }}
+                title={`Jump to the start of ${DEX_LABELS[s.dex] ?? s.dex}`}
+              >
                 <span className="sections__name">
                   {DEX_LABELS[s.dex] ?? s.dex}
                 </span>
@@ -139,7 +140,7 @@ export default function App() {
                   Box {s.start_box + offset} → Box {s.end_box + offset}
                 </span>
                 <span className="sections__count">{s.entries} entries</span>
-              </div>
+              </button>
             ))}
           </div>
 
@@ -147,7 +148,8 @@ export default function App() {
             <div className="results">
               {!results && (
                 <p className="hint">
-                  Type a name to find its true position. Try{" "}
+                  Page through the boxes on the right, or search a name to jump
+                  to one. Try{" "}
                   <button className="link" onClick={() => setQuery("applin")}>
                     Applin
                   </button>{" "}
@@ -178,28 +180,26 @@ export default function App() {
                   key={g.key}
                   group={g}
                   offsetBoxes={offset}
-                  selected={active?.positions.includes(
-                    g.entries[0].position + offset * 30,
-                  ) ?? false}
-                  onSelect={(box, positions) => setSelection({ box, positions })}
+                  selected={highlight.includes(g.entries[0].position + offset * 30)}
+                  onSelect={(box, positions) => {
+                    setHighlight(positions);
+                    setViewBox(box);
+                  }}
                 />
               ))}
             </div>
 
             <aside className="viewer">
-              {active ? (
-                <BoxGrid
-                  entries={layout.entries}
-                  box={active.box}
-                  offsetBoxes={offset}
-                  width={width}
-                  highlight={highlight}
-                />
-              ) : (
-                <div className="viewer__empty">
-                  <p>The box appears here, with your Pokémon highlighted.</p>
-                </div>
-              )}
+              <BoxGrid
+                entries={layout.entries}
+                sections={layout.sections}
+                box={viewBox}
+                boxCount={boxCount}
+                offsetBoxes={offset}
+                width={width}
+                highlight={highlightSet}
+                onNavigate={setViewBox}
+              />
             </aside>
           </main>
         </>
