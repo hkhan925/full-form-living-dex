@@ -1,0 +1,2850 @@
+{
+  "dex": "lumiose-city",
+  "dex_numbers": 232,
+  "total_entries": 298,
+  "boxes_used": 10,
+  "last_box": 10,
+  "last_slot": 28,
+  "species": [
+    {
+      "dex_no": 1,
+      "species": "chikorita",
+      "count": 1,
+      "start_pos": 1,
+      "end_pos": 1,
+      "entries": [
+        "chikorita"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 2,
+      "species": "bayleef",
+      "count": 1,
+      "start_pos": 2,
+      "end_pos": 2,
+      "entries": [
+        "bayleef"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 3,
+      "species": "meganium",
+      "count": 2,
+      "start_pos": 3,
+      "end_pos": 4,
+      "entries": [
+        "meganium (M)",
+        "meganium (F)"
+      ],
+      "notes": [
+        "meganium: gender x2",
+        "excluded battle-only/mega: meganium-mega"
+      ]
+    },
+    {
+      "dex_no": 4,
+      "species": "tepig",
+      "count": 1,
+      "start_pos": 5,
+      "end_pos": 5,
+      "entries": [
+        "tepig"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 5,
+      "species": "pignite",
+      "count": 1,
+      "start_pos": 6,
+      "end_pos": 6,
+      "entries": [
+        "pignite"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 6,
+      "species": "emboar",
+      "count": 1,
+      "start_pos": 7,
+      "end_pos": 7,
+      "entries": [
+        "emboar"
+      ],
+      "notes": [
+        "excluded battle-only/mega: emboar-mega"
+      ]
+    },
+    {
+      "dex_no": 7,
+      "species": "totodile",
+      "count": 1,
+      "start_pos": 8,
+      "end_pos": 8,
+      "entries": [
+        "totodile"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 8,
+      "species": "croconaw",
+      "count": 1,
+      "start_pos": 9,
+      "end_pos": 9,
+      "entries": [
+        "croconaw"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 9,
+      "species": "feraligatr",
+      "count": 1,
+      "start_pos": 10,
+      "end_pos": 10,
+      "entries": [
+        "feraligatr"
+      ],
+      "notes": [
+        "excluded battle-only/mega: feraligatr-mega"
+      ]
+    },
+    {
+      "dex_no": 10,
+      "species": "fletchling",
+      "count": 1,
+      "start_pos": 11,
+      "end_pos": 11,
+      "entries": [
+        "fletchling"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 11,
+      "species": "fletchinder",
+      "count": 1,
+      "start_pos": 12,
+      "end_pos": 12,
+      "entries": [
+        "fletchinder"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 12,
+      "species": "talonflame",
+      "count": 1,
+      "start_pos": 13,
+      "end_pos": 13,
+      "entries": [
+        "talonflame"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 13,
+      "species": "bunnelby",
+      "count": 1,
+      "start_pos": 14,
+      "end_pos": 14,
+      "entries": [
+        "bunnelby"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 14,
+      "species": "diggersby",
+      "count": 1,
+      "start_pos": 15,
+      "end_pos": 15,
+      "entries": [
+        "diggersby"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 15,
+      "species": "scatterbug",
+      "count": 1,
+      "start_pos": 16,
+      "end_pos": 16,
+      "entries": [
+        "scatterbug#1"
+      ],
+      "notes": [
+        "MANUAL: pattern forms are not visually distinct until Vivillon"
+      ]
+    },
+    {
+      "dex_no": 16,
+      "species": "spewpa",
+      "count": 1,
+      "start_pos": 17,
+      "end_pos": 17,
+      "entries": [
+        "spewpa#1"
+      ],
+      "notes": [
+        "MANUAL: pattern forms are not visually distinct until Vivillon"
+      ]
+    },
+    {
+      "dex_no": 17,
+      "species": "vivillon",
+      "count": 3,
+      "start_pos": 18,
+      "end_pos": 20,
+      "entries": [
+        "vivillon-meadow",
+        "vivillon-garden",
+        "vivillon-marine"
+      ],
+      "notes": [
+        "vivillon: 20 cosmetic sub-forms",
+        "vivillon: per-game form limit 20 -> 3"
+      ]
+    },
+    {
+      "dex_no": 18,
+      "species": "weedle",
+      "count": 1,
+      "start_pos": 21,
+      "end_pos": 21,
+      "entries": [
+        "weedle"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 19,
+      "species": "kakuna",
+      "count": 1,
+      "start_pos": 22,
+      "end_pos": 22,
+      "entries": [
+        "kakuna"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 20,
+      "species": "beedrill",
+      "count": 1,
+      "start_pos": 23,
+      "end_pos": 23,
+      "entries": [
+        "beedrill"
+      ],
+      "notes": [
+        "excluded battle-only/mega: beedrill-mega"
+      ]
+    },
+    {
+      "dex_no": 21,
+      "species": "pidgey",
+      "count": 1,
+      "start_pos": 24,
+      "end_pos": 24,
+      "entries": [
+        "pidgey"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 22,
+      "species": "pidgeotto",
+      "count": 1,
+      "start_pos": 25,
+      "end_pos": 25,
+      "entries": [
+        "pidgeotto"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 23,
+      "species": "pidgeot",
+      "count": 1,
+      "start_pos": 26,
+      "end_pos": 26,
+      "entries": [
+        "pidgeot"
+      ],
+      "notes": [
+        "excluded battle-only/mega: pidgeot-mega"
+      ]
+    },
+    {
+      "dex_no": 24,
+      "species": "mareep",
+      "count": 1,
+      "start_pos": 27,
+      "end_pos": 27,
+      "entries": [
+        "mareep"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 25,
+      "species": "flaaffy",
+      "count": 1,
+      "start_pos": 28,
+      "end_pos": 28,
+      "entries": [
+        "flaaffy"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 26,
+      "species": "ampharos",
+      "count": 1,
+      "start_pos": 29,
+      "end_pos": 29,
+      "entries": [
+        "ampharos"
+      ],
+      "notes": [
+        "excluded battle-only/mega: ampharos-mega"
+      ]
+    },
+    {
+      "dex_no": 27,
+      "species": "patrat",
+      "count": 1,
+      "start_pos": 30,
+      "end_pos": 30,
+      "entries": [
+        "patrat"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 28,
+      "species": "watchog",
+      "count": 1,
+      "start_pos": 31,
+      "end_pos": 31,
+      "entries": [
+        "watchog"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 29,
+      "species": "budew",
+      "count": 1,
+      "start_pos": 32,
+      "end_pos": 32,
+      "entries": [
+        "budew"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 30,
+      "species": "roselia",
+      "count": 2,
+      "start_pos": 33,
+      "end_pos": 34,
+      "entries": [
+        "roselia (M)",
+        "roselia (F)"
+      ],
+      "notes": [
+        "roselia: gender x2"
+      ]
+    },
+    {
+      "dex_no": 31,
+      "species": "roserade",
+      "count": 2,
+      "start_pos": 35,
+      "end_pos": 36,
+      "entries": [
+        "roserade (M)",
+        "roserade (F)"
+      ],
+      "notes": [
+        "roserade: gender x2"
+      ]
+    },
+    {
+      "dex_no": 32,
+      "species": "magikarp",
+      "count": 2,
+      "start_pos": 37,
+      "end_pos": 38,
+      "entries": [
+        "magikarp (M)",
+        "magikarp (F)"
+      ],
+      "notes": [
+        "magikarp: gender x2"
+      ]
+    },
+    {
+      "dex_no": 33,
+      "species": "gyarados",
+      "count": 2,
+      "start_pos": 39,
+      "end_pos": 40,
+      "entries": [
+        "gyarados (M)",
+        "gyarados (F)"
+      ],
+      "notes": [
+        "gyarados: gender x2",
+        "excluded battle-only/mega: gyarados-mega"
+      ]
+    },
+    {
+      "dex_no": 34,
+      "species": "binacle",
+      "count": 1,
+      "start_pos": 41,
+      "end_pos": 41,
+      "entries": [
+        "binacle"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 35,
+      "species": "barbaracle",
+      "count": 1,
+      "start_pos": 42,
+      "end_pos": 42,
+      "entries": [
+        "barbaracle"
+      ],
+      "notes": [
+        "excluded battle-only/mega: barbaracle-mega"
+      ]
+    },
+    {
+      "dex_no": 36,
+      "species": "staryu",
+      "count": 1,
+      "start_pos": 43,
+      "end_pos": 43,
+      "entries": [
+        "staryu"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 37,
+      "species": "starmie",
+      "count": 1,
+      "start_pos": 44,
+      "end_pos": 44,
+      "entries": [
+        "starmie"
+      ],
+      "notes": [
+        "excluded battle-only/mega: starmie-mega"
+      ]
+    },
+    {
+      "dex_no": 38,
+      "species": "flabebe",
+      "count": 5,
+      "start_pos": 45,
+      "end_pos": 49,
+      "entries": [
+        "flabebe-red",
+        "flabebe-yellow",
+        "flabebe-orange",
+        "flabebe-blue",
+        "flabebe-white"
+      ],
+      "notes": [
+        "flabebe: 5 cosmetic sub-forms"
+      ]
+    },
+    {
+      "dex_no": 39,
+      "species": "floette",
+      "count": 5,
+      "start_pos": 50,
+      "end_pos": 54,
+      "entries": [
+        "floette-red",
+        "floette-yellow",
+        "floette-orange",
+        "floette-blue",
+        "floette-white"
+      ],
+      "notes": [
+        "dropped varieties: ['floette-eternal']",
+        "floette: 5 cosmetic sub-forms",
+        "excluded battle-only/mega: floette-mega"
+      ]
+    },
+    {
+      "dex_no": 40,
+      "species": "florges",
+      "count": 5,
+      "start_pos": 55,
+      "end_pos": 59,
+      "entries": [
+        "florges-red",
+        "florges-yellow",
+        "florges-orange",
+        "florges-blue",
+        "florges-white"
+      ],
+      "notes": [
+        "florges: 5 cosmetic sub-forms"
+      ]
+    },
+    {
+      "dex_no": 41,
+      "species": "skiddo",
+      "count": 1,
+      "start_pos": 60,
+      "end_pos": 60,
+      "entries": [
+        "skiddo"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 42,
+      "species": "gogoat",
+      "count": 1,
+      "start_pos": 61,
+      "end_pos": 61,
+      "entries": [
+        "gogoat"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 43,
+      "species": "espurr",
+      "count": 1,
+      "start_pos": 62,
+      "end_pos": 62,
+      "entries": [
+        "espurr"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 44,
+      "species": "meowstic",
+      "count": 2,
+      "start_pos": 63,
+      "end_pos": 64,
+      "entries": [
+        "meowstic-male",
+        "meowstic-female"
+      ],
+      "notes": [
+        "meowstic-male: gender already a variety - not multiplied",
+        "excluded battle-only/mega: meowstic-male-mega",
+        "excluded battle-only/mega: meowstic-female-mega"
+      ]
+    },
+    {
+      "dex_no": 45,
+      "species": "litleo",
+      "count": 1,
+      "start_pos": 65,
+      "end_pos": 65,
+      "entries": [
+        "litleo"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 46,
+      "species": "pyroar",
+      "count": 2,
+      "start_pos": 66,
+      "end_pos": 67,
+      "entries": [
+        "pyroar-male",
+        "pyroar-female"
+      ],
+      "notes": [
+        "pyroar-male: 2 cosmetic sub-forms",
+        "pyroar-male: gender already a variety - not multiplied",
+        "excluded battle-only/mega: pyroar-mega"
+      ]
+    },
+    {
+      "dex_no": 47,
+      "species": "pancham",
+      "count": 1,
+      "start_pos": 68,
+      "end_pos": 68,
+      "entries": [
+        "pancham"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 48,
+      "species": "pangoro",
+      "count": 1,
+      "start_pos": 69,
+      "end_pos": 69,
+      "entries": [
+        "pangoro"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 49,
+      "species": "trubbish",
+      "count": 1,
+      "start_pos": 70,
+      "end_pos": 70,
+      "entries": [
+        "trubbish"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 50,
+      "species": "garbodor",
+      "count": 1,
+      "start_pos": 71,
+      "end_pos": 71,
+      "entries": [
+        "garbodor"
+      ],
+      "notes": [
+        "dropped varieties: ['garbodor-gmax']"
+      ]
+    },
+    {
+      "dex_no": 51,
+      "species": "dedenne",
+      "count": 1,
+      "start_pos": 72,
+      "end_pos": 72,
+      "entries": [
+        "dedenne"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 52,
+      "species": "pichu",
+      "count": 1,
+      "start_pos": 73,
+      "end_pos": 73,
+      "entries": [
+        "pichu"
+      ],
+      "notes": [
+        "pichu: 2 cosmetic sub-forms",
+        "excluded event-only form: pichu-spiky-eared"
+      ]
+    },
+    {
+      "dex_no": 53,
+      "species": "pikachu",
+      "count": 2,
+      "start_pos": 74,
+      "end_pos": 75,
+      "entries": [
+        "pikachu (M)",
+        "pikachu (F)"
+      ],
+      "notes": [
+        "dropped varieties: ['pikachu-alola-cap', 'pikachu-belle', 'pikachu-cosplay', 'pikachu-gmax', 'pikachu-hoenn-cap', 'pikachu-kalos-cap', 'pikachu-libre', 'pikachu-original-cap', 'pikachu-partner-cap', 'pikachu-phd', 'pikachu-pop-star', 'pikachu-rock-star', 'pikachu-sinnoh-cap', 'pikachu-starter', 'pikachu-unova-cap', 'pikachu-world-cap']",
+        "pikachu: gender x2"
+      ]
+    },
+    {
+      "dex_no": 54,
+      "species": "raichu",
+      "count": 3,
+      "start_pos": 76,
+      "end_pos": 78,
+      "entries": [
+        "raichu (M)",
+        "raichu (F)",
+        "raichu-alola"
+      ],
+      "notes": [
+        "raichu: gender x2",
+        "excluded battle-only/mega: raichu-mega-x",
+        "excluded battle-only/mega: raichu-mega-y"
+      ]
+    },
+    {
+      "dex_no": 55,
+      "species": "cleffa",
+      "count": 1,
+      "start_pos": 79,
+      "end_pos": 79,
+      "entries": [
+        "cleffa"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 56,
+      "species": "clefairy",
+      "count": 1,
+      "start_pos": 80,
+      "end_pos": 80,
+      "entries": [
+        "clefairy"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 57,
+      "species": "clefable",
+      "count": 1,
+      "start_pos": 81,
+      "end_pos": 81,
+      "entries": [
+        "clefable"
+      ],
+      "notes": [
+        "excluded battle-only/mega: clefable-mega"
+      ]
+    },
+    {
+      "dex_no": 58,
+      "species": "spinarak",
+      "count": 1,
+      "start_pos": 82,
+      "end_pos": 82,
+      "entries": [
+        "spinarak"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 59,
+      "species": "ariados",
+      "count": 1,
+      "start_pos": 83,
+      "end_pos": 83,
+      "entries": [
+        "ariados"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 60,
+      "species": "ekans",
+      "count": 1,
+      "start_pos": 84,
+      "end_pos": 84,
+      "entries": [
+        "ekans"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 61,
+      "species": "arbok",
+      "count": 1,
+      "start_pos": 85,
+      "end_pos": 85,
+      "entries": [
+        "arbok"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 62,
+      "species": "abra",
+      "count": 1,
+      "start_pos": 86,
+      "end_pos": 86,
+      "entries": [
+        "abra"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 63,
+      "species": "kadabra",
+      "count": 2,
+      "start_pos": 87,
+      "end_pos": 88,
+      "entries": [
+        "kadabra (M)",
+        "kadabra (F)"
+      ],
+      "notes": [
+        "kadabra: gender x2"
+      ]
+    },
+    {
+      "dex_no": 64,
+      "species": "alakazam",
+      "count": 2,
+      "start_pos": 89,
+      "end_pos": 90,
+      "entries": [
+        "alakazam (M)",
+        "alakazam (F)"
+      ],
+      "notes": [
+        "alakazam: gender x2",
+        "excluded battle-only/mega: alakazam-mega"
+      ]
+    },
+    {
+      "dex_no": 65,
+      "species": "gastly",
+      "count": 1,
+      "start_pos": 91,
+      "end_pos": 91,
+      "entries": [
+        "gastly"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 66,
+      "species": "haunter",
+      "count": 1,
+      "start_pos": 92,
+      "end_pos": 92,
+      "entries": [
+        "haunter"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 67,
+      "species": "gengar",
+      "count": 1,
+      "start_pos": 93,
+      "end_pos": 93,
+      "entries": [
+        "gengar"
+      ],
+      "notes": [
+        "dropped varieties: ['gengar-gmax']",
+        "excluded battle-only/mega: gengar-mega"
+      ]
+    },
+    {
+      "dex_no": 68,
+      "species": "venipede",
+      "count": 1,
+      "start_pos": 94,
+      "end_pos": 94,
+      "entries": [
+        "venipede"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 69,
+      "species": "whirlipede",
+      "count": 1,
+      "start_pos": 95,
+      "end_pos": 95,
+      "entries": [
+        "whirlipede"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 70,
+      "species": "scolipede",
+      "count": 1,
+      "start_pos": 96,
+      "end_pos": 96,
+      "entries": [
+        "scolipede"
+      ],
+      "notes": [
+        "excluded battle-only/mega: scolipede-mega"
+      ]
+    },
+    {
+      "dex_no": 71,
+      "species": "honedge",
+      "count": 1,
+      "start_pos": 97,
+      "end_pos": 97,
+      "entries": [
+        "honedge"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 72,
+      "species": "doublade",
+      "count": 1,
+      "start_pos": 98,
+      "end_pos": 98,
+      "entries": [
+        "doublade"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 73,
+      "species": "aegislash",
+      "count": 1,
+      "start_pos": 99,
+      "end_pos": 99,
+      "entries": [
+        "aegislash-shield"
+      ],
+      "notes": [
+        "excluded battle-only/mega: aegislash-blade"
+      ]
+    },
+    {
+      "dex_no": 74,
+      "species": "bellsprout",
+      "count": 1,
+      "start_pos": 100,
+      "end_pos": 100,
+      "entries": [
+        "bellsprout"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 75,
+      "species": "weepinbell",
+      "count": 1,
+      "start_pos": 101,
+      "end_pos": 101,
+      "entries": [
+        "weepinbell"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 76,
+      "species": "victreebel",
+      "count": 1,
+      "start_pos": 102,
+      "end_pos": 102,
+      "entries": [
+        "victreebel"
+      ],
+      "notes": [
+        "excluded battle-only/mega: victreebel-mega"
+      ]
+    },
+    {
+      "dex_no": 77,
+      "species": "pansage",
+      "count": 1,
+      "start_pos": 103,
+      "end_pos": 103,
+      "entries": [
+        "pansage"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 78,
+      "species": "simisage",
+      "count": 1,
+      "start_pos": 104,
+      "end_pos": 104,
+      "entries": [
+        "simisage"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 79,
+      "species": "pansear",
+      "count": 1,
+      "start_pos": 105,
+      "end_pos": 105,
+      "entries": [
+        "pansear"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 80,
+      "species": "simisear",
+      "count": 1,
+      "start_pos": 106,
+      "end_pos": 106,
+      "entries": [
+        "simisear"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 81,
+      "species": "panpour",
+      "count": 1,
+      "start_pos": 107,
+      "end_pos": 107,
+      "entries": [
+        "panpour"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 82,
+      "species": "simipour",
+      "count": 1,
+      "start_pos": 108,
+      "end_pos": 108,
+      "entries": [
+        "simipour"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 83,
+      "species": "meditite",
+      "count": 2,
+      "start_pos": 109,
+      "end_pos": 110,
+      "entries": [
+        "meditite (M)",
+        "meditite (F)"
+      ],
+      "notes": [
+        "meditite: gender x2"
+      ]
+    },
+    {
+      "dex_no": 84,
+      "species": "medicham",
+      "count": 2,
+      "start_pos": 111,
+      "end_pos": 112,
+      "entries": [
+        "medicham (M)",
+        "medicham (F)"
+      ],
+      "notes": [
+        "medicham: gender x2",
+        "excluded battle-only/mega: medicham-mega"
+      ]
+    },
+    {
+      "dex_no": 85,
+      "species": "electrike",
+      "count": 1,
+      "start_pos": 113,
+      "end_pos": 113,
+      "entries": [
+        "electrike"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 86,
+      "species": "manectric",
+      "count": 1,
+      "start_pos": 114,
+      "end_pos": 114,
+      "entries": [
+        "manectric"
+      ],
+      "notes": [
+        "excluded battle-only/mega: manectric-mega"
+      ]
+    },
+    {
+      "dex_no": 87,
+      "species": "ralts",
+      "count": 1,
+      "start_pos": 115,
+      "end_pos": 115,
+      "entries": [
+        "ralts"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 88,
+      "species": "kirlia",
+      "count": 1,
+      "start_pos": 116,
+      "end_pos": 116,
+      "entries": [
+        "kirlia"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 89,
+      "species": "gardevoir",
+      "count": 1,
+      "start_pos": 117,
+      "end_pos": 117,
+      "entries": [
+        "gardevoir"
+      ],
+      "notes": [
+        "excluded battle-only/mega: gardevoir-mega"
+      ]
+    },
+    {
+      "dex_no": 90,
+      "species": "gallade",
+      "count": 1,
+      "start_pos": 118,
+      "end_pos": 118,
+      "entries": [
+        "gallade"
+      ],
+      "notes": [
+        "excluded battle-only/mega: gallade-mega"
+      ]
+    },
+    {
+      "dex_no": 91,
+      "species": "houndour",
+      "count": 1,
+      "start_pos": 119,
+      "end_pos": 119,
+      "entries": [
+        "houndour"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 92,
+      "species": "houndoom",
+      "count": 2,
+      "start_pos": 120,
+      "end_pos": 121,
+      "entries": [
+        "houndoom (M)",
+        "houndoom (F)"
+      ],
+      "notes": [
+        "houndoom: gender x2",
+        "excluded battle-only/mega: houndoom-mega"
+      ]
+    },
+    {
+      "dex_no": 93,
+      "species": "swablu",
+      "count": 1,
+      "start_pos": 122,
+      "end_pos": 122,
+      "entries": [
+        "swablu"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 94,
+      "species": "altaria",
+      "count": 1,
+      "start_pos": 123,
+      "end_pos": 123,
+      "entries": [
+        "altaria"
+      ],
+      "notes": [
+        "excluded battle-only/mega: altaria-mega"
+      ]
+    },
+    {
+      "dex_no": 95,
+      "species": "audino",
+      "count": 1,
+      "start_pos": 124,
+      "end_pos": 124,
+      "entries": [
+        "audino"
+      ],
+      "notes": [
+        "excluded battle-only/mega: audino-mega"
+      ]
+    },
+    {
+      "dex_no": 96,
+      "species": "spritzee",
+      "count": 1,
+      "start_pos": 125,
+      "end_pos": 125,
+      "entries": [
+        "spritzee"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 97,
+      "species": "aromatisse",
+      "count": 1,
+      "start_pos": 126,
+      "end_pos": 126,
+      "entries": [
+        "aromatisse"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 98,
+      "species": "swirlix",
+      "count": 1,
+      "start_pos": 127,
+      "end_pos": 127,
+      "entries": [
+        "swirlix"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 99,
+      "species": "slurpuff",
+      "count": 1,
+      "start_pos": 128,
+      "end_pos": 128,
+      "entries": [
+        "slurpuff"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 100,
+      "species": "eevee",
+      "count": 2,
+      "start_pos": 129,
+      "end_pos": 130,
+      "entries": [
+        "eevee (M)",
+        "eevee (F)"
+      ],
+      "notes": [
+        "dropped varieties: ['eevee-gmax', 'eevee-starter']",
+        "eevee: gender x2"
+      ]
+    },
+    {
+      "dex_no": 101,
+      "species": "vaporeon",
+      "count": 1,
+      "start_pos": 131,
+      "end_pos": 131,
+      "entries": [
+        "vaporeon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 102,
+      "species": "jolteon",
+      "count": 1,
+      "start_pos": 132,
+      "end_pos": 132,
+      "entries": [
+        "jolteon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 103,
+      "species": "flareon",
+      "count": 1,
+      "start_pos": 133,
+      "end_pos": 133,
+      "entries": [
+        "flareon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 104,
+      "species": "espeon",
+      "count": 1,
+      "start_pos": 134,
+      "end_pos": 134,
+      "entries": [
+        "espeon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 105,
+      "species": "umbreon",
+      "count": 1,
+      "start_pos": 135,
+      "end_pos": 135,
+      "entries": [
+        "umbreon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 106,
+      "species": "leafeon",
+      "count": 1,
+      "start_pos": 136,
+      "end_pos": 136,
+      "entries": [
+        "leafeon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 107,
+      "species": "glaceon",
+      "count": 1,
+      "start_pos": 137,
+      "end_pos": 137,
+      "entries": [
+        "glaceon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 108,
+      "species": "sylveon",
+      "count": 1,
+      "start_pos": 138,
+      "end_pos": 138,
+      "entries": [
+        "sylveon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 109,
+      "species": "buneary",
+      "count": 1,
+      "start_pos": 139,
+      "end_pos": 139,
+      "entries": [
+        "buneary"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 110,
+      "species": "lopunny",
+      "count": 1,
+      "start_pos": 140,
+      "end_pos": 140,
+      "entries": [
+        "lopunny"
+      ],
+      "notes": [
+        "excluded battle-only/mega: lopunny-mega"
+      ]
+    },
+    {
+      "dex_no": 111,
+      "species": "shuppet",
+      "count": 1,
+      "start_pos": 141,
+      "end_pos": 141,
+      "entries": [
+        "shuppet"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 112,
+      "species": "banette",
+      "count": 1,
+      "start_pos": 142,
+      "end_pos": 142,
+      "entries": [
+        "banette"
+      ],
+      "notes": [
+        "excluded battle-only/mega: banette-mega"
+      ]
+    },
+    {
+      "dex_no": 113,
+      "species": "vanillite",
+      "count": 1,
+      "start_pos": 143,
+      "end_pos": 143,
+      "entries": [
+        "vanillite"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 114,
+      "species": "vanillish",
+      "count": 1,
+      "start_pos": 144,
+      "end_pos": 144,
+      "entries": [
+        "vanillish"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 115,
+      "species": "vanilluxe",
+      "count": 1,
+      "start_pos": 145,
+      "end_pos": 145,
+      "entries": [
+        "vanilluxe"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 116,
+      "species": "numel",
+      "count": 2,
+      "start_pos": 146,
+      "end_pos": 147,
+      "entries": [
+        "numel (M)",
+        "numel (F)"
+      ],
+      "notes": [
+        "numel: gender x2"
+      ]
+    },
+    {
+      "dex_no": 117,
+      "species": "camerupt",
+      "count": 2,
+      "start_pos": 148,
+      "end_pos": 149,
+      "entries": [
+        "camerupt (M)",
+        "camerupt (F)"
+      ],
+      "notes": [
+        "camerupt: gender x2",
+        "excluded battle-only/mega: camerupt-mega"
+      ]
+    },
+    {
+      "dex_no": 118,
+      "species": "hippopotas",
+      "count": 2,
+      "start_pos": 150,
+      "end_pos": 151,
+      "entries": [
+        "hippopotas (M)",
+        "hippopotas (F)"
+      ],
+      "notes": [
+        "hippopotas: gender x2"
+      ]
+    },
+    {
+      "dex_no": 119,
+      "species": "hippowdon",
+      "count": 2,
+      "start_pos": 152,
+      "end_pos": 153,
+      "entries": [
+        "hippowdon (M)",
+        "hippowdon (F)"
+      ],
+      "notes": [
+        "hippowdon: gender x2"
+      ]
+    },
+    {
+      "dex_no": 120,
+      "species": "drilbur",
+      "count": 1,
+      "start_pos": 154,
+      "end_pos": 154,
+      "entries": [
+        "drilbur"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 121,
+      "species": "excadrill",
+      "count": 1,
+      "start_pos": 155,
+      "end_pos": 155,
+      "entries": [
+        "excadrill"
+      ],
+      "notes": [
+        "excluded battle-only/mega: excadrill-mega"
+      ]
+    },
+    {
+      "dex_no": 122,
+      "species": "sandile",
+      "count": 1,
+      "start_pos": 156,
+      "end_pos": 156,
+      "entries": [
+        "sandile"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 123,
+      "species": "krokorok",
+      "count": 1,
+      "start_pos": 157,
+      "end_pos": 157,
+      "entries": [
+        "krokorok"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 124,
+      "species": "krookodile",
+      "count": 1,
+      "start_pos": 158,
+      "end_pos": 158,
+      "entries": [
+        "krookodile"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 125,
+      "species": "machop",
+      "count": 1,
+      "start_pos": 159,
+      "end_pos": 159,
+      "entries": [
+        "machop"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 126,
+      "species": "machoke",
+      "count": 1,
+      "start_pos": 160,
+      "end_pos": 160,
+      "entries": [
+        "machoke"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 127,
+      "species": "machamp",
+      "count": 1,
+      "start_pos": 161,
+      "end_pos": 161,
+      "entries": [
+        "machamp"
+      ],
+      "notes": [
+        "dropped varieties: ['machamp-gmax']"
+      ]
+    },
+    {
+      "dex_no": 128,
+      "species": "gible",
+      "count": 2,
+      "start_pos": 162,
+      "end_pos": 163,
+      "entries": [
+        "gible (M)",
+        "gible (F)"
+      ],
+      "notes": [
+        "gible: gender x2"
+      ]
+    },
+    {
+      "dex_no": 129,
+      "species": "gabite",
+      "count": 2,
+      "start_pos": 164,
+      "end_pos": 165,
+      "entries": [
+        "gabite (M)",
+        "gabite (F)"
+      ],
+      "notes": [
+        "gabite: gender x2"
+      ]
+    },
+    {
+      "dex_no": 130,
+      "species": "garchomp",
+      "count": 2,
+      "start_pos": 166,
+      "end_pos": 167,
+      "entries": [
+        "garchomp (M)",
+        "garchomp (F)"
+      ],
+      "notes": [
+        "garchomp: gender x2",
+        "excluded battle-only/mega: garchomp-mega",
+        "excluded battle-only/mega: garchomp-mega-z"
+      ]
+    },
+    {
+      "dex_no": 131,
+      "species": "carbink",
+      "count": 1,
+      "start_pos": 168,
+      "end_pos": 168,
+      "entries": [
+        "carbink"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 132,
+      "species": "sableye",
+      "count": 1,
+      "start_pos": 169,
+      "end_pos": 169,
+      "entries": [
+        "sableye"
+      ],
+      "notes": [
+        "excluded battle-only/mega: sableye-mega"
+      ]
+    },
+    {
+      "dex_no": 133,
+      "species": "mawile",
+      "count": 1,
+      "start_pos": 170,
+      "end_pos": 170,
+      "entries": [
+        "mawile"
+      ],
+      "notes": [
+        "excluded battle-only/mega: mawile-mega"
+      ]
+    },
+    {
+      "dex_no": 134,
+      "species": "absol",
+      "count": 1,
+      "start_pos": 171,
+      "end_pos": 171,
+      "entries": [
+        "absol"
+      ],
+      "notes": [
+        "excluded battle-only/mega: absol-mega",
+        "excluded battle-only/mega: absol-mega-z"
+      ]
+    },
+    {
+      "dex_no": 135,
+      "species": "riolu",
+      "count": 1,
+      "start_pos": 172,
+      "end_pos": 172,
+      "entries": [
+        "riolu"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 136,
+      "species": "lucario",
+      "count": 1,
+      "start_pos": 173,
+      "end_pos": 173,
+      "entries": [
+        "lucario"
+      ],
+      "notes": [
+        "excluded battle-only/mega: lucario-mega",
+        "excluded battle-only/mega: lucario-mega-z"
+      ]
+    },
+    {
+      "dex_no": 137,
+      "species": "slowpoke",
+      "count": 2,
+      "start_pos": 174,
+      "end_pos": 175,
+      "entries": [
+        "slowpoke",
+        "slowpoke-galar"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 138,
+      "species": "slowbro",
+      "count": 2,
+      "start_pos": 176,
+      "end_pos": 177,
+      "entries": [
+        "slowbro",
+        "slowbro-galar"
+      ],
+      "notes": [
+        "excluded battle-only/mega: slowbro-mega"
+      ]
+    },
+    {
+      "dex_no": 139,
+      "species": "slowking",
+      "count": 2,
+      "start_pos": 178,
+      "end_pos": 179,
+      "entries": [
+        "slowking",
+        "slowking-galar"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 140,
+      "species": "carvanha",
+      "count": 1,
+      "start_pos": 180,
+      "end_pos": 180,
+      "entries": [
+        "carvanha"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 141,
+      "species": "sharpedo",
+      "count": 1,
+      "start_pos": 181,
+      "end_pos": 181,
+      "entries": [
+        "sharpedo"
+      ],
+      "notes": [
+        "excluded battle-only/mega: sharpedo-mega"
+      ]
+    },
+    {
+      "dex_no": 142,
+      "species": "tynamo",
+      "count": 1,
+      "start_pos": 182,
+      "end_pos": 182,
+      "entries": [
+        "tynamo"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 143,
+      "species": "eelektrik",
+      "count": 1,
+      "start_pos": 183,
+      "end_pos": 183,
+      "entries": [
+        "eelektrik"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 144,
+      "species": "eelektross",
+      "count": 1,
+      "start_pos": 184,
+      "end_pos": 184,
+      "entries": [
+        "eelektross"
+      ],
+      "notes": [
+        "excluded battle-only/mega: eelektross-mega"
+      ]
+    },
+    {
+      "dex_no": 145,
+      "species": "dratini",
+      "count": 1,
+      "start_pos": 185,
+      "end_pos": 185,
+      "entries": [
+        "dratini"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 146,
+      "species": "dragonair",
+      "count": 1,
+      "start_pos": 186,
+      "end_pos": 186,
+      "entries": [
+        "dragonair"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 147,
+      "species": "dragonite",
+      "count": 1,
+      "start_pos": 187,
+      "end_pos": 187,
+      "entries": [
+        "dragonite"
+      ],
+      "notes": [
+        "excluded battle-only/mega: dragonite-mega"
+      ]
+    },
+    {
+      "dex_no": 148,
+      "species": "bulbasaur",
+      "count": 1,
+      "start_pos": 188,
+      "end_pos": 188,
+      "entries": [
+        "bulbasaur"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 149,
+      "species": "ivysaur",
+      "count": 1,
+      "start_pos": 189,
+      "end_pos": 189,
+      "entries": [
+        "ivysaur"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 150,
+      "species": "venusaur",
+      "count": 2,
+      "start_pos": 190,
+      "end_pos": 191,
+      "entries": [
+        "venusaur (M)",
+        "venusaur (F)"
+      ],
+      "notes": [
+        "dropped varieties: ['venusaur-gmax']",
+        "venusaur: gender x2",
+        "excluded battle-only/mega: venusaur-mega",
+        "venusaur-mega: gender x2"
+      ]
+    },
+    {
+      "dex_no": 151,
+      "species": "charmander",
+      "count": 1,
+      "start_pos": 192,
+      "end_pos": 192,
+      "entries": [
+        "charmander"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 152,
+      "species": "charmeleon",
+      "count": 1,
+      "start_pos": 193,
+      "end_pos": 193,
+      "entries": [
+        "charmeleon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 153,
+      "species": "charizard",
+      "count": 1,
+      "start_pos": 194,
+      "end_pos": 194,
+      "entries": [
+        "charizard"
+      ],
+      "notes": [
+        "dropped varieties: ['charizard-gmax']",
+        "excluded battle-only/mega: charizard-mega-x",
+        "excluded battle-only/mega: charizard-mega-y"
+      ]
+    },
+    {
+      "dex_no": 154,
+      "species": "squirtle",
+      "count": 1,
+      "start_pos": 195,
+      "end_pos": 195,
+      "entries": [
+        "squirtle"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 155,
+      "species": "wartortle",
+      "count": 1,
+      "start_pos": 196,
+      "end_pos": 196,
+      "entries": [
+        "wartortle"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 156,
+      "species": "blastoise",
+      "count": 1,
+      "start_pos": 197,
+      "end_pos": 197,
+      "entries": [
+        "blastoise"
+      ],
+      "notes": [
+        "dropped varieties: ['blastoise-gmax']",
+        "excluded battle-only/mega: blastoise-mega"
+      ]
+    },
+    {
+      "dex_no": 157,
+      "species": "stunfisk",
+      "count": 2,
+      "start_pos": 198,
+      "end_pos": 199,
+      "entries": [
+        "stunfisk",
+        "stunfisk-galar"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 158,
+      "species": "furfrou",
+      "count": 10,
+      "start_pos": 200,
+      "end_pos": 209,
+      "entries": [
+        "furfrou-natural",
+        "furfrou-heart",
+        "furfrou-star",
+        "furfrou-diamond",
+        "furfrou-debutante",
+        "furfrou-matron",
+        "furfrou-dandy",
+        "furfrou-la-reine",
+        "furfrou-kabuki",
+        "furfrou-pharaoh"
+      ],
+      "notes": [
+        "furfrou: 10 cosmetic sub-forms"
+      ]
+    },
+    {
+      "dex_no": 159,
+      "species": "inkay",
+      "count": 1,
+      "start_pos": 210,
+      "end_pos": 210,
+      "entries": [
+        "inkay"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 160,
+      "species": "malamar",
+      "count": 1,
+      "start_pos": 211,
+      "end_pos": 211,
+      "entries": [
+        "malamar"
+      ],
+      "notes": [
+        "excluded battle-only/mega: malamar-mega"
+      ]
+    },
+    {
+      "dex_no": 161,
+      "species": "skrelp",
+      "count": 1,
+      "start_pos": 212,
+      "end_pos": 212,
+      "entries": [
+        "skrelp"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 162,
+      "species": "dragalge",
+      "count": 1,
+      "start_pos": 213,
+      "end_pos": 213,
+      "entries": [
+        "dragalge"
+      ],
+      "notes": [
+        "excluded battle-only/mega: dragalge-mega"
+      ]
+    },
+    {
+      "dex_no": 163,
+      "species": "clauncher",
+      "count": 1,
+      "start_pos": 214,
+      "end_pos": 214,
+      "entries": [
+        "clauncher"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 164,
+      "species": "clawitzer",
+      "count": 1,
+      "start_pos": 215,
+      "end_pos": 215,
+      "entries": [
+        "clawitzer"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 165,
+      "species": "goomy",
+      "count": 1,
+      "start_pos": 216,
+      "end_pos": 216,
+      "entries": [
+        "goomy"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 166,
+      "species": "sliggoo",
+      "count": 2,
+      "start_pos": 217,
+      "end_pos": 218,
+      "entries": [
+        "sliggoo",
+        "sliggoo-hisui"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 167,
+      "species": "goodra",
+      "count": 2,
+      "start_pos": 219,
+      "end_pos": 220,
+      "entries": [
+        "goodra",
+        "goodra-hisui"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 168,
+      "species": "delibird",
+      "count": 1,
+      "start_pos": 221,
+      "end_pos": 221,
+      "entries": [
+        "delibird"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 169,
+      "species": "snorunt",
+      "count": 1,
+      "start_pos": 222,
+      "end_pos": 222,
+      "entries": [
+        "snorunt"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 170,
+      "species": "glalie",
+      "count": 1,
+      "start_pos": 223,
+      "end_pos": 223,
+      "entries": [
+        "glalie"
+      ],
+      "notes": [
+        "excluded battle-only/mega: glalie-mega"
+      ]
+    },
+    {
+      "dex_no": 171,
+      "species": "froslass",
+      "count": 1,
+      "start_pos": 224,
+      "end_pos": 224,
+      "entries": [
+        "froslass"
+      ],
+      "notes": [
+        "excluded battle-only/mega: froslass-mega"
+      ]
+    },
+    {
+      "dex_no": 172,
+      "species": "snover",
+      "count": 2,
+      "start_pos": 225,
+      "end_pos": 226,
+      "entries": [
+        "snover (M)",
+        "snover (F)"
+      ],
+      "notes": [
+        "snover: gender x2"
+      ]
+    },
+    {
+      "dex_no": 173,
+      "species": "abomasnow",
+      "count": 2,
+      "start_pos": 227,
+      "end_pos": 228,
+      "entries": [
+        "abomasnow (M)",
+        "abomasnow (F)"
+      ],
+      "notes": [
+        "abomasnow: gender x2",
+        "excluded battle-only/mega: abomasnow-mega"
+      ]
+    },
+    {
+      "dex_no": 174,
+      "species": "bergmite",
+      "count": 1,
+      "start_pos": 229,
+      "end_pos": 229,
+      "entries": [
+        "bergmite"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 175,
+      "species": "avalugg",
+      "count": 2,
+      "start_pos": 230,
+      "end_pos": 231,
+      "entries": [
+        "avalugg",
+        "avalugg-hisui"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 176,
+      "species": "scyther",
+      "count": 2,
+      "start_pos": 232,
+      "end_pos": 233,
+      "entries": [
+        "scyther (M)",
+        "scyther (F)"
+      ],
+      "notes": [
+        "scyther: gender x2"
+      ]
+    },
+    {
+      "dex_no": 177,
+      "species": "scizor",
+      "count": 2,
+      "start_pos": 234,
+      "end_pos": 235,
+      "entries": [
+        "scizor (M)",
+        "scizor (F)"
+      ],
+      "notes": [
+        "scizor: gender x2",
+        "excluded battle-only/mega: scizor-mega"
+      ]
+    },
+    {
+      "dex_no": 178,
+      "species": "pinsir",
+      "count": 1,
+      "start_pos": 236,
+      "end_pos": 236,
+      "entries": [
+        "pinsir"
+      ],
+      "notes": [
+        "excluded battle-only/mega: pinsir-mega"
+      ]
+    },
+    {
+      "dex_no": 179,
+      "species": "heracross",
+      "count": 2,
+      "start_pos": 237,
+      "end_pos": 238,
+      "entries": [
+        "heracross (M)",
+        "heracross (F)"
+      ],
+      "notes": [
+        "heracross: gender x2",
+        "excluded battle-only/mega: heracross-mega"
+      ]
+    },
+    {
+      "dex_no": 180,
+      "species": "emolga",
+      "count": 1,
+      "start_pos": 239,
+      "end_pos": 239,
+      "entries": [
+        "emolga"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 181,
+      "species": "hawlucha",
+      "count": 1,
+      "start_pos": 240,
+      "end_pos": 240,
+      "entries": [
+        "hawlucha"
+      ],
+      "notes": [
+        "excluded battle-only/mega: hawlucha-mega"
+      ]
+    },
+    {
+      "dex_no": 182,
+      "species": "phantump",
+      "count": 1,
+      "start_pos": 241,
+      "end_pos": 241,
+      "entries": [
+        "phantump"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 183,
+      "species": "trevenant",
+      "count": 1,
+      "start_pos": 242,
+      "end_pos": 242,
+      "entries": [
+        "trevenant"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 184,
+      "species": "scraggy",
+      "count": 1,
+      "start_pos": 243,
+      "end_pos": 243,
+      "entries": [
+        "scraggy"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 185,
+      "species": "scrafty",
+      "count": 1,
+      "start_pos": 244,
+      "end_pos": 244,
+      "entries": [
+        "scrafty"
+      ],
+      "notes": [
+        "excluded battle-only/mega: scrafty-mega"
+      ]
+    },
+    {
+      "dex_no": 186,
+      "species": "noibat",
+      "count": 1,
+      "start_pos": 245,
+      "end_pos": 245,
+      "entries": [
+        "noibat"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 187,
+      "species": "noivern",
+      "count": 1,
+      "start_pos": 246,
+      "end_pos": 246,
+      "entries": [
+        "noivern"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 188,
+      "species": "klefki",
+      "count": 1,
+      "start_pos": 247,
+      "end_pos": 247,
+      "entries": [
+        "klefki"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 189,
+      "species": "litwick",
+      "count": 1,
+      "start_pos": 248,
+      "end_pos": 248,
+      "entries": [
+        "litwick"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 190,
+      "species": "lampent",
+      "count": 1,
+      "start_pos": 249,
+      "end_pos": 249,
+      "entries": [
+        "lampent"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 191,
+      "species": "chandelure",
+      "count": 1,
+      "start_pos": 250,
+      "end_pos": 250,
+      "entries": [
+        "chandelure"
+      ],
+      "notes": [
+        "excluded battle-only/mega: chandelure-mega"
+      ]
+    },
+    {
+      "dex_no": 192,
+      "species": "aerodactyl",
+      "count": 1,
+      "start_pos": 251,
+      "end_pos": 251,
+      "entries": [
+        "aerodactyl"
+      ],
+      "notes": [
+        "excluded battle-only/mega: aerodactyl-mega"
+      ]
+    },
+    {
+      "dex_no": 193,
+      "species": "tyrunt",
+      "count": 1,
+      "start_pos": 252,
+      "end_pos": 252,
+      "entries": [
+        "tyrunt"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 194,
+      "species": "tyrantrum",
+      "count": 1,
+      "start_pos": 253,
+      "end_pos": 253,
+      "entries": [
+        "tyrantrum"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 195,
+      "species": "amaura",
+      "count": 1,
+      "start_pos": 254,
+      "end_pos": 254,
+      "entries": [
+        "amaura"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 196,
+      "species": "aurorus",
+      "count": 1,
+      "start_pos": 255,
+      "end_pos": 255,
+      "entries": [
+        "aurorus"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 197,
+      "species": "onix",
+      "count": 1,
+      "start_pos": 256,
+      "end_pos": 256,
+      "entries": [
+        "onix"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 198,
+      "species": "steelix",
+      "count": 2,
+      "start_pos": 257,
+      "end_pos": 258,
+      "entries": [
+        "steelix (M)",
+        "steelix (F)"
+      ],
+      "notes": [
+        "steelix: gender x2",
+        "excluded battle-only/mega: steelix-mega"
+      ]
+    },
+    {
+      "dex_no": 199,
+      "species": "aron",
+      "count": 1,
+      "start_pos": 259,
+      "end_pos": 259,
+      "entries": [
+        "aron"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 200,
+      "species": "lairon",
+      "count": 1,
+      "start_pos": 260,
+      "end_pos": 260,
+      "entries": [
+        "lairon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 201,
+      "species": "aggron",
+      "count": 1,
+      "start_pos": 261,
+      "end_pos": 261,
+      "entries": [
+        "aggron"
+      ],
+      "notes": [
+        "excluded battle-only/mega: aggron-mega"
+      ]
+    },
+    {
+      "dex_no": 202,
+      "species": "helioptile",
+      "count": 1,
+      "start_pos": 262,
+      "end_pos": 262,
+      "entries": [
+        "helioptile"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 203,
+      "species": "heliolisk",
+      "count": 1,
+      "start_pos": 263,
+      "end_pos": 263,
+      "entries": [
+        "heliolisk"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 204,
+      "species": "pumpkaboo",
+      "count": 4,
+      "start_pos": 264,
+      "end_pos": 267,
+      "entries": [
+        "pumpkaboo-average",
+        "pumpkaboo-small",
+        "pumpkaboo-large",
+        "pumpkaboo-super"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 205,
+      "species": "gourgeist",
+      "count": 4,
+      "start_pos": 268,
+      "end_pos": 271,
+      "entries": [
+        "gourgeist-average",
+        "gourgeist-small",
+        "gourgeist-large",
+        "gourgeist-super"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 206,
+      "species": "larvitar",
+      "count": 1,
+      "start_pos": 272,
+      "end_pos": 272,
+      "entries": [
+        "larvitar"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 207,
+      "species": "pupitar",
+      "count": 1,
+      "start_pos": 273,
+      "end_pos": 273,
+      "entries": [
+        "pupitar"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 208,
+      "species": "tyranitar",
+      "count": 1,
+      "start_pos": 274,
+      "end_pos": 274,
+      "entries": [
+        "tyranitar"
+      ],
+      "notes": [
+        "excluded battle-only/mega: tyranitar-mega"
+      ]
+    },
+    {
+      "dex_no": 209,
+      "species": "froakie",
+      "count": 1,
+      "start_pos": 275,
+      "end_pos": 275,
+      "entries": [
+        "froakie"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 210,
+      "species": "frogadier",
+      "count": 1,
+      "start_pos": 276,
+      "end_pos": 276,
+      "entries": [
+        "frogadier"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 211,
+      "species": "greninja",
+      "count": 1,
+      "start_pos": 277,
+      "end_pos": 277,
+      "entries": [
+        "greninja"
+      ],
+      "notes": [
+        "dropped varieties: ['greninja-ash', 'greninja-battle-bond']",
+        "excluded battle-only/mega: greninja-mega"
+      ]
+    },
+    {
+      "dex_no": 212,
+      "species": "falinks",
+      "count": 1,
+      "start_pos": 278,
+      "end_pos": 278,
+      "entries": [
+        "falinks"
+      ],
+      "notes": [
+        "excluded battle-only/mega: falinks-mega"
+      ]
+    },
+    {
+      "dex_no": 213,
+      "species": "chespin",
+      "count": 1,
+      "start_pos": 279,
+      "end_pos": 279,
+      "entries": [
+        "chespin"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 214,
+      "species": "quilladin",
+      "count": 1,
+      "start_pos": 280,
+      "end_pos": 280,
+      "entries": [
+        "quilladin"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 215,
+      "species": "chesnaught",
+      "count": 1,
+      "start_pos": 281,
+      "end_pos": 281,
+      "entries": [
+        "chesnaught"
+      ],
+      "notes": [
+        "excluded battle-only/mega: chesnaught-mega"
+      ]
+    },
+    {
+      "dex_no": 216,
+      "species": "skarmory",
+      "count": 1,
+      "start_pos": 282,
+      "end_pos": 282,
+      "entries": [
+        "skarmory"
+      ],
+      "notes": [
+        "excluded battle-only/mega: skarmory-mega"
+      ]
+    },
+    {
+      "dex_no": 217,
+      "species": "fennekin",
+      "count": 1,
+      "start_pos": 283,
+      "end_pos": 283,
+      "entries": [
+        "fennekin"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 218,
+      "species": "braixen",
+      "count": 1,
+      "start_pos": 284,
+      "end_pos": 284,
+      "entries": [
+        "braixen"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 219,
+      "species": "delphox",
+      "count": 1,
+      "start_pos": 285,
+      "end_pos": 285,
+      "entries": [
+        "delphox"
+      ],
+      "notes": [
+        "excluded battle-only/mega: delphox-mega"
+      ]
+    },
+    {
+      "dex_no": 220,
+      "species": "bagon",
+      "count": 1,
+      "start_pos": 286,
+      "end_pos": 286,
+      "entries": [
+        "bagon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 221,
+      "species": "shelgon",
+      "count": 1,
+      "start_pos": 287,
+      "end_pos": 287,
+      "entries": [
+        "shelgon"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 222,
+      "species": "salamence",
+      "count": 1,
+      "start_pos": 288,
+      "end_pos": 288,
+      "entries": [
+        "salamence"
+      ],
+      "notes": [
+        "excluded battle-only/mega: salamence-mega"
+      ]
+    },
+    {
+      "dex_no": 223,
+      "species": "kangaskhan",
+      "count": 1,
+      "start_pos": 289,
+      "end_pos": 289,
+      "entries": [
+        "kangaskhan"
+      ],
+      "notes": [
+        "excluded battle-only/mega: kangaskhan-mega"
+      ]
+    },
+    {
+      "dex_no": 224,
+      "species": "drampa",
+      "count": 1,
+      "start_pos": 290,
+      "end_pos": 290,
+      "entries": [
+        "drampa"
+      ],
+      "notes": [
+        "excluded battle-only/mega: drampa-mega"
+      ]
+    },
+    {
+      "dex_no": 225,
+      "species": "beldum",
+      "count": 1,
+      "start_pos": 291,
+      "end_pos": 291,
+      "entries": [
+        "beldum"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 226,
+      "species": "metang",
+      "count": 1,
+      "start_pos": 292,
+      "end_pos": 292,
+      "entries": [
+        "metang"
+      ],
+      "notes": []
+    },
+    {
+      "dex_no": 227,
+      "species": "metagross",
+      "count": 1,
+      "start_pos": 293,
+      "end_pos": 293,
+      "entries": [
+        "metagross"
+      ],
+      "notes": [
+        "excluded battle-only/mega: metagross-mega"
+      ]
+    },
+    {
+      "dex_no": 228,
+      "species": "xerneas",
+      "count": 1,
+      "start_pos": 294,
+      "end_pos": 294,
+      "entries": [
+        "xerneas"
+      ],
+      "notes": [
+        "legendary/mythical - collapsed to one slot"
+      ]
+    },
+    {
+      "dex_no": 229,
+      "species": "yveltal",
+      "count": 1,
+      "start_pos": 295,
+      "end_pos": 295,
+      "entries": [
+        "yveltal"
+      ],
+      "notes": [
+        "legendary/mythical - collapsed to one slot"
+      ]
+    },
+    {
+      "dex_no": 230,
+      "species": "zygarde",
+      "count": 1,
+      "start_pos": 296,
+      "end_pos": 296,
+      "entries": [
+        "zygarde-50"
+      ],
+      "notes": [
+        "legendary/mythical - collapsed to one slot"
+      ]
+    },
+    {
+      "dex_no": 231,
+      "species": "diancie",
+      "count": 1,
+      "start_pos": 297,
+      "end_pos": 297,
+      "entries": [
+        "diancie"
+      ],
+      "notes": [
+        "legendary/mythical - collapsed to one slot"
+      ]
+    },
+    {
+      "dex_no": 232,
+      "species": "mewtwo",
+      "count": 1,
+      "start_pos": 298,
+      "end_pos": 298,
+      "entries": [
+        "mewtwo"
+      ],
+      "notes": [
+        "legendary/mythical - collapsed to one slot"
+      ]
+    }
+  ]
+}
