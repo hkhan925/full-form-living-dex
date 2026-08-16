@@ -109,9 +109,32 @@ over-counted spiky-eared Pichu and an over-counted Zygarde cancelled into a tota
 that matched reality exactly while both rules were wrong — totals alone would
 have passed.
 
-## For a frontend
+## Web app
 
-`data/layouts/<game>.json` is the contract. Every entry carries:
+```bash
+cd web && pnpm install && pnpm dev
+```
+
+Search a Pokémon and it shows every position it occupies — one per dex it
+appears in, which is the answer the Gen 8/9 DLC problem actually needs. The
+whole box renders with the target highlighted and its neighbours drawn, so you
+can confirm against the box on your screen rather than trusting a number.
+
+- **Grouped results.** A dex number expands to between 1 and 63 entries;
+  groups collapse to a one-line span and only fetch sprites when opened.
+- **Box width toggle** — 6 wide as the mainline games draw it, 5 wide as
+  Pokémon HOME does. The slot number is invariant; only the rendering changes.
+- **Offset** applies as a uniform +30N shift, preserving each section's clean
+  box start.
+- **Verification status** sits beside the answer, so an unverified game says so
+  wherever you are looking.
+
+The app imports `data/layouts/` directly rather than keeping a copy, so a
+rebuild can never leave it stale, and each game is a separate lazy-loaded chunk.
+
+## Layout data contract
+
+`data/layouts/<game>.json`. Every entry carries:
 
 ```json
 {
