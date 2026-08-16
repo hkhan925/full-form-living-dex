@@ -81,6 +81,17 @@ added from validation against real boxes, never inferred.
 Assumptions Kalos never exercised, so nothing has tested them: Minior's 7
 colours, Alcremie's 63 forms, and Gigantamax exclusion.
 
+**Rule 1 defaults, unconfirmed.** Urshifu, Calyrex and Ogerpon are each given one
+slot by the legendary rule. Urshifu's two styles are permanent rather than a
+reversible toggle, and Ogerpon has four masks — so if either should occupy
+several slots, the Sword/Shield and Scarlet/Violet totals move. Override by
+lifting them out of rule 1.
+
+**Storage capacity.** Scarlet/Violet needs 41 boxes here, and Sword/Shield 37. If
+those exceed the in-game PC, a full-form dex for them can only live in Pokémon
+HOME, and an offset is unaffordable in-game. Worth confirming against the actual
+games — it does not change the arithmetic, but it changes how the tool is used.
+
 ## Layout
 
 ```

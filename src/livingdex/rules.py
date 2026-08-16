@@ -15,11 +15,18 @@ RULES_PATH = os.path.join(_ROOT, "data", "rules.json")
 _rules = None
 
 
+def _strip_comments(value):
+    """Drop the _comment keys used to document rules.json in place."""
+    if isinstance(value, dict):
+        return {k: _strip_comments(v) for k, v in value.items() if k != "_comment"}
+    return value
+
+
 def _load():
     global _rules
     if _rules is None:
         with open(RULES_PATH, encoding="utf-8") as f:
-            _rules = json.load(f)
+            _rules = _strip_comments(json.load(f))
     return _rules
 
 
@@ -39,8 +46,7 @@ def collapses_to_default(species):
 
 def variety_allowlist(species):
     """Global per-species variety restriction, or None if unrestricted."""
-    allow = _load()["variety_allowlist"]
-    return allow.get(species) if species in allow and species != "_comment" else None
+    return _load()["variety_allowlist"].get(species)
 
 
 def game_form_allowlist(dex_name, species):
