@@ -1,0 +1,10 @@
+.git
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/*.tsbuildinfo
+*.egg-info
+.pytest_cache
+# Build-time only: the app reads data/layouts, never the raw API snapshot.
+data/pokeapi-cache.json

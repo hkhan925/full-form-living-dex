@@ -95,6 +95,11 @@ games — it does not change the arithmetic, but it changes how the tool is used
 ## Layout
 
 ```
+Dockerfile         runs the web app; at the repo root because the build context
+                   needs data/layouts, and podman-compose 1.6.0 drops a
+                   service's build.dockerfile override
+docker-compose.yml one service, port 5173
+web/               React + Vite + TypeScript front end
 src/livingdex/     pokeapi (cached client) · rules · expand · sprites · layout · cli
 data/rules.json    form rules as data, editable without touching Python
 data/pokeapi-cache.json   pinned API snapshot (1.2 MB, pruned to used fields)
@@ -110,6 +115,18 @@ that matched reality exactly while both rules were wrong — totals alone would
 have passed.
 
 ## Web app
+
+Nothing needs installing on the host but a container runtime:
+
+```bash
+podman-compose up --build
+```
+
+Then open <http://localhost:5173>. Docker works the same way
+(`docker compose up --build`). Editing anything under `web/src` reloads live —
+`node_modules` lives in the image, so the host stays free of a Node install.
+
+Running it directly instead needs Node and pnpm:
 
 ```bash
 cd web && pnpm install && pnpm dev
