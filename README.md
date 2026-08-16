@@ -4,67 +4,114 @@ Works out where a Pokémon actually goes in your PC boxes when you are building 
 living dex that includes **every form** — regional variants, gender differences,
 and cosmetic sets like Furfrou's trims or Alcremie's creams.
 
-The problem it solves: the game shows you a dex number, but that number stops
-matching the box position as soon as an earlier species expands into several
-forms. Squawkabilly is dex #66 but its four plumages sit at positions 70–73. The
-drift compounds, and by the end of a dex it is hundreds of slots wide. On top of
-that, the Gen 8/9 DLC dexes never show you their own numbers at all.
+The problem: the game shows you a dex number, but that number stops matching the
+box position as soon as an earlier species expands into several forms.
+Squawkabilly is dex #66, but its four plumages sit at positions 70–73. The drift
+compounds, and by the end of a dex it is hundreds of slots wide. On top of that,
+the Gen 8/9 DLC dexes never show you their own numbers at all — so for those you
+have to search by name, and the answer is one position *per dex the species
+appears in*.
 
-## Layout rules
+## Install
 
-- 30 Pokémon per box: `box = ceil(position / 30)`, `slot = ((position - 1) mod 30) + 1`
-- Each dex section starts on a clean box boundary — the running total is padded
-  up to the next multiple of 30 before the next section begins
-- A species in the base dex and both DLC dexes gets a separate position in each
-- `--offset N` leaves N blank "inbox" boxes in front, shifting everything by 30N
+```bash
+pip install -e .
+```
 
 ## Use
 
 ```bash
-python layout.py legends-za                          # section summary
-python layout.py scarlet-violet --offset 3 --save    # with 3 inbox boxes
-python layout.py legends-za --find zubat --line      # whole evolution line
-python layout.py scarlet-violet --find applin        # every dex it appears in
+livingdex legends-za                            # section summary
+livingdex scarlet-violet --offset 3             # leave 3 blank "inbox" boxes
+livingdex legends-za --find zubat --line        # whole evolution line
+livingdex scarlet-violet --find applin          # every dex it appears in
+livingdex sword-shield --save                   # write data/layouts/
 ```
 
-`expand.py <dex>` expands a single dex and reports per-species entry counts.
-`overlap.py <layout.json> <species>` shows cross-dex repeats.
+## The four games
+
+| Game | Sections | Entries | Boxes |
+|---|---|---|---|
+| Sword/Shield | Galar 552 · Isle of Armor 259 · Crown Tundra 241 | 1052 | 37 |
+| Scarlet/Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 |
+| Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 |
+| Legends Arceus | Hisui 369 | 369 | 13 |
+
+## Layout rules
+
+- 30 per box: `box = ceil(position / 30)`, `slot = ((position - 1) mod 30) + 1`
+- Each dex section starts on a clean box boundary — the running total is padded
+  up to the next multiple of 30 before the next section begins
+- A species in the base dex and both DLC dexes gets a separate position in each
+- `--offset N` leaves N blank boxes in front, shifting everything by 30N
 
 ## Form rules
 
-Derived from PokéAPI, then corrected against a physically completed dex:
+Derived from PokéAPI, then corrected against a physically completed dex.
 
 1. **Legendaries and mythicals get exactly one slot**, whatever the form count —
-   they are catchable once per save, so the variant forms cannot be obtained with
-   your own OT. Covers Genesect's Drives, Hoopa Unbound, Magearna Original
-   Colour, Zygarde 10%, Ogerpon's masks, Urshifu's styles, Calyrex's riders.
+   catchable once per save, so the variants cannot be had with your own OT.
+   Covers Genesect's Drives, Hoopa Unbound, Magearna Original Colour, Zygarde
+   10%, Ogerpon's masks, Urshifu's styles, Calyrex's riders.
 2. **The form tree has two levels and exclusions must run at both.** Regional
    variants live in `varieties`; cosmetic sets (Furfrou trims, Unown letters,
    Alcremie creams) live one level deeper in `forms`. Spiky-eared Pichu is a
    *form*, so a variety-level filter misses it.
 3. **Gender is a per-variety property, not per-species.** Raichu has a female
    sprite; Alolan Raichu does not, though the species flag covers both.
-4. **Battle-only forms are excluded** — Megas, Zacian Crowned. Uncatchable forms
-   too: Roaming Gimmighoul is collected as coins, never caught.
+4. **Battle-only and uncatchable forms are excluded** — Megas, Zacian Crowned,
+   and Roaming Gimmighoul (collected as coins, never caught).
 5. **Cosmetic sets are fully included.** Furfrou 10, Squawkabilly 4, Gourgeist
    and Pumpkaboo 4 each, Rotom 6, Alcremie 63.
 
 Per-game form availability is the one thing PokéAPI cannot express — it records
-where a form debuted, not where it is obtainable. Z-A offers only 3 Vivillon
-patterns out of 20. Those live in `GAME_FORMS` in `expand.py` and are added from
-validation against real boxes, never inferred.
+where a form *debuted*, not where it is obtainable. Z-A offers 3 Vivillon
+patterns out of 20. Those live in [`data/rules.json`](data/rules.json) and are
+added from validation against real boxes, never inferred.
 
 ## Validation status
 
 | Game | Status |
 |---|---|
-| Legends Z-A | **Validated.** Lumiose 298 and Hyperspace 163 both match a completed dex exactly, verified slot-by-slot across five box screenshots. |
-| Scarlet/Violet | Computed (Paldea 541, Kitakami 264, Blueberry 373 = 1178 entries / 41 boxes). **Unverified.** |
-| Sword/Shield | Not built. |
-| Legends Arceus | Not built. |
+| Legends Z-A | **Validated.** Lumiose 298 and Hyperspace 163 match a completed dex exactly, verified slot-by-slot against box screenshots. |
+| Scarlet/Violet | Computed. **Unverified.** |
+| Sword/Shield | Computed. **Unverified**, and assumes Urshifu takes one slot under rule 1. |
+| Legends Arceus | Computed. **Unverified.** |
 
-Assumptions that Kalos never exercised, so nothing has tested them: Minior's 7
+Assumptions Kalos never exercised, so nothing has tested them: Minior's 7
 colours, Alcremie's 63 forms, and Gigantamax exclusion.
 
-`cache/` holds pinned PokéAPI responses. It is committed on purpose — rebuilds
-are instant and reproducible instead of a multi-minute crawl.
+## Layout
+
+```
+src/livingdex/     pokeapi (cached client) · rules · expand · sprites · layout · cli
+data/rules.json    form rules as data, editable without touching Python
+data/pokeapi-cache.json   pinned API snapshot (1.2 MB, pruned to used fields)
+data/layouts/      generated layouts, one per game
+tests/             regression tests pinned to the validated Z-A dex
+scripts/           cache migration, pruning, sprite reporting
+docs/FINDINGS.md   the research record and what each correction cost
+```
+
+Tests assert slot-level landmarks, not just totals. During development an
+over-counted spiky-eared Pichu and an over-counted Zygarde cancelled into a total
+that matched reality exactly while both rules were wrong — totals alone would
+have passed.
+
+## For a frontend
+
+`data/layouts/<game>.json` is the contract. Every entry carries:
+
+```json
+{
+  "species": "squawkabilly", "form": "squawkabilly-blue-plumage",
+  "gender": null, "display_name": "Squawkabilly (Blue Plumage)",
+  "sprite_url": "https://...", "sprite_tier": "artwork",
+  "dex": "paldea", "dex_no": 210, "position": 268, "box": 9, "slot": 28
+}
+```
+
+`sprite_tier` is `artwork`, `home` or `pixel`. Asset coverage is inverted from
+need — the cosmetic sub-forms that most require visual disambiguation are
+exactly the ones with only a pixel sprite. Run `python scripts/sprite_report.py`
+for the per-game breakdown.
