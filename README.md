@@ -76,8 +76,11 @@ cd web && pnpm install && pnpm dev
 Only needed to regenerate `data/layouts/`. Install the package:
 
 ```bash
-pip install -e .
+pip install -e ".[sprites]"
 ```
+
+(The `sprites` extra pulls in Pillow, needed only by the sprite fetcher. The
+layout engine itself has no third-party dependencies.)
 
 That provides a `livingdex` command:
 
@@ -96,12 +99,18 @@ python -m pytest
 ```
 
 PokéAPI responses are cached in a committed snapshot, so builds and tests are
-offline and instant. After a build that fetched anything new, shrink the
-snapshot again with:
+offline and instant. After a build that fetched anything new, shrink the snapshot
+again and re-point the layouts at local sprites:
 
 ```bash
 python scripts/prune_cache.py
+python scripts/fetch_sprites.py
 ```
+
+**`fetch_sprites.py` matters.** Rebuilding a layout writes upstream sprite URLs
+back into it; the fetcher downloads anything new and rewrites the layouts to
+`/sprites/...` again. Skipping it leaves the app hotlinking. A test enforces
+this, so the suite fails rather than the browser.
 
 ---
 
@@ -125,6 +134,12 @@ the box on your screen rather than trusting a number.
 
 The app imports `data/layouts/` directly rather than keeping a copy, so a rebuild
 can never leave it stale, and each game is a separate lazy-loaded chunk.
+
+**Sprites are served locally**, from `web/public/sprites` — no request leaves the
+machine at render time, and the app works offline. They are downscaled to 160px
+WebP (about 2× the largest size the UI ever draws) which puts the whole 1307-file
+set at ~8 MB instead of the ~173 MB the originals would cost. Each entry also
+keeps its upstream URL in `sprite_source` as a render fallback.
 
 ### On a phone
 
@@ -221,8 +236,9 @@ src/livingdex/           pokeapi · rules · expand · sprites · layout · cli
 data/rules.json          form rules as data, editable without touching Python
 data/pokeapi-cache.json  pinned API snapshot (1.2 MB, pruned to used fields)
 data/layouts/            generated layouts, one per game
+web/public/sprites/      1307 local sprites, 160px WebP (~8 MB)
 tests/                   regression tests pinned to the verified Z-A dex
-scripts/                 cache pruning, sprite report, section audit, icons
+scripts/                 sprite fetch, cache pruning, sprite report, audit, icons
 docs/FINDINGS.md         the research record and what each correction cost
 Dockerfile               runs the web app
 docker-compose.yml       one service, port 5173
@@ -249,7 +265,9 @@ Every entry carries:
 {
   "species": "squawkabilly", "form": "squawkabilly-blue-plumage",
   "gender": null, "display_name": "Squawkabilly (Blue Plumage)",
-  "sprite_url": "https://...", "sprite_tier": "artwork",
+  "sprite_url": "/sprites/other-official-artwork-931.webp",
+  "sprite_source": "https://raw.githubusercontent.com/...",
+  "sprite_tier": "artwork",
   "dex": "paldea", "dex_no": 210, "position": 268, "box": 9, "slot": 28
 }
 ```

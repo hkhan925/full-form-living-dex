@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Sprite } from "./Sprite";
 import { boxContents, gridCoords, type BoxWidth } from "../grid";
 import type { Entry, Section } from "../types";
 import { DEX_LABELS } from "../types";
@@ -105,14 +106,7 @@ export function BoxGrid({
               title={entry ? `Slot ${slot} — ${entry.display_name}` : `Slot ${slot}`}
             >
               <span className="cell__slot">{slot}</span>
-              {entry && (
-                <img
-                  className="cell__sprite"
-                  src={entry.sprite_url}
-                  alt={entry.display_name}
-                  loading="lazy"
-                />
-              )}
+              {entry && <Sprite entry={entry} className="cell__sprite" />}
             </button>
           );
         })}

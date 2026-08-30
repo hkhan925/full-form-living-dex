@@ -8,7 +8,10 @@ export interface Entry {
   form: string;
   gender: "M" | "F" | null;
   display_name: string;
+  /** Local path under /sprites, written by scripts/fetch_sprites.py. */
   sprite_url: string;
+  /** Upstream URL the local copy came from; used as a render fallback. */
+  sprite_source?: string;
   sprite_tier: SpriteTier;
   dex: string;
   dex_no: number;

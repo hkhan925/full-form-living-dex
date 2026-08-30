@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Sprite } from "./Sprite";
 import { withOffset } from "../grid";
 import type { Group } from "../search";
 import { DEX_LABELS } from "../types";
@@ -35,12 +36,7 @@ export function ResultGroup({ group, offsetBoxes, selected, onSelect }: Props) {
   return (
     <section className={"group" + (selected ? " group--selected" : "")}>
       <header className="group__head" onClick={select}>
-        <img
-          className="group__icon"
-          src={first.sprite_url}
-          alt=""
-          loading="lazy"
-        />
+        <Sprite entry={first} className="group__icon" alt="" />
         <div className="group__ident">
           <h3 className="group__name">{group.displaySpecies}</h3>
           <p className="group__meta">
@@ -76,12 +72,7 @@ export function ResultGroup({ group, offsetBoxes, selected, onSelect }: Props) {
               className="forms__row"
               onClick={() => onSelect(entry.box, [entry.position])}
             >
-              <img
-                className="forms__sprite"
-                src={entry.sprite_url}
-                alt=""
-                loading="lazy"
-              />
+              <Sprite entry={entry} className="forms__sprite" alt="" />
               <span className="forms__name">{entry.display_name}</span>
               <span className="forms__pos">
                 Box {entry.box} · slot {entry.slot}
