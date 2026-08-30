@@ -1,8 +1,10 @@
-import { defineConfig } from "vite";
+import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+  // jsdom so component behaviour (not just pure helpers) can be tested.
+  test: { environment: "jsdom" },
   server: {
     port: 5173,
     // The layouts live in ../data/layouts and are imported directly rather than
