@@ -44,6 +44,12 @@ export function BoxGrid({
   const section = sectionFor(layout, box);
   const slots = Array.from({ length: 30 }, (_, i) => i + 1);
 
+  // Playing the rest of the box down is what makes a match stand out among its
+  // neighbours. A box holding no match has nothing to stand out from, so it
+  // stays at full strength rather than greying out a box you are paging past.
+  const matchesHere =
+    hit != null && [...contents.values()].some((e) => hit.has(e.position));
+
   const go = (next: number) => {
     onFocus(null);
     onNavigate(next);
@@ -85,8 +91,8 @@ export function BoxGrid({
       >
         {slots.map((slot) => {
           const entry = contents.get(slot);
-          const lit = entry != null && hit != null && hit.has(entry.position);
-          const dim = entry != null && hit != null && !hit.has(entry.position);
+          const lit = entry != null && matchesHere && hit!.has(entry.position);
+          const dim = entry != null && matchesHere && !hit!.has(entry.position);
           const { row, col } = gridCoords(slot, width);
           return (
             <button

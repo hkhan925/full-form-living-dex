@@ -46,7 +46,16 @@ export default function App() {
   );
 
   const game = GAMES.find((g) => g.id === gameId)!;
-  const settings = allSettings[gameId] ?? defaultSettings();
+
+  // Memoised for its identity, not its cost. A game with no stored overrides
+  // falls back to a fresh defaults object, and re-allocating it every render
+  // invalidated the layout memo, then the results memo, then re-fired the
+  // effect that jumps to a search's first hit - pinning you to that box for as
+  // long as the search was active.
+  const settings = useMemo(
+    () => allSettings[gameId] ?? defaultSettings(),
+    [allSettings, gameId],
+  );
   const dirty = JSON.stringify(settings) !== JSON.stringify(defaultSettings());
 
   const updateSettings = (next: Settings) => {
