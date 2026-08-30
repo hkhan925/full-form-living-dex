@@ -130,11 +130,16 @@ Search a Pokémon and it shows every position it occupies. The whole box renders
 with the target highlighted and its neighbours drawn, so you can confirm against
 the box on your screen rather than trusting a number.
 
-- **Browse or search.** The box viewer pages through every box with ‹ › or a
-  slider, labelled with the dex section it belongs to; tap any slot to identify
-  it. Searching just jumps the same viewer to the right box.
-- **Grouped results.** A dex number expands to between 1 and 63 entries; groups
-  collapse to a one-line span and only fetch sprites when opened.
+- **Browse or search.** The box viewer pages through every box with ‹ ›, labelled
+  with the dex section it belongs to; tap any slot to identify it. Searching
+  jumps the same viewer to the right box and lights the matching slots, playing
+  the rest of the box down rather than hiding it.
+- **The rail** under the box is every box in the game, banded by dex and
+  weighted by size, so you can see where you are and how much of the game each
+  dex is. A search marks the whole span a run covers before you page into it.
+- **Grouped results.** A dex number expands to between 1 and 63 entries. The
+  span comes first at full size, then every form; a run gets a rule wherever it
+  crosses into a new box, because filling one box is the unit of work.
 - **Box width toggle** — 6 wide as the mainline games draw it, 5 wide as Pokémon
   HOME does. The slot number is invariant; only the rendering changes.
 - **Offset** applies as a uniform +30N shift, preserving each section's clean box
@@ -271,6 +276,7 @@ data/rules.json          form rules as data, editable without touching Python
 data/pokeapi-cache.json  pinned API snapshot (1.2 MB, pruned to used fields)
 data/catalog/            generated catalogues, one per game
 web/public/sprites/      1363 local sprites, 160px WebP (~8 MB)
+web/public/fonts/        self-hosted IBM Plex subsets, so no CDN at runtime
 tests/                   regression tests pinned to the verified Z-A dex
 scripts/                 sprite fetch, cache pruning, conformance fixture, audit
 docs/FINDINGS.md         the research record and what each correction cost

@@ -80,3 +80,16 @@ export function boxContents(layout: Layout, box: number) {
   }
   return map;
 }
+
+/**
+ * Every slot the same species holds in the same dex.
+ *
+ * Grouped by dex rather than globally: a species in the base dex and a DLC dex
+ * occupies two unrelated runs, and calling them one run would report a span
+ * covering most of the game.
+ */
+export function runOf(layout: Layout, entry: PlacedEntry): PlacedEntry[] {
+  return layout.entries.filter(
+    (e) => e.dex === entry.dex && e.species === entry.species,
+  );
+}

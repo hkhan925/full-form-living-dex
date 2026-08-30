@@ -17,6 +17,8 @@ export interface ReducibleInfo {
   label: string;
   levels: ReduceLevel[];
   count: number;
+  /** Slots each level would leave, so the control can be labelled in slots. */
+  counts: Record<ReduceLevel, number>;
 }
 
 export interface Applicability {
@@ -42,6 +44,9 @@ export function applicabilityOf(catalog: Catalog): Applicability {
   let repeatSlots = 0;
   const appendixNames: string[] = [];
   const reducibleCounts = new Map<string, number>();
+  // reduce_rank mirrors REDUCE_RANK in settings.ts: 0 keeps one, 1 keeps the
+  // reduced set, 2 keeps everything. Counting by rank gives each level's size.
+  const byRank = new Map<string, number[]>();
 
   for (const e of entries) {
     if (e.legendary_alt) {
@@ -53,6 +58,9 @@ export function applicabilityOf(catalog: Catalog): Applicability {
     if (e.appendix) appendixNames.push(e.display_name);
     if (e.reducible) {
       reducibleCounts.set(e.reducible, (reducibleCounts.get(e.reducible) ?? 0) + 1);
+      const ranks = byRank.get(e.reducible) ?? [0, 0, 0];
+      ranks[Math.min(2, Math.max(0, e.reduce_rank))] += 1;
+      byRank.set(e.reducible, ranks);
     }
   }
 
@@ -66,10 +74,18 @@ export function applicabilityOf(catalog: Catalog): Applicability {
     gender: { applies: genderSpecies.size > 0, species: genderSpecies.size },
     repeats: { applies: repeatSlots > 0, slots: repeatSlots },
     appendix: { applies: appendixNames.length > 0, names: appendixNames },
-    reducible: REDUCIBLE.filter((r) => reducibleCounts.has(r.species)).map((r) => ({
-      ...r,
-      count: reducibleCounts.get(r.species)!,
-    })),
+    reducible: REDUCIBLE.filter((r) => reducibleCounts.has(r.species)).map((r) => {
+      const ranks = byRank.get(r.species) ?? [0, 0, 0];
+      return {
+        ...r,
+        count: reducibleCounts.get(r.species)!,
+        counts: {
+          one: ranks[0],
+          reduced: ranks[0] + ranks[1],
+          all: ranks[0] + ranks[1] + ranks[2],
+        },
+      };
+    }),
   };
 }
 
