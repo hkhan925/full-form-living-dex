@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BoxGrid } from "./components/BoxGrid";
 import { ResultGroup } from "./components/ResultGroup";
 import { SettingsPanel } from "./components/SettingsPanel";
+import { applicabilityOf } from "./applicability";
 import { loadCatalog } from "./data";
 import type { BoxWidth } from "./grid";
 import { boxCount as boxCountOf, boxOf, computeLayout } from "./layout";
@@ -106,12 +107,11 @@ export default function App() {
 
   const highlightSet = useMemo(() => new Set(highlight), [highlight]);
 
-  const presentSpecies = useMemo(
-    () => new Set((catalog?.entries ?? []).map((e) => e.reducible ?? "")),
-    [catalog],
-  );
-  const hasRepeats = useMemo(
-    () => (catalog?.entries ?? []).some((e) => e.repeat),
+  // Which settings could change anything in *this* game, and the examples to
+  // describe them with. Derived rather than written down, so the copy cannot
+  // name a Pokemon the game does not contain.
+  const applicability = useMemo(
+    () => (catalog ? applicabilityOf(catalog) : null),
     [catalog],
   );
 
@@ -171,12 +171,11 @@ export default function App() {
         </button>
       </div>
 
-      {showSettings && (
+      {showSettings && applicability && (
         <SettingsPanel
           settings={settings}
           onChange={updateSettings}
-          presentSpecies={presentSpecies}
-          hasRepeats={hasRepeats}
+          info={applicability}
           gameName={game.name}
           dirty={dirty}
           onReset={() => updateSettings(defaultSettings())}
