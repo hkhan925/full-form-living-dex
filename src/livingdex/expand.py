@@ -1,8 +1,14 @@
-"""Expand a dex number into the box entries a full-form living dex needs.
+"""Expand a dex number into every box entry it could contribute.
 
-One dex number can become anything from one entry to 63. The rules below were
+One dex number can become anything from one entry to 63. The rules here were
 derived from PokeAPI and then corrected against a physically completed Legends
 Z-A dex; see docs/FINDINGS.md for what each correction cost.
+
+This produces *candidates*, not a final list. Anything a setting can switch on
+has to be present and tagged, because nothing absent from the catalogue can ever
+be turned back on. Choosing among them is livingdex.selection's job. Facts stay
+out regardless: a Mega cannot sit in a box, Roaming Gimmighoul cannot be caught,
+and Z-A simply does not contain 17 of Vivillon's patterns.
 """
 
 from . import rules, sprites
@@ -31,6 +37,12 @@ def display_name(species, form_slug, gender):
 
 def _entry(species, variety, form_slug, gender, variety_json, form_json):
     url, tier = sprites.resolve(variety_json, form_json, gender)
+    if url is None:
+        # No artwork anywhere means this is not a distinct storable appearance -
+        # Koraidon's and Miraidon's ride builds are traversal states of the one
+        # Pokemon, which is why nothing ever drew them. A box cannot hold them
+        # and the UI could not show them, so they are not candidates.
+        return None
     return {
         "species": species,
         "variety": variety,
@@ -39,6 +51,11 @@ def _entry(species, variety, form_slug, gender, variety_json, form_json):
         "display_name": display_name(species, form_slug, gender),
         "sprite_url": url,
         "sprite_tier": tier,
+        # Selection tags, filled in by expand_species once the block is known.
+        "legendary_alt": False,
+        "appendix": False,
+        "reducible": None,
+        "reduce_rank": 0,
     }
 
 
@@ -52,18 +69,23 @@ def _genders_are_varieties(variety_names):
 def expand_species(species_name, dex_name):
     """Return the ordered box entries for one dex number."""
     sp = get(f"pokemon-species/{species_name}")
-
-    # Legendaries and mythicals are catchable once per save file, so their
-    # variant forms cannot be obtained with the player's own OT. One slot each,
-    # whatever the form count: Genesect's Drives, Hoopa Unbound, Magearna
-    # Original Colour, Zygarde 10%, Ogerpon's masks, Urshifu's styles.
-    if sp["is_legendary"] or sp["is_mythical"]:
-        default = next(v["pokemon"]["name"] for v in sp["varieties"] if v["is_default"])
-        vj = get(f"pokemon/{default}")
-        return [_entry(species_name, default, default, None, vj, None)]
+    legendary = sp["is_legendary"] or sp["is_mythical"]
+    default_variety = next(
+        v["pokemon"]["name"] for v in sp["varieties"] if v["is_default"])
 
     variety_names = [v["pokemon"]["name"] for v in sp["varieties"]]
     kept = [n for n in variety_names if rules.variety_allowed(n)]
+
+    # Appendix varieties are storable but not blanket-excluded any more, so they
+    # must be kept out of the dexes where they cannot actually be obtained.
+    here = set(rules.appendix_varieties(dex_name))
+    everywhere = rules.all_appendix_varieties()
+    kept = [n for n in kept if n not in everywhere or n in here]
+
+    # The canonical entry has to come first so that keeping only the first entry
+    # of a legendary reproduces the one-slot default exactly.
+    if legendary and default_variety in kept:
+        kept = [default_variety] + [n for n in kept if n != default_variety]
 
     allow = rules.variety_allowlist(species_name)
     if allow is not None:
@@ -90,9 +112,15 @@ def expand_species(species_name, dex_name):
                 continue
             if game_forms is not None and fname not in game_forms:
                 continue
-            # A variety's sole form is the variety itself, not a sub-form; using
-            # the form record there would drop us to a pixel sprite needlessly.
-            pairs.append((fname, fj if len(form_names) > 1 else None))
+            pairs.append((fname, fj))
+
+        # Official artwork depicts a variety's headline form, so the first form
+        # that actually survives takes the variety's assets; only the genuine
+        # sub-forms after it fall back to their own pixel sprite. It has to be
+        # the first *surviving* form, not the first listed - Xerneas's default
+        # form is battle-only, so the one left standing is not index 0.
+        if pairs:
+            pairs[0] = (pairs[0][0], None)
 
         # Gender is a property of the VARIETY, not the species: Raichu has a
         # female sprite, Alolan Raichu does not, though the flag covers both.
@@ -100,9 +128,38 @@ def expand_species(species_name, dex_name):
 
         for fslug, fj in pairs:
             if has_female and not gender_is_variety:
-                entries.append(_entry(species_name, vname, fslug, "M", vj, fj))
-                entries.append(_entry(species_name, vname, fslug, "F", vj, fj))
+                made = [_entry(species_name, vname, fslug, "M", vj, fj),
+                        _entry(species_name, vname, fslug, "F", vj, fj)]
             else:
-                entries.append(_entry(species_name, vname, fslug, None, vj, fj))
+                made = [_entry(species_name, vname, fslug, None, vj, fj)]
+            entries.extend(e for e in made if e is not None)
+
+    return _tag(species_name, entries, legendary, here)
+
+
+def _tag(species, entries, legendary, appendix_here):
+    """Mark what each entry is, so selection can act without re-deriving it."""
+    if not entries:
+        return entries
+
+    # Catchable once per save, so the extra forms cannot be had with the
+    # player's own OT: Genesect's Drives, Hoopa Unbound, Magearna Original
+    # Colour, Zygarde 10%, Ogerpon's masks, Urshifu's styles, Calyrex's riders.
+    if legendary:
+        for e in entries[1:]:
+            e["legendary_alt"] = True
+
+    for e in entries:
+        if e["variety"] in appendix_here:
+            e["appendix"] = True
+
+    config = rules.reducible_set(species)
+    if config:
+        reduced = set(config.get("reduced", ()))
+        for i, e in enumerate(entries):
+            e["reducible"] = species
+            # Rank 0 is the canonical form and survives every level; rank 1
+            # survives "reduced"; rank 2 needs the full set.
+            e["reduce_rank"] = 0 if i == 0 else (1 if e["form"] in reduced else 2)
 
     return entries

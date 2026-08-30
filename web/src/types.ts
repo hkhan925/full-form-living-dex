@@ -1,7 +1,12 @@
-/** Mirrors the layout contract documented in the repo README. */
+/** Mirrors the catalogue contract documented in the repo README. */
 
 export type SpriteTier = "artwork" | "home" | "pixel";
 
+/**
+ * A candidate slot, not a confirmed one. The catalogue carries everything a
+ * setting could switch on; positions are derived, never stored, because they
+ * depend on which entries are included.
+ */
 export interface Entry {
   species: string;
   variety: string;
@@ -15,13 +20,39 @@ export interface Entry {
   sprite_tier: SpriteTier;
   dex: string;
   dex_no: number;
+
+  // Selection tags
+  legendary_alt: boolean;
+  appendix: boolean;
+  reducible: string | null;
+  reduce_rank: number;
+  repeat: boolean;
+}
+
+/** An entry once settings have placed it. */
+export interface PlacedEntry extends Entry {
   position: number;
   box: number;
   slot: number;
 }
 
-export interface Section {
+export interface CatalogSection {
   dex: string;
+  label: string;
+  candidates: number;
+}
+
+export interface Catalog {
+  game: string;
+  box_size: number;
+  sections: CatalogSection[];
+  candidates: number;
+  entries: Entry[];
+}
+
+export interface LaidOutSection {
+  dex: string;
+  label: string;
   entries: number;
   start_position: number;
   start_box: number;
@@ -33,11 +64,20 @@ export interface Section {
 
 export interface Layout {
   game: string;
-  offset_boxes: number;
-  box_size: number;
-  sections: Section[];
+  sections: LaidOutSection[];
   total_entries: number;
-  entries: Entry[];
+  entries: PlacedEntry[];
+}
+
+export type ReduceLevel = "one" | "reduced" | "all";
+
+export interface Settings {
+  legendary_forms: "one" | "all";
+  gender_differences: boolean;
+  dlc_repeats: boolean;
+  appendix: boolean;
+  reduce: Record<string, ReduceLevel>;
+  offset_boxes: number;
 }
 
 export type GameId =
@@ -71,7 +111,7 @@ export const GAMES: GameMeta[] = [
     id: "sword-shield",
     name: "Sword / Shield",
     verified: false,
-    note: "Computed but unverified. Assumes Urshifu takes a single slot.",
+    note: "Computed but unverified — no built dex has checked these positions.",
   },
   {
     id: "legends-arceus",
@@ -92,3 +132,10 @@ export const DEX_LABELS: Record<string, string> = {
   hyperspace: "Hyperspace",
   hisui: "Hisui",
 };
+
+/** Sets big enough that collecting all of them is a real decision. */
+export const REDUCIBLE: { species: string; label: string; levels: ReduceLevel[] }[] = [
+  { species: "alcremie", label: "Alcremie", levels: ["all", "reduced", "one"] },
+  { species: "unown", label: "Unown", levels: ["all", "one"] },
+  { species: "vivillon", label: "Vivillon", levels: ["all", "one"] },
+];

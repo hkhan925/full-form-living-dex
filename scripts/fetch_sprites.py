@@ -11,7 +11,7 @@ encoded as WebP. That is ~9 MB for the whole set.
 Small pixel sprites are left at native size and encoded losslessly; upscaling them
 would only blur pixel art.
 
-Run after any layout rebuild:  python scripts/fetch_sprites.py
+Run after any catalogue rebuild:  python scripts/fetch_sprites.py
 """
 
 import concurrent.futures
@@ -34,7 +34,7 @@ from PIL import Image, ImageFile
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LAYOUTS = os.path.join(ROOT, "data", "layouts")
+CATALOGS = os.path.join(ROOT, "data", "catalog")
 OUT_DIR = os.path.join(ROOT, "web", "public", "sprites")
 PUBLIC_PREFIX = "/sprites"
 
@@ -92,15 +92,15 @@ def fetch_one(url, path):
 
 
 def main():
-    paths = sorted(glob.glob(os.path.join(LAYOUTS, "*.json")))
+    paths = sorted(glob.glob(os.path.join(CATALOGS, "*.json")))
     if not paths:
-        sys.exit("no layouts found - run `livingdex <game> --save` first")
+        sys.exit("no catalogues found - run `livingdex <game> --save` first")
 
-    layouts = {p: json.load(open(p, encoding="utf-8")) for p in paths}
+    catalogs = {p: json.load(open(p, encoding="utf-8")) for p in paths}
 
     wanted = {}
-    for layout in layouts.values():
-        for e in layout["entries"]:
+    for catalog in catalogs.values():
+        for e in catalog["entries"]:
             url = source_url(e)
             wanted[url] = local_name(url)
 
@@ -131,21 +131,31 @@ def main():
     for url, exc in failed:
         print(f"  FAILED {url}: {exc}")
     if failed:
-        sys.exit(f"{len(failed)} sprites could not be fetched; layouts left unchanged")
+        sys.exit(f"{len(failed)} sprites could not be fetched; catalogues unchanged")
 
-    # Point the layouts at the local copies, keeping the upstream URL so the fetch
-    # stays re-runnable and the origin of every file is auditable.
-    for path, layout in layouts.items():
-        for e in layout["entries"]:
+    # Point the catalogues at the local copies, keeping the upstream URL so the
+    # fetch stays re-runnable and the origin of every file is auditable.
+    for path, catalog in catalogs.items():
+        for e in catalog["entries"]:
             url = source_url(e)
             e["sprite_source"] = url
             e["sprite_url"] = f"{PUBLIC_PREFIX}/{wanted[url]}"
         with open(path, "w", encoding="utf-8") as f:
-            json.dump(layout, f, indent=2)
+            json.dump(catalog, f, indent=2)
+
+    # Drop files nothing points at any more - a rule change can move an entry
+    # from one sprite to another, and stale files would otherwise accumulate.
+    keep = set(wanted.values())
+    orphans = [n for n in os.listdir(OUT_DIR)
+               if n.endswith(".webp") and n not in keep]
+    for name in orphans:
+        os.remove(os.path.join(OUT_DIR, name))
+    if orphans:
+        print(f"removed {len(orphans)} orphaned sprite(s)")
 
     total = sum(os.path.getsize(os.path.join(OUT_DIR, n)) for n in set(wanted.values()))
     print(f"{len(set(wanted.values()))} files in web/public/sprites ({total / 1e6:.1f} MB)")
-    print(f"rewrote {len(layouts)} layouts to {PUBLIC_PREFIX}/...")
+    print(f"rewrote {len(catalogs)} catalogues to {PUBLIC_PREFIX}/...")
 
 
 if __name__ == "__main__":

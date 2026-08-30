@@ -29,9 +29,9 @@ Two independent pieces. **You almost certainly only want the first.**
 | | What it is | Needs |
 |---|---|---|
 | **Web app** | The thing you actually use. Reads the generated layouts. | A container runtime |
-| **Data pipeline** | Regenerates those layouts from PokéAPI. Only needed when a rule or a game changes. | Python 3.11+ |
+| **Data pipeline** | Regenerates the catalogue from PokéAPI. Only needed when a rule or a game changes. | Python 3.11+ |
 
-The layouts are committed, so the web app runs without ever touching Python.
+The catalogues are committed, so the web app runs without ever touching Python.
 
 ### Web app — Podman or Docker
 
@@ -61,7 +61,7 @@ the Podman VM is cold, start it once per boot:
 podman machine start
 ```
 
-**Rebuilding.** `web/src` and `data/layouts` are bind-mounted and reload live,
+**Rebuilding.** `web/src` and `data/catalog` are bind-mounted and reload live,
 so ordinary work needs no rebuild. Re-run `up -d --build` only after changing
 `web/index.html`, `web/public/`, or dependencies.
 
@@ -73,7 +73,7 @@ cd web && pnpm install && pnpm dev
 
 ### Data pipeline — Python
 
-Only needed to regenerate `data/layouts/`. Install the package:
+Only needed to regenerate `data/catalog/`. Install the package:
 
 ```bash
 pip install -e ".[sprites]"
@@ -89,7 +89,17 @@ livingdex legends-za                          # section summary
 livingdex scarlet-violet --offset 3           # leave 3 blank "inbox" boxes
 livingdex legends-za --find zubat --line      # whole evolution line
 livingdex scarlet-violet --find applin        # every dex it appears in
-livingdex sword-shield --save                 # write data/layouts/
+livingdex sword-shield --save                 # write data/catalog/
+```
+
+It takes the same settings the app does, so the CLI and the UI can be compared
+directly:
+
+```bash
+livingdex legends-za --appendix               # include Eternal Flower Floette
+livingdex sword-shield --reduce alcremie=one  # one Alcremie instead of 63
+livingdex scarlet-violet --legendary-forms all
+livingdex sword-shield --no-dlc-repeats       # one slot per species per game
 ```
 
 Run the tests with:
@@ -99,16 +109,16 @@ python -m pytest
 ```
 
 PokéAPI responses are cached in a committed snapshot, so builds and tests are
-offline and instant. After a build that fetched anything new, shrink the snapshot
-again and re-point the layouts at local sprites:
+offline and instant. After regenerating a catalogue, three follow-ups:
 
 ```bash
-python scripts/prune_cache.py
-python scripts/fetch_sprites.py
+python scripts/prune_cache.py        # shrink the API snapshot
+python scripts/fetch_sprites.py      # download new sprites, re-point the catalogue
+python scripts/gen_conformance.py    # refresh the Python/TypeScript fixture
 ```
 
-**`fetch_sprites.py` matters.** Rebuilding a layout writes upstream sprite URLs
-back into it; the fetcher downloads anything new and rewrites the layouts to
+**`fetch_sprites.py` matters.** Rebuilding a catalogue writes upstream sprite
+URLs back into it; the fetcher downloads anything new and rewrites them to
 `/sprites/...` again. Skipping it leaves the app hotlinking. A test enforces
 this, so the suite fails rather than the browser.
 
@@ -131,9 +141,33 @@ the box on your screen rather than trusting a number.
   start.
 - **Verification status** sits beside the answer, so an unverified game says so
   wherever you are looking.
+- **Settings** decide what counts as a slot, per game — see below.
 
-The app imports `data/layouts/` directly rather than keeping a copy, so a rebuild
+The app imports `data/catalog/` directly rather than keeping a copy, so a rebuild
 can never leave it stale, and each game is a separate lazy-loaded chunk.
+
+### Settings
+
+Positions are recomputed live, so a setting takes effect immediately — the whole
+reason positions are derived rather than stored. Settings are **per game**, since
+DLC repeats only exist for Sword/Shield and Scarlet/Violet, Unown only matters in
+Legends Arceus, and each dex has its own shape. Toggles that cannot affect the
+game on screen are hidden rather than greyed out.
+
+| Setting | Default | Effect |
+|---|---|---|
+| A slot for every legendary form | off | On, Ogerpon's four masks and Urshifu's two styles each take a slot. Off, a legendary gets as many slots as it can be caught times per save — one. |
+| Gender differences | on | Every documented difference, however subtle. |
+| A slot in every dex it appears in | on | Off, one slot per species per game. The largest single change: −265 in Scarlet/Violet, −284 in Sword/Shield. |
+| Storable extras | off | Eternal Flower Floette, placed after the last numbered slot. |
+| Alcremie | every form | 63 = 9 creams × 7 sweets. "9 creams" fixes the sweet; "just one" keeps the default. |
+| Unown, Vivillon | every form | All 28 letters / 20 patterns, or one. |
+| Inbox offset | 0 | Blank boxes in front, a uniform +30N. |
+
+Only Alcremie, Unown and Vivillon are adjustable. Furfrou's 10 trims and Minior's
+7 colours are small enough to just collect, so they are deliberately not toggles.
+
+Settings persist in `localStorage`, keyed by game.
 
 **Sprites are served locally**, from `web/public/sprites` — no request leaves the
 machine at render time, and the app works offline. They are downscaled to 160px
@@ -232,20 +266,20 @@ but it changes how the tool is used.
 
 ```
 web/                     React + Vite + TypeScript front end
-src/livingdex/           pokeapi · rules · expand · sprites · layout · cli
+src/livingdex/           pokeapi · rules · expand · sprites · catalog · settings · layout · cli
 data/rules.json          form rules as data, editable without touching Python
 data/pokeapi-cache.json  pinned API snapshot (1.2 MB, pruned to used fields)
-data/layouts/            generated layouts, one per game
-web/public/sprites/      1307 local sprites, 160px WebP (~8 MB)
+data/catalog/            generated catalogues, one per game
+web/public/sprites/      1363 local sprites, 160px WebP (~8 MB)
 tests/                   regression tests pinned to the verified Z-A dex
-scripts/                 sprite fetch, cache pruning, sprite report, audit, icons
+scripts/                 sprite fetch, cache pruning, conformance fixture, audit
 docs/FINDINGS.md         the research record and what each correction cost
 Dockerfile               runs the web app
 docker-compose.yml       one service, port 5173
 ```
 
 The `Dockerfile` sits at the repo root rather than in `web/` because the build
-context has to include `data/layouts`, and podman-compose 1.6.0 silently drops a
+context has to include `data/catalog`, and podman-compose 1.6.0 silently drops a
 service's `build.dockerfile` override — so it must be where the default lookup
 finds it.
 
@@ -256,10 +290,20 @@ passed.
 
 ---
 
-## Layout data contract
+## Catalogue data contract
 
-`data/layouts/<game>.json` is what the web app — or anything else — consumes.
-Every entry carries:
+`data/catalog/<game>.json` is what the web app — or anything else — consumes.
+
+**It carries no positions.** A position depends on which entries are included,
+and that is a per-player setting; storing them was what made toggles impossible,
+since switching Alcremie off shifts the 366 Galar entries after it by 62 slots.
+So the catalogue is the ordered *candidates* with the tags a setting acts on, and
+`compute_layout` (Python) or `computeLayout` (TypeScript) numbers them.
+
+Anything absent from the catalogue can never be switched on, so it deliberately
+includes entries the defaults exclude. Facts still stay out: a Mega cannot sit in
+a box, Roaming Gimmighoul cannot be caught, and Z-A does not contain 17 of
+Vivillon's patterns.
 
 ```json
 {
@@ -268,9 +312,16 @@ Every entry carries:
   "sprite_url": "/sprites/other-official-artwork-931.webp",
   "sprite_source": "https://raw.githubusercontent.com/...",
   "sprite_tier": "artwork",
-  "dex": "paldea", "dex_no": 210, "position": 268, "box": 9, "slot": 28
+  "dex": "paldea", "dex_no": 210,
+  "legendary_alt": false, "appendix": false,
+  "reducible": null, "reduce_rank": 0, "repeat": false
 }
 ```
+
+The layout maths exists twice — Python for the CLI and the verified regression
+tests, TypeScript so settings apply without a rebuild. `scripts/gen_conformance.py`
+records what Python produces for 40 game/settings combinations and
+`web/src/conformance.test.ts` replays them, so the two cannot drift apart.
 
 `sprite_tier` is `artwork`, `home` or `pixel`. Asset coverage is inverted from
 need — the cosmetic sub-forms that most require visual disambiguation are exactly

@@ -1,21 +1,21 @@
-"""Box layout: turn a game's dexes into the positions a player physically fills.
+"""Turn a catalogue plus settings into the positions a player physically fills.
 
 Each dex section starts on a clean box boundary, so a species appearing in the
 base dex and both DLC dexes occupies three separate positions. The game
 registers it once; a living dex wants a copy in each.
+
+Positions are derived here rather than stored, because they depend on which
+entries the settings include.
 """
 
-from .expand import expand_species
+from . import settings as settings_mod
+from .catalog import DEX_LABELS, GAMES, build_catalog
 from .pokeapi import get
 
 BOX_SIZE = 30
 
-GAMES = {
-    "sword-shield": ["galar", "isle-of-armor", "crown-tundra"],
-    "scarlet-violet": ["paldea", "kitakami", "blueberry"],
-    "legends-za": ["lumiose-city", "hyperspace"],
-    "legends-arceus": ["hisui"],
-}
+__all__ = ["BOX_SIZE", "GAMES", "DEX_LABELS", "build_catalog", "build_layout",
+           "compute_layout", "find", "evolution_line", "box_of", "slot_of"]
 
 
 def box_of(position):
@@ -31,56 +31,53 @@ def pad_to_box(total):
     return ((total + BOX_SIZE - 1) // BOX_SIZE) * BOX_SIZE
 
 
-def build_section(dex_name):
-    dex = get(f"pokedex/{dex_name}")
-    slots = sorted(dex["pokemon_entries"], key=lambda e: e["entry_number"])
-    entries = []
-    for slot in slots:
-        species = slot["pokemon_species"]["name"]
-        for entry in expand_species(species, dex_name):
-            entry = dict(entry)
-            entry["dex"] = dex_name
-            entry["dex_no"] = slot["entry_number"]
-            entries.append(entry)
-    return entries
+def compute_layout(catalog, overrides=None):
+    """Select entries, then number them into boxes."""
+    s = settings_mod.merge(overrides)
 
-
-def build_layout(game, offset_boxes=0):
-    if game not in GAMES:
-        raise ValueError(f"unknown game '{game}'; try: {', '.join(sorted(GAMES))}")
+    by_dex = {}
+    for entry in catalog["entries"]:
+        by_dex.setdefault(entry["dex"], []).append(entry)
 
     entries, sections = [], []
-    cursor = offset_boxes * BOX_SIZE
+    cursor = s["offset_boxes"] * BOX_SIZE
 
-    for dex_name in GAMES[game]:
-        section = build_section(dex_name)
+    for section in catalog["sections"]:
+        chosen = [e for e in by_dex.get(section["dex"], [])
+                  if settings_mod.includes(e, s)]
         start = cursor + 1
-        for i, e in enumerate(section):
-            e["position"] = start + i
-            e["box"] = box_of(e["position"])
-            e["slot"] = slot_of(e["position"])
-        entries.extend(section)
-        cursor += len(section)
+        for i, entry in enumerate(chosen):
+            position = start + i
+            entries.append({**entry, "position": position,
+                            "box": box_of(position), "slot": slot_of(position)})
+        cursor += len(chosen)
         sections.append({
-            "dex": dex_name,
-            "entries": len(section),
+            "dex": section["dex"],
+            "label": section["label"],
+            "entries": len(chosen),
             "start_position": start,
             "start_box": box_of(start),
             "start_slot": slot_of(start),
             "end_position": cursor,
-            "end_box": box_of(cursor),
-            "end_slot": slot_of(cursor),
+            "end_box": box_of(cursor) if chosen else box_of(start),
+            "end_slot": slot_of(cursor) if chosen else 0,
         })
+        # The next dex opens on a fresh box.
         cursor = pad_to_box(cursor)
 
     return {
-        "game": game,
-        "offset_boxes": offset_boxes,
+        "game": catalog["game"],
+        "settings": s,
         "box_size": BOX_SIZE,
         "sections": sections,
         "total_entries": len(entries),
         "entries": entries,
     }
+
+
+def build_layout(game, overrides=None):
+    """Convenience: build the catalogue and lay it out in one step."""
+    return compute_layout(build_catalog(game), overrides)
 
 
 def find(layout, query):

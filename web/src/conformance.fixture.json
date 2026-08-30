@@ -1,0 +1,3409 @@
+{
+ "stride": 97,
+ "cases": [
+  {
+   "game": "legends-za",
+   "settings": {},
+   "total": 461,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 298,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 28
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 163,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 391,
+     "box": 14,
+     "slot": 1,
+     "form": "golurk",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "appendix": true
+   },
+   "total": 462,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 299,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 29
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 163,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 390,
+     "box": 13,
+     "slot": 30,
+     "form": "golett",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "legendary_forms": "all"
+   },
+   "total": 469,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 299,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 29
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 170,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 20
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 390,
+     "box": 13,
+     "slot": 30,
+     "form": "golett",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "gender_differences": false
+   },
+   "total": 423,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 271,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 1
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 152,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 2
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "panpour",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "goomy",
+     "gender": null
+    },
+    {
+     "position": 321,
+     "box": 11,
+     "slot": 21,
+     "form": "tinkatink",
+     "gender": null
+    },
+    {
+     "position": 418,
+     "box": 14,
+     "slot": 28,
+     "form": "maschiff",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "dlc_repeats": false
+   },
+   "total": 461,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 298,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 28
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 163,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 391,
+     "box": 14,
+     "slot": 1,
+     "form": "golurk",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 461,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 298,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 28
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 163,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 391,
+     "box": 14,
+     "slot": 1,
+     "form": "golurk",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 459,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 296,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 26
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 163,
+     "start_box": 11,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "bellsprout",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "blastoise",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "xerneas-neutral",
+     "gender": null
+    },
+    {
+     "position": 393,
+     "box": 14,
+     "slot": 3,
+     "form": "corvisquire",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "offset_boxes": 3
+   },
+   "total": 461,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 298,
+     "start_box": 4,
+     "start_slot": 1,
+     "end_box": 13,
+     "end_slot": 28
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 163,
+     "start_box": 14,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 91,
+     "box": 4,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 188,
+     "box": 7,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 285,
+     "box": 10,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 382,
+     "box": 13,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 481,
+     "box": 17,
+     "slot": 1,
+     "form": "golurk",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "offset_boxes": 2,
+    "legendary_forms": "all",
+    "appendix": true,
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 470,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 300,
+     "start_box": 3,
+     "start_slot": 1,
+     "end_box": 12,
+     "end_slot": 30
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 170,
+     "start_box": 13,
+     "start_slot": 1,
+     "end_box": 18,
+     "end_slot": 20
+    }
+   ],
+   "samples": [
+    {
+     "position": 61,
+     "box": 3,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 158,
+     "box": 6,
+     "slot": 8,
+     "form": "doublade",
+     "gender": null
+    },
+    {
+     "position": 255,
+     "box": 9,
+     "slot": 15,
+     "form": "squirtle",
+     "gender": null
+    },
+    {
+     "position": 352,
+     "box": 12,
+     "slot": 22,
+     "form": "metang",
+     "gender": null
+    },
+    {
+     "position": 449,
+     "box": 15,
+     "slot": 29,
+     "form": "morpeko-full-belly",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-za",
+   "settings": {
+    "dlc_repeats": false,
+    "gender_differences": false,
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 421,
+   "sections": [
+    {
+     "dex": "lumiose-city",
+     "entries": 269,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 9,
+     "end_slot": 29
+    },
+    {
+     "dex": "hyperspace",
+     "entries": 152,
+     "start_box": 10,
+     "start_slot": 1,
+     "end_box": 15,
+     "end_slot": 2
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "chikorita",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "meditite",
+     "gender": "M"
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "sliggoo-hisui",
+     "gender": null
+    },
+    {
+     "position": 293,
+     "box": 10,
+     "slot": 23,
+     "form": "tinkaton",
+     "gender": null
+    },
+    {
+     "position": 390,
+     "box": 13,
+     "slot": 30,
+     "form": "toxel",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {},
+   "total": 1178,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 264,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 24
+    },
+    {
+     "dex": "blueberry",
+     "entries": 373,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 41,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 612,
+     "box": 21,
+     "slot": 12,
+     "form": "applin",
+     "gender": null
+    },
+    {
+     "position": 709,
+     "box": 24,
+     "slot": 19,
+     "form": "snorlax",
+     "gender": null
+    },
+    {
+     "position": 806,
+     "box": 27,
+     "slot": 26,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 909,
+     "box": 31,
+     "slot": 9,
+     "form": "alcremie-ruby-cream-strawberry-sweet",
+     "gender": null
+    },
+    {
+     "position": 1006,
+     "box": 34,
+     "slot": 16,
+     "form": "crabominable",
+     "gender": null
+    },
+    {
+     "position": 1103,
+     "box": 37,
+     "slot": 23,
+     "form": "overqwil",
+     "gender": null
+    },
+    {
+     "position": 1200,
+     "box": 40,
+     "slot": 30,
+     "form": "scorbunny",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "appendix": true
+   },
+   "total": 1178,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 264,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 24
+    },
+    {
+     "dex": "blueberry",
+     "entries": 373,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 41,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 612,
+     "box": 21,
+     "slot": 12,
+     "form": "applin",
+     "gender": null
+    },
+    {
+     "position": 709,
+     "box": 24,
+     "slot": 19,
+     "form": "snorlax",
+     "gender": null
+    },
+    {
+     "position": 806,
+     "box": 27,
+     "slot": 26,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 909,
+     "box": 31,
+     "slot": 9,
+     "form": "alcremie-ruby-cream-strawberry-sweet",
+     "gender": null
+    },
+    {
+     "position": 1006,
+     "box": 34,
+     "slot": 16,
+     "form": "crabominable",
+     "gender": null
+    },
+    {
+     "position": 1103,
+     "box": 37,
+     "slot": 23,
+     "form": "overqwil",
+     "gender": null
+    },
+    {
+     "position": 1200,
+     "box": 40,
+     "slot": 30,
+     "form": "scorbunny",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "legendary_forms": "all"
+   },
+   "total": 1181,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 267,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 27
+    },
+    {
+     "dex": "blueberry",
+     "entries": 373,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 41,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 612,
+     "box": 21,
+     "slot": 12,
+     "form": "applin",
+     "gender": null
+    },
+    {
+     "position": 709,
+     "box": 24,
+     "slot": 19,
+     "form": "snorlax",
+     "gender": null
+    },
+    {
+     "position": 806,
+     "box": 27,
+     "slot": 26,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 906,
+     "box": 31,
+     "slot": 6,
+     "form": "rotom-mow",
+     "gender": null
+    },
+    {
+     "position": 1003,
+     "box": 34,
+     "slot": 13,
+     "form": "zangoose",
+     "gender": null
+    },
+    {
+     "position": 1100,
+     "box": 37,
+     "slot": 20,
+     "form": "lapras",
+     "gender": null
+    },
+    {
+     "position": 1197,
+     "box": 40,
+     "slot": 27,
+     "form": "grookey",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "gender_differences": false
+   },
+   "total": 1074,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 492,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 17,
+     "end_slot": 12
+    },
+    {
+     "dex": "kitakami",
+     "entries": 230,
+     "start_box": 18,
+     "start_slot": 1,
+     "end_box": 25,
+     "end_slot": 20
+    },
+    {
+     "dex": "blueberry",
+     "entries": 352,
+     "start_box": 26,
+     "start_slot": 1,
+     "end_box": 37,
+     "end_slot": 22
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "raichu-alola",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "florges-blue",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "tauros-paldea-blaze-breed",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "rotom-wash",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "chien-pao",
+     "gender": null
+    },
+    {
+     "position": 601,
+     "box": 21,
+     "slot": 1,
+     "form": "geodude",
+     "gender": null
+    },
+    {
+     "position": 698,
+     "box": 24,
+     "slot": 8,
+     "form": "garchomp",
+     "gender": "M"
+    },
+    {
+     "position": 805,
+     "box": 27,
+     "slot": 25,
+     "form": "rotom-wash",
+     "gender": null
+    },
+    {
+     "position": 902,
+     "box": 31,
+     "slot": 2,
+     "form": "muk-alola",
+     "gender": null
+    },
+    {
+     "position": 999,
+     "box": 34,
+     "slot": 9,
+     "form": "overqwil",
+     "gender": null
+    },
+    {
+     "position": 1096,
+     "box": 37,
+     "slot": 16,
+     "form": "raging-bolt",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "dlc_repeats": false
+   },
+   "total": 913,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 122,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 24,
+     "end_slot": 2
+    },
+    {
+     "dex": "blueberry",
+     "entries": 250,
+     "start_box": 25,
+     "start_slot": 1,
+     "end_box": 33,
+     "end_slot": 10
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 612,
+     "box": 21,
+     "slot": 12,
+     "form": "piloswine",
+     "gender": "M"
+    },
+    {
+     "position": 737,
+     "box": 25,
+     "slot": 17,
+     "form": "magby",
+     "gender": null
+    },
+    {
+     "position": 834,
+     "box": 28,
+     "slot": 24,
+     "form": "tyrogue",
+     "gender": null
+    },
+    {
+     "position": 931,
+     "box": 32,
+     "slot": 1,
+     "form": "oshawott",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 1124,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 264,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 24
+    },
+    {
+     "dex": "blueberry",
+     "entries": 319,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 39,
+     "end_slot": 19
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 612,
+     "box": 21,
+     "slot": 12,
+     "form": "applin",
+     "gender": null
+    },
+    {
+     "position": 709,
+     "box": 24,
+     "slot": 19,
+     "form": "snorlax",
+     "gender": null
+    },
+    {
+     "position": 806,
+     "box": 27,
+     "slot": 26,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 909,
+     "box": 31,
+     "slot": 9,
+     "form": "alcremie-ruby-cream-strawberry-sweet",
+     "gender": null
+    },
+    {
+     "position": 1006,
+     "box": 34,
+     "slot": 16,
+     "form": "shieldon",
+     "gender": null
+    },
+    {
+     "position": 1103,
+     "box": 37,
+     "slot": 23,
+     "form": "marshtomp",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 1097,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 522,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 18,
+     "end_slot": 12
+    },
+    {
+     "dex": "kitakami",
+     "entries": 264,
+     "start_box": 19,
+     "start_slot": 1,
+     "end_box": 27,
+     "end_slot": 24
+    },
+    {
+     "dex": "blueberry",
+     "entries": 311,
+     "start_box": 28,
+     "start_slot": 1,
+     "end_box": 38,
+     "end_slot": 11
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "smoliv",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "floette-orange",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "ditto",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "morgrem",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "braviary-hisui",
+     "gender": null
+    },
+    {
+     "position": 601,
+     "box": 21,
+     "slot": 1,
+     "form": "aipom",
+     "gender": "M"
+    },
+    {
+     "position": 698,
+     "box": 24,
+     "slot": 8,
+     "form": "oricorio-sensu",
+     "gender": null
+    },
+    {
+     "position": 795,
+     "box": 27,
+     "slot": 15,
+     "form": "basculin-blue-striped",
+     "gender": null
+    },
+    {
+     "position": 898,
+     "box": 30,
+     "slot": 28,
+     "form": "gloom",
+     "gender": "M"
+    },
+    {
+     "position": 995,
+     "box": 34,
+     "slot": 5,
+     "form": "joltik",
+     "gender": null
+    },
+    {
+     "position": 1092,
+     "box": 37,
+     "slot": 12,
+     "form": "froakie",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "offset_boxes": 3
+   },
+   "total": 1178,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 4,
+     "start_slot": 1,
+     "end_box": 22,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 264,
+     "start_box": 23,
+     "start_slot": 1,
+     "end_box": 31,
+     "end_slot": 24
+    },
+    {
+     "dex": "blueberry",
+     "entries": 373,
+     "start_box": 32,
+     "start_slot": 1,
+     "end_box": 44,
+     "end_slot": 13
+    }
+   ],
+   "samples": [
+    {
+     "position": 91,
+     "box": 4,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 188,
+     "box": 7,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 285,
+     "box": 10,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 382,
+     "box": 13,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 479,
+     "box": 16,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 576,
+     "box": 20,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 702,
+     "box": 24,
+     "slot": 12,
+     "form": "applin",
+     "gender": null
+    },
+    {
+     "position": 799,
+     "box": 27,
+     "slot": 19,
+     "form": "snorlax",
+     "gender": null
+    },
+    {
+     "position": 896,
+     "box": 30,
+     "slot": 26,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 999,
+     "box": 34,
+     "slot": 9,
+     "form": "alcremie-ruby-cream-strawberry-sweet",
+     "gender": null
+    },
+    {
+     "position": 1096,
+     "box": 37,
+     "slot": 16,
+     "form": "crabominable",
+     "gender": null
+    },
+    {
+     "position": 1193,
+     "box": 40,
+     "slot": 23,
+     "form": "overqwil",
+     "gender": null
+    },
+    {
+     "position": 1290,
+     "box": 43,
+     "slot": 30,
+     "form": "scorbunny",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "offset_boxes": 2,
+    "legendary_forms": "all",
+    "appendix": true,
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 1127,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 541,
+     "start_box": 3,
+     "start_slot": 1,
+     "end_box": 21,
+     "end_slot": 1
+    },
+    {
+     "dex": "kitakami",
+     "entries": 267,
+     "start_box": 22,
+     "start_slot": 1,
+     "end_box": 30,
+     "end_slot": 27
+    },
+    {
+     "dex": "blueberry",
+     "entries": 319,
+     "start_box": 31,
+     "start_slot": 1,
+     "end_box": 41,
+     "end_slot": 19
+    }
+   ],
+   "samples": [
+    {
+     "position": 61,
+     "box": 3,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 158,
+     "box": 6,
+     "slot": 8,
+     "form": "haunter",
+     "gender": null
+    },
+    {
+     "position": 255,
+     "box": 9,
+     "slot": 15,
+     "form": "basculin-white-striped",
+     "gender": null
+    },
+    {
+     "position": 352,
+     "box": 12,
+     "slot": 22,
+     "form": "mabosstiff",
+     "gender": null
+    },
+    {
+     "position": 449,
+     "box": 15,
+     "slot": 29,
+     "form": "sandile",
+     "gender": null
+    },
+    {
+     "position": 546,
+     "box": 19,
+     "slot": 6,
+     "form": "frosmoth",
+     "gender": null
+    },
+    {
+     "position": 672,
+     "box": 23,
+     "slot": 12,
+     "form": "applin",
+     "gender": null
+    },
+    {
+     "position": 769,
+     "box": 26,
+     "slot": 19,
+     "form": "snorlax",
+     "gender": null
+    },
+    {
+     "position": 866,
+     "box": 29,
+     "slot": 26,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 966,
+     "box": 33,
+     "slot": 6,
+     "form": "rotom-mow",
+     "gender": null
+    },
+    {
+     "position": 1063,
+     "box": 36,
+     "slot": 13,
+     "form": "minior-violet",
+     "gender": null
+    },
+    {
+     "position": 1160,
+     "box": 39,
+     "slot": 20,
+     "form": "blaziken",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "scarlet-violet",
+   "settings": {
+    "dlc_repeats": false,
+    "gender_differences": false,
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 760,
+   "sections": [
+    {
+     "dex": "paldea",
+     "entries": 473,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 23
+    },
+    {
+     "dex": "kitakami",
+     "entries": 111,
+     "start_box": 17,
+     "start_slot": 1,
+     "end_box": 20,
+     "end_slot": 21
+    },
+    {
+     "dex": "blueberry",
+     "entries": 176,
+     "start_box": 21,
+     "start_slot": 1,
+     "end_box": 26,
+     "end_slot": 26
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "sprigatito",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "carkol",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "riolu",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "sinistea-phony",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "slowbro",
+     "gender": null
+    },
+    {
+     "position": 493,
+     "box": 17,
+     "slot": 13,
+     "form": "swadloon",
+     "gender": null
+    },
+    {
+     "position": 590,
+     "box": 20,
+     "slot": 20,
+     "form": "fezandipiti",
+     "gender": null
+    },
+    {
+     "position": 696,
+     "box": 24,
+     "slot": 6,
+     "form": "venusaur",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {},
+   "total": 1052,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 552,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 12
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 259,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 19
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 241,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 37,
+     "end_slot": 1
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "pumpkaboo-small",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "rhyperior",
+     "gender": "M"
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "falinks",
+     "gender": null
+    },
+    {
+     "position": 601,
+     "box": 21,
+     "slot": 1,
+     "form": "luxio",
+     "gender": "F"
+    },
+    {
+     "position": 698,
+     "box": 24,
+     "slot": 8,
+     "form": "urshifu-single-strike",
+     "gender": null
+    },
+    {
+     "position": 795,
+     "box": 27,
+     "slot": 15,
+     "form": "rhydon",
+     "gender": "M"
+    },
+    {
+     "position": 903,
+     "box": 31,
+     "slot": 3,
+     "form": "solosis",
+     "gender": null
+    },
+    {
+     "position": 1000,
+     "box": 34,
+     "slot": 10,
+     "form": "lucario",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "appendix": true
+   },
+   "total": 1052,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 552,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 12
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 259,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 19
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 241,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 37,
+     "end_slot": 1
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "pumpkaboo-small",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "rhyperior",
+     "gender": "M"
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "falinks",
+     "gender": null
+    },
+    {
+     "position": 601,
+     "box": 21,
+     "slot": 1,
+     "form": "luxio",
+     "gender": "F"
+    },
+    {
+     "position": 698,
+     "box": 24,
+     "slot": 8,
+     "form": "urshifu-single-strike",
+     "gender": null
+    },
+    {
+     "position": 795,
+     "box": 27,
+     "slot": 15,
+     "form": "rhydon",
+     "gender": "M"
+    },
+    {
+     "position": 903,
+     "box": 31,
+     "slot": 3,
+     "form": "solosis",
+     "gender": null
+    },
+    {
+     "position": 1000,
+     "box": 34,
+     "slot": 10,
+     "form": "lucario",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "legendary_forms": "all"
+   },
+   "total": 1077,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 570,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 30
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 261,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 28,
+     "end_slot": 21
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 246,
+     "start_box": 29,
+     "start_slot": 1,
+     "end_box": 37,
+     "end_slot": 6
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "pumpkaboo-small",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "rhyperior",
+     "gender": "M"
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "falinks",
+     "gender": null
+    },
+    {
+     "position": 583,
+     "box": 20,
+     "slot": 13,
+     "form": "greedent",
+     "gender": null
+    },
+    {
+     "position": 680,
+     "box": 23,
+     "slot": 20,
+     "form": "zorua",
+     "gender": null
+    },
+    {
+     "position": 777,
+     "box": 26,
+     "slot": 27,
+     "form": "sandslash",
+     "gender": null
+    },
+    {
+     "position": 883,
+     "box": 30,
+     "slot": 13,
+     "form": "trevenant",
+     "gender": null
+    },
+    {
+     "position": 980,
+     "box": 33,
+     "slot": 20,
+     "form": "garchomp",
+     "gender": "M"
+    },
+    {
+     "position": 1077,
+     "box": 36,
+     "slot": 27,
+     "form": "moltres",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "gender_differences": false
+   },
+   "total": 970,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 513,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 18,
+     "end_slot": 3
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 233,
+     "start_box": 19,
+     "start_slot": 1,
+     "end_box": 26,
+     "end_slot": 23
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 224,
+     "start_box": 27,
+     "start_slot": 1,
+     "end_box": 34,
+     "end_slot": 14
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "natu",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "meowth-galar",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "meowstic-male",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "sigilyph",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "arctozolt",
+     "gender": null
+    },
+    {
+     "position": 610,
+     "box": 21,
+     "slot": 10,
+     "form": "shelmet",
+     "gender": null
+    },
+    {
+     "position": 707,
+     "box": 24,
+     "slot": 17,
+     "form": "boldore",
+     "gender": null
+    },
+    {
+     "position": 811,
+     "box": 28,
+     "slot": 1,
+     "form": "weavile",
+     "gender": "M"
+    },
+    {
+     "position": 908,
+     "box": 31,
+     "slot": 8,
+     "form": "garchomp",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "dlc_repeats": false
+   },
+   "total": 768,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 552,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 19,
+     "end_slot": 12
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 136,
+     "start_box": 20,
+     "start_slot": 1,
+     "end_box": 24,
+     "end_slot": 16
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 80,
+     "start_box": 25,
+     "start_slot": 1,
+     "end_box": 27,
+     "end_slot": 20
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "pumpkaboo-small",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "rhyperior",
+     "gender": "M"
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "falinks",
+     "gender": null
+    },
+    {
+     "position": 601,
+     "box": 21,
+     "slot": 1,
+     "form": "alakazam",
+     "gender": "F"
+    },
+    {
+     "position": 698,
+     "box": 24,
+     "slot": 8,
+     "form": "lilligant",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 998,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 498,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 17,
+     "end_slot": 18
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 259,
+     "start_box": 18,
+     "start_slot": 1,
+     "end_box": 26,
+     "end_slot": 19
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 241,
+     "start_box": 27,
+     "start_slot": 1,
+     "end_box": 35,
+     "end_slot": 1
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "shellos-west",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "toxtricity-amped",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "sliggoo",
+     "gender": null
+    },
+    {
+     "position": 595,
+     "box": 20,
+     "slot": 25,
+     "form": "ivysaur",
+     "gender": null
+    },
+    {
+     "position": 692,
+     "box": 24,
+     "slot": 2,
+     "form": "whismur",
+     "gender": null
+    },
+    {
+     "position": 800,
+     "box": 27,
+     "slot": 20,
+     "form": "electivire",
+     "gender": null
+    },
+    {
+     "position": 897,
+     "box": 30,
+     "slot": 27,
+     "form": "durant",
+     "gender": null
+    },
+    {
+     "position": 994,
+     "box": 34,
+     "slot": 4,
+     "form": "anorith",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 990,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 490,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 17,
+     "end_slot": 10
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 259,
+     "start_box": 18,
+     "start_slot": 1,
+     "end_box": 26,
+     "end_slot": 19
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 241,
+     "start_box": 27,
+     "start_slot": 1,
+     "end_box": 35,
+     "end_slot": 1
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "corsola",
+     "gender": null
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "durant",
+     "gender": null
+    },
+    {
+     "position": 486,
+     "box": 17,
+     "slot": 6,
+     "form": "drakloak",
+     "gender": null
+    },
+    {
+     "position": 603,
+     "box": 21,
+     "slot": 3,
+     "form": "scolipede",
+     "gender": null
+    },
+    {
+     "position": 700,
+     "box": 24,
+     "slot": 10,
+     "form": "gigalith",
+     "gender": null
+    },
+    {
+     "position": 808,
+     "box": 27,
+     "slot": 28,
+     "form": "snorunt",
+     "gender": null
+    },
+    {
+     "position": 905,
+     "box": 31,
+     "slot": 5,
+     "form": "rapidash",
+     "gender": null
+    },
+    {
+     "position": 1002,
+     "box": 34,
+     "slot": 12,
+     "form": "aron",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "offset_boxes": 3
+   },
+   "total": 1052,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 552,
+     "start_box": 4,
+     "start_slot": 1,
+     "end_box": 22,
+     "end_slot": 12
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 259,
+     "start_box": 23,
+     "start_slot": 1,
+     "end_box": 31,
+     "end_slot": 19
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 241,
+     "start_box": 32,
+     "start_slot": 1,
+     "end_box": 40,
+     "end_slot": 1
+    }
+   ],
+   "samples": [
+    {
+     "position": 91,
+     "box": 4,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 188,
+     "box": 7,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 285,
+     "box": 10,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 382,
+     "box": 13,
+     "slot": 22,
+     "form": "pumpkaboo-small",
+     "gender": null
+    },
+    {
+     "position": 479,
+     "box": 16,
+     "slot": 29,
+     "form": "rhyperior",
+     "gender": "M"
+    },
+    {
+     "position": 576,
+     "box": 20,
+     "slot": 6,
+     "form": "falinks",
+     "gender": null
+    },
+    {
+     "position": 691,
+     "box": 24,
+     "slot": 1,
+     "form": "luxio",
+     "gender": "F"
+    },
+    {
+     "position": 788,
+     "box": 27,
+     "slot": 8,
+     "form": "urshifu-single-strike",
+     "gender": null
+    },
+    {
+     "position": 885,
+     "box": 30,
+     "slot": 15,
+     "form": "rhydon",
+     "gender": "M"
+    },
+    {
+     "position": 993,
+     "box": 34,
+     "slot": 3,
+     "form": "solosis",
+     "gender": null
+    },
+    {
+     "position": 1090,
+     "box": 37,
+     "slot": 10,
+     "form": "lucario",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "offset_boxes": 2,
+    "legendary_forms": "all",
+    "appendix": true,
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 1023,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 516,
+     "start_box": 3,
+     "start_slot": 1,
+     "end_box": 20,
+     "end_slot": 6
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 261,
+     "start_box": 21,
+     "start_slot": 1,
+     "end_box": 29,
+     "end_slot": 21
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 246,
+     "start_box": 30,
+     "start_slot": 1,
+     "end_box": 38,
+     "end_slot": 6
+    }
+   ],
+   "samples": [
+    {
+     "position": 61,
+     "box": 3,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 158,
+     "box": 6,
+     "slot": 8,
+     "form": "froslass",
+     "gender": null
+    },
+    {
+     "position": 255,
+     "box": 9,
+     "slot": 15,
+     "form": "coalossal",
+     "gender": null
+    },
+    {
+     "position": 352,
+     "box": 12,
+     "slot": 22,
+     "form": "shellos-west",
+     "gender": null
+    },
+    {
+     "position": 449,
+     "box": 15,
+     "slot": 29,
+     "form": "toxtricity-amped",
+     "gender": null
+    },
+    {
+     "position": 546,
+     "box": 19,
+     "slot": 6,
+     "form": "silvally-steel",
+     "gender": null
+    },
+    {
+     "position": 667,
+     "box": 23,
+     "slot": 7,
+     "form": "chewtle",
+     "gender": null
+    },
+    {
+     "position": 764,
+     "box": 26,
+     "slot": 14,
+     "form": "grapploct",
+     "gender": null
+    },
+    {
+     "position": 861,
+     "box": 29,
+     "slot": 21,
+     "form": "zarude-dada",
+     "gender": null
+    },
+    {
+     "position": 967,
+     "box": 33,
+     "slot": 7,
+     "form": "leafeon",
+     "gender": null
+    },
+    {
+     "position": 1064,
+     "box": 36,
+     "slot": 14,
+     "form": "gossifleur",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "sword-shield",
+   "settings": {
+    "dlc_repeats": false,
+    "gender_differences": false,
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 650,
+   "sections": [
+    {
+     "dex": "galar",
+     "entries": 451,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 1
+    },
+    {
+     "dex": "isle-of-armor",
+     "entries": 125,
+     "start_box": 17,
+     "start_slot": 1,
+     "end_box": 21,
+     "end_slot": 5
+    },
+    {
+     "dex": "crown-tundra",
+     "entries": 74,
+     "start_box": 22,
+     "start_slot": 1,
+     "end_box": 24,
+     "end_slot": 14
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "grookey",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "natu",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "meowth-galar",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "rhyhorn",
+     "gender": "M"
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "snom",
+     "gender": null
+    },
+    {
+     "position": 515,
+     "box": 18,
+     "slot": 5,
+     "form": "ivysaur",
+     "gender": null
+    },
+    {
+     "position": 637,
+     "box": 22,
+     "slot": 7,
+     "form": "magmar",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {},
+   "total": 369,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 369,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 13,
+     "end_slot": 9
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "appendix": true
+   },
+   "total": 369,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 369,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 13,
+     "end_slot": 9
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "legendary_forms": "all"
+   },
+   "total": 396,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 396,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 14,
+     "end_slot": 6
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    },
+    {
+     "position": 389,
+     "box": 13,
+     "slot": 29,
+     "form": "arceus-water",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "gender_differences": false
+   },
+   "total": 311,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 311,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 11,
+     "end_slot": 11
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "shellos-west",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "walrein",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "riolu",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "dlc_repeats": false
+   },
+   "total": 369,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 369,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 13,
+     "end_slot": 9
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 369,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 369,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 13,
+     "end_slot": 9
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 342,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 342,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 12,
+     "end_slot": 12
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 292,
+     "box": 10,
+     "slot": 22,
+     "form": "sneasel-hisui",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "offset_boxes": 3
+   },
+   "total": 369,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 369,
+     "start_box": 4,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 9
+    }
+   ],
+   "samples": [
+    {
+     "position": 91,
+     "box": 4,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 188,
+     "box": 7,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 285,
+     "box": 10,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 382,
+     "box": 13,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "offset_boxes": 2,
+    "legendary_forms": "all",
+    "appendix": true,
+    "reduce": {
+     "alcremie": "reduced"
+    }
+   },
+   "total": 396,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 396,
+     "start_box": 3,
+     "start_slot": 1,
+     "end_box": 16,
+     "end_slot": 6
+    }
+   ],
+   "samples": [
+    {
+     "position": 61,
+     "box": 3,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 158,
+     "box": 6,
+     "slot": 8,
+     "form": "monferno",
+     "gender": null
+    },
+    {
+     "position": 255,
+     "box": 9,
+     "slot": 15,
+     "form": "togekiss",
+     "gender": null
+    },
+    {
+     "position": 352,
+     "box": 12,
+     "slot": 22,
+     "form": "gible",
+     "gender": "M"
+    },
+    {
+     "position": 449,
+     "box": 15,
+     "slot": 29,
+     "form": "arceus-water",
+     "gender": null
+    }
+   ]
+  },
+  {
+   "game": "legends-arceus",
+   "settings": {
+    "dlc_repeats": false,
+    "gender_differences": false,
+    "reduce": {
+     "alcremie": "one",
+     "unown": "one",
+     "vivillon": "one"
+    }
+   },
+   "total": 284,
+   "sections": [
+    {
+     "dex": "hisui",
+     "entries": 284,
+     "start_box": 1,
+     "start_slot": 1,
+     "end_box": 10,
+     "end_slot": 14
+    }
+   ],
+   "samples": [
+    {
+     "position": 1,
+     "box": 1,
+     "slot": 1,
+     "form": "rowlet",
+     "gender": null
+    },
+    {
+     "position": 98,
+     "box": 4,
+     "slot": 8,
+     "form": "shellos-west",
+     "gender": null
+    },
+    {
+     "position": 195,
+     "box": 7,
+     "slot": 15,
+     "form": "basculegion-female",
+     "gender": null
+    }
+   ]
+  }
+ ]
+}

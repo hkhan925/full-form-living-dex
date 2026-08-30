@@ -18,4 +18,4 @@ services:
       # the dev server only ever reads these. node_modules stays in the image,
       # which is what keeps the host free of a Node install.
       - ./web/src:/app/web/src:ro
-      - ./data/layouts:/app/data/layouts:ro
+      - ./data/catalog:/app/data/catalog:ro

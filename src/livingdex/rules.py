@@ -52,3 +52,24 @@ def variety_allowlist(species):
 def game_form_allowlist(dex_name, species):
     """Per-game form restriction, or None if unrestricted."""
     return _load()["game_forms"].get(dex_name, {}).get(species)
+
+
+def reducible_set(species):
+    """Config for a form set large enough to be worth dialling down, or None."""
+    sets = _load()["reducible_sets"]
+    return sets.get(species)
+
+
+def reducible_species():
+    return sorted(_load()["reducible_sets"])
+
+
+def appendix_varieties(dex_name):
+    """Varieties that belong after the numbered sequence in this dex."""
+    return _load()["appendix"].get(dex_name, [])
+
+
+def all_appendix_varieties():
+    """Every appendix variety in any dex - used to keep them out of dexes where
+    they are not obtainable, since they are no longer blanket-excluded."""
+    return {v for vs in _load()["appendix"].values() for v in vs}

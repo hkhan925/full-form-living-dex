@@ -2,7 +2,7 @@
 # runtime - no Node, no pnpm.
 #
 # This file sits at the repo root rather than in web/ on purpose. The build
-# context has to include data/layouts (the app imports it directly), and
+# context has to include data/catalog (the app imports it directly), and
 # podman-compose 1.6.0 silently drops a service's build.dockerfile override, so
 # the Dockerfile must be at the context root where the default lookup finds it.
 
@@ -19,8 +19,8 @@ RUN pnpm install --frozen-lockfile
 
 WORKDIR /app
 COPY web ./web
-# Only the layouts are needed - not the API cache, which is build-time data.
-COPY data/layouts ./data/layouts
+# Only the catalogues are needed - not the API cache, which is build-time data.
+COPY data/catalog ./data/catalog
 
 WORKDIR /app/web
 EXPOSE 5173

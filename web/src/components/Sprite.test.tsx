@@ -14,9 +14,11 @@ const entry = (overrides: Partial<Entry> = {}): Entry => ({
   sprite_tier: "artwork",
   dex: "lumiose-city",
   dex_no: 31,
-  position: 31,
-  box: 2,
-  slot: 1,
+  legendary_alt: false,
+  appendix: false,
+  reducible: null,
+  reduce_rank: 0,
+  repeat: false,
   ...overrides,
 });
 

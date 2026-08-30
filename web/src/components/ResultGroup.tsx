@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { Sprite } from "./Sprite";
-import { withOffset } from "../grid";
 import type { Group } from "../search";
 import { DEX_LABELS } from "../types";
 
 interface Props {
   group: Group;
-  offsetBoxes: number;
   selected: boolean;
   onSelect: (box: number, positions: number[]) => void;
 }
@@ -17,11 +15,11 @@ interface Props {
  * as readable as a 1-form one - and the sprites inside stay unfetched until
  * the group is opened.
  */
-export function ResultGroup({ group, offsetBoxes, selected, onSelect }: Props) {
-  const shifted = group.entries.map((e) => withOffset(e, offsetBoxes));
-  const first = shifted[0];
-  const last = shifted[shifted.length - 1];
-  const many = shifted.length > 1;
+export function ResultGroup({ group, selected, onSelect }: Props) {
+  const entries = group.entries;
+  const first = entries[0];
+  const last = entries[entries.length - 1];
+  const many = entries.length > 1;
 
   // Single-form results carry no detail worth hiding, so they start open.
   const [open, setOpen] = useState(!many);
@@ -30,21 +28,19 @@ export function ResultGroup({ group, offsetBoxes, selected, onSelect }: Props) {
     ? `Box ${first.box} slot ${first.slot} → Box ${last.box} slot ${last.slot}`
     : `Box ${first.box} slot ${first.slot}`;
 
-  const select = () =>
-    onSelect(first.box, shifted.map((e) => e.position));
-
   return (
     <section className={"group" + (selected ? " group--selected" : "")}>
-      <header className="group__head" onClick={select}>
+      <header
+        className="group__head"
+        onClick={() => onSelect(first.box, entries.map((e) => e.position))}
+      >
         <Sprite entry={first} className="group__icon" alt="" />
         <div className="group__ident">
           <h3 className="group__name">{group.displaySpecies}</h3>
           <p className="group__meta">
             <span className="tag">{DEX_LABELS[group.dex] ?? group.dex}</span>
             <span className="group__dexno">#{group.dexNo}</span>
-            {many && (
-              <span className="group__forms">{shifted.length} forms</span>
-            )}
+            {many && <span className="group__forms">{entries.length} forms</span>}
           </p>
         </div>
         <div className="group__span">
@@ -66,7 +62,7 @@ export function ResultGroup({ group, offsetBoxes, selected, onSelect }: Props) {
 
       {open && many && (
         <ol className="forms">
-          {shifted.map((entry) => (
+          {entries.map((entry) => (
             <li
               key={entry.position}
               className="forms__row"

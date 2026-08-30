@@ -1,21 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { boxOf, gridCoords, slotOf, withOffset } from "./grid";
-import type { Entry } from "./types";
-
-const entry = (position: number): Entry => ({
-  species: "furfrou",
-  variety: "furfrou",
-  form: "furfrou-kabuki",
-  gender: null,
-  display_name: "Furfrou (Kabuki)",
-  sprite_url: "",
-  sprite_tier: "pixel",
-  dex: "lumiose-city",
-  dex_no: 158,
-  position,
-  box: boxOf(position),
-  slot: slotOf(position),
-});
+import { gridCoords } from "./grid";
+import { boxOf, slotOf } from "./layout";
 
 describe("box arithmetic", () => {
   it("maps positions to boxes and slots", () => {
@@ -24,19 +9,6 @@ describe("box arithmetic", () => {
     expect([boxOf(31), slotOf(31)]).toEqual([2, 1]);
     // The example that started this project, corrected: 219 is box 8, not 7.
     expect([boxOf(219), slotOf(219)]).toEqual([8, 9]);
-  });
-
-  it("shifts uniformly by whole boxes when offset", () => {
-    const shifted = withOffset(entry(200), 3);
-    expect(shifted.position).toBe(290);
-    expect([shifted.box, shifted.slot]).toEqual([10, 20]);
-  });
-
-  it("leaves the slot unchanged when offsetting, only the box", () => {
-    const original = entry(200);
-    const shifted = withOffset(original, 3);
-    expect(shifted.slot).toBe(original.slot);
-    expect(shifted.box).toBe(original.box + 3);
   });
 });
 

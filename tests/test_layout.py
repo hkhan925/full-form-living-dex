@@ -143,7 +143,7 @@ def test_vivillon_restricted_to_three_patterns(za):
 # --- box arithmetic ---------------------------------------------------------
 
 def test_offset_shifts_every_section_and_keeps_clean_starts():
-    off = build_layout("legends-za", offset_boxes=3)
+    off = build_layout("legends-za", {"offset_boxes": 3})
     assert section(off, "lumiose-city")["start_box"] == 4
     assert section(off, "hyperspace")["start_box"] == 14
     assert section(off, "hyperspace")["start_slot"] == 1

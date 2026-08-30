@@ -1,24 +1,22 @@
 import { useState } from "react";
 import { Sprite } from "./Sprite";
-import { boxContents, gridCoords, type BoxWidth } from "../grid";
-import type { Entry, Section } from "../types";
-import { DEX_LABELS } from "../types";
+import { gridCoords, type BoxWidth } from "../grid";
+import { boxContents } from "../layout";
+import { DEX_LABELS, type Layout, type PlacedEntry } from "../types";
 
 interface Props {
-  entries: Entry[];
-  sections: Section[];
+  layout: Layout;
   box: number;
   boxCount: number;
-  offsetBoxes: number;
   width: BoxWidth;
   highlight: Set<number>;
   onNavigate: (box: number) => void;
 }
 
 /** Which dex section a box belongs to, if any - offset boxes belong to none. */
-function sectionFor(sections: Section[], box: number, offsetBoxes: number) {
-  return sections.find(
-    (s) => box >= s.start_box + offsetBoxes && box <= s.end_box + offsetBoxes,
+function sectionFor(layout: Layout, box: number) {
+  return layout.sections.find(
+    (s) => s.entries > 0 && box >= s.start_box && box <= s.end_box,
   );
 }
 
@@ -31,19 +29,17 @@ function sectionFor(sections: Section[], box: number, offsetBoxes: number) {
  * Charmander to the right" - is what tells you the slot is the right one.
  */
 export function BoxGrid({
-  entries,
-  sections,
+  layout,
   box,
   boxCount,
-  offsetBoxes,
   width,
   highlight,
   onNavigate,
 }: Props) {
-  const [focused, setFocused] = useState<Entry | null>(null);
-  const contents = boxContents(entries, box, offsetBoxes);
+  const [focused, setFocused] = useState<PlacedEntry | null>(null);
+  const contents = boxContents(layout, box);
   const slots = Array.from({ length: 30 }, (_, i) => i + 1);
-  const section = sectionFor(sections, box, offsetBoxes);
+  const section = sectionFor(layout, box);
 
   const go = (next: number) => {
     setFocused(null);
@@ -64,13 +60,9 @@ export function BoxGrid({
         <div className="box__ident">
           <span className="box__title">Box {box}</span>
           <span className="box__where">
-            {section ? (
-              <>
-                {DEX_LABELS[section.dex] ?? section.dex} · {contents.size}/30
-              </>
-            ) : (
-              "empty — offset"
-            )}
+            {section
+              ? `${DEX_LABELS[section.dex] ?? section.dex} · ${contents.size}/30`
+              : "empty — offset"}
           </span>
         </div>
         <button

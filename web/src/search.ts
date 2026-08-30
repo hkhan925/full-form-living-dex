@@ -1,4 +1,4 @@
-import type { Entry, Layout } from "./types";
+import type { Layout, PlacedEntry } from "./types";
 
 /**
  * Name search and number search are different questions.
@@ -16,7 +16,7 @@ export interface Group {
   displaySpecies: string;
   dex: string;
   dexNo: number;
-  entries: Entry[];
+  entries: PlacedEntry[];
 }
 
 export interface SearchResult {
@@ -33,7 +33,7 @@ const titleise = (slug: string) =>
     .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
     .join(" ");
 
-function matches(entry: Entry, query: string): boolean {
+function matches(entry: PlacedEntry, query: string): boolean {
   const q = query.toLowerCase();
   return (
     entry.species.toLowerCase().includes(q) ||

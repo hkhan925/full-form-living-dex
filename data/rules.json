@@ -1,37 +1,103 @@
 {
   "_comment": "Form rules for the living-dex expansion. This file is data, not code: per-game availability is the main correctness surface of the project, and it can only be established by checking against a physically built dex. Edit here rather than in Python.",
-
   "variety_exclusions": {
-    "_comment": "Substrings matched against PokeAPI variety names. Event distributions, Gigantamax, and forms that cannot be caught.",
+    "_comment": "Substrings matched against PokeAPI variety names. Event distributions, Gigantamax, forms that cannot be caught, and duplicates that differ only by an ability rather than a sprite (Zygarde's Power Construct).",
     "substrings": [
-      "-gmax", "-cap", "cosplay", "rock-star", "belle", "pop-star", "phd",
-      "libre", "-starter", "-totem", "-eternal", "-own-tempo", "-ash",
-      "-battle-bond", "gimmighoul-roaming"
+      "-gmax",
+      "-cap",
+      "cosplay",
+      "rock-star",
+      "belle",
+      "pop-star",
+      "phd",
+      "libre",
+      "-starter",
+      "-totem",
+      "-own-tempo",
+      "-ash",
+      "-battle-bond",
+      "gimmighoul-roaming",
+      "power-construct"
     ]
   },
-
   "form_exclusions": {
     "_comment": "The form tree has two levels and exclusion must run at both. Spiky-eared Pichu is a FORM under the pichu variety, not a variety, so a variety-level filter misses it entirely.",
-    "substrings": ["spiky-eared", "-cap", "cosplay", "-totem"]
+    "substrings": [
+      "spiky-eared",
+      "-cap",
+      "cosplay",
+      "-totem"
+    ]
   },
-
   "collapse_to_default": {
     "_comment": "Species that carry many form records but render as a single sprite in game. Scatterbug and Spewpa hold the 20 Vivillon patterns invisibly; the pattern only becomes visible on Vivillon.",
-    "species": ["scatterbug", "spewpa"]
+    "species": [
+      "scatterbug",
+      "spewpa"
+    ]
   },
-
   "variety_allowlist": {
     "_comment": "Global per-species variety restrictions, applied in every game. Minior lists 14 varieties (7 meteor + 7 core) and flags neither as battle-only, but meteor/core is an HP-driven battle state, so only the 7 colours are distinct Pokemon.",
     "minior": [
-      "minior-red", "minior-orange", "minior-yellow", "minior-green",
-      "minior-blue", "minior-indigo", "minior-violet"
+      "minior-red",
+      "minior-orange",
+      "minior-yellow",
+      "minior-green",
+      "minior-blue",
+      "minior-indigo",
+      "minior-violet"
     ]
   },
-
   "game_forms": {
     "_comment": "Per-game form availability - the one thing PokeAPI cannot express. It records where a form debuted, not where it is obtainable. Entries here come from validation against real boxes, never from inference.",
     "lumiose-city": {
-      "vivillon": ["vivillon-meadow", "vivillon-marine", "vivillon-garden"]
+      "vivillon": [
+        "vivillon-meadow",
+        "vivillon-marine",
+        "vivillon-garden"
+      ]
     }
+  },
+  "reducible_sets": {
+    "_comment": "Sets large enough that collecting all of them is a real decision, so the player can dial them down. Everything else is all-or-nothing on purpose: Furfrou's 10 and Minior's 7 are small enough to just collect. Rank 0 is kept at every level, rank 1 survives 'reduced', rank 2 needs 'all'.",
+    "alcremie": {
+      "levels": [
+        "one",
+        "reduced",
+        "all"
+      ],
+      "reduced": [
+        "alcremie-vanilla-cream-strawberry-sweet",
+        "alcremie-ruby-cream-strawberry-sweet",
+        "alcremie-matcha-cream-strawberry-sweet",
+        "alcremie-mint-cream-strawberry-sweet",
+        "alcremie-lemon-cream-strawberry-sweet",
+        "alcremie-salted-cream-strawberry-sweet",
+        "alcremie-ruby-swirl-strawberry-sweet",
+        "alcremie-caramel-swirl-strawberry-sweet",
+        "alcremie-rainbow-swirl-strawberry-sweet"
+      ],
+      "note": "63 = 9 creams x 7 sweets; 'reduced' fixes the sweet, leaving 9."
+    },
+    "unown": {
+      "levels": [
+        "one",
+        "all"
+      ],
+      "note": "28 letters, no natural middle ground."
+    },
+    "vivillon": {
+      "levels": [
+        "one",
+        "all"
+      ],
+      "note": "20 patterns. Z-A already restricts it to 3 by availability."
+    }
+  },
+  "appendix": {
+    "_comment": "Storable, but deliberately outside the numbered sequence - they sit after the last entry of their section rather than beside their dex number. Keyed by dex because availability is per-game.",
+    "lumiose-city": [
+      "floette-eternal"
+    ]
   }
 }

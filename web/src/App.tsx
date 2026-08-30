@@ -1,31 +1,70 @@
 import { useEffect, useMemo, useState } from "react";
 import { BoxGrid } from "./components/BoxGrid";
 import { ResultGroup } from "./components/ResultGroup";
-import { loadLayout } from "./data";
-import { boxOf, type BoxWidth } from "./grid";
+import { SettingsPanel } from "./components/SettingsPanel";
+import { loadCatalog } from "./data";
+import type { BoxWidth } from "./grid";
+import { boxCount as boxCountOf, boxOf, computeLayout } from "./layout";
 import { search } from "./search";
-import { DEX_LABELS, GAMES, type GameId, type Layout } from "./types";
+import { defaultSettings } from "./settings";
+import {
+  DEX_LABELS,
+  GAMES,
+  type Catalog,
+  type GameId,
+  type Settings,
+} from "./types";
+
+const STORAGE_KEY = "livingdex.settings.v1";
+
+/** Settings are per game, so they persist as a map keyed by game. */
+function loadStored(): Partial<Record<GameId, Settings>> {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
+function store(all: Partial<Record<GameId, Settings>>) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    // Private browsing and blocked site data are fine; settings just reset.
+  }
+}
 
 export default function App() {
   const [gameId, setGameId] = useState<GameId>("legends-za");
-  const [layout, setLayout] = useState<Layout | null>(null);
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
-  const [offset, setOffset] = useState(0);
   const [width, setWidth] = useState<BoxWidth>(6);
+  const [showSettings, setShowSettings] = useState(false);
 
-  // The box on screen. Browsing moves it; searching jumps it.
+  const [allSettings, setAllSettings] = useState<
+    Partial<Record<GameId, Settings>>
+  >(loadStored);
+
   const [viewBox, setViewBox] = useState(1);
   const [highlight, setHighlight] = useState<number[]>([]);
 
   const game = GAMES.find((g) => g.id === gameId)!;
+  const settings = allSettings[gameId] ?? defaultSettings();
+  const dirty = JSON.stringify(settings) !== JSON.stringify(defaultSettings());
+
+  const updateSettings = (next: Settings) => {
+    const all = { ...allSettings, [gameId]: next };
+    setAllSettings(all);
+    store(all);
+  };
 
   useEffect(() => {
     let live = true;
     setLoading(true);
-    loadLayout(gameId).then((l) => {
+    loadCatalog(gameId).then((c) => {
       if (!live) return;
-      setLayout(l);
+      setCatalog(c);
       setLoading(false);
       setViewBox(1);
       setHighlight([]);
@@ -35,16 +74,17 @@ export default function App() {
     };
   }, [gameId]);
 
+  const layout = useMemo(
+    () => (catalog ? computeLayout(catalog, settings) : null),
+    [catalog, settings],
+  );
+
   const results = useMemo(
     () => (layout ? search(layout, query) : null),
     [layout, query],
   );
 
-  const boxCount = useMemo(() => {
-    if (!layout) return 1;
-    const last = layout.sections[layout.sections.length - 1];
-    return last.end_box + offset;
-  }, [layout, offset]);
+  const boxCount = layout ? boxCountOf(layout) : 1;
 
   // A search jumps the view to its first hit; clearing it leaves you where you
   // are, so the box you were reading does not vanish under you.
@@ -54,19 +94,33 @@ export default function App() {
       setHighlight([]);
       return;
     }
-    const positions = first.entries.map((e) => e.position + offset * 30);
+    const positions = first.entries.map((e) => e.position);
     setHighlight(positions);
     setViewBox(boxOf(positions[0]));
-  }, [results, offset]);
+  }, [results]);
+
+  // Changing settings can shrink the dex past the box you were looking at.
+  useEffect(() => {
+    setViewBox((b) => Math.min(b, boxCount));
+  }, [boxCount]);
 
   const highlightSet = useMemo(() => new Set(highlight), [highlight]);
+
+  const presentSpecies = useMemo(
+    () => new Set((catalog?.entries ?? []).map((e) => e.reducible ?? "")),
+    [catalog],
+  );
+  const hasRepeats = useMemo(
+    () => (catalog?.entries ?? []).some((e) => e.repeat),
+    [catalog],
+  );
 
   return (
     <div className="app">
       <header className="masthead">
         <h1 className="masthead__title">Full Form Living Dex</h1>
         <p className="masthead__sub">
-          Where a Pokémon actually goes once every form has a slot
+          Where a Pokemon actually goes once every form has a slot
         </p>
       </header>
 
@@ -83,7 +137,9 @@ export default function App() {
         ))}
       </nav>
 
-      <div className={"status " + (game.verified ? "status--ok" : "status--warn")}>
+      <div
+        className={"status " + (game.verified ? "status--ok" : "status--warn")}
+      >
         <strong>{game.verified ? "Verified" : "Unverified"}</strong>
         <span>{game.note}</span>
       </div>
@@ -91,34 +147,43 @@ export default function App() {
       <div className="controls">
         <input
           className="controls__search"
-          placeholder="Search a Pokémon — or just browse the boxes"
+          placeholder="Search a Pokemon - or just browse the boxes"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           autoFocus
         />
-        <label className="controls__field">
-          <span>Offset</span>
-          <select value={offset} onChange={(e) => setOffset(Number(e.target.value))}>
-            {[0, 1, 2, 3, 4, 5].map((n) => (
-              <option key={n} value={n}>
-                {n} {n === 1 ? "box" : "boxes"}
-              </option>
-            ))}
-          </select>
-        </label>
         <label className="controls__field">
           <span>Grid</span>
           <select
             value={width}
             onChange={(e) => setWidth(Number(e.target.value) as BoxWidth)}
           >
-            <option value={6}>6 wide — in game</option>
-            <option value={5}>5 wide — HOME</option>
+            <option value={6}>6 wide - in game</option>
+            <option value={5}>5 wide - HOME</option>
           </select>
         </label>
+        <button
+          className={"controls__settings" + (dirty ? " is-dirty" : "")}
+          onClick={() => setShowSettings((v) => !v)}
+          aria-expanded={showSettings}
+        >
+          {dirty ? "Settings ·" : "Settings"}
+        </button>
       </div>
 
-      {loading && <p className="hint">Loading {game.name}…</p>}
+      {showSettings && (
+        <SettingsPanel
+          settings={settings}
+          onChange={updateSettings}
+          presentSpecies={presentSpecies}
+          hasRepeats={hasRepeats}
+          gameName={game.name}
+          dirty={dirty}
+          onReset={() => updateSettings(defaultSettings())}
+        />
+      )}
+
+      {loading && <p className="hint">Loading {game.name}...</p>}
 
       {!loading && layout && (
         <>
@@ -129,7 +194,7 @@ export default function App() {
                 className="sections__item"
                 onClick={() => {
                   setHighlight([]);
-                  setViewBox(s.start_box + offset);
+                  setViewBox(s.start_box);
                 }}
                 title={`Jump to the start of ${DEX_LABELS[s.dex] ?? s.dex}`}
               >
@@ -137,11 +202,14 @@ export default function App() {
                   {DEX_LABELS[s.dex] ?? s.dex}
                 </span>
                 <span className="sections__range">
-                  Box {s.start_box + offset} → Box {s.end_box + offset}
+                  Box {s.start_box} to {s.end_box}
                 </span>
                 <span className="sections__count">{s.entries} entries</span>
               </button>
             ))}
+            <span className="sections__total">
+              {layout.total_entries} slots · {boxCount} boxes
+            </span>
           </div>
 
           <main className="body">
@@ -163,24 +231,25 @@ export default function App() {
 
               {results && results.groups.length === 0 && (
                 <p className="hint">
-                  Nothing matching “{results.query}” in {game.name}.
+                  Nothing matching &ldquo;{results.query}&rdquo; in {game.name}.
                 </p>
               )}
 
-              {results && results.kind === "number" && results.speciesCount > 1 && (
-                <p className="warn">
-                  Dex #{results.query} refers to {results.speciesCount} different
-                  Pokémon here — one per dex. The DLC dexes renumber from 1, which
-                  is why searching by name is more reliable.
-                </p>
-              )}
+              {results &&
+                results.kind === "number" &&
+                results.speciesCount > 1 && (
+                  <p className="warn">
+                    Dex #{results.query} refers to {results.speciesCount}{" "}
+                    different Pokemon here - one per dex. The DLC dexes renumber
+                    from 1, which is why searching by name is more reliable.
+                  </p>
+                )}
 
               {results?.groups.map((g) => (
                 <ResultGroup
                   key={g.key}
                   group={g}
-                  offsetBoxes={offset}
-                  selected={highlight.includes(g.entries[0].position + offset * 30)}
+                  selected={highlight.includes(g.entries[0].position)}
                   onSelect={(box, positions) => {
                     setHighlight(positions);
                     setViewBox(box);
@@ -191,11 +260,9 @@ export default function App() {
 
             <aside className="viewer">
               <BoxGrid
-                entries={layout.entries}
-                sections={layout.sections}
+                layout={layout}
                 box={viewBox}
                 boxCount={boxCount}
-                offsetBoxes={offset}
                 width={width}
                 highlight={highlightSet}
                 onNavigate={setViewBox}
