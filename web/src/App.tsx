@@ -44,6 +44,11 @@ export default function App() {
   const [focused, setFocused] = useState<PlacedEntry | null>(null);
   const [theme, setTheme] = useState<Theme>(initialTheme);
 
+  // A search is awake while it drives the panel, the highlight and the rail. It
+  // goes dormant when you tap a slot - the text stays in the field, pointed at
+  // nothing - and wakes when you come back to the field.
+  const [awake, setAwake] = useState(true);
+
   const [allSettings, setAllSettings] = useState<Partial<Record<GameId, Settings>>>(
     loadStored,
   );
@@ -98,20 +103,24 @@ export default function App() {
 
   const boxCount = layout ? boxCountOf(layout) : 1;
 
+  /** What the search is showing. Dormant, it shows nothing. */
+  const found = awake ? results : null;
+
   /** Every position a search matched. Null browses, so nothing is played down. */
   const hit = useMemo(() => {
-    if (!results || results.groups.length === 0) return null;
-    return new Set(results.groups.flatMap((g) => g.entries.map((e) => e.position)));
-  }, [results]);
+    if (!found || found.groups.length === 0) return null;
+    return new Set(found.groups.flatMap((g) => g.entries.map((e) => e.position)));
+  }, [found]);
 
   /** Boxes a match touches, so the rail shows the span before you page into it. */
   const runBoxes = useMemo(() => {
-    if (!results) return new Set<number>();
-    return new Set(results.groups.flatMap((g) => g.entries.map((e) => e.box)));
-  }, [results]);
+    if (!found) return new Set<number>();
+    return new Set(found.groups.flatMap((g) => g.entries.map((e) => e.box)));
+  }, [found]);
 
-  // A search jumps to its first hit. Clearing it leaves you where you are, so
-  // the box you were reading does not vanish out from under you.
+  // A search jumps to its first hit. This follows the query text and not what
+  // the panel is showing, so waking a dormant search leaves you on the box you
+  // paged to; clearing one does the same, rather than moving you somewhere new.
   useEffect(() => {
     const first = results?.groups[0];
     if (!first) return;
@@ -125,6 +134,12 @@ export default function App() {
   }, [boxCount]);
 
   const stageRef = useRef<HTMLDivElement>(null);
+
+  /** Paging anywhere drops the focused slot, which belonged to the box you left. */
+  const goToBox = useCallback((box: number) => {
+    setFocused(null);
+    setViewBox(box);
+  }, []);
 
   const stepBox = useCallback(
     (delta: number) => {
@@ -158,7 +173,12 @@ export default function App() {
             <button
               key={g.id}
               className={"games__tab" + (g.id === gameId ? " is-active" : "")}
-              onClick={() => setGameId(g.id)}
+              // The query carries across games, and asking it of a new game is
+              // asking it afresh.
+              onClick={() => {
+                setAwake(true);
+                setGameId(g.id);
+              }}
             >
               {g.name}
             </button>
@@ -166,14 +186,26 @@ export default function App() {
         </nav>
 
         <div className="top__tools">
-          <div className={"find" + (query ? " is-active" : "")}>
+          <div className={"find" + (found ? " is-active" : "")}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-4-4" />
             </svg>
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setAwake(true);
+                setQuery(e.target.value);
+              }}
+              onFocus={() => setAwake(true)}
+              // Escape puts the search down without losing it. Blurring is the
+              // point: it leaves somewhere to click back into, and hands the
+              // arrow keys back to the box.
+              onKeyDown={(e) => {
+                if (e.key !== "Escape" || !query) return;
+                setAwake(false);
+                e.currentTarget.blur();
+              }}
               placeholder="Search a Pokémon"
               aria-label="Search a Pokémon"
               autoFocus
@@ -181,7 +213,10 @@ export default function App() {
             {query && (
               <button
                 className="find__clear"
-                onClick={() => setQuery("")}
+                onClick={() => {
+                  setQuery("");
+                  setAwake(true);
+                }}
                 aria-label="Clear search"
               >
                 &times;
@@ -263,29 +298,29 @@ export default function App() {
               width={width}
               hit={hit}
               focused={focused}
-              onFocus={setFocused}
-              onNavigate={setViewBox}
+              // Tapping a slot is the gesture that puts a search down.
+              onFocus={(entry) => {
+                setAwake(false);
+                setFocused(entry);
+              }}
+              onNavigate={goToBox}
             />
             <BoxRail
               sections={layout.sections}
               box={viewBox}
               run={runBoxes}
-              onNavigate={(b) => {
-                setFocused(null);
-                setViewBox(b);
-              }}
+              onNavigate={goToBox}
             />
           </div>
 
           <aside className="panel">
-            {results ? (
+            {found ? (
               <ResultPanel
-                result={results}
+                result={found}
                 gameName={game.name}
-                onSelectBox={(b) => {
-                  setFocused(null);
-                  setViewBox(b);
-                }}
+                onSelectBox={goToBox}
+                // A form row is somewhere to go within the search, not away
+                // from it, so this one leaves the search awake.
                 onSelectEntry={(entry) => {
                   setViewBox(entry.box);
                   setFocused(entry);
