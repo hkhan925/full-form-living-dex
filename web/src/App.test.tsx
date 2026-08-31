@@ -153,6 +153,23 @@ describe("paging with the wheel and the arrow keys", () => {
     expect(boxHeading()).toBe("Box 7");
   });
 
+  it("keeps the wheel alive after you switch games", async () => {
+    // Switching games takes the box away while the new catalogue loads and
+    // brings a different one back. Binding through a ref left the wheel
+    // listening to the element that went away, so it went dead for the rest of
+    // the session - while the arrow keys, bound to the window, carried on.
+    await ready();
+
+    fireEvent.click(screen.getByText("Sword / Shield"));
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
+      { timeout: 5000 },
+    );
+
+    fireEvent.wheel(stage(), { deltaY: 120 });
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+  });
+
   it("stops paging while the settings dialog is open", async () => {
     await ready();
     fireEvent.click(screen.getByLabelText("Settings"));

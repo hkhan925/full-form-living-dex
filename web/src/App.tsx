@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { Inspector } from "./components/Inspector";
@@ -133,7 +133,9 @@ export default function App() {
     setViewBox((b) => Math.min(b, boxCount));
   }, [boxCount]);
 
-  const stageRef = useRef<HTMLDivElement>(null);
+  // Held as state, not a ref: switching games unmounts the box while the new
+  // catalogue loads, and what the wheel binds to has to follow it back.
+  const [stage, setStage] = useState<HTMLDivElement | null>(null);
 
   /** Paging anywhere drops the focused slot, which belonged to the box you left. */
   const goToBox = useCallback((box: number) => {
@@ -151,7 +153,7 @@ export default function App() {
 
   // The wheel over the box, and the arrow keys anywhere you are not typing.
   useBoxNavigation({
-    stage: stageRef,
+    stage,
     paused: showSettings || !layout,
     step: stepBox,
   });
@@ -286,7 +288,7 @@ export default function App() {
               row count. CSS sizes it off whichever runs out first. */}
           <div
             className="stage"
-            ref={stageRef}
+            ref={setStage}
             style={
               { "--box-ratio": width / (30 / width) } as React.CSSProperties
             }
