@@ -10,8 +10,26 @@
     />
     <title>Full Form Living Dex</title>
 
-    <meta name="theme-color" content="#0e1418" />
+    <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
     <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Settle the theme before first paint, or the page flashes the wrong
+         palette while the bundle loads. web/src/theme.ts keeps it in step. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("livingdex.theme.v1");
+        } catch (e) {}
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+      })();
+    </script>
 
     <!-- Add to Home Screen on iOS: standalone chrome and a real icon. -->
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

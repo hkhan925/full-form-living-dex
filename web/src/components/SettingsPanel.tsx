@@ -4,27 +4,20 @@ import type { ReduceLevel, Settings } from "../types";
 interface Props {
   settings: Settings;
   onChange: (next: Settings) => void;
-  /** What each setting would actually do to the game on screen. */
+  /** What each setting would do to the game on screen. */
   info: Applicability;
   gameName: string;
   onReset: () => void;
   dirty: boolean;
+  onClose: () => void;
 }
 
-const LEVEL_LABEL: Record<ReduceLevel, string> = {
-  all: "Every form",
-  reduced: "9 creams",
-  one: "Just one",
-};
-
 /**
- * Settings are per game, and so is this panel.
+ * Per-game, and only what this game has.
  *
- * A toggle is only shown when it can change something in the game on screen,
- * and every description is built from that game's catalogue. Legends Z-A has no
- * DLC repeats and no Alcremie; Scarlet/Violet has no storable extras. Offering
- * inert switches, or describing them with examples from another game, is worse
- * than not offering them.
+ * Every figure is read out of that game's catalogue, so a toggle that would
+ * change nothing is absent and the numbers beside the ones that remain are the
+ * slots they actually add or remove.
  */
 export function SettingsPanel({
   settings,
@@ -33,6 +26,7 @@ export function SettingsPanel({
   gameName,
   onReset,
   dirty,
+  onClose,
 }: Props) {
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     onChange({ ...settings, [key]: value });
@@ -40,143 +34,130 @@ export function SettingsPanel({
   const setReduce = (species: string, level: ReduceLevel) =>
     onChange({ ...settings, reduce: { ...settings.reduce, [species]: level } });
 
+  const toggle = (
+    on: boolean,
+    onToggle: (next: boolean) => void,
+    label: string,
+    sub: string,
+    value: string,
+  ) => (
+    <label className="opt">
+      <input
+        type="checkbox"
+        className="opt__switch"
+        checked={on}
+        onChange={(e) => onToggle(e.target.checked)}
+      />
+      <span className="opt__text">
+        <span className="opt__label">{label}</span>
+        <span className="opt__sub">{sub}</span>
+      </span>
+      <span className="opt__value">{value}</span>
+    </label>
+  );
+
   return (
-    <div className="settings">
-      <div className="settings__head">
+    <div className="settings" role="dialog" aria-label="Settings">
+      <header className="settings__head">
         <h2 className="settings__title">What counts as a slot</h2>
-        <p className="settings__sub">
-          Applies to {gameName} only. Options that would change nothing here are
-          not shown.
-        </p>
-        {dirty && (
-          <button className="settings__reset" onClick={onReset}>
-            Reset to defaults
+        <span className="settings__game">{gameName}</span>
+        <div className="settings__actions">
+          {dirty && (
+            <button className="settings__reset" onClick={onReset}>
+              Reset
+            </button>
+          )}
+          <button
+            className="settings__close"
+            onClick={onClose}
+            aria-label="Close settings"
+          >
+            &times;
           </button>
-        )}
-      </div>
-
-      {info.legendary.applies && (
-        <label className="opt">
-          <input
-            type="checkbox"
-            checked={settings.legendary_forms === "all"}
-            onChange={(e) =>
-              set("legendary_forms", e.target.checked ? "all" : "one")
-            }
-          />
-          <span>
-            <strong>A slot for every legendary form</strong>
-            <em>
-              Off, a legendary gets as many slots as it can be caught times per
-              save — one. On, {info.legendary.extra} more slot
-              {info.legendary.extra === 1 ? "" : "s"} appear here, across{" "}
-              {listNames(info.legendary.examples, info.legendary.more)}.
-            </em>
-          </span>
-        </label>
-      )}
-
-      {info.gender.applies && (
-        <label className="opt">
-          <input
-            type="checkbox"
-            checked={settings.gender_differences}
-            onChange={(e) => set("gender_differences", e.target.checked)}
-          />
-          <span>
-            <strong>Gender differences</strong>
-            <em>
-              {info.gender.species} species here look different by gender, and
-              each gets both — however subtle the difference.
-            </em>
-          </span>
-        </label>
-      )}
-
-      {info.repeats.applies && (
-        <label className="opt">
-          <input
-            type="checkbox"
-            checked={settings.dlc_repeats}
-            onChange={(e) => set("dlc_repeats", e.target.checked)}
-          />
-          <span>
-            <strong>A slot in every dex it appears in</strong>
-            <em>
-              {info.repeats.slots} slots here are a species turning up in a
-              second or third dex. Off, each gets one slot for the whole game.
-            </em>
-          </span>
-        </label>
-      )}
-
-      {info.appendix.applies && (
-        <label className="opt">
-          <input
-            type="checkbox"
-            checked={settings.appendix}
-            onChange={(e) => set("appendix", e.target.checked)}
-          />
-          <span>
-            <strong>Storable extras</strong>
-            <em>
-              {listNames(info.appendix.names, 0)} — storable, but sits after the
-              last numbered slot rather than beside its dex number.
-            </em>
-          </span>
-        </label>
-      )}
-
-      {info.reducible.length > 0 && (
-        <div className="settings__group">
-          <h3 className="settings__grouptitle">Large form sets</h3>
-          {info.reducible.map(({ species, label, levels, count }) => (
-            <div key={species} className="levels">
-              <span className="levels__name">
-                {label}
-                <em className="levels__count">{count} forms here</em>
-              </span>
-              <div className="levels__choices">
-                {levels.map((level) => (
-                  <button
-                    key={level}
-                    className={
-                      "levels__btn" +
-                      ((settings.reduce[species] ?? "all") === level
-                        ? " is-active"
-                        : "")
-                    }
-                    onClick={() => setReduce(species, level)}
-                  >
-                    {LEVEL_LABEL[level]}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-          <p className="settings__note">
-            Only these are adjustable. Smaller sets — Furfrou's trims, Minior's
-            colours — are short enough to just collect.
-          </p>
         </div>
-      )}
+      </header>
 
-      <label className="opt opt--inline">
-        <span>
-          <strong>Inbox offset</strong>
-          <em>Blank boxes left in front while you sort.</em>
-        </span>
-        <select
-          value={settings.offset_boxes}
-          onChange={(e) => set("offset_boxes", Number(e.target.value))}
-        >
-          {[0, 1, 2, 3, 4, 5].map((n) => (
-            <option key={n} value={n}>
-              {n} {n === 1 ? "box" : "boxes"}
-            </option>
-          ))}
-        </select>
-      </label>
+      <div className="settings__list">
+        {info.legendary.applies &&
+          toggle(
+            settings.legendary_forms === "all",
+            (on) => set("legendary_forms", on ? "all" : "one"),
+            "Every legendary form",
+            listNames(info.legendary.examples, info.legendary.more),
+            `+${info.legendary.extra}`,
+          )}
+
+        {info.gender.applies &&
+          toggle(
+            settings.gender_differences,
+            (on) => set("gender_differences", on),
+            "Gender differences",
+            "species",
+            String(info.gender.species),
+          )}
+
+        {info.repeats.applies &&
+          toggle(
+            settings.dlc_repeats,
+            (on) => set("dlc_repeats", on),
+            "Repeat across dexes",
+            "slots",
+            String(info.repeats.slots),
+          )}
+
+        {info.appendix.applies &&
+          toggle(
+            settings.appendix,
+            (on) => set("appendix", on),
+            listNames(info.appendix.names, 0),
+            "after the last numbered slot",
+            `+${info.appendix.names.length}`,
+          )}
+
+        {info.reducible.map(({ species, label, levels, count, counts }) => (
+          <div className="opt opt--levels" key={species}>
+            <span className="opt__text">
+              <span className="opt__label">{label}</span>
+              <span className="opt__sub">{count} forms</span>
+            </span>
+            <div className="levels">
+              {levels.map((level) => (
+                <button
+                  key={level}
+                  className={
+                    "levels__btn" +
+                    ((settings.reduce[species] ?? "all") === level
+                      ? " is-active"
+                      : "")
+                  }
+                  onClick={() => setReduce(species, level)}
+                  aria-pressed={(settings.reduce[species] ?? "all") === level}
+                >
+                  {counts[level]}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <label className="opt opt--levels">
+          <span className="opt__text">
+            <span className="opt__label">Offset</span>
+            <span className="opt__sub">blank boxes in front</span>
+          </span>
+          <select
+            className="opt__select"
+            value={settings.offset_boxes}
+            onChange={(e) => set("offset_boxes", Number(e.target.value))}
+          >
+            {[0, 1, 2, 3, 4, 5].map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
     </div>
   );
 }
