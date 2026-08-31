@@ -50,10 +50,8 @@ export function BoxGrid({
   const matchesHere =
     hit != null && [...contents.values()].some((e) => hit.has(e.position));
 
-  const go = (next: number) => {
-    onFocus(null);
-    onNavigate(next);
-  };
+  // Paging clears the focused slot, but that is the caller's job: onFocus here
+  // means a slot was tapped, and paging is not that.
 
   return (
     <section className="box">
@@ -69,14 +67,14 @@ export function BoxGrid({
         </div>
         <div className="box__nav">
           <button
-            onClick={() => go(box - 1)}
+            onClick={() => onNavigate(box - 1)}
             disabled={box <= 1}
             aria-label="Previous box"
           >
             &lsaquo;
           </button>
           <button
-            onClick={() => go(box + 1)}
+            onClick={() => onNavigate(box + 1)}
             disabled={box >= boxCount}
             aria-label="Next box"
           >

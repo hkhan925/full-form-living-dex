@@ -1,11 +1,17 @@
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 
 /** About one mouse-wheel notch. Trackpads emit many smaller deltas. */
 const WHEEL_STEP = 60;
 
 interface Options {
-  /** The box and its rail. Deliberately not the results panel, which scrolls. */
-  stage: RefObject<HTMLElement | null>;
+  /**
+   * The box and its rail - deliberately not the results panel, which scrolls.
+   *
+   * The element itself rather than a ref, so that binding follows it. Switching
+   * games takes the box away and brings a new one back, and a ref would leave
+   * the wheel listening to the element that went with it.
+   */
+  stage: HTMLElement | null;
   /** Suspends both while a dialog is open, or before the layout exists. */
   paused: boolean;
   step: (delta: number) => void;
@@ -24,8 +30,7 @@ export function useBoxNavigation({ stage, paused, step }: Options) {
   latest.current = step;
 
   useEffect(() => {
-    const el = stage.current;
-    if (!el || paused) return;
+    if (!stage || paused) return;
 
     const onWheel = (event: WheelEvent) => {
       // Stacked on a narrow screen the page itself scrolls and there is no
@@ -48,8 +53,8 @@ export function useBoxNavigation({ stage, paused, step }: Options) {
       }
     };
 
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
+    stage.addEventListener("wheel", onWheel, { passive: false });
+    return () => stage.removeEventListener("wheel", onWheel);
   }, [stage, paused]);
 
   useEffect(() => {

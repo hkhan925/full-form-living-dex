@@ -153,6 +153,23 @@ describe("paging with the wheel and the arrow keys", () => {
     expect(boxHeading()).toBe("Box 7");
   });
 
+  it("keeps the wheel alive after you switch games", async () => {
+    // Switching games takes the box away while the new catalogue loads and
+    // brings a different one back. Binding through a ref left the wheel
+    // listening to the element that went away, so it went dead for the rest of
+    // the session - while the arrow keys, bound to the window, carried on.
+    await ready();
+
+    fireEvent.click(screen.getByText("Sword / Shield"));
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
+      { timeout: 5000 },
+    );
+
+    fireEvent.wheel(stage(), { deltaY: 120 });
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+  });
+
   it("stops paging while the settings dialog is open", async () => {
     await ready();
     fireEvent.click(screen.getByLabelText("Settings"));
@@ -160,5 +177,111 @@ describe("paging with the wheel and the arrow keys", () => {
 
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(boxHeading()).toBe("Box 1");
+  });
+});
+
+const searchField = () =>
+  screen.getByPlaceholderText("Search a Pokémon") as HTMLInputElement;
+
+/** What a real tap on a cell does to focus, which fireEvent.click does not. */
+const clickCell = (el: Element) => {
+  searchField().blur();
+  fireEvent.click(el);
+};
+
+describe("a search that goes dormant", () => {
+  const lit = () => document.querySelectorAll(".cell--lit").length;
+
+  it("shows the slot you tapped, and keeps the query", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+    expect(lit()).toBe(10);
+
+    clickCell(document.querySelector(".cell--dim")!);
+
+    await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
+    expect(lit()).toBe(0);
+    expect(searchField().value).toBe("furfrou");
+  });
+
+  it("wakes without moving you off the box you paged to", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    clickCell(document.querySelector(".cell--dim")!);
+    await waitFor(() => expect(lit()).toBe(0));
+
+    fireEvent.click(screen.getByLabelText("Box 12"));
+    await waitFor(() => expect(boxHeading()).toBe("Box 12"));
+
+    searchField().focus();
+
+    await waitFor(() => expect(document.querySelector(".answer")).toBeTruthy());
+    expect(boxHeading()).toBe("Box 12");
+  });
+
+  it("stays awake when you page away", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    fireEvent.click(screen.getByLabelText("Next box"));
+    await waitFor(() => expect(boxHeading()).toBe("Box 8"));
+    expect(document.querySelector(".answer")).toBeTruthy();
+  });
+
+  it("stays awake when you tap a form in the results", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    fireEvent.click(document.querySelectorAll(".forms__row")[3]);
+    await waitFor(() =>
+      expect(document.querySelector(".cell--focused")).toBeTruthy(),
+    );
+    expect(lit()).toBe(10);
+  });
+
+  it("wakes on an edit, and a new query may still move you", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    clickCell(document.querySelector(".cell--dim")!);
+    await waitFor(() => expect(lit()).toBe(0));
+
+    search("pyroar");
+    await waitFor(() => expect(boxHeading()).toBe("Box 3"));
+    expect(screen.getByText("slots 6 – 7")).toBeTruthy();
+  });
+
+  it("goes dormant on Escape without clearing the field", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    fireEvent.keyDown(searchField(), { key: "Escape" });
+    await waitFor(() => expect(lit()).toBe(0));
+    expect(searchField().value).toBe("furfrou");
+
+    // Escape blurs, which is what hands the arrow keys back to the box.
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    await waitFor(() => expect(boxHeading()).toBe("Box 8"));
+  });
+
+  it("keeps the answer when the slot you tap is empty", async () => {
+    // Z-A's Lumiose dex ends part-way through box 10, so the last slots there
+    // are empty. Trading the answer for "tap a slot" would be a bad bargain.
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    fireEvent.click(screen.getByLabelText("Box 10"));
+    await waitFor(() => expect(boxHeading()).toBe("Box 10"));
+    clickCell(document.querySelector(".cell--void")!);
+
+    expect(document.querySelector(".answer")).toBeTruthy();
   });
 });
