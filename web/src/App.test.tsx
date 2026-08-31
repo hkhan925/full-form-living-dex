@@ -253,4 +253,18 @@ describe("a search that goes dormant", () => {
     fireEvent.keyDown(window, { key: "ArrowRight" });
     await waitFor(() => expect(boxHeading()).toBe("Box 8"));
   });
+
+  it("keeps the answer when the slot you tap is empty", async () => {
+    // Z-A's Lumiose dex ends part-way through box 10, so the last slots there
+    // are empty. Trading the answer for "tap a slot" would be a bad bargain.
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+
+    fireEvent.click(screen.getByLabelText("Box 10"));
+    await waitFor(() => expect(boxHeading()).toBe("Box 10"));
+    clickCell(document.querySelector(".cell--void")!);
+
+    expect(document.querySelector(".answer")).toBeTruthy();
+  });
 });

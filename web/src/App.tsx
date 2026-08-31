@@ -298,9 +298,10 @@ export default function App() {
               width={width}
               hit={hit}
               focused={focused}
-              // Tapping a slot is the gesture that puts a search down.
+              // Tapping a slot is the gesture that puts a search down. An empty
+              // one has nothing to put it down for, so it keeps the answer.
               onFocus={(entry) => {
-                setAwake(false);
+                if (entry) setAwake(false);
                 setFocused(entry);
               }}
               onNavigate={goToBox}
