@@ -10,6 +10,7 @@ import type { BoxWidth } from "./grid";
 import { boxCount as boxCountOf, computeLayout } from "./layout";
 import { search } from "./search";
 import { defaultSettings } from "./settings";
+import { applyTheme, initialTheme, type Theme } from "./theme";
 import { GAMES, type Catalog, type GameId, type PlacedEntry, type Settings } from "./types";
 
 const STORAGE_KEY = "livingdex.settings.v1";
@@ -40,6 +41,7 @@ export default function App() {
   const [showSettings, setShowSettings] = useState(false);
   const [viewBox, setViewBox] = useState(1);
   const [focused, setFocused] = useState<PlacedEntry | null>(null);
+  const [theme, setTheme] = useState<Theme>(initialTheme);
 
   const [allSettings, setAllSettings] = useState<Partial<Record<GameId, Settings>>>(
     loadStored,
@@ -63,6 +65,10 @@ export default function App() {
     setAllSettings(all);
     store(all);
   };
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   useEffect(() => {
     let live = true;
@@ -172,7 +178,11 @@ export default function App() {
                 className={"widths__btn" + (w === width ? " is-active" : "")}
                 onClick={() => setWidth(w)}
                 aria-pressed={w === width}
-                title={w === 6 ? "6 wide — in game" : "5 wide — HOME"}
+                title={
+                  w === 6
+                    ? "6 wide — the games, and HOME on Switch"
+                    : "5 wide — HOME on mobile"
+                }
               >
                 {w}
               </button>
@@ -180,14 +190,36 @@ export default function App() {
           </div>
 
           <button
-            className={"gear" + (dirty ? " is-dirty" : "")}
+            className="iconbtn"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+            title={
+              theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+            }
+          >
+            {theme === "dark" ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4.2" />
+                <path d="M12 2.4v2.3M12 19.3v2.3M21.6 12h-2.3M4.7 12H2.4M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6M18.8 18.8l-1.6-1.6M6.8 6.8 5.2 5.2" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
+              </svg>
+            )}
+          </button>
+
+          <button
+            className={"iconbtn gear" + (dirty ? " is-dirty" : "")}
             onClick={() => setShowSettings((v) => !v)}
             aria-expanded={showSettings}
             aria-label="Settings"
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="3.2" />
-              <path d="M12 3v2.2M12 18.8V21M21 12h-2.2M5.2 12H3M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6M18.4 18.4l-1.6-1.6M7.2 7.2 5.6 5.6" />
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
           </button>
         </div>

@@ -23,6 +23,8 @@
 }
 
 :root {
+  color-scheme: dark;
+
   --bg: #0f1114;
   --panel: #12151a;
   --surface: #181c22;
@@ -36,13 +38,65 @@
   --accent: #f2a541;
   --accent-deep: #8a6526;
   --accent-wash: #241d12;
+  --on-accent: #12151a;
   --ok: #56c08a;
-  --radius: 8px;
 
+  --tab-active: #22272e;
+  --cell-hover: #384250;
+  --void-bg: #131519;
+  --void-line: #20242b;
+  --slot-ink: #5a626c;
+  --tick: #2b313a;
+  --tick-hover: #3d4652;
+  --rule: #333a44;
+  --find-active: #1a1710;
+  --row-hover: #171b21;
+  --track: #2b313a;
+  --scrim: rgb(0 0 0 / 0.5);
+  --lift: 0 24px 60px rgb(0 0 0 / 0.5);
+
+  --radius: 8px;
   --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono",
     monospace;
+}
+
+/* Warm paper rather than white: the sprites carry the colour, and a bright
+   ground behind hundreds of them is tiring to read against. index.html stamps
+   the attribute before first paint. */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f5f1e8;
+  --panel: #fbf8f1;
+  --surface: #fffdf8;
+  --raised: #f1ebe0;
+  --line: #e7dfd2;
+  --edge: #ddd3c3;
+  --text: #1e1a15;
+  --soft: #3f3830;
+  --muted: #6f6559;
+  --faint: #9a8f80;
+  --accent: #b4622a;
+  --accent-deep: #dcae7d;
+  --accent-wash: #fbeddd;
+  --on-accent: #fffdf8;
+  --ok: #3f7d5c;
+
+  --tab-active: #e9e1d3;
+  --cell-hover: #c9bda9;
+  --void-bg: #efe9dd;
+  --void-line: #ded4c4;
+  --slot-ink: #a89c8c;
+  --tick: #ded4c4;
+  --tick-hover: #c4b7a2;
+  --rule: #cdc0ab;
+  --find-active: #fdf4e8;
+  --row-hover: #f3ede2;
+  --track: #d8cebd;
+  --scrim: rgb(40 32 20 / 0.32);
+  --lift: 0 24px 60px rgb(60 45 25 / 0.18);
 }
 
 * {
@@ -151,7 +205,7 @@ svg {
 }
 
 .games__tab.is-active {
-  background: #22272e;
+  background: var(--tab-active);
   color: var(--text);
 }
 
@@ -176,7 +230,7 @@ svg {
 
 .find.is-active {
   border-color: var(--accent);
-  background: #1a1710;
+  background: var(--find-active);
   color: var(--accent);
 }
 
@@ -230,10 +284,10 @@ svg {
 
 .widths__btn.is-active {
   background: var(--accent);
-  color: #12151a;
+  color: var(--on-accent);
 }
 
-.gear {
+.iconbtn {
   width: 38px;
   height: 38px;
   border: 1px solid var(--edge);
@@ -244,13 +298,13 @@ svg {
   position: relative;
 }
 
-.gear svg {
+.iconbtn svg {
   width: 17px;
   height: 17px;
   stroke-width: 1.7;
 }
 
-.gear:hover {
+.iconbtn:hover {
   color: var(--text);
 }
 
@@ -455,13 +509,13 @@ svg {
 }
 
 .cell:hover {
-  border-color: #384250;
+  border-color: var(--cell-hover);
 }
 
 .cell--void {
-  background: #131519;
+  background: var(--void-bg);
   border-style: dashed;
-  border-color: #20242b;
+  border-color: var(--void-line);
 }
 
 .cell--dim {
@@ -485,7 +539,7 @@ svg {
   left: 5px;
   font-family: var(--mono);
   font-size: 9.5px;
-  color: #5a626c;
+  color: var(--slot-ink);
 }
 
 .cell--lit .cell__slot {
@@ -536,12 +590,12 @@ svg {
   width: 100%;
   height: 13px;
   border-radius: 2px;
-  background: #2b313a;
+  background: var(--tick);
   transition: height 0.12s ease;
 }
 
 .rail__tick:hover .rail__bar {
-  background: #3d4652;
+  background: var(--tick-hover);
 }
 
 .rail__tick.is-run .rail__bar {
@@ -556,7 +610,7 @@ svg {
 
 .rail__underline {
   height: 2px;
-  background: #333a44;
+  background: var(--rule);
 }
 
 .rail__label {
@@ -622,7 +676,7 @@ svg {
 }
 
 .forms__row:hover {
-  background: #171b21;
+  background: var(--row-hover);
 }
 
 .forms__sprite {
@@ -755,7 +809,7 @@ svg {
 .scrim {
   position: fixed;
   inset: 0;
-  background: rgb(0 0 0 / 0.5);
+  background: var(--scrim);
 }
 
 .settings {
@@ -770,7 +824,7 @@ svg {
   background: var(--panel);
   border: 1px solid var(--edge);
   border-radius: 12px;
-  box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  box-shadow: var(--lift);
 }
 
 .settings__head {
@@ -878,7 +932,7 @@ svg {
   width: 38px;
   height: 22px;
   border-radius: 11px;
-  background: #2b313a;
+  background: var(--track);
   position: relative;
   cursor: pointer;
   transition: background 0.14s ease;
@@ -924,7 +978,7 @@ svg {
 
 .levels__btn.is-active {
   background: var(--accent);
-  color: #12151a;
+  color: var(--on-accent);
 }
 
 .opt__select {
@@ -1003,11 +1057,11 @@ svg {
   }
 
   .widths__btn,
-  .gear {
+  .iconbtn {
     height: 44px;
   }
 
-  .gear {
+  .iconbtn {
     width: 44px;
   }
 

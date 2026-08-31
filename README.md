@@ -140,8 +140,11 @@ the box on your screen rather than trusting a number.
 - **Grouped results.** A dex number expands to between 1 and 63 entries. The
   span comes first at full size, then every form; a run gets a rule wherever it
   crosses into a new box, because filling one box is the unit of work.
-- **Box width toggle** — 6 wide as the mainline games draw it, 5 wide as Pokémon
-  HOME does. The slot number is invariant; only the rendering changes.
+- **Box width toggle** — 6 wide, as the mainline games and HOME on Switch draw a
+  box, or 5 wide as HOME does on mobile. A box is 30 either way and the slot
+  number is invariant; only the rendering changes.
+- **Light or dark**, remembered per device and following the system setting
+  until you choose.
 - **Offset** applies as a uniform +30N shift, preserving each section's clean box
   start.
 - **Verification status** sits beside the answer, so an unverified game says so
