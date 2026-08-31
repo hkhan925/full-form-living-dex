@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { Inspector } from "./components/Inspector";
@@ -11,6 +11,7 @@ import { boxCount as boxCountOf, computeLayout } from "./layout";
 import { search } from "./search";
 import { defaultSettings } from "./settings";
 import { applyTheme, initialTheme, type Theme } from "./theme";
+import { useBoxNavigation } from "./useBoxNavigation";
 import { GAMES, type Catalog, type GameId, type PlacedEntry, type Settings } from "./types";
 
 const STORAGE_KEY = "livingdex.settings.v1";
@@ -123,6 +124,23 @@ export default function App() {
     setViewBox((b) => Math.min(b, boxCount));
   }, [boxCount]);
 
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  const stepBox = useCallback(
+    (delta: number) => {
+      setFocused(null);
+      setViewBox((b) => Math.min(boxCount, Math.max(1, b + delta)));
+    },
+    [boxCount],
+  );
+
+  // The wheel over the box, and the arrow keys anywhere you are not typing.
+  useBoxNavigation({
+    stage: stageRef,
+    paused: showSettings || !layout,
+    step: stepBox,
+  });
+
   // Which settings could change anything in *this* game, and the numbers to
   // label them with. Derived, so the panel cannot name what the game lacks.
   const applicability = useMemo(
@@ -233,6 +251,7 @@ export default function App() {
               row count. CSS sizes it off whichever runs out first. */}
           <div
             className="stage"
+            ref={stageRef}
             style={
               { "--box-ratio": width / (30 / width) } as React.CSSProperties
             }

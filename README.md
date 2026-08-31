@@ -130,10 +130,12 @@ Search a Pokémon and it shows every position it occupies. The whole box renders
 with the target highlighted and its neighbours drawn, so you can confirm against
 the box on your screen rather than trusting a number.
 
-- **Browse or search.** The box viewer pages through every box with ‹ ›, labelled
-  with the dex section it belongs to; tap any slot to identify it. Searching
-  jumps the same viewer to the right box and lights the matching slots, playing
-  the rest of the box down rather than hiding it.
+- **Browse or search.** The box viewer pages through every box with ‹ ›, the
+  arrow keys, or the wheel over the box, and each is labelled with the dex
+  section it belongs to; tap any slot to identify it. Searching jumps the same
+  viewer to the right box and lights the matching slots, playing the rest of the
+  box down rather than hiding it. The wheel is bound to the box alone, so a long
+  result list keeps its own scrolling.
 - **The rail** under the box is every box in the game, banded by dex and
   weighted by size, so you can see where you are and how much of the game each
   dex is. A search marks the whole span a run covers before you page into it.
