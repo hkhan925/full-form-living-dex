@@ -30,8 +30,19 @@ def prune_pokedex(v):
         for e in v.get("pokemon_entries", [])]}
 
 
+def english(items):
+    """The English entries of a localised name list, in PokeAPI's own shape.
+
+    Kept as a list rather than a bare string so a pruned response and a freshly
+    fetched one read the same way - the cache is transparent to callers, and it
+    would stop being so the moment the shape diverged.
+    """
+    return [x for x in items or [] if dig(x, "language", "name") == "en"]
+
+
 def prune_species(v):
     return {
+        "names": english(v.get("names")),
         "is_legendary": v.get("is_legendary", False),
         "is_mythical": v.get("is_mythical", False),
         "has_gender_differences": v.get("has_gender_differences", False),
@@ -66,6 +77,7 @@ def prune_form(v):
         "is_mega": v.get("is_mega", False),
         "form_order": v.get("form_order"),
         "form_name": v.get("form_name"),
+        "form_names": english(v.get("form_names")),
         "sprites": {"front_default": dig(v, "sprites", "front_default")},
     }
 

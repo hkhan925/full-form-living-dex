@@ -284,7 +284,7 @@ but it changes how the tool is used.
 web/                     React + Vite + TypeScript front end
 src/livingdex/           pokeapi · rules · expand · sprites · catalog · settings · layout · cli
 data/rules.json          form rules as data, editable without touching Python
-data/pokeapi-cache.json  pinned API snapshot (1.2 MB, pruned to used fields)
+data/pokeapi-cache.json  pinned API snapshot (1.5 MB, pruned to used fields)
 data/catalog/            generated catalogues, one per game
 web/public/sprites/      1363 local sprites, 160px WebP (~8 MB)
 web/public/fonts/        self-hosted IBM Plex subsets, so no CDN at runtime
@@ -326,7 +326,8 @@ Vivillon's patterns.
 ```json
 {
   "species": "squawkabilly", "form": "squawkabilly-blue-plumage",
-  "gender": null, "display_name": "Squawkabilly (Blue Plumage)",
+  "gender": null, "species_name": "Squawkabilly",
+  "display_name": "Squawkabilly (Blue Plumage)",
   "sprite_url": "/sprites/other-official-artwork-931.webp",
   "sprite_source": "https://raw.githubusercontent.com/...",
   "sprite_tier": "artwork",
@@ -335,6 +336,18 @@ Vivillon's patterns.
   "reducible": null, "reduce_rank": 0, "repeat": false
 }
 ```
+
+`species_name` and `display_name` are the names PokéAPI gives, not names
+rebuilt from the slug. A slug is the English name with its punctuation dropped
+and its spaces hyphenated, so reconstructing from it produces "Flabebe" for
+Flabébé and "Mr Mime" for Mr. Mime. Form labels come from the same place, which
+is the difference between Calyrex "Ice" and Calyrex "Ice Rider".
+
+Search therefore has to fold: accents come off, apostrophes close up, and
+anything else unreachable from a keyboard becomes a space. Both implementations
+do it — `fold()` in `src/livingdex/layout.py` and in `web/src/search.ts` — and
+both keep matching the slug alongside the name, because "Nidoran♀" folds to
+"nidoran" and only the slug carries the gender.
 
 The layout maths exists twice — Python for the CLI and the verified regression
 tests, TypeScript so settings apply without a rebuild. `scripts/gen_conformance.py`

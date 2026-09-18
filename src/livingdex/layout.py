@@ -8,6 +8,9 @@ Positions are derived here rather than stored, because they depend on which
 entries the settings include.
 """
 
+import re
+import unicodedata
+
 from . import settings as settings_mod
 from .catalog import DEX_LABELS, GAMES, build_catalog
 from .pokeapi import get
@@ -15,7 +18,7 @@ from .pokeapi import get
 BOX_SIZE = 30
 
 __all__ = ["BOX_SIZE", "GAMES", "DEX_LABELS", "build_catalog", "build_layout",
-           "compute_layout", "find", "evolution_line", "box_of", "slot_of"]
+           "compute_layout", "find", "fold", "evolution_line", "box_of", "slot_of"]
 
 
 def box_of(position):
@@ -80,6 +83,19 @@ def build_layout(game, overrides=None):
     return compute_layout(build_catalog(game), overrides)
 
 
+def fold(text):
+    """A name reduced to what someone can actually type.
+
+    Names are spelt the way the games spell them - Flabébé, Farfetch'd,
+    Nidoran♀ - and none of those characters are on a keyboard. The frontend
+    folds the same way; see the note in web/src/search.ts.
+    """
+    stripped = "".join(c for c in unicodedata.normalize("NFD", text)
+                       if not unicodedata.combining(c))
+    stripped = re.sub(r"['‘’ʼ]", "", stripped).lower()
+    return re.sub(r"[^a-z0-9]+", " ", stripped).strip()
+
+
 def find(layout, query):
     """Entries matching a species name, form name, or dex number.
 
@@ -87,13 +103,16 @@ def find(layout, query):
     DLC dex number, so you search by name and need every section's answer at
     once.
     """
-    q = str(query).lower().strip()
+    q = str(query).strip()
     if q.isdigit():
         n = int(q)
         return [e for e in layout["entries"] if e["dex_no"] == n]
+    q = fold(q)
+    # The slug is matched alongside the names: "Nidoran♀" folds to "nidoran",
+    # so "nidoran f" reaches it through "nidoran-f" and nothing else.
     return [e for e in layout["entries"]
-            if q == e["species"] or q in e["form"].lower()
-            or q in e["display_name"].lower()]
+            if q == fold(e["species"]) or q in fold(e["form"])
+            or q in fold(e["display_name"])]
 
 
 def evolution_line(species):

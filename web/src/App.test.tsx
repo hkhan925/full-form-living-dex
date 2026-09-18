@@ -304,17 +304,67 @@ describe("reading more about what is in the slot", () => {
     expect(nameLink().rel).toBe("noopener noreferrer");
   });
 
-  it("links a name the slug cannot spell", async () => {
-    // The heading reads "Flabebe" because that is the slug; the page it points
-    // at is filed under "Flabébé", and the two have to be allowed to differ.
+  it("spells a name the slug cannot, and links it", async () => {
     await ready();
     search("flabebe");
     await waitFor(() => expect(boxHeading()).toBe("Box 2"));
     clickCell(document.querySelector(".cell--lit")!);
 
-    expect(nameLink().textContent).toBe("Flabebe");
+    expect(nameLink().textContent).toBe("Flabébé");
     expect(nameLink().href).toBe(
       "https://bulbapedia.bulbagarden.net/wiki/Flab%C3%A9b%C3%A9_(Pok%C3%A9mon)",
     );
+    // The form reads as itself rather than as the tail of a slug: the flower
+    // is what tells the five Flabébé apart on a screen.
+    expect(document.querySelector(".portrait__form")!.textContent).toBe(
+      "Red Flower",
+    );
+  });
+});
+
+describe("searching for a name you cannot type", () => {
+  const found = () =>
+    document.querySelector(".answer .eyebrow")!.textContent!.split(" · ")[0];
+
+  it("finds a species whose name carries an accent", async () => {
+    await ready();
+    search("flabebe");
+    await waitFor(() => expect(found()).toBe("Flabébé"));
+  });
+
+  it("finds one whose name carries an apostrophe", async () => {
+    // Typed without it, because the apostrophe the name is spelt with is a
+    // typographic one that no keyboard has.
+    await ready();
+    search("farfetchd");
+    await waitFor(() => expect(found()).toBe("Farfetch’d"));
+  });
+
+  it("finds one whose name carries a full stop", async () => {
+    await ready();
+    search("mr mime");
+    await waitFor(() => expect(found()).toBe("Mr. Mime"));
+  });
+
+  it("finds one whose name carries a colon", async () => {
+    await ready();
+    fireEvent.click(screen.getByText("Sword / Shield"));
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
+      { timeout: 5000 },
+    );
+    search("type null");
+    await waitFor(() => expect(found()).toBe("Type: Null"));
+  });
+
+  it("still finds an ordinary name, which is the path this could break", async () => {
+    await ready();
+    fireEvent.click(screen.getByText("Scarlet / Violet"));
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"),
+      { timeout: 5000 },
+    );
+    search("wo chien");
+    await waitFor(() => expect(found()).toBe("Wo-Chien"));
   });
 });

@@ -8,6 +8,7 @@ const entry = (overrides: Partial<Entry> = {}): Entry => ({
   variety: "watchog",
   form: "watchog",
   gender: null,
+  species_name: "Watchog",
   display_name: "Watchog",
   sprite_url: "/sprites/other-official-artwork-505.webp",
   sprite_source: "https://example.invalid/505.png",

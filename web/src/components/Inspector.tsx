@@ -1,6 +1,6 @@
 import { Sprite } from "./Sprite";
 import { bulbapediaUrl } from "../bulbapedia";
-import { formLabel, plural, spanLabel, titleise } from "../format";
+import { formLabel, plural, spanLabel } from "../format";
 import type { Layout, PlacedEntry } from "../types";
 import { DEX_LABELS } from "../types";
 import { runOf } from "../layout";
@@ -36,11 +36,11 @@ export function Inspector({ layout, entry, box }: Props) {
                 and following the link should not cost you the box you are on. */}
             <a
               className="portrait__link"
-              href={bulbapediaUrl(entry.species)}
+              href={bulbapediaUrl(entry.species_name)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {titleise(entry.species)}
+              {entry.species_name}
             </a>
           </h2>
           {form && <p className="portrait__form">{form}</p>}
