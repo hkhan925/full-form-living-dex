@@ -285,3 +285,36 @@ describe("a search that goes dormant", () => {
     expect(document.querySelector(".answer")).toBeTruthy();
   });
 });
+
+describe("reading more about what is in the slot", () => {
+  const nameLink = () =>
+    document.querySelector(".portrait__link") as HTMLAnchorElement;
+
+  it("makes the species name a link to its Bulbapedia page", async () => {
+    await ready();
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+    clickCell(document.querySelector(".cell--lit")!);
+
+    expect(nameLink().href).toBe(
+      "https://bulbapedia.bulbagarden.net/wiki/Furfrou_(Pok%C3%A9mon)",
+    );
+    // Leaving the app would cost the box you are on, which is the answer.
+    expect(nameLink().target).toBe("_blank");
+    expect(nameLink().rel).toBe("noopener noreferrer");
+  });
+
+  it("links a name the slug cannot spell", async () => {
+    // The heading reads "Flabebe" because that is the slug; the page it points
+    // at is filed under "Flabébé", and the two have to be allowed to differ.
+    await ready();
+    search("flabebe");
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+    clickCell(document.querySelector(".cell--lit")!);
+
+    expect(nameLink().textContent).toBe("Flabebe");
+    expect(nameLink().href).toBe(
+      "https://bulbapedia.bulbagarden.net/wiki/Flab%C3%A9b%C3%A9_(Pok%C3%A9mon)",
+    );
+  });
+});

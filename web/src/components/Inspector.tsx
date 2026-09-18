@@ -1,4 +1,5 @@
 import { Sprite } from "./Sprite";
+import { bulbapediaUrl } from "../bulbapedia";
 import { formLabel, plural, spanLabel, titleise } from "../format";
 import type { Layout, PlacedEntry } from "../types";
 import { DEX_LABELS } from "../types";
@@ -30,7 +31,18 @@ export function Inspector({ layout, entry, box }: Props) {
       <div className="portrait">
         <Sprite entry={entry} className="portrait__sprite" alt="" />
         <div className="portrait__ident">
-          <h2 className="portrait__name">{titleise(entry.species)}</h2>
+          <h2 className="portrait__name">
+            {/* Opened elsewhere: you are holding this against a game screen,
+                and following the link should not cost you the box you are on. */}
+            <a
+              className="portrait__link"
+              href={bulbapediaUrl(entry.species)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {titleise(entry.species)}
+            </a>
+          </h2>
           {form && <p className="portrait__form">{form}</p>}
         </div>
       </div>
