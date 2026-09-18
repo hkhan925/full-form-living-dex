@@ -12,6 +12,8 @@ export interface Entry {
   variety: string;
   form: string;
   gender: "M" | "F" | null;
+  /** The species as the games spell it: "Flabébé", not the slug's "Flabebe". */
+  species_name: string;
   display_name: string;
   /** Local path under /sprites, written by scripts/fetch_sprites.py. */
   sprite_url: string;

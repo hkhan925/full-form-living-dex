@@ -29,12 +29,6 @@ export interface Applicability {
   reducible: ReducibleInfo[];
 }
 
-const titleise = (slug: string) =>
-  slug
-    .split("-")
-    .map((p) => p.charAt(0).toUpperCase() + p.slice(1))
-    .join(" ");
-
 export function applicabilityOf(catalog: Catalog): Applicability {
   const entries = catalog.entries;
 
@@ -51,7 +45,9 @@ export function applicabilityOf(catalog: Catalog): Applicability {
   for (const e of entries) {
     if (e.legendary_alt) {
       legendaryExtra += 1;
-      if (!legendarySpecies.includes(e.species)) legendarySpecies.push(e.species);
+      // By name, not slug: these are read out in the settings panel.
+      if (!legendarySpecies.includes(e.species_name))
+        legendarySpecies.push(e.species_name);
     }
     if (e.gender === "F") genderSpecies.add(e.species);
     if (e.repeat) repeatSlots += 1;
@@ -68,7 +64,7 @@ export function applicabilityOf(catalog: Catalog): Applicability {
     legendary: {
       applies: legendaryExtra > 0,
       extra: legendaryExtra,
-      examples: legendarySpecies.slice(0, 3).map(titleise),
+      examples: legendarySpecies.slice(0, 3),
       more: Math.max(0, legendarySpecies.length - 3),
     },
     gender: { applies: genderSpecies.size > 0, species: genderSpecies.size },

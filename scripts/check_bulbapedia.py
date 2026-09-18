@@ -1,20 +1,20 @@
 """Check every catalogued species links to a Bulbapedia page that exists.
 
-The link is built from the PokeAPI slug, which is the species' English name
-lowercased with its punctuation stripped and its spaces hyphenated. That is a
-lossy transform, so web/src/bulbapedia.ts carries a table of the names it
-cannot be reversed for - and a name missing from that table produces a link
-that looks perfectly reasonable and goes nowhere.
+Bulbapedia titles each species page "<Name> (Pokémon)", so the link is the name
+the catalogue already carries. Almost: PokeAPI writes Farfetch'd and Sirfetch'd
+with a typographic apostrophe, and Bulbapedia files them under the straight
+one. web/src/bulbapedia.ts substitutes it, and this checks that substituting it
+is the whole of the difference.
 
-Only the wiki can settle it. This asks it about every species at once, in
-batches, and reports the ones it does not recognise. Run it after adding a
-game; a new dex brings species this table has never been checked against.
+Only the wiki can settle that. This asks it about every species at once, in
+batches, and reports anything it does not recognise or has to rewrite. Run it
+after adding a game; a new dex brings names this has never been checked
+against.
 """
 
 import glob
 import json
 import os
-import re
 import sys
 import time
 import urllib.parse
@@ -27,45 +27,30 @@ USER_AGENT = "livingdex-link-check/0.1 (github.com/hkhan925/full-form-living-dex
 # MediaWiki caps a titles= query at 50 for anonymous callers.
 BATCH = 40
 
-
-def exceptions():
-    """The TITLES table out of bulbapedia.ts, so there is one copy of it."""
-    path = os.path.join(ROOT, "web", "src", "bulbapedia.ts")
-    with open(path, encoding="utf-8") as f:
-        source = f.read()
-    body = re.search(
-        r"const TITLES: Record<string, string> = \{(.*?)\n\};", source, re.S
-    )
-    if not body:
-        sys.exit(f"Could not find the TITLES table in {path}")
-    pairs = re.findall(r'\n\s*"?([a-z0-9-]+)"?:\s*"(.*?)",', body.group(1))
-    # A name this misses would quietly be checked in its derived form instead,
-    # which is the one shape of failure this script exists to rule out.
-    listed = [line for line in body.group(1).splitlines() if ":" in line]
-    if len(pairs) != len(listed):
-        sys.exit(f"Read {len(pairs)} of {len(listed)} TITLES entries in {path}")
-    return dict(pairs)
+# Keep in step with the substitution in web/src/bulbapedia.ts.
+APOSTROPHES = {"’": "'", "ʼ": "'", "‘": "'"}
 
 
-def title(slug, table):
-    if slug in table:
-        return table[slug]
-    return " ".join(p[:1].upper() + p[1:] for p in slug.split("-"))
+def title(species_name):
+    for wrong, right in APOSTROPHES.items():
+        species_name = species_name.replace(wrong, right)
+    return f"{species_name} (Pokémon)"
 
 
-def catalogued_species():
-    found = set()
+def catalogued_names():
+    """Every distinct species name across the built catalogues."""
+    found = {}
     for path in sorted(glob.glob(os.path.join(ROOT, "data", "catalog", "*.json"))):
         with open(path, encoding="utf-8") as f:
             for entry in json.load(f)["entries"]:
-                found.add(entry["species"])
-    return sorted(found)
+                found[entry["species"]] = entry["species_name"]
+    return [found[k] for k in sorted(found)]
 
 
 def ask(titles):
     # redirects=1 because a redirect resolves in a browser and would otherwise
-    # pass silently: "Farfetch's (Pokémon)" spelt with a typographic apostrophe
-    # reaches the article, but it is not the title the article is filed under.
+    # pass silently: the typographic apostrophe reaches the article, but it is
+    # not the title the article is filed under.
     query = urllib.parse.urlencode(
         {
             "action": "query",
@@ -80,19 +65,14 @@ def ask(titles):
 
 
 def main():
-    table = exceptions()
-    species = catalogued_species()
-    print(f"{len(species)} species, {len(table)} listed exceptions")
+    names = catalogued_names()
+    print(f"{len(names)} species")
 
-    missing, redirected = [], []
-    for i in range(0, len(species), BATCH):
-        chunk = species[i:i + BATCH]
-        answer = ask([f"{title(s, table)} (Pokémon)" for s in chunk])
-        # Anything the wiki had to rewrite - a normalisation or a redirect - is
-        # a title we got wrong, whether or not a browser would still land on
-        # the article.
-        redirected += [(r["from"], r["to"]) for r in answer.get("normalized", [])]
-        redirected += [(r["from"], r["to"]) for r in answer.get("redirects", [])]
+    missing, rewritten = [], []
+    for i in range(0, len(names), BATCH):
+        answer = ask([title(n) for n in names[i:i + BATCH]])
+        rewritten += [(r["from"], r["to"]) for r in answer.get("normalized", [])]
+        rewritten += [(r["from"], r["to"]) for r in answer.get("redirects", [])]
         missing += [
             page["title"] for pid, page in answer["pages"].items() if int(pid) < 0
         ]
@@ -102,12 +82,12 @@ def main():
 
     for wrong in missing:
         print(f"  no such page: {wrong}")
-    for source, target in redirected:
+    for source, target in rewritten:
         print(f"  not the filed title: {source} -> {target}")
 
-    if missing or redirected:
-        sys.exit(f"{len(missing) + len(redirected)} bad links")
-    print(f"all {len(species)} resolve")
+    if missing or rewritten:
+        sys.exit(f"{len(missing) + len(rewritten)} bad links")
+    print(f"all {len(names)} resolve")
 
 
 if __name__ == "__main__":

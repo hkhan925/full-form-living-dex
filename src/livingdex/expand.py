@@ -11,26 +11,75 @@ out regardless: a Mega cannot sit in a box, Roaming Gimmighoul cannot be caught,
 and Z-A simply does not contain 17 of Vivillon's patterns.
 """
 
+import re
+
 from . import rules, sprites
 from .pokeapi import get
 
 GENDER_SYMBOL = {"M": "♂", "F": "♀"}
 
 
+def _english(items):
+    """The English name out of one of PokeAPI's localised name lists."""
+    for item in items or []:
+        if item.get("language", {}).get("name") == "en":
+            return item["name"]
+    return None
+
+
+def _from_slug(species, form_slug):
+    """What a name looks like when only the slug is left to build it from.
+
+    A slug is the English name lowercased with its punctuation dropped and its
+    spaces hyphenated, so this recovers the shape but not the spelling. It is
+    the fallback, not the method: five of the forms in the catalogues carry no
+    English name at all, and they still need something to be called.
+    """
+    if form_slug == species:
+        return None
+    suffix = (form_slug[len(species):].strip("-")
+              if form_slug.startswith(species) else form_slug)
+    return suffix.replace("-", " ").title() if suffix else None
+
+
+def species_name(species):
+    """What the species is actually called: 'Flabébé', not 'Flabebe'."""
+    return (_english(get(f"pokemon-species/{species}").get("names"))
+            or species.replace("-", " ").title())
+
+
+def form_label(species, form_slug):
+    """What distinguishes a form from its siblings, on its own.
+
+    "Galarian", not "Galarian Farfetch'd": the species is already named beside
+    this, so the whole name would say it twice. PokeAPI writes most of these as
+    "<something> Form", and that word is carrying nothing here either.
+    """
+    if form_slug == species:
+        return None
+    name = _english(get(f"pokemon-form/{form_slug}").get("form_names"))
+    if not name:
+        return _from_slug(species, form_slug)
+    # "Form" and "Forme" always trail, either at the end or before a bracket.
+    name = re.sub(r"\s+Forme?(?=\s*\(|$)", "", name)
+    # Paldean Tauros is the only form written with a bracket of its own, and
+    # nesting it inside the one around the whole label reads as a mistake. The
+    # label already separates its parts with commas, so this becomes one more.
+    return re.sub(r"\s*\((.*)\)$", r", \1", name)
+
+
 def display_name(species, form_slug, gender):
     """Human-readable label. 'squawkabilly-blue-plumage' is not an answer
     someone can read off a screen; 'Squawkabilly (Blue Plumage)' is."""
-    base = species.replace("-", " ").title()
-    suffix = ""
-    if form_slug != species and form_slug.startswith(species):
-        suffix = form_slug[len(species):].strip("-")
-    elif form_slug != species:
-        suffix = form_slug
+    base = species_name(species)
 
     parts = []
-    if suffix:
-        parts.append(suffix.replace("-", " ").title())
-    if gender:
+    label = form_label(species, form_slug)
+    if label:
+        parts.append(label)
+    # Nidoran carries its gender in its own name, so the species that most
+    # needs a symbol is the one that must not be given a second one.
+    if gender and not base.endswith(tuple(GENDER_SYMBOL.values())):
         parts.append(GENDER_SYMBOL[gender])
     return f"{base} ({', '.join(parts)})" if parts else base
 
@@ -48,6 +97,11 @@ def _entry(species, variety, form_slug, gender, variety_json, form_json):
         "variety": variety,
         "form": form_slug,
         "gender": gender,
+        # Carried separately as well as inside the display name: the inspector
+        # heads its panel with the species alone, and parsing it back out of a
+        # label that may or may not have a form in brackets is not a way to get
+        # it.
+        "species_name": species_name(species),
         "display_name": display_name(species, form_slug, gender),
         "sprite_url": url,
         "sprite_tier": tier,

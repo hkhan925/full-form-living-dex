@@ -12,6 +12,7 @@ slot-level landmarks below are what actually caught it.
 
 import pytest
 
+from livingdex.expand import display_name, form_label
 from livingdex.layout import build_layout, find, evolution_line
 
 
@@ -151,9 +152,58 @@ def test_offset_shifts_every_section_and_keeps_clean_starts():
 
 def test_display_names_are_human_readable(za):
     names = {e["display_name"] for e in za["entries"]}
-    assert "Furfrou (Kabuki)" in names
+    assert "Furfrou (Kabuki Trim)" in names
     assert "Pikachu (♀)" in names
-    assert "Slowbro (Galar)" in names
+    assert "Slowbro (Galarian)" in names
+
+
+def test_names_are_spelt_the_way_the_games_spell_them(za):
+    """Not reconstructed from the slug, which cannot hold half of them."""
+    names = {e["display_name"] for e in za["entries"]}
+    assert "Flabébé (Red Flower)" in names   # accent
+    assert "Mr. Mime (Galarian)" in names    # full stop
+    assert "Farfetch’d" in names             # apostrophe
+    assert "Porygon-Z" in names              # a hyphen that was never a space
+
+
+def test_nidoran_is_not_given_a_second_gender_symbol():
+    """Its name already ends in one, and "Nidoran♀ (♀)" is not a name.
+
+    Nidoran is in none of the four dexes today, so this pins the rule rather
+    than the data: a fifth game, or a settings change, could surface it.
+    """
+    assert display_name("nidoran-f", "nidoran-f", "F") == "Nidoran♀"
+    assert display_name("pikachu", "pikachu", "F") == "Pikachu (♀)"
+
+
+def test_a_form_is_labelled_by_what_makes_it_different():
+    """The species is named beside it, so the label does not repeat it.
+
+    PokeAPI writes most of these as "<something> Form", which carries nothing
+    here either - and Paldean Tauros, the one written with a bracket of its
+    own, must not end up nested inside the label's own brackets.
+    """
+    assert form_label("farfetchd", "farfetchd-galar") == "Galarian"
+    assert form_label("aegislash", "aegislash-shield") == "Shield"
+    assert form_label("calyrex", "calyrex-ice") == "Ice Rider"
+    assert form_label("tauros", "tauros-paldea-aqua-breed") == "Paldean, Aqua Breed"
+    # Five forms have no English name upstream; they fall back to the slug.
+    assert form_label("mothim", "mothim-sandy") == "Sandy"
+
+
+def test_find_matches_a_name_typed_without_its_accents(za):
+    """Nobody types é or ’, so neither can be required to get an answer."""
+    assert len(find(za, "flabebe")) == 5
+    assert len(find(za, "farfetchd")) == 2
+    assert len(find(za, "mr mime")) == 2
+    assert len(find(za, "furfrou")) == 10
+
+
+def test_every_entry_carries_its_species_name_on_its_own(za):
+    """The inspector heads its panel with the species and nothing else."""
+    assert all(e["species_name"] for e in za["entries"])
+    flabebe = next(e for e in za["entries"] if e["species"] == "flabebe")
+    assert flabebe["species_name"] == "Flabébé"
 
 
 def test_every_entry_has_a_sprite(za):
