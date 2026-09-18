@@ -753,6 +753,19 @@ svg {
   font-weight: 600;
 }
 
+.portrait__link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-deep);
+  text-underline-offset: 3px;
+}
+
+.portrait__link:hover,
+.portrait__link:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
 .portrait__form {
   margin: 0;
   font-size: 13px;
