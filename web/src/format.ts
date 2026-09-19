@@ -1,3 +1,4 @@
+import type { Gender } from "./gender";
 import type { PlacedEntry } from "./types";
 
 /**
@@ -57,6 +58,29 @@ export function formLabel(displayName: string): string | null {
   const open = displayName.indexOf("(");
   if (open === -1 || !displayName.endsWith(")")) return null;
   return displayName.slice(open + 1, -1);
+}
+
+/**
+ * A form label broken into its comma-separated parts, each marked for whether
+ * it is the gender.
+ *
+ * "Hisuian, ♀" is two facts sharing a label, and only the second one is pink.
+ * Everything else passes through untouched and unreordered, which is the whole
+ * requirement: "Ruby Cream Strawberry Sweet" has no comma and "Paldean, Aqua
+ * Breed" has one without a gender in it.
+ */
+export function labelParts(
+  label: string,
+): { text: string; gender: Gender | null }[] {
+  return label.split(", ").map((text) => ({
+    text,
+    gender:
+      text === "♂" || text === "Male"
+        ? "M"
+        : text === "♀" || text === "Female"
+          ? "F"
+          : null,
+  }));
 }
 
 /** Pluralise a count of things: 1 form, 63 forms. */

@@ -1,4 +1,5 @@
 import { Sprite } from "./Sprite";
+import { genderOf, GENDER_SYMBOL } from "../gender";
 import { gridCoords, type BoxWidth } from "../grid";
 import { boxContents } from "../layout";
 import { DEX_LABELS, type Layout, type PlacedEntry } from "../types";
@@ -92,6 +93,10 @@ export function BoxGrid({
           const lit = entry != null && matchesHere && hit!.has(entry.position);
           const dim = entry != null && matchesHere && !hit!.has(entry.position);
           const { row, col } = gridCoords(slot, width);
+          // Marked whether or not the picture shows it. Half of these look
+          // identical to their opposite sex, and which half is not something
+          // you should have to remember.
+          const gender = entry ? genderOf(entry) : null;
           return (
             <button
               key={slot}
@@ -109,6 +114,14 @@ export function BoxGrid({
               title={entry ? `Slot ${slot} — ${entry.display_name}` : `Slot ${slot}`}
             >
               <span className="cell__slot">{slot}</span>
+              {gender && (
+                <span
+                  className={`cell__gender gender--${gender.toLowerCase()}`}
+                  aria-hidden="true"
+                >
+                  {GENDER_SYMBOL[gender]}
+                </span>
+              )}
               {entry && <Sprite entry={entry} className="cell__sprite" alt="" />}
             </button>
           );

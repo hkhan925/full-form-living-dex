@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formLabel, spanLabel, spanParts } from "./format";
+import { formLabel, labelParts, spanLabel, spanParts } from "./format";
 import type { PlacedEntry } from "./types";
 
 /** Only the fields the span helpers read. */
@@ -68,5 +68,39 @@ describe("formLabel", () => {
 
   it("ignores a parenthesis that is not a trailing form", () => {
     expect(formLabel("Nidoran (male) variant")).toBeNull();
+  });
+});
+
+describe("labelParts", () => {
+  it("marks a bare symbol, which is how most species spell it", () => {
+    expect(labelParts("♀")).toEqual([{ text: "♀", gender: "F" }]);
+    expect(labelParts("♂")).toEqual([{ text: "♂", gender: "M" }]);
+  });
+
+  it("marks the word, which is how the seven form-gendered ones spell it", () => {
+    expect(labelParts("Female")).toEqual([{ text: "Female", gender: "F" }]);
+    expect(labelParts("Male")).toEqual([{ text: "Male", gender: "M" }]);
+  });
+
+  it("marks only the gender half of a label carrying two facts", () => {
+    expect(labelParts("Hisuian, ♀")).toEqual([
+      { text: "Hisuian", gender: null },
+      { text: "♀", gender: "F" },
+    ]);
+  });
+
+  it("leaves a comma'd label with no gender in it alone", () => {
+    // Paldean Tauros is the one form written with a bracket of its own, which
+    // expand.py rewrites into a comma. Nothing here may claim it.
+    expect(labelParts("Paldean, Aqua Breed")).toEqual([
+      { text: "Paldean", gender: null },
+      { text: "Aqua Breed", gender: null },
+    ]);
+  });
+
+  it("passes a long label through as one part", () => {
+    expect(labelParts("Ruby Cream Strawberry Sweet")).toEqual([
+      { text: "Ruby Cream Strawberry Sweet", gender: null },
+    ]);
   });
 });

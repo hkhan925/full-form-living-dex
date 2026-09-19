@@ -41,6 +41,11 @@
   --on-accent: #12151a;
   --ok: #56c08a;
 
+  /* Bright enough to read at 9px in the corner of a cell, and far enough
+     apart that the pair is still a pair to someone who confuses the two. */
+  --male: #6db3f2;
+  --female: #f28cb8;
+
   --tab-active: #22272e;
   --cell-hover: #384250;
   --void-bg: #131519;
@@ -83,6 +88,11 @@
   --accent-wash: #fbeddd;
   --on-accent: #fffdf8;
   --ok: #3f7d5c;
+
+  /* Darkened rather than reused: the dark theme's values are pastels chosen
+     against near-black and would wash out entirely on warm paper. */
+  --male: #1f6fb8;
+  --female: #bf3f78;
 
   --tab-active: #e9e1d3;
   --cell-hover: #c9bda9;
@@ -552,6 +562,25 @@ svg {
   object-fit: contain;
 }
 
+/* Opposite corner from the slot number, which sits top-left: at the 49px box
+   width there is not room for both on one side. */
+.cell__gender {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 11px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.gender--m {
+  color: var(--male);
+}
+
+.gender--f {
+  color: var(--female);
+}
+
 /* --- the rail ----------------------------------------------------------- */
 
 .rail {
@@ -767,6 +796,7 @@ svg {
 }
 
 .portrait__form {
+  display: block;
   margin: 0;
   font-size: 13px;
   color: var(--accent);
