@@ -549,8 +549,8 @@
       "gender": "F",
       "species_name": "Unfezant",
       "display_name": "Unfezant (\u2640)",
-      "sprite_url": "/sprites/other-home-female-521.webp",
-      "sprite_tier": "home",
+      "sprite_url": "/sprites/bulbapedia-0521Unfezant-Female.webp",
+      "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
       "reducible": null,
@@ -558,7 +558,7 @@
       "dex": "galar",
       "dex_no": 28,
       "repeat": false,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/female/521.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0521Unfezant-Female.png"
     },
     {
       "species": "nickit",
@@ -7857,7 +7857,7 @@
       "gender": null,
       "species_name": "Frillish",
       "display_name": "Frillish (Female)",
-      "sprite_url": "/sprites/other-official-artwork-592.webp",
+      "sprite_url": "/sprites/bulbapedia-0592Frillish-Female.webp",
       "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
@@ -7866,7 +7866,7 @@
       "dex": "galar",
       "dex_no": 305,
       "repeat": false,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/592.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0592Frillish-Female.png"
     },
     {
       "species": "jellicent",
@@ -7893,7 +7893,7 @@
       "gender": null,
       "species_name": "Jellicent",
       "display_name": "Jellicent (Female)",
-      "sprite_url": "/sprites/other-official-artwork-593.webp",
+      "sprite_url": "/sprites/bulbapedia-0593Jellicent-Female.webp",
       "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
@@ -7902,7 +7902,7 @@
       "dex": "galar",
       "dex_no": 306,
       "repeat": false,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/593.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0593Jellicent-Female.png"
     },
     {
       "species": "mareanie",
@@ -14535,7 +14535,7 @@
       "gender": null,
       "species_name": "Frillish",
       "display_name": "Frillish (Female)",
-      "sprite_url": "/sprites/other-official-artwork-592.webp",
+      "sprite_url": "/sprites/bulbapedia-0592Frillish-Female.webp",
       "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
@@ -14544,7 +14544,7 @@
       "dex": "isle-of-armor",
       "dex_no": 192,
       "repeat": true,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/592.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0592Frillish-Female.png"
     },
     {
       "species": "jellicent",
@@ -14571,7 +14571,7 @@
       "gender": null,
       "species_name": "Jellicent",
       "display_name": "Jellicent (Female)",
-      "sprite_url": "/sprites/other-official-artwork-593.webp",
+      "sprite_url": "/sprites/bulbapedia-0593Jellicent-Female.webp",
       "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
@@ -14580,7 +14580,7 @@
       "dex": "isle-of-armor",
       "dex_no": 193,
       "repeat": true,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/593.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0593Jellicent-Female.png"
     },
     {
       "species": "skrelp",

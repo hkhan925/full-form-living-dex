@@ -3,11 +3,15 @@
 Asset coverage is inverted from need: variety-level entries (Galarian Slowbro,
 Squawkabilly's plumages) have official artwork and HOME renders, while the
 cosmetic sub-forms that make this project hard - Furfrou's 10 trims, Alcremie's
-63 creams - carry only a small pixel sprite. Female entries are worse still,
-since HOME renders had no female variant in any sample.
+63 creams - carry only a small pixel sprite. Female entries never reach artwork
+at all: upstream has no female official artwork at any path, so the best they
+can do here is a HOME render.
 
 The fallback chain is resolved here, at build time, so a frontend never has to
 rediscover it. Each entry records which tier it landed on.
+
+Four entries are not resolved from this chain, because for them it succeeds on
+the wrong picture rather than failing; see livingdex.overrides.
 """
 
 
