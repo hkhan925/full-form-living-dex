@@ -5967,7 +5967,7 @@
       "gender": null,
       "species_name": "Pyroar",
       "display_name": "Pyroar (Female)",
-      "sprite_url": "/sprites/other-official-artwork-668.webp",
+      "sprite_url": "/sprites/bulbapedia-0668Pyroar-Female.webp",
       "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
@@ -5976,7 +5976,7 @@
       "dex": "paldea",
       "dex_no": 225,
       "repeat": false,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/668.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0668Pyroar-Female.png"
     },
     {
       "species": "stunky",
@@ -15471,7 +15471,7 @@
       "gender": null,
       "species_name": "Pyroar",
       "display_name": "Pyroar (Female)",
-      "sprite_url": "/sprites/other-official-artwork-668.webp",
+      "sprite_url": "/sprites/bulbapedia-0668Pyroar-Female.webp",
       "sprite_tier": "artwork",
       "legendary_alt": false,
       "appendix": false,
@@ -15480,7 +15480,7 @@
       "dex": "blueberry",
       "dex_no": 37,
       "repeat": true,
-      "sprite_source": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/668.png"
+      "sprite_source": "https://archives.bulbagarden.net/wiki/Special:FilePath/0668Pyroar-Female.png"
     },
     {
       "species": "deerling",

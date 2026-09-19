@@ -13,7 +13,7 @@ and Z-A simply does not contain 17 of Vivillon's patterns.
 
 import re
 
-from . import rules, sprites
+from . import overrides, rules, sprites
 from .pokeapi import get
 
 GENDER_SYMBOL = {"M": "♂", "F": "♀"}
@@ -85,7 +85,10 @@ def display_name(species, form_slug, gender):
 
 
 def _entry(species, variety, form_slug, gender, variety_json, form_json):
-    url, tier = sprites.resolve(variety_json, form_json, gender)
+    # Consulted first, because for these eight the PokeAPI chain does not fail -
+    # it succeeds on the wrong picture, which no reordering of it can fix.
+    url, tier = (overrides.lookup(species, form_slug, gender)
+                 or sprites.resolve(variety_json, form_json, gender))
     if url is None:
         # No artwork anywhere means this is not a distinct storable appearance -
         # Koraidon's and Miraidon's ride builds are traversal states of the one

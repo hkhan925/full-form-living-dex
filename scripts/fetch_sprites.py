@@ -34,11 +34,18 @@ from PIL import Image, ImageFile
 ImageFile.LOAD_TRUNCATED_IMAGES = True
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+
+from livingdex.overrides import FILE_PATH  # noqa: E402
+
 CATALOGS = os.path.join(ROOT, "data", "catalog")
 OUT_DIR = os.path.join(ROOT, "web", "public", "sprites")
 PUBLIC_PREFIX = "/sprites"
 
 MARKER = "/sprites/pokemon/"
+# Named rather than anonymous: Bulbapedia serves the override files and asks
+# that a client say what it is.
+USER_AGENT = "livingdex/0.1 (full-form-living-dex; personal living dex project)"
 MAX_PX = 160
 QUALITY = 82
 # Deliberately gentle. The whole point of storing these locally is to stop
@@ -50,6 +57,11 @@ PNG_MAGIC = bytes.fromhex("89504e470d0a1a0a")
 
 def local_name(url):
     """Flatten the path under sprites/pokemon/ into one collision-free filename."""
+    if url.startswith(FILE_PATH):
+        # A Bulbapedia title is already unique and already leads with the dex
+        # number; the prefix only keeps it out of the upstream namespace.
+        stem = url[len(FILE_PATH):].rsplit(".", 1)[0]
+        return "bulbapedia-" + stem + ".webp"
     tail = url.split(MARKER, 1)[1]
     return tail.rsplit(".", 1)[0].replace("/", "-") + ".webp"
 
@@ -66,7 +78,7 @@ def download(url):
     last = None
     for attempt in range(ATTEMPTS):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "livingdex/0.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=30) as r:
                 data = r.read()
             if not data.startswith(PNG_MAGIC):
