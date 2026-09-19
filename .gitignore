@@ -7,3 +7,10 @@ dist/
 node_modules/
 web/dist/
 *.tsbuildinfo
+
+# The web app is pnpm's, and web/pnpm-lock.yaml is the lockfile the image builds
+# from. npm and yarn will each happily write their own beside it, resolved from
+# their own dependency tree, and two lockfiles that agree today will not after
+# the next bump. Ignored so the mistake cannot reach a commit.
+package-lock.json
+yarn.lock
