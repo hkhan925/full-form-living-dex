@@ -1,3 +1,4 @@
+import { FormLabel } from "./FormLabel";
 import { Sprite } from "./Sprite";
 import { bulbapediaUrl } from "../bulbapedia";
 import { formLabel, plural, spanLabel } from "../format";
@@ -43,7 +44,7 @@ export function Inspector({ layout, entry, box }: Props) {
               {entry.species_name}
             </a>
           </h2>
-          {form && <p className="portrait__form">{form}</p>}
+          {form && <FormLabel label={form} className="portrait__form" />}
         </div>
       </div>
 

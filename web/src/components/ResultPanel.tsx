@@ -1,3 +1,4 @@
+import { FormLabel } from "./FormLabel";
 import { Sprite } from "./Sprite";
 import { formLabel, plural, spanParts } from "../format";
 import type { Group, SearchResult } from "../search";
@@ -63,9 +64,10 @@ function Answer({
                     onClick={() => onSelectEntry(entry)}
                   >
                     <Sprite entry={entry} className="forms__sprite" alt="" />
-                    <span className="forms__name">
-                      {formLabel(entry.display_name) ?? entry.display_name}
-                    </span>
+                    <FormLabel
+                      className="forms__name"
+                      label={formLabel(entry.display_name) ?? entry.display_name}
+                    />
                     <span className="forms__slot">slot {entry.slot}</span>
                   </button>
                 </li>
