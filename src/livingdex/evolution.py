@@ -211,6 +211,21 @@ def _hisui_trade(step):
     return f"Use {item}"
 
 
+def _form(species, form):
+    """A gate naming a species' own base form, read as the gate it is: none.
+
+    Upstream uses both spellings inside a single chain - Pichu's step produces
+    an ungated Pikachu, while Raichu's two steps are gated to the form
+    `pikachu` - and the difference means nothing, because every Pikachu is a
+    `pikachu`. Left alone it splits one Pokemon into two nodes, and a walk that
+    arrives at the ungated one finds no way out to Raichu.
+
+    Only the base slug is folded away: `raichu-alola` is a different Pokemon
+    from an unnamed Raichu and stays one.
+    """
+    return None if form == species else form
+
+
 def _edges(chain):
     """A chain's edges, one per (source, gate, target, result), rows grouped.
 
@@ -224,8 +239,9 @@ def _edges(chain):
     def walk(node):
         for child in node.get("evolves_to", []):
             for step in child.get("evolution_details", []):
-                key = (node["species"]["name"], _slug(step, "required_pokemon_form"),
-                       child["species"]["name"], _slug(step, "evolved_pokemon_form"))
+                src, dst = node["species"]["name"], child["species"]["name"]
+                key = (src, _form(src, _slug(step, "required_pokemon_form")),
+                       dst, _form(dst, _slug(step, "evolved_pokemon_form")))
                 if key not in grouped:
                     grouped[key] = []
                     order.append(key)
@@ -264,16 +280,7 @@ def _node(species, form):
     An evolution can point out of the game you are looking at - Applin is in one
     catalogue and Dipplin in none - so the name travels with the edge rather
     than being looked up in a catalogue that may not hold it.
-
-    A gate naming a species' own base form says no more than no gate at all, and
-    upstream uses both spellings inside a single chain: Pichu's step produces an
-    ungated Pikachu, while Raichu's two steps are gated to the form `pikachu`.
-    Left alone that is one Pokemon holding two places in its own line. Only the
-    base slug is folded away - `raichu-alola` is a different Pokemon from an
-    unnamed Raichu and stays one.
     """
-    if form == species:
-        form = None
     return {"species": species, "form": form,
             "name": display_name(species, form or species, None)}
 

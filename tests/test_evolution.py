@@ -125,6 +125,42 @@ def test_every_line_has_exactly_one_first_form(data):
     assert wrong == []
 
 
+def test_pichu_sees_both_raichu(data):
+    """The one the walk used to stop short of. Upstream gates Raichu's two steps
+    to the form `pikachu` while Pichu's step produces an ungated one, so a walk
+    that arrived from below found no way out and Pichu's panel ended at
+    Pikachu - while Pikachu's own panel, starting from the gated spelling,
+    showed all four."""
+    assert line(data, "pichu") == [
+        ("Pichu", "Pikachu"),
+        ("Pikachu", "Raichu"),
+        ("Pikachu", "Raichu (Alolan)"),
+    ]
+
+
+def test_a_line_reads_the_same_from_every_point_in_it(data):
+    """What the panel promises: tapping Talonflame shows what tapping
+    Fletchling shows. Every member of a line has to resolve to that same line,
+    which is the property a truncated walk breaks and the tree invariants above
+    do not - half a line is still a tree.
+
+    Only members the catalogues name are checked, because only those have a
+    line of their own to compare. A node with no form of its own - the `Burmy`
+    that Mothim evolves from, where the catalogues hold only cloaks - is not a
+    catalogue form and goes unexamined here.
+    """
+    disagree = []
+    for form, entry in data["lines"].items():
+        edges = data["chains"][entry["chain"]]["edges"]
+        for i in entry["edges"]:
+            for node in (edges[i]["from"], edges[i]["to"]):
+                key = node["form"] or node["species"]
+                other = data["lines"].get(key)
+                if other is not None and other != entry:
+                    disagree.append((form, key))
+    assert disagree == []
+
+
 def test_every_line_points_at_edges_that_exist(data):
     """Indices, not names, so a rebuild that reorders anything shows up here."""
     for form, entry in data["lines"].items():

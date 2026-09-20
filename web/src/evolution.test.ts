@@ -95,6 +95,13 @@ describe("stagesOf", () => {
     expect(staged("legends-za", "talonflame")).toEqual(
       staged("legends-za", "fletchling"),
     );
+    // Fletchling's line has no form gate anywhere in it, so it was never going
+    // to catch the walk stopping short. Pichu's does.
+    for (const form of ["pichu", "pikachu", "raichu", "raichu-alola"]) {
+      expect(staged("legends-za", form), form).toEqual(
+        staged("legends-za", "pichu"),
+      );
+    }
   });
 
   it("gives a branch one number and both outcomes", () => {
@@ -108,11 +115,11 @@ describe("stagesOf", () => {
 
   it("names Pikachu once, though upstream spells it two ways", () => {
     // Pichu's step produces an ungated Pikachu and Raichu's steps gate to the
-    // form `pikachu`. Before the build folded those together this line had two
-    // first forms and showed Pikachu twice.
-    const names = staged("legends-za", "pikachu").map(([, name]) => name);
+    // form `pikachu`. Folding those together is what keeps this line one tree
+    // with one first form, and what lets Pichu reach Raichu at all.
+    const names = staged("legends-za", "pichu").map(([, name]) => name);
     expect(names.filter((n) => n === "Pikachu")).toHaveLength(1);
-    expect(staged("legends-za", "pikachu")).toEqual([
+    expect(staged("legends-za", "pichu")).toEqual([
       [1, "Pichu"],
       [2, "Pikachu"],
       [3, "Raichu"],
