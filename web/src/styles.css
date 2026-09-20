@@ -906,25 +906,41 @@ button.evo__face:focus-visible {
   font-size: 13px;
 }
 
-.evo__steps {
+.evo__stages {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 17px;
-  border-left: 1px solid var(--edge);
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
-.evo__step {
+.evo__stage {
   display: flex;
   flex-direction: column;
 }
 
-/* Indented under the name it belongs to, past the sprite, so a step with two
-   ways to happen stacks them without either looking like a new Pokemon. */
+/* The number does the work a nested list used to: it carries the order, so
+   Pokemon sharing a stage simply share a number and nothing is named twice.
+   Mono and faint, matching the slot numbers on the box cells. */
+.evo__num {
+  flex: none;
+  width: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+  text-align: right;
+}
+
+.evo__face.is-here .evo__num {
+  color: var(--accent);
+}
+
+/* Indented past the number and the sprite so it hangs under the name it
+   belongs to, and a step with two ways to happen stacks them without either
+   reading as another Pokemon. */
 .evo__how {
-  margin: 0 0 2px 50px;
+  margin: 1px 0 5px 62px;
   font-size: 12px;
   line-height: 1.45;
   color: var(--soft);

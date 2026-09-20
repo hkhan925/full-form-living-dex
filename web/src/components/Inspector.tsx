@@ -88,6 +88,7 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
       <EvolutionLine
         layout={layout}
         steps={steps}
+        species={entry.species}
         form={entry.form}
         onSelect={onSelectEntry}
       />

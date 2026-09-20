@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { entryFor, lineOf, type EvoNode, type Evolutions } from "./evolution";
+import {
+  entryFor,
+  lineOf,
+  stagesOf,
+  type EvoNode,
+  type Evolutions,
+} from "./evolution";
 import { computeLayout } from "./layout";
 import { defaultSettings } from "./settings";
 import type { Catalog, GameId } from "./types";
@@ -63,6 +69,85 @@ describe("lineOf", () => {
       for (const form of Object.keys(data.lines)) {
         for (const step of lineOf(data, form, game)) {
           expect(step.conditions.length, `${form} in ${game}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+});
+
+describe("stagesOf", () => {
+  const staged = (game: GameId, form: string) =>
+    stagesOf(lineOf(data, form, game)).map((s) => [s.stage, s.node.name]);
+
+  it("has nothing for a form with no line", () => {
+    expect(stagesOf([])).toEqual([]);
+  });
+
+  it("numbers a straight line once through", () => {
+    expect(staged("legends-za", "fletchinder")).toEqual([
+      [1, "Fletchling"],
+      [2, "Fletchinder"],
+      [3, "Talonflame"],
+    ]);
+  });
+
+  it("reads the same from any point in the line", () => {
+    expect(staged("legends-za", "talonflame")).toEqual(
+      staged("legends-za", "fletchling"),
+    );
+  });
+
+  it("gives a branch one number and both outcomes", () => {
+    expect(staged("scarlet-violet", "gallade")).toEqual([
+      [1, "Ralts"],
+      [2, "Kirlia"],
+      [3, "Gardevoir"],
+      [3, "Gallade"],
+    ]);
+  });
+
+  it("names Pikachu once, though upstream spells it two ways", () => {
+    // Pichu's step produces an ungated Pikachu and Raichu's steps gate to the
+    // form `pikachu`. Before the build folded those together this line had two
+    // first forms and showed Pikachu twice.
+    const names = staged("legends-za", "pikachu").map(([, name]) => name);
+    expect(names.filter((n) => n === "Pikachu")).toHaveLength(1);
+    expect(staged("legends-za", "pikachu")).toEqual([
+      [1, "Pichu"],
+      [2, "Pikachu"],
+      [3, "Raichu"],
+      [3, "Raichu (Alolan)"],
+    ]);
+  });
+
+  it("puts every Pokemon of every line in exactly once", () => {
+    for (const game of Object.keys(CATALOGS) as GameId[]) {
+      for (const form of Object.keys(data.lines)) {
+        const stages = stagesOf(lineOf(data, form, game));
+        if (stages.length === 0) continue;
+
+        const ids = stages.map((s) => `${s.node.species}/${s.node.form ?? ""}`);
+        expect(new Set(ids).size, `${form} in ${game}`).toBe(ids.length);
+
+        // One first form, nothing reached before it, and no gap in between -
+        // the numbers are the only thing telling the reader the order.
+        expect(stages[0].stage, `${form} in ${game}`).toBe(1);
+        expect(stages.filter((s) => s.stage === 1)).toHaveLength(1);
+        const seen = [...new Set(stages.map((s) => s.stage))];
+        expect(seen, `${form} in ${game}`).toEqual(
+          seen.map((_, i) => i + 1),
+        );
+      }
+    }
+  });
+
+  it("gives the first form no conditions and every other one some", () => {
+    for (const game of Object.keys(CATALOGS) as GameId[]) {
+      for (const form of Object.keys(data.lines)) {
+        for (const s of stagesOf(lineOf(data, form, game))) {
+          const where = `${form} in ${game}: ${s.node.name}`;
+          if (s.stage === 1) expect(s.conditions, where).toEqual([]);
+          else expect(s.conditions.length, where).toBeGreaterThan(0);
         }
       }
     }

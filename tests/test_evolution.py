@@ -90,6 +90,41 @@ def test_legends_arceus_never_asks_for_a_trade(data):
     assert traded == []
 
 
+def _nodes_and_parents(data, form):
+    entry = data["lines"][form]
+    edges = data["chains"][entry["chain"]]["edges"]
+    nodes, parents = set(), {}
+    for i in entry["edges"]:
+        src = (edges[i]["from"]["species"], edges[i]["from"]["form"])
+        dst = (edges[i]["to"]["species"], edges[i]["to"]["form"])
+        nodes |= {src, dst}
+        parents.setdefault(dst, []).append(src)
+    return nodes, parents
+
+
+def test_no_line_names_one_pokemon_twice(data):
+    """The panel numbers a line 1, 2, 3 and shows each Pokemon once, which only
+    works if a line is a tree. Upstream writes Pikachu both ways inside one
+    chain - Pichu's step produces it ungated, Raichu's steps gate it to the form
+    `pikachu` - so this is the invariant the build has to create, not inherit."""
+    twice = []
+    for form in data["lines"]:
+        _, parents = _nodes_and_parents(data, form)
+        twice += [(form, node) for node, ps in parents.items() if len(ps) > 1]
+    assert twice == []
+
+
+def test_every_line_has_exactly_one_first_form(data):
+    """Numbering starts somewhere. A second root would start it twice."""
+    wrong = []
+    for form in data["lines"]:
+        nodes, parents = _nodes_and_parents(data, form)
+        roots = sorted(n for n in nodes if n not in parents)
+        if len(roots) != 1:
+            wrong.append((form, roots))
+    assert wrong == []
+
+
 def test_every_line_points_at_edges_that_exist(data):
     """Indices, not names, so a rebuild that reorders anything shows up here."""
     for form, entry in data["lines"].items():

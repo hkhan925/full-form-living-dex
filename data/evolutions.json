@@ -6207,7 +6207,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6233,7 +6233,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6259,7 +6259,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6285,7 +6285,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6311,7 +6311,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6337,7 +6337,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6363,7 +6363,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -6389,7 +6389,7 @@
         {
           "from": {
             "species": "eevee",
-            "form": "eevee",
+            "form": null,
             "name": "Eevee"
           },
           "to": {
@@ -11191,7 +11191,7 @@
         {
           "from": {
             "species": "rockruff",
-            "form": "rockruff",
+            "form": null,
             "name": "Rockruff"
           },
           "to": {
@@ -11217,7 +11217,7 @@
         {
           "from": {
             "species": "rockruff",
-            "form": "rockruff",
+            "form": null,
             "name": "Rockruff"
           },
           "to": {
@@ -13226,7 +13226,7 @@
         {
           "from": {
             "species": "pikachu",
-            "form": "pikachu",
+            "form": null,
             "name": "Pikachu"
           },
           "to": {
@@ -13252,7 +13252,7 @@
         {
           "from": {
             "species": "pikachu",
-            "form": "pikachu",
+            "form": null,
             "name": "Pikachu"
           },
           "to": {
