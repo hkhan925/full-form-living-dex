@@ -368,3 +368,50 @@ describe("searching for a name you cannot type", () => {
     await waitFor(() => expect(found()).toBe("Wo-Chien"));
   });
 });
+
+describe("the evolution line in the panel", () => {
+  const stages = () =>
+    [...document.querySelectorAll(".evo__stage")].map((li) =>
+      li.textContent!.replace(/\s+/g, " ").trim(),
+    );
+
+  const marked = () =>
+    [...document.querySelectorAll(".evo__face.is-here")].map((el) =>
+      el.textContent!.replace(/\s+/g, " ").trim(),
+    );
+
+  /** Search for it, then tap its slot - the gesture that puts the search down
+      and hands the panel back to the inspector. */
+  async function openPichu() {
+    search("pichu");
+    fireEvent.click(await screen.findByTitle(/— Pichu$/));
+    await waitFor(() => expect(stages()).toHaveLength(4));
+  }
+
+  it("shows the whole line from the bottom of it", async () => {
+    // Pichu is the one that used to stop short: upstream gates Raichu's steps
+    // to the form `pikachu` while Pichu's step produces an ungated one, so the
+    // walk up from below arrived at a Pikachu with no way out.
+    await ready();
+    await openPichu();
+
+    expect(stages()[0]).toContain("Pichu");
+    expect(stages()[1]).toContain("Pikachu");
+    expect(stages()[3]).toContain("Raichu (Alolan)");
+  });
+
+  it("marks the one row you are on, not every row it could be", async () => {
+    // Alolan Raichu against plain Raichu: the plain one's node carries no form
+    // of its own, and asking it "are you my species" said yes to both.
+    await ready();
+    await openPichu();
+
+    const alolan = [...document.querySelectorAll(".evo__face")].find((el) =>
+      /Alolan/.test(el.textContent ?? ""),
+    )!;
+    fireEvent.click(alolan);
+
+    await waitFor(() => expect(marked()).toHaveLength(1));
+    expect(marked()[0]).toContain("Alolan");
+  });
+});

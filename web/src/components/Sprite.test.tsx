@@ -80,4 +80,16 @@ describe("Sprite", () => {
     render(<Sprite entry={entry()} />);
     expect(img().alt).toBe("Watchog");
   });
+
+  it("loads eagerly unless the caller says the list can run off screen", () => {
+    // A deferred load on a reused element shows the slot's previous occupant
+    // rather than nothing, which is a wrong answer wearing the right slot
+    // number - worse than a blank, and worth a test of its own.
+    render(<Sprite entry={entry()} />);
+    expect(img().getAttribute("loading")).toBe("eager");
+
+    cleanup();
+    render(<Sprite entry={entry()} lazy />);
+    expect(img().getAttribute("loading")).toBe("lazy");
+  });
 });

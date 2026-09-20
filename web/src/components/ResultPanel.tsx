@@ -63,7 +63,10 @@ function Answer({
                     className="forms__row"
                     onClick={() => onSelectEntry(entry)}
                   >
-                    <Sprite entry={entry} className="forms__sprite" alt="" />
+                    {/* A form list can be twenty Vivillon long and scrolls
+                        inside the panel, so this is the one place where a
+                        sprite is worth waiting until it is looked at. */}
+                    <Sprite entry={entry} className="forms__sprite" alt="" lazy />
                     <FormLabel
                       className="forms__name"
                       label={formLabel(entry.display_name) ?? entry.display_name}

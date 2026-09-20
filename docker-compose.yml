@@ -18,4 +18,7 @@ services:
       # the dev server only ever reads these. node_modules stays in the image,
       # which is what keeps the host free of a Node install.
       - ./web/src:/app/web/src:ro
-      - ./data/catalog:/app/data/catalog:ro
+      # The directory rather than the two files in it: build_evolutions.py
+      # writes a fresh evolutions.json, and a single-file bind mount points at
+      # the inode it was made from, so it would go stale on the first rebuild.
+      - ./data:/app/data:ro

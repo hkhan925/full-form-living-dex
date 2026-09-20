@@ -109,19 +109,26 @@ python -m pytest
 ```
 
 PokéAPI responses are cached in a committed snapshot, so builds and tests are
-offline and instant. After regenerating a catalogue, four follow-ups:
+offline and instant. After regenerating a catalogue, five follow-ups:
 
 ```bash
+python scripts/fetch_chains.py       # pull any evolution chain the dex newly touches
 python scripts/prune_cache.py        # shrink the API snapshot
 python scripts/fetch_sprites.py      # download new sprites, re-point the catalogue
+python scripts/build_evolutions.py   # rewrite data/evolutions.json
 python scripts/gen_conformance.py    # refresh the Python/TypeScript fixture
 python scripts/check_bulbapedia.py   # confirm every species still links somewhere
 ```
 
-The last one asks Bulbapedia directly, so it is the one step here that needs a
-network. A new dex brings species whose page titles the link table has never
-been checked against, and a wrong title is a link that looks fine and goes
-nowhere.
+`fetch_chains.py` and `check_bulbapedia.py` are the two that need a network.
+The Bulbapedia one asks that wiki directly: a new dex brings species whose page
+titles the link table has never been checked against, and a wrong title is a
+link that looks fine and goes nowhere.
+
+**Order matters at both ends.** `fetch_chains.py` runs before the pruner
+because it fetches full responses that the pruner then shrinks;
+`build_evolutions.py` runs after it, and after the catalogues, because it is
+keyed by the forms the catalogues hold.
 
 **`fetch_sprites.py` matters.** Rebuilding a catalogue writes upstream sprite
 URLs back into it; the fetcher downloads anything new and rewrites them to
@@ -282,15 +289,17 @@ but it changes how the tool is used.
 
 ```
 web/                     React + Vite + TypeScript front end
-src/livingdex/           pokeapi · rules · expand · sprites · catalog · settings · layout · cli
+src/livingdex/           pokeapi · rules · expand · sprites · catalog · settings · layout ·
+                         evolution · cli
 data/rules.json          form rules as data, editable without touching Python
-data/pokeapi-cache.json  pinned API snapshot (1.5 MB, pruned to used fields)
+data/pokeapi-cache.json  pinned API snapshot (1.6 MB, pruned to used fields)
 data/catalog/            generated catalogues, one per game
+data/evolutions.json     every form's evolution line, already answered per game
 web/public/sprites/      1363 local sprites, 160px WebP (~8 MB)
 web/public/fonts/        self-hosted IBM Plex subsets, so no CDN at runtime
 tests/                   regression tests pinned to the verified Z-A dex
-scripts/                 sprite fetch, cache pruning, conformance fixture, audit,
-                         Bulbapedia link check
+scripts/                 sprite fetch, chain fetch, cache pruning, evolution build,
+                         conformance fixture, audit, Bulbapedia link check
 docs/FINDINGS.md         the research record and what each correction cost
 Dockerfile               runs the web app
 docker-compose.yml       one service, port 5173
