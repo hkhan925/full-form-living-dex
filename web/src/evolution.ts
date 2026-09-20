@@ -23,18 +23,28 @@ export interface Evolutions {
   lines: Record<string, { chain: number; edges: number[] }>;
 }
 
-let pending: Promise<Evolutions> | null = null;
+let pending: Promise<Evolutions | null> | null = null;
 
 /**
  * Loaded on demand and once.
  *
  * Half a megabyte answering all four games, which is worth its own chunk: it is
  * only ever read when a slot is tapped, and the grid is what people come for.
+ *
+ * Resolves null rather than rejecting, and forgets a failure instead of keeping
+ * it: a container built before this file existed serves `index.html` for it
+ * with a 200, which arrives here as a parse error. Memoising that would turn
+ * one bad fetch into a session with no evolution lines and nothing on screen to
+ * say so, so the panel simply renders without the section and the next slot you
+ * tap tries again.
  */
-export function loadEvolutions(): Promise<Evolutions> {
-  pending ??= import("../../data/evolutions.json").then(
-    (m) => m.default as unknown as Evolutions,
-  );
+export function loadEvolutions(): Promise<Evolutions | null> {
+  pending ??= import("../../data/evolutions.json")
+    .then((m) => m.default as unknown as Evolutions)
+    .catch(() => {
+      pending = null;
+      return null;
+    });
   return pending;
 }
 

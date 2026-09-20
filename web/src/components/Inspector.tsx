@@ -24,17 +24,21 @@ interface Props {
  */
 export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
   // Fetched on first open rather than with the catalogue: it is a chunk of its
-  // own and nobody who only browses the grid ever pays for it.
+  // own and nobody who only browses the grid ever pays for it. Retried on each
+  // new selection until it lands, because this component does not unmount
+  // between slots - a fetch that failed once would otherwise stay failed for
+  // the rest of the session.
   const [evolutions, setEvolutions] = useState<Evolutions | null>(null);
   useEffect(() => {
+    if (evolutions) return;
     let live = true;
     loadEvolutions().then((data) => {
-      if (live) setEvolutions(data);
+      if (live && data) setEvolutions(data);
     });
     return () => {
       live = false;
     };
-  }, []);
+  }, [evolutions, entry]);
 
   if (!entry) {
     return <p className="panel__empty">Tap a slot in box {box}.</p>;
