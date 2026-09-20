@@ -5,6 +5,8 @@ interface Props {
   entry: Entry;
   className?: string;
   alt?: string;
+  /** For a list long enough to run off the bottom of its own panel. */
+  lazy?: boolean;
 }
 
 /**
@@ -21,8 +23,15 @@ interface Props {
  * initialised from a prop would keep the first box's sprite forever. Only the
  * failure is remembered, and it is remembered *by URL* so it stops applying the
  * moment a different entry occupies the slot.
+ *
+ * That same reuse is why loading is eager unless a caller asks otherwise. A
+ * deferred load leaves the element showing the sprite it had a moment ago, and
+ * the sprite it had a moment ago is the slot's previous occupant: page a box
+ * and you can sit looking at thirty Pokemon from the box you just left, under
+ * the right slot numbers and the right gender marks. A box holds thirty cells
+ * and all thirty are on screen, so there was never anything to defer for.
  */
-export function Sprite({ entry, className, alt }: Props) {
+export function Sprite({ entry, className, alt, lazy }: Props) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   const useFallback = failedUrl === entry.sprite_url && !!entry.sprite_source;
@@ -33,7 +42,7 @@ export function Sprite({ entry, className, alt }: Props) {
       className={className}
       src={src}
       alt={alt ?? entry.display_name}
-      loading="lazy"
+      loading={lazy ? "lazy" : "eager"}
       onError={() => {
         if (!useFallback) setFailedUrl(entry.sprite_url);
       }}
