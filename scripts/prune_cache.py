@@ -82,8 +82,36 @@ def prune_form(v):
     }
 
 
+def name_only(v):
+    """A linked resource reduced to its name, through lists and past nulls.
+
+    Half of an evolution step's fields are {name, url} links and the URL is
+    never read - the name is the identifier everywhere else in this project.
+    """
+    if isinstance(v, dict) and "name" in v:
+        return {"name": v["name"]}
+    if isinstance(v, list):
+        return [name_only(x) for x in v]
+    return v
+
+
+def prune_step(det):
+    """One evolution step, with the fields it does not use left out.
+
+    A step carries 29 condition fields and almost every one of them is null on
+    almost every step - 564 steps times 29 mostly-empty fields is a third of a
+    megabyte of `"min_beauty":null`. Empties are dropped rather than kept,
+    which means readers must use .get() - and they must anyway, because a
+    freshly fetched step spells the same absence as an explicit null.
+    """
+    return {k: name_only(v) for k, v in det.items()
+            if v is not None and v != "" and v is not False and v != []}
+
+
 def prune_chain_node(node):
     return {"species": {"name": node["species"]["name"]},
+            "evolution_details": [prune_step(d)
+                                  for d in node.get("evolution_details", [])],
             "evolves_to": [prune_chain_node(c) for c in node.get("evolves_to", [])]}
 
 
@@ -91,7 +119,20 @@ def prune_evolution_chain(v):
     return {"chain": prune_chain_node(v["chain"])}
 
 
+def prune_named(v):
+    """A resource kept only for what it is called.
+
+    Items, moves and locations are fetched for one reason: an evolution
+    condition names them, and "Mt. Coronet" is not something a slug can be
+    title-cased back into.
+    """
+    return {"names": english(v.get("names"))}
+
+
 PRUNERS = {
+    "item": prune_named,
+    "move": prune_named,
+    "location": prune_named,
     "pokedex": prune_pokedex,
     "pokemon-species": prune_species,
     "pokemon": prune_pokemon,
