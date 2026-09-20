@@ -1,13 +1,12 @@
 import { Sprite } from "./Sprite";
-import { entryFor, stagesOf, type EvoNode, type EvoStep } from "../evolution";
+import { entryFor, stagesOf, type EvoStep } from "../evolution";
 import type { Layout, PlacedEntry } from "../types";
 
 interface Props {
   layout: Layout;
   steps: EvoStep[];
   /** The entry the panel is open on, so the line can say where you are. */
-  species: string;
-  form: string;
+  current: PlacedEntry;
   onSelect: (entry: PlacedEntry) => void;
 }
 
@@ -23,12 +22,9 @@ interface Props {
  * Quagsire go" is the question this whole app answers and it should not need a
  * second search. One that is not stays plain text.
  */
-export function EvolutionLine({ layout, steps, species, form, onSelect }: Props) {
+export function EvolutionLine({ layout, steps, current, onSelect }: Props) {
   const stages = stagesOf(steps);
   if (stages.length === 0) return null;
-
-  const isHere = (node: EvoNode) =>
-    node.form ? node.form === form : node.species === species;
 
   return (
     <div className="evo">
@@ -36,6 +32,11 @@ export function EvolutionLine({ layout, steps, species, form, onSelect }: Props)
       <ol className="evo__stages">
         {stages.map(({ node, stage, conditions }, i) => {
           const entry = entryFor(layout, node);
+          // Which slot a node lands on is the same question as which slot you
+          // are on, so both are asked the same way. Matching on the node
+          // instead marks two rows at once: a node with no form of its own
+          // matches its species, and Alolan Raichu is a Raichu.
+          const here = entry != null && entry.position === current.position;
           const face = (
             <>
               <span className="evo__num">{stage}</span>
@@ -50,7 +51,7 @@ export function EvolutionLine({ layout, steps, species, form, onSelect }: Props)
               <span className="evo__name">{node.name}</span>
             </>
           );
-          const className = "evo__face" + (isHere(node) ? " is-here" : "");
+          const className = "evo__face" + (here ? " is-here" : "");
 
           return (
             <li className="evo__stage" key={i}>

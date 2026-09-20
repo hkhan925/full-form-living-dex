@@ -23,14 +23,15 @@ interface Props {
  * something to say - the box beside it is the content.
  */
 export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
-  // Fetched on first open rather than with the catalogue: it is a chunk of its
-  // own and nobody who only browses the grid ever pays for it. Retried on each
-  // new selection until it lands, because this component does not unmount
-  // between slots - a fetch that failed once would otherwise stay failed for
-  // the rest of the session.
+  // Fetched on the first slot tapped rather than with the catalogue: it is a
+  // chunk of its own and nobody who only browses the grid ever pays for it,
+  // which is why the empty panel is a reason to wait rather than a moment to
+  // get ahead. Retried on each new selection until it lands, because this
+  // component does not unmount between slots - a fetch that failed once would
+  // otherwise stay failed for the rest of the session.
   const [evolutions, setEvolutions] = useState<Evolutions | null>(null);
   useEffect(() => {
-    if (evolutions) return;
+    if (!entry || evolutions) return;
     let live = true;
     loadEvolutions().then((data) => {
       if (live && data) setEvolutions(data);
@@ -88,8 +89,7 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
       <EvolutionLine
         layout={layout}
         steps={steps}
-        species={entry.species}
-        form={entry.form}
+        current={entry}
         onSelect={onSelectEntry}
       />
 
