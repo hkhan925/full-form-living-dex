@@ -62,7 +62,6 @@ TRIGGER_TEXT = {
     "spin": "Spin while holding the Sweet",
     "tower-of-darkness": "Train in the Tower of Darkness",
     "tower-of-waters": "Train in the Tower of Waters",
-    "take-damage": "Take damage",
 }
 
 TIME_OF_DAY = {
@@ -130,8 +129,10 @@ def describe(step):
         count = step.get("min_move_count")
         if count:
             head += f" {count} times"
-    elif trigger == "recoil-damage":
-        head = f"Take {step['min_damage_taken']} recoil damage"
+    elif trigger in ("recoil-damage", "take-damage"):
+        kind = "recoil " if trigger == "recoil-damage" else ""
+        taken = step.get("min_damage_taken")
+        head = f"Take {taken} {kind}damage" if taken else f"Take {kind}damage"
     else:
         head = TRIGGER_TEXT.get(trigger, titleise(trigger or "evolve"))
 
@@ -160,8 +161,11 @@ def describe(step):
     if step.get("party_type"):
         parts.append(f"with a {titleise(_slug(step, 'party_type'))}-type in the party")
     if step.get("allowed_natures"):
+        # Toxel, and nothing else. Thirteen natures do not fit "with a ...
+        # nature" - the article alone gets it wrong - so a list gets a list.
         natures = sorted(titleise(n["name"]) for n in step["allowed_natures"])
-        parts.append(f"with a {', '.join(natures)} nature")
+        parts.append(f"with a {natures[0]} nature" if len(natures) == 1
+                     else f"with any of these natures: {', '.join(natures)}")
     if step.get("location"):
         parts.append(f"at {_named('location', _slug(step, 'location'))}")
     elif step.get("near_special_rock"):

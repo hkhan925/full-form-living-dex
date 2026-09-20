@@ -330,7 +330,17 @@ export default function App() {
                 }}
               />
             ) : (
-              <Inspector layout={layout} entry={focused} box={viewBox} />
+              <Inspector
+                layout={layout}
+                entry={focused}
+                box={viewBox}
+                // Following a line is navigation, same as tapping a row in a
+                // search result: go to that slot and keep the panel open on it.
+                onSelectEntry={(entry) => {
+                  setViewBox(entry.box);
+                  setFocused(entry);
+                }}
+              />
             )}
 
             <footer className="panel__foot">

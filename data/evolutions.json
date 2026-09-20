@@ -4223,16 +4223,16 @@
           },
           "conditions": {
             "sword-shield": [
-              "Take damage, at Dusty Bowl"
+              "Take 49 damage, at Dusty Bowl"
             ],
             "scarlet-violet": [
-              "Take damage, at Dusty Bowl"
+              "Take 49 damage, at Dusty Bowl"
             ],
             "legends-za": [
-              "Take damage, at Dusty Bowl"
+              "Take 49 damage, at Dusty Bowl"
             ],
             "legends-arceus": [
-              "Take damage, at Dusty Bowl"
+              "Take 49 damage, at Dusty Bowl"
             ]
           }
         }
@@ -15208,16 +15208,16 @@
           },
           "conditions": {
             "sword-shield": [
-              "Level 30, with a Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy nature"
+              "Level 30, with any of these natures: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy"
             ],
             "scarlet-violet": [
-              "Level 30, with a Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy nature"
+              "Level 30, with any of these natures: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy"
             ],
             "legends-za": [
-              "Level 30, with a Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy nature"
+              "Level 30, with any of these natures: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy"
             ],
             "legends-arceus": [
-              "Level 30, with a Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy nature"
+              "Level 30, with any of these natures: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy"
             ]
           }
         },
@@ -15234,16 +15234,16 @@
           },
           "conditions": {
             "sword-shield": [
-              "Level 30, with a Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid nature"
+              "Level 30, with any of these natures: Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid"
             ],
             "scarlet-violet": [
-              "Level 30, with a Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid nature"
+              "Level 30, with any of these natures: Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid"
             ],
             "legends-za": [
-              "Level 30, with a Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid nature"
+              "Level 30, with any of these natures: Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid"
             ],
             "legends-arceus": [
-              "Level 30, with a Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid nature"
+              "Level 30, with any of these natures: Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid"
             ]
           }
         }

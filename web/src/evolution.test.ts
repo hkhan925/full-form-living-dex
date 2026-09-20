@@ -1,0 +1,134 @@
+import { describe, expect, it } from "vitest";
+import { entryFor, lineOf, type EvoNode, type Evolutions } from "./evolution";
+import { computeLayout } from "./layout";
+import { defaultSettings } from "./settings";
+import type { Catalog, GameId } from "./types";
+
+import evolutionsJson from "../../data/evolutions.json";
+import legendsArceus from "../../data/catalog/legends-arceus.json";
+import legendsZa from "../../data/catalog/legends-za.json";
+import scarletViolet from "../../data/catalog/scarlet-violet.json";
+import swordShield from "../../data/catalog/sword-shield.json";
+
+/**
+ * Which edges belong to a form is settled in Python and pinned by its own
+ * tests. What is checked here is the half that only exists on this side: the
+ * file is read by index, and an index is exactly the kind of thing a rebuild
+ * can shift without anything looking wrong until a panel shows the wrong
+ * Pokemon.
+ */
+
+const data = evolutionsJson as unknown as Evolutions;
+
+const CATALOGS: Record<GameId, Catalog> = {
+  "legends-za": legendsZa as unknown as Catalog,
+  "scarlet-violet": scarletViolet as unknown as Catalog,
+  "sword-shield": swordShield as unknown as Catalog,
+  "legends-arceus": legendsArceus as unknown as Catalog,
+};
+
+const layoutOf = (game: GameId) =>
+  computeLayout(CATALOGS[game], defaultSettings());
+
+const names = (game: GameId, form: string) =>
+  lineOf(data, form, game).map((s) => [s.from.name, s.to.name]);
+
+describe("lineOf", () => {
+  it("has nothing to say about a form that is in no chain", () => {
+    expect(lineOf(data, "not-a-pokemon", "scarlet-violet")).toEqual([]);
+  });
+
+  it("keeps the two Woopers apart", () => {
+    expect(names("scarlet-violet", "wooper")).toEqual([["Wooper", "Quagsire"]]);
+    expect(names("scarlet-violet", "wooper-paldea")).toEqual([
+      ["Wooper (Paldean)", "Clodsire"],
+    ]);
+  });
+
+  it("shows a whole line from anywhere in it", () => {
+    const flat = names("scarlet-violet", "gallade").flat();
+    expect(flat).toContain("Ralts");
+    expect(flat).toContain("Gardevoir");
+  });
+
+  it("answers each game in its own terms", () => {
+    const [step] = lineOf(data, "qwilfish-hisui", "legends-arceus");
+    expect(step.conditions.join()).toContain("Strong Style");
+    const [za] = lineOf(data, "qwilfish-hisui", "legends-za");
+    expect(za.conditions.join()).not.toContain("Strong Style");
+  });
+
+  it("never returns a step with nothing to do", () => {
+    for (const game of Object.keys(CATALOGS) as GameId[]) {
+      for (const form of Object.keys(data.lines)) {
+        for (const step of lineOf(data, form, game)) {
+          expect(step.conditions.length, `${form} in ${game}`).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+});
+
+describe("entryFor", () => {
+  const layout = layoutOf("scarlet-violet");
+
+  it("matches a node that names a form on that form", () => {
+    const node: EvoNode = {
+      species: "wooper",
+      form: "wooper-paldea",
+      name: "Wooper (Paldean)",
+    };
+    expect(entryFor(layout, node)?.form).toBe("wooper-paldea");
+  });
+
+  it("matches a node with no form on the species", () => {
+    const node: EvoNode = { species: "quagsire", form: null, name: "Quagsire" };
+    expect(entryFor(layout, node)?.species).toBe("quagsire");
+  });
+
+  it("finds nothing for an evolution outside this game", () => {
+    const node: EvoNode = { species: "kubfu", form: null, name: "Kubfu" };
+    expect(entryFor(layout, node)).toBeNull();
+  });
+});
+
+describe("the file the panel reads", () => {
+  it("points every line at edges that exist", () => {
+    for (const [form, line] of Object.entries(data.lines)) {
+      const chain = data.chains[line.chain];
+      expect(chain, form).toBeDefined();
+      for (const i of line.edges) {
+        expect(chain.edges[i], `${form} edge ${i}`).toBeDefined();
+      }
+    }
+  });
+
+  it("reaches most of every game, not a handful of it", () => {
+    // The form slug is the join between two files built by different scripts.
+    // If it ever drifts the panel goes quiet rather than failing, so the floor
+    // is checked: more than half of a dex evolves one way or the other.
+    for (const game of Object.keys(CATALOGS) as GameId[]) {
+      const forms = CATALOGS[game].entries.map((e) => e.form);
+      const covered = forms.filter((f) => f in data.lines).length;
+      expect(covered / forms.length, game).toBeGreaterThan(0.5);
+    }
+  });
+
+  it("can always find the slot the panel is already open on", () => {
+    // Every line highlights where you are, which means looking the clicked form
+    // back up in the layout. A node that could not find itself would render the
+    // line with nothing marked.
+    for (const game of Object.keys(CATALOGS) as GameId[]) {
+      const layout = layoutOf(game);
+      for (const entry of layout.entries) {
+        if (!(entry.form in data.lines)) continue;
+        const found = entryFor(layout, {
+          species: entry.species,
+          form: entry.form,
+          name: entry.display_name,
+        });
+        expect(found, `${entry.form} in ${game}`).not.toBeNull();
+      }
+    }
+  });
+});
