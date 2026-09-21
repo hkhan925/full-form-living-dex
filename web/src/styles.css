@@ -817,6 +817,10 @@ svg {
   color: var(--soft);
 }
 
+.portrait__fact {
+  white-space: nowrap;
+}
+
 .portrait__key {
   color: var(--accent);
 }

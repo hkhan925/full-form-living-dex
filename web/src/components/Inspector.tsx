@@ -74,8 +74,16 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
               grid they repeat sits above the panel, not beside it, once the
               window is narrow enough to stack. */}
           <p className="portrait__where">
-            Box {entry.box} · Slot <span className="portrait__key">{entry.slot}</span>{" "}
-            · {dex} #{entry.dex_no}
+            {/* Each fact holds together and the separators are the only places
+                a narrow panel is allowed to break, so a long dex name wraps a
+                whole fact down rather than splitting one in half. */}
+            <span className="portrait__fact">Box {entry.box} ·</span>{" "}
+            <span className="portrait__fact">
+              Slot <span className="portrait__key">{entry.slot}</span> ·
+            </span>{" "}
+            <span className="portrait__fact">
+              {dex} #{entry.dex_no}
+            </span>
           </p>
         </div>
       </div>
