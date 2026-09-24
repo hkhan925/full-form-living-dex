@@ -377,10 +377,9 @@ svg {
 }
 
 /* Sections scroll rather than shrink. A flex column shrinks its children before
-   it overflows, and `.facts` sets `overflow: hidden` to clip its own corners,
-   which drops its automatic minimum height to zero - so once the panel had
-   enough in it to overflow, the box and slot numbers flattened to a 2px line
-   instead of scrolling into reach. */
+   it overflows, and a section that clips its own overflow has an automatic
+   minimum height of zero - so a panel with more in it than fits flattened its
+   last section to a couple of pixels instead of scrolling it into reach. */
 .panel__body > * {
   flex: none;
 }
@@ -811,36 +810,18 @@ svg {
   color: var(--accent);
 }
 
-.facts {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  background: var(--edge);
-  border: 1px solid var(--edge);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.facts__row {
-  display: flex;
-  justify-content: space-between;
-  padding: 11px 14px;
-  background: var(--surface);
-}
-
-.facts__row dt {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.facts__row dd {
-  margin: 0;
+.portrait__where {
+  margin: 2px 0 0;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 11.5px;
+  color: var(--soft);
 }
 
-.facts__key {
+.portrait__fact {
+  white-space: nowrap;
+}
+
+.portrait__key {
   color: var(--accent);
 }
 

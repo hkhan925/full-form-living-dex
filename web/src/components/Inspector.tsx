@@ -68,23 +68,25 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
             </a>
           </h2>
           {form && <FormLabel label={form} className="portrait__form" />}
+          {/* Under the name rather than in a block of its own: the evolution
+              line is what the panel is read for, and three rows of numbers
+              above it is a scroll every time. Box and slot stay because the
+              grid they repeat sits above the panel, not beside it, once the
+              window is narrow enough to stack. */}
+          <p className="portrait__where">
+            {/* Each fact holds together and the separators are the only places
+                a narrow panel is allowed to break, so a long dex name wraps a
+                whole fact down rather than splitting one in half. */}
+            <span className="portrait__fact">Box {entry.box} ·</span>{" "}
+            <span className="portrait__fact">
+              Slot <span className="portrait__key">{entry.slot}</span> ·
+            </span>{" "}
+            <span className="portrait__fact">
+              {dex} #{entry.dex_no}
+            </span>
+          </p>
         </div>
       </div>
-
-      <dl className="facts">
-        <div className="facts__row">
-          <dt>Box</dt>
-          <dd>{entry.box}</dd>
-        </div>
-        <div className="facts__row">
-          <dt>Slot</dt>
-          <dd className="facts__key">{entry.slot}</dd>
-        </div>
-        <div className="facts__row">
-          <dt>{dex}</dt>
-          <dd>#{entry.dex_no}</dd>
-        </div>
-      </dl>
 
       <EvolutionLine
         layout={layout}
