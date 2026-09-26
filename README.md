@@ -226,6 +226,10 @@ still tests and builds on every push to `main`, and skips only the upload.
    creates the Pages project. If the `full-form-living-dex.pages.dev` subdomain
    is taken, Cloudflare adds a suffix; the run log prints the real address.
 
+A pull request deploys a preview at its own address, printed at the end of the
+**Upload to Cloudflare Pages** step, so a change can be tried on the phone
+before it reaches `main`.
+
 **Who can see it.** The URL is unlisted and every response carries
 `X-Robots-Tag: noindex`, so search engines leave it alone, but anyone with the
 link can open it. The sprites are Nintendo's, so to lock it down, put Cloudflare

@@ -2,6 +2,9 @@
 # (and installed to a phone's home screen) from anywhere. See "On a phone" in
 # the README for the one-time Cloudflare setup.
 #
+# main is the real site. A pull request gets a preview at its own address, so
+# a change can be tried on the phone before it is merged.
+#
 # Without the two Cloudflare secrets the job still tests and builds, and skips
 # only the upload, so main does not go red before the setup is done.
 
@@ -10,11 +13,12 @@ name: Deploy web app
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
-# One deploy at a time; a newer push supersedes one still queued.
+# One deploy per branch at a time; a newer push supersedes one still running.
 concurrency:
-  group: deploy
+  group: deploy-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -54,4 +58,7 @@ jobs:
 
       - name: Upload to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch=main
+        env:
+          # Any branch but main is a preview; the log prints its address.
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$BRANCH"
