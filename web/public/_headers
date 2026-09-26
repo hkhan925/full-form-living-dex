@@ -1,0 +1,14 @@
+# Cloudflare Pages response headers. Never served itself; the service worker
+# build skips it too.
+
+/*
+  # Unlisted, not advertised: the sprites are Nintendo's.
+  X-Robots-Tag: noindex
+
+/sw.js
+  # The browser must always see a new worker the moment one is deployed.
+  Cache-Control: no-cache
+
+/assets/*
+  # Content-hashed file names, so a given URL never changes.
+  Cache-Control: public, max-age=31536000, immutable
