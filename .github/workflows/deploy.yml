@@ -52,8 +52,12 @@ jobs:
 
       - name: Create the Pages project if this is the first deploy
         if: env.CLOUDFLARE_API_TOKEN != ''
+        # The list is fetched on its own line so a failure (a bad token) stops
+        # here. Piped straight into grep, it read as "no such project" and went
+        # on to try creating one.
         run: |
-          npx --yes wrangler@4 pages project list | grep -qw "$PROJECT" \
+          projects=$(npx --yes wrangler@4 pages project list)
+          grep -qw "$PROJECT" <<< "$projects" \
             || npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main
 
       - name: Upload to Cloudflare Pages
