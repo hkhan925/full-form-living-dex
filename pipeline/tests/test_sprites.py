@@ -58,3 +58,13 @@ def test_unfezant_female_gets_her_own_picture(catalogs):
 def test_antique_tea_forms_share_the_base_picture(catalogs, base, antique):
     """They differ only on the underside; the form label says which."""
     assert sprite_of(catalogs, base) == sprite_of(catalogs, antique)
+
+
+@pytest.mark.parametrize("form", ["flabebe-yellow", "vivillon-marine", "unown-b", "alcremie-ruby-cream-strawberry-sweet"])
+def test_cosmetic_forms_get_artwork_not_a_pixel_sprite(catalogs, form):
+    assert "official-artwork" in sprite_of(catalogs, form)
+
+
+def test_therian_enamorus_has_one_slot(catalogs):
+    """She is female-only; PokéAPI lists her default sprite as a female one."""
+    assert sprite_of(catalogs, "enamorus-therian")

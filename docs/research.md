@@ -118,11 +118,18 @@ these 3 can be kept, so the flag is not the whole story for cosmetic sets.
 
 ## Sprites
 
-Art coverage runs opposite to need. Varieties have official artwork and HOME
-renders, while cosmetic forms (the Furfrou trims, the Alcremie sweets) have only
-a 96px pixel sprite. PokéAPI has no female official artwork at any path. Each
-entry takes the first available of: override, the form's pixel sprite,
-official artwork, HOME render, pixel sprite.
+PokéAPI's records link official artwork and HOME renders only for varieties.
+Cosmetic forms (the Furfrou trims, the Alcremie sweets) link only a 96px pixel
+sprite, but the PokeAPI/sprites repo holds artwork for 177 of those 178 forms
+under the pixel sprite's file name (`other/official-artwork/669-yellow.png`).
+Arceus's ??? type is the exception and takes its HOME render. PokéAPI has no
+female official artwork at any path. Each entry takes the first available of:
+override, the form's artwork, female HOME render, official artwork, HOME render,
+pixel sprite.
+
+Therian Enamorus lists its default sprite as a female sprite too, which split
+her into ♂ and ♀ slots. She is female-only, so an identical female sprite does
+not count as a gender difference.
 
 Four entries are overridden with Sugimori artwork from the Bulbagarden Archives:
 Pyroar, Frillish and Jellicent (female forms that drew the male picture) and

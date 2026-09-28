@@ -87,7 +87,10 @@ def expand_species(species, dex, game):
             pairs[0] = (pairs[0][0], None)
 
         # Gender is per variety: Raichu has a female sprite, Alolan Raichu not.
-        genders = ["M", "F"] if vj["sprites"].get("front_female") and not gender_is_variety else [None]
+        # Therian Enamorus lists its default sprite as the female one; it has no male.
+        female = vj["sprites"].get("front_female")
+        split = female and female != vj["sprites"].get("front_default") and not gender_is_variety
+        genders = ["M", "F"] if split else [None]
         for form, fj in pairs:
             for gender in genders:
                 source = sprites.resolve(species, form, gender, vj, fj)
