@@ -445,6 +445,18 @@ describe("the tapped slot", () => {
   });
 });
 
+describe("a saved offset from before it was removed", () => {
+  it("is ignored, so the dex starts in box 1", async () => {
+    localStorage.setItem(
+      "livingdex.settings.v1",
+      JSON.stringify({ "legends-za": { offset_boxes: 3 } }),
+    );
+    await ready();
+    expect(document.querySelector(".box__dex")!.textContent).toBe("Lumiose");
+    expect(document.querySelector(".gear")!.classList.contains("is-dirty")).toBe(false);
+  });
+});
+
 describe("before a slot is tapped", () => {
   it("shows the game's totals and jumps to where each dex starts", async () => {
     await ready();

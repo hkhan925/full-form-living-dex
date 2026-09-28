@@ -119,7 +119,7 @@ export default function App() {
     (box: number) => {
       if (box === viewBox || !layout) return;
       setViewBox(box);
-      setSpoken(`Box ${box}, ${sectionOf(layout, box)?.label ?? "Offset"}`);
+      setSpoken([`Box ${box}`, sectionOf(layout, box)?.label].filter(Boolean).join(", "));
     },
     [viewBox, layout],
   );

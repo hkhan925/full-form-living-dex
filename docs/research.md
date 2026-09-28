@@ -235,5 +235,4 @@ These landmarks are pinned in `web/src/layout.test.ts`.
 - **Untested by Z-A:** Minior's 7 colours, Alcremie's 63 forms and the
   Gigantamax exclusion.
 - **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 36 here. If
-  that exceeds the in-game PC, the dex only fits in HOME, and an offset can't be
-  afforded in-game.
+  that exceeds the in-game PC, the dex only fits in HOME.

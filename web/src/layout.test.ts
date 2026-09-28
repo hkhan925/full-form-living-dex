@@ -133,17 +133,10 @@ describe("settings", () => {
     expect(count(l, "pikachu")).toBe(1);
   });
 
-  it("offset every section by whole boxes", () => {
-    const l = layout("legends-za", { offset_boxes: 3 });
-    expect(section(l, "lumiose-city").start_box).toBe(4);
-    expect([section(l, "hyperspace").start_box, section(l, "hyperspace").start_slot]).toEqual([14, 1]);
-  });
-
   it("count as default when every reduce level is 'all'", () => {
     expect(isDefault(defaultSettings())).toBe(true);
     expect(isDefault({ ...defaultSettings(), reduce: { alcremie: "all" } })).toBe(true);
     expect(isDefault({ ...defaultSettings(), reduce: { alcremie: "one" } })).toBe(false);
-    expect(isDefault({ ...defaultSettings(), offset_boxes: 1 })).toBe(false);
   });
 });
 
@@ -154,7 +147,7 @@ const VARIANTS: Partial<Settings>[] = [
   { gender_differences: false },
   { dlc_repeats: false },
   { reduce: { alcremie: "one", unown: "one", vivillon: "one" } },
-  { offset_boxes: 2, appendix: true, legendary_forms: "all" },
+  { appendix: true, legendary_forms: "all" },
 ];
 
 describe.each(GAME_IDS)("%s under every setting", (game) => {
