@@ -1,5 +1,5 @@
 import { Sprite } from "./Sprite";
-import { genderOf, GENDER_SYMBOL } from "../format";
+import { genderOf, GENDER_SYMBOL, spokenName } from "../format";
 import {
   boxContents,
   gridCoords,
@@ -97,6 +97,9 @@ export function BoxGrid({
               style={{ gridRow: row, gridColumn: col }}
               onClick={() => onFocus(entry ?? null)}
               title={entry ? `Slot ${slot} — ${entry.display_name}` : `Slot ${slot}`}
+              aria-label={
+                entry ? `${spokenName(entry.display_name)}, slot ${slot}` : `Slot ${slot}, empty`
+              }
             >
               <span className="cell__slot">{slot}</span>
               {gender && (
