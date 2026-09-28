@@ -42,6 +42,11 @@ def game_form_allowlist(dex, species):
     return _load()["game_forms"].get(dex, {}).get(species)
 
 
+def game_excludes(game, form):
+    """True if this game's save cannot hold the form at all."""
+    return form in _load()["game_exclusions"].get(game, ())
+
+
 def reducible_set(species):
     return _load()["reducible_sets"].get(species)
 

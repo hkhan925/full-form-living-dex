@@ -60,11 +60,37 @@ availability, reducible sets and appendix. The rest is code in `catalog.py`.
 
 `pokemon-form.version_group` records where a form *debuted*, not where it can be
 obtained. `furfrou-kabuki` says `x-y`, and nothing says whether Z-A has all ten
-trims. So per-game availability is never inferred. It comes only from a finished
-dex, and starts empty.
+trims. So per-game availability is never inferred from PokéAPI.
 
-So far there is one entry: **Z-A has 3 Vivillon patterns** (Meadow, Marine,
-Garden), not 20. Expect more once Scarlet/Violet and Sword/Shield are checked.
+The test is whether a game's save can **hold** the form, not whether it can be
+caught there. Transferring in through HOME counts, and so does breeding: Hisuian
+Sneasel can't be caught in Scarlet/Violet, but it can be moved in and bred with
+an Everstone, so it belongs in that dex.
+
+Each game's own data answers this. Its personal table carries a present-in-game
+flag per species and form, which HOME uses to decide what a game accepts. PKHeX
+publishes these tables (`PKHeX.Core/Resources/byte/personal/personal_*`,
+`IsPresentInGame` in `PersonalInfo8LA`, `8SWSH`, `9SV`, `9ZA`). Every catalogue
+form was checked against them (September 2026). Forms the game marks absent go
+in `rules.json` `game_exclusions`:
+
+| Game | Can't hold | Entries |
+|---|---|---|
+| Legends Arceus | Alolan Raichu, Alolan Geodude line, Galarian Ponyta/Rapidash, Galarian Mr. Mime, Bloodmoon Ursaluna | 9 |
+| Legends Arceus | The non-Hisuian form of Growlithe, Arcanine, Voltorb, Electrode, Typhlosion, Samurott, Decidueye, Qwilfish, Lilligant, Sliggoo, Goodra, Avalugg, Zorua, Zoroark, Braviary; Red- and Blue-Striped Basculin | 16 |
+| Sword/Shield | Every Hisuian form, White-Striped Basculin, Paldean Wooper and Tauros (all post-date it) | 25 |
+| Scarlet/Violet | Nothing | 0 |
+| Legends Z-A | Nothing | 0 |
+
+Legends Arceus keeps Alolan Vulpix/Ninetales and both Sneasels; it holds both
+forms of each. The flags show a few things that are not exclusions: female
+Pyroar, Frillish and Jellicent are gender, not form, and Alcremie's sweet sits
+outside the form number, so all 63 stay.
+
+`game_forms` is the other direction, a per-dex allowlist from a finished dex.
+There is one entry: **Z-A has 3 Vivillon patterns** (Meadow, Marine, Garden),
+not 20. Z-A's data marks all 20 as present, so the other 17 may be storable by
+transfer; see the open questions.
 
 ## Sprites
 
@@ -132,12 +158,18 @@ These landmarks are pinned in `web/src/layout.test.ts`.
 ## Open questions
 
 - **Scarlet/Violet, Sword/Shield and Legends Arceus are unverified.** No
-  finished dex has been checked against them yet.
+  finished dex has been checked against them yet. Their forms follow each
+  game's data, not a real box.
+- **Z-A Vivillon.** The finished dex has 3 patterns, but Z-A's data holds all
+  20. If HOME accepts the rest, `game_forms` should drop the Vivillon entry.
+- **Noble forms.** Legends Arceus flags Lord and Lady forms (Arcanine,
+  Electrode, Lilligant, Avalugg, Kleavor) as present, but they can't be caught
+  or kept. PokéAPI lists none of them, so they never reach a catalogue.
 - **Rule-1 legendaries with permanent forms.** Urshifu's styles are permanent
   and Ogerpon has four masks. If either should take several slots by default,
   the Sword/Shield and Scarlet/Violet totals change.
 - **Untested by Z-A:** Minior's 7 colours, Alcremie's 63 forms and the
   Gigantamax exclusion.
-- **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 37 here. If
+- **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 36 here. If
   that exceeds the in-game PC, the dex only fits in HOME, and an offset can't be
   afforded in-game.

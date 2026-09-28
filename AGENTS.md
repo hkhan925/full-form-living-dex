@@ -23,8 +23,11 @@ how to run it; this file covers what you need to change it safely.
   in a catalogue. What a player *wants to collect* is a preference, a setting in
   `web/src/layout.ts`. A catalogue carries every entry a setting could turn on,
   tagged, so never drop a candidate that a setting should control.
-- **Per-game availability is never inferred.** An entry in `rules.json`
-  `game_forms` comes from a finished dex, not from PokéAPI or guesswork.
+- **Per-game availability is never inferred.** A form belongs in a game if its
+  save can hold it, however it gets there (caught, bred, or moved in through
+  HOME). An entry in `rules.json` `game_exclusions` comes from the game's own
+  data, and one in `game_forms` from a finished dex, never from PokéAPI or
+  guesswork.
 - **Positions are computed in one place**, `computeLayout` in
   `web/src/layout.ts`. Catalogues hold no positions.
 - **The Legends Z-A landmarks are ground truth.** They were checked slot by slot
