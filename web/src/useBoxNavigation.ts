@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { STACKED } from "./reveal";
 
 /** About one mouse-wheel notch. Trackpads emit many smaller deltas. */
 const WHEEL_STEP = 60;
@@ -27,7 +28,7 @@ export function useBoxNavigation({ stage, paused, step }: Options) {
 
     const onWheel = (event: WheelEvent) => {
       // Stacked on a narrow screen, the wheel scrolls the page as usual.
-      if (window.matchMedia?.("(max-width: 900px)").matches) return;
+      if (window.matchMedia?.(STACKED).matches) return;
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       event.preventDefault();
 

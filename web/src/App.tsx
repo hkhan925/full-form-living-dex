@@ -3,19 +3,21 @@ import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { CheckIcon, GearIcon, MoonIcon, SearchIcon, SunIcon, WarningIcon } from "./components/icons";
 import { Inspector } from "./components/Inspector";
-import { ResultPanel } from "./components/ResultPanel";
+import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { GAMES, loadCatalog, type Catalog, type GameId } from "./catalog";
 import {
   computeLayout,
   defaultSettings,
   isDefault,
+  sectionOf,
   type BoxWidth,
   type PlacedEntry,
 } from "./layout";
 import { startOffline } from "./offline";
 import { optionsFor } from "./options";
 import { preloadBoxes } from "./preload";
+import { reveal } from "./reveal";
 import { search } from "./search";
 import { useSettings, useTheme } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
@@ -36,6 +38,11 @@ export default function App() {
   // State rather than a ref, so the wheel binding follows the box when a game
   // switch replaces it.
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
+  const [panel, setPanel] = useState<HTMLElement | null>(null);
+  // On a phone, whichever of the box or panel just changed off screen.
+  const [scrollTo, setScrollTo] = useState<"stage" | "panel" | null>(null);
+  // Read by screen readers through the live region.
+  const [spoken, setSpoken] = useState("");
 
   const game = GAMES.find((g) => g.id === gameId)!;
   const loading = catalog?.game !== gameId;
@@ -62,6 +69,19 @@ export default function App() {
     [catalog, loading, settings.national_dex],
   );
   const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
+
+  // Announced once typing pauses, not per keystroke.
+  useEffect(() => {
+    if (!results) return;
+    const timer = setTimeout(() => setSpoken(spokenResult(results, game.name)), 700);
+    return () => clearTimeout(timer);
+  }, [results, game.name]);
+
+  useEffect(() => {
+    if (!scrollTo) return;
+    reveal(scrollTo === "stage" ? stage : panel);
+    setScrollTo(null);
+  }, [scrollTo, stage, panel]);
   const boxes = layout?.boxes ?? 1;
 
   const found = awake ? results : null;
@@ -91,22 +111,38 @@ export default function App() {
     if (layout) preloadBoxes(layout, viewBox).then(startOffline);
   }, [layout, viewBox]);
 
-  const goToBox = useCallback((box: number) => {
-    setFocused(null);
-    setViewBox(box);
-  }, []);
-
-  const stepBox = useCallback(
-    (delta: number) => {
-      setFocused(null);
-      setViewBox((b) => Math.min(boxes, Math.max(1, b + delta)));
+  const showBox = useCallback(
+    (box: number) => {
+      if (box === viewBox || !layout) return;
+      setViewBox(box);
+      setSpoken(`Box ${box}, ${sectionOf(layout, box)?.label ?? "Offset"}`);
     },
-    [boxes],
+    [viewBox, layout],
   );
 
+  const goToBox = useCallback(
+    (box: number) => {
+      setFocused(null);
+      showBox(box);
+    },
+    [showBox],
+  );
+
+  const stepBox = useCallback(
+    (delta: number) => goToBox(Math.min(boxes, Math.max(1, viewBox + delta))),
+    [goToBox, boxes, viewBox],
+  );
+
+  // From the panel, so the box it changes may be scrolled away above it.
+  const selectBox = (box: number) => {
+    goToBox(box);
+    setScrollTo("stage");
+  };
+
   const goToEntry = (entry: PlacedEntry) => {
-    setViewBox(entry.box);
+    showBox(entry.box);
     setFocused(entry);
+    setScrollTo("stage");
   };
 
   useBoxNavigation({ stage, paused: showSettings || !layout, step: stepBox });
@@ -219,7 +255,10 @@ export default function App() {
               focused={focused}
               onFocus={(entry) => {
                 // Tapping a filled slot puts the search to sleep.
-                if (entry) setAwake(false);
+                if (entry) {
+                  setAwake(false);
+                  setScrollTo("panel");
+                }
                 setFocused(entry);
               }}
               onNavigate={goToBox}
@@ -227,12 +266,12 @@ export default function App() {
             <BoxRail sections={layout.sections} box={viewBox} run={runBoxes} onNavigate={goToBox} />
           </div>
 
-          <aside className="panel">
+          <aside className="panel" ref={setPanel}>
             {found ? (
               <ResultPanel
                 result={found}
                 gameName={game.name}
-                onSelectBox={goToBox}
+                onSelectBox={selectBox}
                 onSelectEntry={goToEntry}
               />
             ) : (
@@ -258,6 +297,10 @@ export default function App() {
           </aside>
         </main>
       )}
+
+      <p className="sr-only" role="status" aria-live="polite">
+        {spoken}
+      </p>
 
       {showSettings && options && (
         <>

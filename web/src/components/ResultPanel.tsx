@@ -76,6 +76,17 @@ function Answer({
   );
 }
 
+/** The answer as one line, for the screen reader's live region. */
+export function spokenResult(result: SearchResult, gameName: string): string {
+  const group = result.groups[0];
+  if (!group) return noMatch(result, gameName);
+  const { lead, detail } = spanParts(group.entries[0], group.entries[group.entries.length - 1]);
+  return `${group.displaySpecies}, ${lead}, ${detail.replace("→", "to")}`;
+}
+
+const noMatch = (result: SearchResult, gameName: string) =>
+  `No match for “${result.query}” in ${gameName}.`;
+
 export function ResultPanel({
   result,
   gameName,
@@ -84,9 +95,7 @@ export function ResultPanel({
 }: Props) {
   if (result.groups.length === 0) {
     return (
-      <p className="panel__empty">
-        No match for “{result.query}” in {gameName}.
-      </p>
+      <p className="panel__empty">{noMatch(result, gameName)}</p>
     );
   }
 
