@@ -343,6 +343,18 @@ describe("reading more about what is in the slot", () => {
   });
 });
 
+describe("a form label", () => {
+  it("sets the gender beside the region without a comma", async () => {
+    await ready();
+    search("raichu");
+    await waitFor(() => expect(document.querySelector(".cell--lit")).not.toBeNull());
+    clickCell(document.querySelector(".cell--lit")!);
+
+    // The original is named for its region because Alolan Raichu sits beside it.
+    expect(document.querySelector(".portrait__form")!.textContent).toBe("Kanto ♂");
+  });
+});
+
 describe("searching for a name you cannot type", () => {
   const found = () =>
     document.querySelector(".answer .eyebrow")!.textContent!.split(" · ")[0];

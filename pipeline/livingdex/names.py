@@ -11,6 +11,12 @@ from .pokeapi import get
 
 GENDER_SYMBOL = {"M": "♂", "F": "♀"}
 
+REGIONAL = ("Alolan", "Galarian", "Hisuian", "Paldean")
+
+# The last national dex number of each generation, and the region it came from.
+ORIGINS = [(151, "Kanto"), (251, "Johto"), (386, "Hoenn"), (493, "Sinnoh"),
+           (649, "Unova"), (721, "Kalos"), (809, "Alola"), (905, "Galar")]
+
 
 def english(items):
     for item in items or []:
@@ -50,10 +56,29 @@ def form_label(species, form):
     return re.sub(r"\s*\((.*)\)$", r", \1", name)
 
 
-def display_name(species, form, gender):
-    """'Squawkabilly (Blue Plumage)', 'Raichu (♀)', 'Nidoran♀'."""
+def is_regional(label):
+    """True for "Galarian" and "Paldean, Aqua Breed"."""
+    return bool(label) and label.split(", ")[0] in REGIONAL
+
+
+def origin_region(species):
+    """The region a species was introduced in: "Kanto" for Meowth."""
+    default = next(v["pokemon"]["name"]
+                   for v in get(f"pokemon-species/{species}")["varieties"] if v["is_default"])
+    # The cache keeps no id, but a default variety's sprite is named by its
+    # national dex number.
+    url = get(f"pokemon/{default}")["sprites"]["front_default"]
+    number = int(url.rsplit("/", 1)[1].removesuffix(".png"))
+    return next(region for last, region in ORIGINS if number <= last)
+
+
+def display_name(species, form, gender, origin=None):
+    """'Squawkabilly (Blue Plumage)', 'Raichu (♀)', 'Nidoran♀'.
+
+    `origin` labels a base form that has regional siblings: 'Meowth (Kanto)'.
+    """
     base = species_name(species)
-    parts = [p for p in [form_label(species, form)] if p]
+    parts = [p for p in [form_label(species, form) or origin] if p]
     # Nidoran's name already carries its gender.
     if gender and not base.endswith(tuple(GENDER_SYMBOL.values())):
         parts.append(GENDER_SYMBOL[gender])
