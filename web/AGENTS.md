@@ -1,0 +1,44 @@
+# web/
+
+React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
+
+## Modules (`src/`)
+
+| | |
+|---|---|
+| `catalog.ts` | Catalogue types, `GAMES` (names and verified status), lazy loading. |
+| `layout.ts` | Settings, `includes`, `computeLayout`, box and grid arithmetic. The only place positions are computed. |
+| `search.ts` | Name and dex-number search, grouped by species and dex. |
+| `evolution.ts` | Loads `data/evolutions.json` on first use; lines and stages. |
+| `options.ts` | What each setting would change in a game, for the settings panel. |
+| `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
+| `storage.ts` | Theme and per-game settings in localStorage. |
+| `App.tsx` | State and composition. Components in `components/`. |
+| `main.tsx` | Entry point; registers the service worker in production only. |
+
+## Conventions
+
+- **Copy:** every string on screen is a label, a number, or the answer.
+- **CSS** is one file, `src/styles.css`. Colours and radii are custom
+  properties on `:root`, redefined under `:root[data-theme="light"]`; use a
+  token, never a literal colour. Class names are `block__element`, modifiers
+  `block--modifier`, states `is-active`/`is-here`/`is-dirty`.
+- **Stored state:** `livingdex.settings.v1` holds a `Settings` object per game.
+  Only add fields (stored values are merged over the defaults); renaming or
+  removing one needs a new key. `index.html` reads `livingdex.theme.v1` before
+  first paint, so keep it in step with `storage.ts`.
+- **Box cells are keyed by slot** and reused while paging, so anything derived
+  from an entry must come from props, not state initialised from them.
+
+## Tests
+
+`src/testCatalogs.ts` loads the committed catalogues synchronously. The verified
+Z-A landmarks, the settings totals and the box invariants are in
+`layout.test.ts`. `App.test.tsx` drives the real app in jsdom.
+
+## Offline and deploy
+
+`sw.js` is the service worker template. The `serviceWorker` plugin in
+`vite.config.ts` prepends every built file and a content hash. The dev server
+never registers it, so use `pnpm build && pnpm preview` to try offline
+behaviour. `public/_headers` is Cloudflare Pages config.

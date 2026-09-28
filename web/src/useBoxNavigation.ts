@@ -4,26 +4,14 @@ import { useEffect, useRef } from "react";
 const WHEEL_STEP = 60;
 
 interface Options {
-  /**
-   * The box and its rail - deliberately not the results panel, which scrolls.
-   *
-   * The element itself rather than a ref, so that binding follows it. Switching
-   * games takes the box away and brings a new one back, and a ref would leave
-   * the wheel listening to the element that went with it.
-   */
+  /** The box and rail. Not the results panel, which scrolls on its own. */
   stage: HTMLElement | null;
   /** Suspends both while a dialog is open, or before the layout exists. */
   paused: boolean;
   step: (delta: number) => void;
 }
 
-/**
- * Paging boxes with the wheel and the arrow keys.
- *
- * The wheel is bound to the stage rather than the window so the results panel
- * keeps its own scrolling - searching Alcremie puts sixty-three rows in there,
- * and stealing the wheel from them would be worse than not having this at all.
- */
+/** Paging boxes with the wheel over the stage and the arrow keys anywhere. */
 export function useBoxNavigation({ stage, paused, step }: Options) {
   const carried = useRef(0);
   const latest = useRef(step);
@@ -33,16 +21,12 @@ export function useBoxNavigation({ stage, paused, step }: Options) {
     if (!stage || paused) return;
 
     const onWheel = (event: WheelEvent) => {
-      // Stacked on a narrow screen the page itself scrolls and there is no
-      // fixed box to page through, so the gesture keeps its usual meaning.
+      // Stacked on a narrow screen, the wheel scrolls the page as usual.
       if (window.matchMedia?.("(max-width: 900px)").matches) return;
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       event.preventDefault();
 
-      // A wheel sends one large delta per notch where a trackpad sends a
-      // stream of small ones, so deltas accumulate until they are worth a box
-      // and no single event is ever worth more than one. Otherwise a notch
-      // jumps two boxes and a swipe tears through the whole game.
+      // Accumulate deltas so a wheel notch or a trackpad swipe moves one box.
       if (carried.current !== 0 && carried.current > 0 !== event.deltaY > 0) {
         carried.current = 0;
       }
@@ -73,13 +57,8 @@ export function useBoxNavigation({ stage, paused, step }: Options) {
   }, [paused]);
 }
 
-/**
- * Whether an arrow key belongs to whatever holds focus.
- *
- * The search field takes focus on load, so refusing outright would leave the
- * keys dead until you clicked elsewhere. An empty field has no caret to move,
- * so the box gets the key; the moment there is text to edit, the field keeps it.
- */
+/** Whether the focused element needs the arrow keys. An empty search field
+ * (focused on load) does not, so the box gets them. */
 function claimsArrowKeys(el: Element | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
   if (el.isContentEditable) return true;

@@ -6,32 +6,13 @@ import {
   type EvoNode,
   type Evolutions,
 } from "./evolution";
-import { computeLayout } from "./layout";
-import { defaultSettings } from "./settings";
-import type { Catalog, GameId } from "./types";
+import { computeLayout, defaultSettings } from "./layout";
+import { CATALOGS, GAME_IDS, entriesOf } from "./testCatalogs";
+import type { GameId } from "./catalog";
 
 import evolutionsJson from "../../data/evolutions.json";
-import legendsArceus from "../../data/catalog/legends-arceus.json";
-import legendsZa from "../../data/catalog/legends-za.json";
-import scarletViolet from "../../data/catalog/scarlet-violet.json";
-import swordShield from "../../data/catalog/sword-shield.json";
-
-/**
- * Which edges belong to a form is settled in Python and pinned by its own
- * tests. What is checked here is the half that only exists on this side: the
- * file is read by index, and an index is exactly the kind of thing a rebuild
- * can shift without anything looking wrong until a panel shows the wrong
- * Pokemon.
- */
 
 const data = evolutionsJson as unknown as Evolutions;
-
-const CATALOGS: Record<GameId, Catalog> = {
-  "legends-za": legendsZa as unknown as Catalog,
-  "scarlet-violet": scarletViolet as unknown as Catalog,
-  "sword-shield": swordShield as unknown as Catalog,
-  "legends-arceus": legendsArceus as unknown as Catalog,
-};
 
 const layoutOf = (game: GameId) =>
   computeLayout(CATALOGS[game], defaultSettings());
@@ -65,7 +46,7 @@ describe("lineOf", () => {
   });
 
   it("never returns a step with nothing to do", () => {
-    for (const game of Object.keys(CATALOGS) as GameId[]) {
+    for (const game of GAME_IDS) {
       for (const form of Object.keys(data.lines)) {
         for (const step of lineOf(data, form, game)) {
           expect(step.conditions.length, `${form} in ${game}`).toBeGreaterThan(0);
@@ -128,7 +109,7 @@ describe("stagesOf", () => {
   });
 
   it("puts every Pokemon of every line in exactly once", () => {
-    for (const game of Object.keys(CATALOGS) as GameId[]) {
+    for (const game of GAME_IDS) {
       for (const form of Object.keys(data.lines)) {
         const stages = stagesOf(lineOf(data, form, game));
         if (stages.length === 0) continue;
@@ -149,7 +130,7 @@ describe("stagesOf", () => {
   });
 
   it("gives the first form no conditions and every other one some", () => {
-    for (const game of Object.keys(CATALOGS) as GameId[]) {
+    for (const game of GAME_IDS) {
       for (const form of Object.keys(data.lines)) {
         for (const s of stagesOf(lineOf(data, form, game))) {
           const where = `${form} in ${game}: ${s.node.name}`;
@@ -199,8 +180,8 @@ describe("the file the panel reads", () => {
     // The form slug is the join between two files built by different scripts.
     // If it ever drifts the panel goes quiet rather than failing, so the floor
     // is checked: more than half of a dex evolves one way or the other.
-    for (const game of Object.keys(CATALOGS) as GameId[]) {
-      const forms = CATALOGS[game].entries.map((e) => e.form);
+    for (const game of GAME_IDS) {
+      const forms = entriesOf(CATALOGS[game]).map((e) => e.form);
       const covered = forms.filter((f) => f in data.lines).length;
       expect(covered / forms.length, game).toBeGreaterThan(0.5);
     }
@@ -210,7 +191,7 @@ describe("the file the panel reads", () => {
     // Every line highlights where you are, which means looking the clicked form
     // back up in the layout. A node that could not find itself would render the
     // line with nothing marked.
-    for (const game of Object.keys(CATALOGS) as GameId[]) {
+    for (const game of GAME_IDS) {
       const layout = layoutOf(game);
       for (const entry of layout.entries) {
         if (!(entry.form in data.lines)) continue;

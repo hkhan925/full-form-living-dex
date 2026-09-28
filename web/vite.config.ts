@@ -62,11 +62,9 @@ export default defineConfig({
   test: { environment: "jsdom" },
   server: {
     port: 5173,
-    // The catalogues live in ../data/catalog and are imported directly rather than
-    // copied into public/ - one copy of the data, never stale after a rebuild.
+    // The app imports ../data directly.
     fs: { allow: [".."] },
-    // Inside a container the source arrives over a bind mount, which does not
-    // deliver filesystem events reliably through a WSL2 VM. Set by compose.
+    // Bind mounts through a WSL2 VM drop file events; compose sets this.
     watch:
       process.env.VITE_POLL === "1"
         ? { usePolling: true, interval: 300 }

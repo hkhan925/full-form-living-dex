@@ -1,7 +1,7 @@
-import type { LaidOutSection } from "../types";
+import type { Section } from "../layout";
 
 interface Props {
-  sections: LaidOutSection[];
+  sections: Section[];
   /** The box on screen. */
   box: number;
   /** Boxes a search run touches, so a span reads before you page into it. */
@@ -9,14 +9,7 @@ interface Props {
   onNavigate: (box: number) => void;
 }
 
-/**
- * Every box in the game as one strip, banded by dex.
- *
- * The point is proportion: how much of the game each dex is, and where you are
- * inside it. Sections are flex-weighted by box count so the bands stay true,
- * and ticks are capped in width so Legends Z-A's 16 boxes do not render as
- * slabs next to Scarlet/Violet's 41.
- */
+/** Every box in the game as one strip, banded by dex and weighted by size. */
 export function BoxRail({ sections, box, run, onNavigate }: Props) {
   const filled = sections.filter((s) => s.entries > 0);
 

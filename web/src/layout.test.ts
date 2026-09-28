@@ -1,0 +1,163 @@
+import { describe, expect, it } from "vitest";
+import type { GameId } from "./catalog";
+import {
+  boxOf,
+  computeLayout,
+  defaultSettings,
+  gridCoords,
+  isDefault,
+  slotOf,
+  type Layout,
+  type Settings,
+} from "./layout";
+import { search } from "./search";
+import { CATALOGS, GAME_IDS } from "./testCatalogs";
+
+const layout = (game: GameId, overrides: Partial<Settings> = {}) =>
+  computeLayout(CATALOGS[game], { ...defaultSettings(), ...overrides });
+
+const section = (l: Layout, dex: string) => l.sections.find((s) => s.dex === dex)!;
+const at = (l: Layout, position: number) => l.entries.find((e) => e.position === position)!;
+const count = (l: Layout, species: string) => l.entries.filter((e) => e.species === species).length;
+const hits = (l: Layout, query: string) =>
+  search(l, query)!.groups.reduce((n, g) => n + g.entries.length, 0);
+
+/**
+ * Checked slot by slot against a completed Legends Z-A dex in Pokémon HOME. A
+ * failure means the rules drifted from a real box, not that a number is stale.
+ * Totals alone are not enough: two opposite miscounts once cancelled out.
+ */
+describe("Legends Z-A, as verified", () => {
+  const za = layout("legends-za");
+
+  it("fills Lumiose to box 10 slot 28 and Hyperspace from box 11 to box 16 slot 13", () => {
+    const lumiose = section(za, "lumiose-city");
+    const hyperspace = section(za, "hyperspace");
+    expect([lumiose.entries, lumiose.end_box, lumiose.end_slot]).toEqual([298, 10, 28]);
+    expect([hyperspace.entries, hyperspace.start_box, hyperspace.start_slot]).toEqual([163, 11, 1]);
+    expect([hyperspace.end_box, hyperspace.end_slot]).toEqual([16, 13]);
+  });
+
+  it("puts the landmarks where the boxes have them", () => {
+    const furfrou = za.entries.filter((e) => e.species === "furfrou");
+    expect(furfrou.map((e) => [e.box, e.slot])).toEqual(
+      Array.from({ length: 10 }, (_, i) => [7, 20 + i]),
+    );
+    expect([at(za, 191).species, at(za, 191).gender, at(za, 191).box, at(za, 191).slot]).toEqual([
+      "venusaur", "F", 7, 11,
+    ]);
+    expect(at(za, 199).form).toBe("stunfisk-galar");
+    expect(at(za, 210).species).toBe("inkay");
+    expect([73, 74, 75].map((p) => [at(za, p).species, at(za, p).gender])).toEqual([
+      ["pichu", null], ["pikachu", "M"], ["pikachu", "F"],
+    ]);
+  });
+
+  it("gives each legendary one slot", () => {
+    for (const species of ["zygarde", "genesect", "hoopa", "magearna", "xerneas", "mewtwo"]) {
+      expect(count(za, species), species).toBe(1);
+    }
+  });
+
+  it("holds 299 in Lumiose with Eternal Flower Floette parked after Mewtwo", () => {
+    const withAppendix = layout("legends-za", { appendix: true });
+    const lumiose = withAppendix.entries.filter((e) => e.dex === "lumiose-city");
+    expect(lumiose.length).toBe(299);
+    expect(lumiose.slice(-2).map((e) => e.form)).toEqual(["mewtwo", "floette-eternal"]);
+    expect([lumiose[298].box, lumiose[298].slot]).toEqual([10, 29]);
+    expect(count(za, "floette")).toBe(5);
+  });
+
+  it("finds names typed without accents or punctuation", () => {
+    expect(hits(za, "flabebe")).toBe(5);
+    expect(hits(za, "farfetchd")).toBe(2);
+    expect(hits(za, "mr mime")).toBe(2);
+    expect([hits(za, "zubat"), hits(za, "golbat"), hits(za, "crobat")]).toEqual([2, 2, 1]);
+  });
+});
+
+describe("settings", () => {
+  it("default to these totals", () => {
+    expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
+      ["legends-za", 461], ["scarlet-violet", 1178], ["sword-shield", 1052], ["legends-arceus", 369],
+    ]);
+  });
+
+  it("collapse DLC repeats to one slot per species per game", () => {
+    expect(layout("scarlet-violet", { dlc_repeats: false }).entries.length).toBe(913);
+    expect(layout("sword-shield", { dlc_repeats: false }).entries.length).toBe(768);
+  });
+
+  it("dial the large form sets down", () => {
+    expect(count(layout("sword-shield", { reduce: { alcremie: "reduced" } }), "alcremie")).toBe(9);
+    expect(count(layout("sword-shield", { reduce: { alcremie: "one" } }), "alcremie")).toBe(1);
+    expect(count(layout("legends-arceus", { reduce: { unown: "one" } }), "unown")).toBe(1);
+    expect(count(layout("scarlet-violet", { reduce: { vivillon: "one" } }), "vivillon")).toBe(1);
+  });
+
+  it("open every legendary form on request", () => {
+    expect(count(layout("scarlet-violet"), "ogerpon")).toBe(1);
+    expect(count(layout("scarlet-violet", { legendary_forms: "all" }), "ogerpon")).toBe(4);
+    expect(count(layout("sword-shield", { legendary_forms: "all" }), "urshifu")).toBe(2);
+  });
+
+  it("drop the female slots when gender differences are off", () => {
+    const l = layout("legends-za", { gender_differences: false });
+    expect(l.entries.filter((e) => e.gender === "F")).toEqual([]);
+    expect(count(l, "pikachu")).toBe(1);
+  });
+
+  it("offset every section by whole boxes", () => {
+    const l = layout("legends-za", { offset_boxes: 3 });
+    expect(section(l, "lumiose-city").start_box).toBe(4);
+    expect([section(l, "hyperspace").start_box, section(l, "hyperspace").start_slot]).toEqual([14, 1]);
+  });
+
+  it("count as default when every reduce level is 'all'", () => {
+    expect(isDefault(defaultSettings())).toBe(true);
+    expect(isDefault({ ...defaultSettings(), reduce: { alcremie: "all" } })).toBe(true);
+    expect(isDefault({ ...defaultSettings(), reduce: { alcremie: "one" } })).toBe(false);
+    expect(isDefault({ ...defaultSettings(), offset_boxes: 1 })).toBe(false);
+  });
+});
+
+const VARIANTS: Partial<Settings>[] = [
+  {},
+  { appendix: true },
+  { legendary_forms: "all" },
+  { gender_differences: false },
+  { dlc_repeats: false },
+  { reduce: { alcremie: "one", unown: "one", vivillon: "one" } },
+  { offset_boxes: 2, appendix: true, legendary_forms: "all" },
+];
+
+describe.each(GAME_IDS)("%s under every setting", (game) => {
+  it.each(VARIANTS.map((v) => [JSON.stringify(v), v]))("%s keeps the box invariants", (_, v) => {
+    const l = layout(game, v as Partial<Settings>);
+    for (const s of l.sections) {
+      const run = l.entries.filter((e) => e.dex === s.dex);
+      expect(s.start_slot).toBe(1);
+      expect(run.map((e) => e.position)).toEqual(
+        Array.from({ length: run.length }, (_, i) => s.start_position + i),
+      );
+      const numbered = run.filter((e) => !e.appendix).map((e) => e.dex_no);
+      expect(numbered).toEqual([...numbered].sort((a, b) => a - b));
+    }
+    for (const e of l.entries) expect([e.box, e.slot]).toEqual([boxOf(e.position), slotOf(e.position)]);
+  });
+});
+
+describe("box arithmetic", () => {
+  it("maps positions to boxes and slots", () => {
+    expect([1, 30, 31, 219].map((p) => [boxOf(p), slotOf(p)])).toEqual([
+      [1, 1], [1, 30], [2, 1], [8, 9],
+    ]);
+  });
+
+  it("draws a slot where each box width puts it", () => {
+    expect(gridCoords(7, 6)).toEqual({ row: 2, col: 1 });
+    expect(gridCoords(7, 5)).toEqual({ row: 2, col: 2 });
+    expect(gridCoords(30, 6)).toEqual({ row: 5, col: 6 });
+    expect(gridCoords(30, 5)).toEqual({ row: 6, col: 5 });
+  });
+});
