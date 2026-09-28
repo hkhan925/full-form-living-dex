@@ -122,7 +122,9 @@ PokéAPI's records link official artwork and HOME renders only for varieties.
 Cosmetic forms (the Furfrou trims, the Alcremie sweets) link only a 96px pixel
 sprite, but the PokeAPI/sprites repo holds artwork for 177 of those 178 forms
 under the pixel sprite's file name (`other/official-artwork/669-yellow.png`).
-Arceus's ??? type is the exception and takes its HOME render. PokéAPI has no
+Arceus's ??? type is the exception and takes its HOME render. Those form
+artworks are cropped to the edges where the species' own has a margin, so each is
+scaled and placed to match the figure in its species' artwork. PokéAPI has no
 female official artwork at any path. Each entry takes the first available of:
 override, the form's artwork, female HOME render, official artwork, HOME render,
 pixel sprite.
