@@ -45,6 +45,23 @@
   --male: #6db3f2;
   --female: #f28cb8;
 
+  /* Each version's colour, for its name. At least 4.5:1 on the panel, the
+     game button and a tile tinted with either colour of its pair. */
+  --ver-za: #5fd08f;
+  --ver-scarlet: #f6937b;
+  --ver-violet: #bc9ef5;
+  --ver-sword: #5ab8f0;
+  --ver-shield: #f68ead;
+  --ver-arceus: #e6c65a;
+  --ver-diamond: #85b0f5;
+  --ver-pearl: #f09ccb;
+  --ver-pikachu: #f2d14a;
+  --ver-eevee: #dbaf7a;
+  --ver-firered: #f79967;
+  --ver-leafgreen: #7fcc6a;
+  --ver-ruby: #f59090;
+  --ver-sapphire: #86aef7;
+
   --tab-active: #22272e;
   --cell-hover: #384250;
   --void-bg: #131519;
@@ -92,6 +109,21 @@
      against near-black and would wash out entirely on warm paper. */
   --male: #1f6fb8;
   --female: #bf3f78;
+
+  --ver-za: #215a3a;
+  --ver-scarlet: #8f2e18;
+  --ver-violet: #603b9c;
+  --ver-sword: #16537f;
+  --ver-shield: #93234b;
+  --ver-arceus: #664e00;
+  --ver-diamond: #274e96;
+  --ver-pearl: #862c64;
+  --ver-pikachu: #624d00;
+  --ver-eevee: #6f4722;
+  --ver-firered: #893314;
+  --ver-leafgreen: #2d5b1c;
+  --ver-ruby: #932424;
+  --ver-sapphire: #234c9c;
 
   --tab-active: #e9e1d3;
   --cell-hover: #c9bda9;
@@ -1008,6 +1040,8 @@ button.evo__face:focus-visible {
   gap: 8px;
 }
 
+/* A wash from one version's colour to the other's, and a stripe split
+   between them along the top. */
 .sheet__tile {
   min-height: 56px;
   padding: 10px 12px;
@@ -1016,6 +1050,13 @@ button.evo__face:focus-visible {
   text-align: left;
   font-size: 14px;
   color: var(--text);
+  background:
+    linear-gradient(90deg, var(--tint-a) 50%, var(--tint-b) 50%) top / 100% 3px no-repeat,
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--tint-a) 14%, var(--panel)),
+      color-mix(in srgb, var(--tint-b) 14%, var(--panel))
+    );
 }
 
 .sheet__tile:hover {
@@ -1024,7 +1065,13 @@ button.evo__face:focus-visible {
 
 .sheet__tile.is-active {
   border-color: var(--accent);
-  background: var(--tab-active);
+  background:
+    linear-gradient(90deg, var(--tint-a) 50%, var(--tint-b) 50%) top / 100% 3px no-repeat,
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--tint-a) 18%, var(--tab-active)),
+      color-mix(in srgb, var(--tint-b) 18%, var(--tab-active))
+    );
 }
 
 /* --- settings ----------------------------------------------------------- */

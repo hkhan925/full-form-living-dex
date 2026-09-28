@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { GameSheet } from "./components/GameSheet";
+import { GameTitle } from "./components/GameTitle";
 import { CheckIcon, GearIcon, GridIcon, MoonIcon, SearchIcon, SunIcon, WarningIcon } from "./components/icons";
 import { Inspector } from "./components/Inspector";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
@@ -163,7 +164,9 @@ export default function App() {
           aria-expanded={showGames}
           aria-label={`Game: ${game.name}`}
         >
-          <span className="pick__name">{game.name}</span>
+          <span className="pick__name">
+            <GameTitle game={game} />
+          </span>
           <GridIcon />
         </button>
 
