@@ -9,7 +9,6 @@ export interface Settings {
   national_dex: boolean;
   /** Missing species mean "all". */
   reduce: Record<string, ReduceLevel>;
-  offset_boxes: number;
 }
 
 export const defaultSettings = (): Settings => ({
@@ -19,7 +18,6 @@ export const defaultSettings = (): Settings => ({
   appendix: true,
   national_dex: false,
   reduce: {},
-  offset_boxes: 0,
 });
 
 export function isDefault(s: Settings): boolean {
@@ -30,7 +28,6 @@ export function isDefault(s: Settings): boolean {
     s.dlc_repeats === d.dlc_repeats &&
     s.appendix === d.appendix &&
     s.national_dex === d.national_dex &&
-    s.offset_boxes === d.offset_boxes &&
     Object.values(s.reduce).every((level) => level === "all")
   );
 }
@@ -89,13 +86,12 @@ export interface Layout {
 }
 
 /**
- * Number the included entries into boxes. Each dex opens on a fresh box, and an
- * offset of N leaves N empty boxes in front.
+ * Number the included entries into boxes. Each dex opens on a fresh box.
  */
 export function computeLayout(catalog: Catalog, s: Settings): Layout {
   const entries: PlacedEntry[] = [];
   const sections: Section[] = [];
-  let cursor = s.offset_boxes * BOX_SIZE;
+  let cursor = 0;
 
   for (const { dex, label, entries: candidates } of sectionsOf(catalog, s)) {
     const start = cursor + 1;
@@ -130,7 +126,7 @@ export function boxContents(layout: Layout, box: number) {
   return map;
 }
 
-/** The dex a box belongs to; undefined for an offset box. */
+/** The dex a box belongs to; undefined only when the layout is empty. */
 export const sectionOf = (layout: Layout, box: number) =>
   layout.sections.find((s) => s.entries > 0 && box >= s.start_box && box <= s.end_box);
 

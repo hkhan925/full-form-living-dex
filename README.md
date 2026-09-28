@@ -58,7 +58,6 @@ setting that changes nothing in the current game isn't shown.
 | Repeat across dexes | on | A species in several dexes gets a slot in each. Off, one per game. |
 | Eternal Flower Floette | on | Z-A only; placed after the last numbered slot. |
 | Alcremie, Unown, Vivillon | every form | Dial a large set down to fewer forms, or one. |
-| Offset | 0 | Empty boxes kept in front of the dex. |
 
 ### On a phone
 
@@ -76,7 +75,6 @@ the catalogue and numbers what's left:
 
 - 30 slots to a box; each dex starts on a fresh box.
 - A species in more than one dex gets a position in each.
-- An offset of N moves everything along by N whole boxes.
 
 The catalogues are built from [PokéAPI](https://pokeapi.co) and then corrected
 against a finished Legends Z-A dex. Which forms each game can hold comes from

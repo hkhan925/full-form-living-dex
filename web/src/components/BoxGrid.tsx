@@ -47,7 +47,7 @@ export function BoxGrid({
         <h2 className="box__number">Box {box}</h2>
         <div className="box__where">
           <span className="box__dex">
-            {section?.label ?? "Offset"}
+            {section?.label}
           </span>
           <span className="box__count">
             {section ? `${contents.size} / 30 filled` : "empty"}

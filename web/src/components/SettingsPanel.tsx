@@ -184,23 +184,6 @@ export function SettingsPanel({
             );
           })}
 
-          <label className="opt opt--levels">
-            <span className="opt__text">
-              <span className="opt__label">Offset</span>
-              <span className="opt__sub">blank boxes in front</span>
-            </span>
-            <select
-              className="opt__select"
-              value={settings.offset_boxes}
-              onChange={(e) => set("offset_boxes", Number(e.target.value))}
-            >
-              {[0, 1, 2, 3, 4, 5].map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
 
           <h3 className="eyebrow settings__group">Every game</h3>
           {choice(

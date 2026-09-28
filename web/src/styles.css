@@ -1285,16 +1285,6 @@ button.evo__face:focus-visible {
   color: var(--on-accent);
 }
 
-.opt__select {
-  height: 34px;
-  padding: 0 8px;
-  border: 1px solid var(--edge);
-  border-radius: 6px;
-  background: var(--bg);
-  font-family: var(--mono);
-  font-size: 13px;
-}
-
 /* --- phone -------------------------------------------------------------- */
 
 @media (max-width: 900px) {
@@ -1420,8 +1410,7 @@ button.evo__face:focus-visible {
   }
 
   .settings__reset,
-  .levels__btn,
-  .opt__select {
+  .levels__btn {
     min-height: 44px;
   }
 
