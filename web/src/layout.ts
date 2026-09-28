@@ -1,4 +1,4 @@
-import type { Catalog, Entry, ReduceLevel } from "./catalog";
+import type { Catalog, CatalogSection, Entry, ReduceLevel } from "./catalog";
 
 /** A player's choices for one game. Stored per game, so keep the shape stable. */
 export interface Settings {
@@ -6,6 +6,7 @@ export interface Settings {
   gender_differences: boolean;
   dlc_repeats: boolean;
   appendix: boolean;
+  national_dex: boolean;
   /** Missing species mean "all". */
   reduce: Record<string, ReduceLevel>;
   offset_boxes: number;
@@ -16,6 +17,7 @@ export const defaultSettings = (): Settings => ({
   gender_differences: true,
   dlc_repeats: true,
   appendix: true,
+  national_dex: false,
   reduce: {},
   offset_boxes: 0,
 });
@@ -27,6 +29,7 @@ export function isDefault(s: Settings): boolean {
     s.gender_differences === d.gender_differences &&
     s.dlc_repeats === d.dlc_repeats &&
     s.appendix === d.appendix &&
+    s.national_dex === d.national_dex &&
     s.offset_boxes === d.offset_boxes &&
     Object.values(s.reduce).every((level) => level === "all")
   );
@@ -45,6 +48,12 @@ export function includes(entry: Entry, s: Settings): boolean {
     if ((entry.reduce_rank ?? 0) > REDUCE_RANK[level]) return false;
   }
   return true;
+}
+
+/** The national dex, where a game has one, stands in for all its other dexes. */
+export function sectionsOf(catalog: Catalog, s: Pick<Settings, "national_dex">): CatalogSection[] {
+  if (!catalog.sections.some((sec) => sec.national)) return catalog.sections;
+  return catalog.sections.filter((sec) => Boolean(sec.national) === s.national_dex);
 }
 
 export const BOX_SIZE = 30;
@@ -88,7 +97,7 @@ export function computeLayout(catalog: Catalog, s: Settings): Layout {
   const sections: Section[] = [];
   let cursor = s.offset_boxes * BOX_SIZE;
 
-  for (const { dex, label, entries: candidates } of catalog.sections) {
+  for (const { dex, label, entries: candidates } of sectionsOf(catalog, s)) {
     const start = cursor + 1;
     for (const entry of candidates) {
       if (!includes(entry, s)) continue;

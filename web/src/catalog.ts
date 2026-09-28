@@ -27,13 +27,21 @@ export interface Entry {
   reduce_rank?: number;
 }
 
+export interface CatalogSection {
+  dex: string;
+  label: string;
+  /** Replaces the game's other dexes when the national dex setting is on. */
+  national?: true;
+  entries: Entry[];
+}
+
 export type ReduceLevel = "one" | "reduced" | "all";
 
 export interface Catalog {
   game: GameId;
   /** Each reducible set in this game, with its levels from fewest to all. */
   reducible: Record<string, ReduceLevel[]>;
-  sections: { dex: string; label: string; entries: Entry[] }[];
+  sections: CatalogSection[];
 }
 
 export type GameId =

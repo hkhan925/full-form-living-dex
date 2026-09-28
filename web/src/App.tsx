@@ -58,8 +58,8 @@ export default function App() {
     [catalog, loading, settings],
   );
   const options = useMemo(
-    () => (catalog && !loading ? optionsFor(catalog) : null),
-    [catalog, loading],
+    () => (catalog && !loading ? optionsFor(catalog, { national_dex: settings.national_dex }) : null),
+    [catalog, loading, settings.national_dex],
   );
   const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
   const boxes = layout?.boxes ?? 1;

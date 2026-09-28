@@ -81,14 +81,22 @@ describe("settings", () => {
   it("default to these totals", () => {
     expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
       ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1030], ["legends-arceus", 344],
-      ["brilliant-diamond-shining-pearl", 867], ["lets-go", 194],
+      ["brilliant-diamond-shining-pearl", 240], ["lets-go", 194],
     ]);
   });
 
   it("collapse DLC repeats to one slot per species per game", () => {
     expect(layout("scarlet-violet", { dlc_repeats: false }).entries.length).toBe(913);
     expect(layout("sword-shield", { dlc_repeats: false }).entries.length).toBe(754);
-    expect(layout("brilliant-diamond-shining-pearl", { dlc_repeats: false }).entries.length).toBe(627);
+  });
+
+  it("swap the Sinnoh dex for the whole National dex", () => {
+    const national = layout("brilliant-diamond-shining-pearl", { national_dex: true });
+    expect(national.sections.map((s) => s.label)).toEqual(["National"]);
+    expect(national.entries.length).toBe(627);
+    expect(new Set(national.entries.map((e) => e.species)).size).toBe(493);
+    expect(national.entries[0]).toMatchObject({ species: "bulbasaur", box: 1, slot: 1 });
+    expect(layout("brilliant-diamond-shining-pearl").sections.map((s) => s.label)).toEqual(["Sinnoh"]);
   });
 
   it("dial the large form sets down", () => {

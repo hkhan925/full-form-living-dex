@@ -25,6 +25,10 @@ GAMES = {
 # BDSP's National dex stops at Arceus; PokéAPI's runs to the newest species.
 DEX_END = {("brilliant-diamond-shining-pearl", "national"): 493}
 
+# A dex that replaces the game's other dexes rather than following them, so it
+# repeats nothing. Which one a player sees is a setting.
+NATIONAL_DEXES = {"national"}
+
 DEX_LABELS = {
     "galar": "Galar", "isle-of-armor": "Isle of Armor",
     "crown-tundra": "Crown Tundra", "paldea": "Paldea", "kitakami": "Kitakami",
@@ -147,13 +151,18 @@ def build_catalog(game):
         for slot in sorted(dex_entries, key=lambda e: e["entry_number"]):
             species = slot["pokemon_species"]["name"]
             for raw in expand_species(species, dex, game):
-                entry = _entry(raw, slot["entry_number"], species in seen)
+                repeat = species in seen and dex not in NATIONAL_DEXES
+                entry = _entry(raw, slot["entry_number"], repeat)
                 sources[entry["sprite"]] = raw["_source"]
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)
         entries = numbered + appendix
-        seen.update(e["species"] for e in entries)
-        sections.append({"dex": dex, "label": DEX_LABELS[dex], "entries": entries})
+        section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}
+        if dex in NATIONAL_DEXES:
+            section["national"] = True
+        else:
+            seen.update(e["species"] for e in entries)
+        sections.append(section)
 
     present = {e["reducible"] for s in sections for e in s["entries"] if "reducible" in e}
     reducible = {species: rules.reducible_set(species)["levels"] for species in sorted(present)}
@@ -166,8 +175,9 @@ def dumps(catalog):
     sections = []
     for s in catalog["sections"]:
         entries = ",\n".join("        " + line(e) for e in s["entries"])
+        national = ', "national": true' if s.get("national") else ""
         sections.append(
-            f'    {{"dex": {line(s["dex"])}, "label": {line(s["label"])}, "entries": [\n'
+            f'    {{"dex": {line(s["dex"])}, "label": {line(s["label"])}{national}, "entries": [\n'
             f"{entries}\n    ]}}")
     return (f'{{\n  "game": {line(catalog["game"])},\n'
             f'  "reducible": {line(catalog["reducible"])},\n'

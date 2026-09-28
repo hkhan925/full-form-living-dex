@@ -91,8 +91,9 @@ in `rules.json` `game_exclusions`:
 | Scarlet/Violet | Nothing | 0 |
 | Legends Z-A | Nothing | 0 |
 
-BDSP's table (`PersonalInfo8BDSP`) marks all 493 species present, so its dex is
-the Sinnoh dex followed by the whole National dex. The only forms it holds are
+BDSP's table (`PersonalInfo8BDSP`) marks all 493 species present, so its
+catalogue holds the Sinnoh dex and the whole National dex. The app shows one at
+a time: Sinnoh by default, National behind a setting. The only forms it holds are
 Unown, Deoxys, Burmy/Wormadam/Mothim, Shellos/Gastrodon, Rotom, Giratina,
 Shaymin and Arceus (18 types, no ???).
 
