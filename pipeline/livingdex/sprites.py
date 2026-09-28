@@ -1,10 +1,10 @@
 """Which picture each entry gets, and the local copies the app serves.
 
-Upstream coverage is inverted from need: varieties (Galarian Slowbro) have
-official artwork, while cosmetic sub-forms (Furfrou's trims, Alcremie's creams)
-have only a small pixel sprite, and female entries never have artwork. So each
-entry takes the best of: override, form pixel sprite, artwork, HOME render,
-pixel sprite.
+PokéAPI's records link artwork only for varieties (Galarian Slowbro). Cosmetic
+sub-forms (Furfrou's trims, Alcremie's creams) link just a small pixel sprite,
+though the sprites repo holds their artwork under the same file name. Female
+entries never have artwork. So each entry takes the best of: override, form
+artwork, female HOME render, artwork, HOME render, pixel sprite.
 
 The app never hotlinks. `sync` downloads what is missing into
 web/public/sprites, downscaled to 160px WebP (about 2x the largest size the UI
@@ -34,6 +34,10 @@ OVERRIDES = {
     ("unfezant", "unfezant", "F"): "0521Unfezant-Female.png",
 }
 
+# Sub-forms whose artwork is missing from the sprites repo, so they fall back to
+# the HOME render under the same name.
+NO_FORM_ARTWORK = {"arceus-unknown"}
+
 MAX_PX = 160
 
 
@@ -59,8 +63,10 @@ def resolve(species, form, gender, variety_json, form_json):
     if gender == "F":
         candidates += [_dig(sprites, "other", "home", "front_female"),
                        sprites.get("front_female")]
-    if form_json is not None:
-        candidates.append(_dig(form_json, "sprites", "front_default"))
+    pixel = form_json and _dig(form_json, "sprites", "front_default")
+    if pixel:
+        kind = "home" if form in NO_FORM_ARTWORK else "official-artwork"
+        candidates.append(pixel.replace("/sprites/pokemon/", f"/sprites/pokemon/other/{kind}/"))
     candidates += [_dig(sprites, "other", "official-artwork", "front_default"),
                    _dig(sprites, "other", "home", "front_default"),
                    sprites.get("front_default")]
