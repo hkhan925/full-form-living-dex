@@ -41,6 +41,11 @@ export function labelParts(label: string): { text: string; gender: Gender | null
   }));
 }
 
+/** "Meganium (♀)" -> "Meganium (Female)", as Pyroar spells it: screen readers skip the symbols. */
+export function spokenName(displayName: string): string {
+  return displayName.replace(/♂/g, "Male").replace(/♀/g, "Female");
+}
+
 export const GENDER_SYMBOL: Record<Gender, string> = { M: "♂", F: "♀" };
 
 /**

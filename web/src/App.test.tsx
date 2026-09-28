@@ -280,6 +280,33 @@ describe("a search that goes dormant", () => {
   });
 });
 
+describe("naming the cells for a screen reader", () => {
+  it("names a filled cell by its Pokémon and form, then its slot", async () => {
+    await ready();
+    search("pyroar");
+    await waitFor(() => expect(boxHeading()).toBe("Box 3"));
+
+    expect(screen.getByRole("button", { name: "Pyroar (Male), slot 6" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Pyroar (Female), slot 7" })).toBeTruthy();
+  });
+
+  it("says the gender in words where the name carries a symbol", async () => {
+    await ready();
+    search("meganium");
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /^Meganium \(Female\), slot \d+$/ })).toBeTruthy(),
+    );
+  });
+
+  it("names an empty cell as empty", async () => {
+    await ready();
+    fireEvent.click(screen.getByLabelText("Box 10"));
+    await waitFor(() => expect(boxHeading()).toBe("Box 10"));
+    const empty = document.querySelector(".cell--void")!;
+    expect(empty.getAttribute("aria-label")).toMatch(/^Slot \d+, empty$/);
+  });
+});
+
 describe("reading more about what is in the slot", () => {
   const nameLink = () =>
     document.querySelector(".portrait__link") as HTMLAnchorElement;

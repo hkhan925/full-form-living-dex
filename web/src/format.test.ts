@@ -8,6 +8,7 @@ import {
   listNames,
   spanLabel,
   spanParts,
+  spokenName,
 } from "./format";
 import { CATALOGS, GAME_IDS, entriesOf } from "./testCatalogs";
 import type { PlacedEntry } from "./layout";
@@ -112,6 +113,18 @@ describe("labelParts", () => {
     expect(labelParts("Ruby Cream Strawberry Sweet")).toEqual([
       { text: "Ruby Cream Strawberry Sweet", gender: null },
     ]);
+  });
+});
+
+describe("spokenName", () => {
+  it("spells out the gender symbols in words", () => {
+    expect(spokenName("Meganium (♀)")).toBe("Meganium (Female)");
+    expect(spokenName("Growlithe (Hisuian, ♂)")).toBe("Growlithe (Hisuian, Male)");
+  });
+
+  it("leaves a name without them alone", () => {
+    expect(spokenName("Pyroar (Female)")).toBe("Pyroar (Female)");
+    expect(spokenName("Furfrou (Heart Trim)")).toBe("Furfrou (Heart Trim)");
   });
 });
 
