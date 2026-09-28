@@ -14,6 +14,7 @@ draws), and deletes files nothing references.
 import concurrent.futures
 import io
 import random
+import re
 import time
 import urllib.request
 
@@ -98,13 +99,38 @@ def _download(url, attempts=4):
             time.sleep(2 ** attempt + random.random())
 
 
-def _fetch(url, dest):
+def _open(url):
     from PIL import Image, ImageFile
 
     # The Alcremie PNGs carry a colour-profile chunk with a bad CRC, which
     # browsers ignore and Pillow rejects. The pixels are intact.
     ImageFile.LOAD_TRUNCATED_IMAGES = True
-    im = Image.open(io.BytesIO(_download(url))).convert("RGBA")
+    return Image.open(io.BytesIO(_download(url))).convert("RGBA")
+
+
+def _match_base(im, base):
+    """`im` redrawn at the size and position of the figure in `base`."""
+    from PIL import Image
+
+    figure, box = im.crop(im.getbbox()), base.getbbox()
+    scale = max(box[2] - box[0], box[3] - box[1]) / max(figure.size)
+    figure = figure.resize((round(figure.width * scale), round(figure.height * scale)),
+                           Image.LANCZOS)
+    out = Image.new("RGBA", base.size)
+    out.alpha_composite(figure, ((box[0] + box[2] - figure.width) // 2,
+                                 (box[1] + box[3] - figure.height) // 2))
+    return out
+
+
+def _fetch(url, dest):
+    from PIL import Image
+
+    im = _open(url)
+    # A cosmetic form's artwork (669-yellow) is cropped to the edges, while the
+    # species' own (669) has a margin, so the form would draw larger beside it.
+    form_art = re.search(r"/official-artwork/(\d+)-[^/]+\.png$", url)
+    if form_art:
+        im = _match_base(im, _open(url[:form_art.start()] + f"/official-artwork/{form_art[1]}.png"))
     if im.width > MAX_PX:
         im.resize((MAX_PX, MAX_PX), Image.LANCZOS).save(dest, "WEBP", quality=82, method=6)
     else:
