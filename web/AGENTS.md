@@ -14,7 +14,9 @@ React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
 | `storage.ts` | Theme and per-game settings in localStorage. |
 | `App.tsx` | State and composition. Components in `components/`. |
-| `main.tsx` | Entry point; registers the service worker in production only. |
+| `offline.ts` | Registers the service worker, in production only, once the first box has its sprites. |
+| `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
+| `main.tsx` | Entry point. |
 
 ## Conventions
 
@@ -38,7 +40,12 @@ Z-A landmarks, the settings totals and the box invariants are in
 
 ## Offline and deploy
 
-`sw.js` is the service worker template. The `serviceWorker` plugin in
-`vite.config.ts` prepends every built file and a content hash. The dev server
-never registers it, so use `pnpm build && pnpm preview` to try offline
-behaviour. `public/_headers` is Cloudflare Pages config.
+`sw.js` is the service worker template. The `offline` plugins in
+`vite.config.ts` add `?v=<hash of the file>` to every sprite URL as the
+catalogues are imported, and prepend the lists of files to cache to `sw.js`.
+The worker keeps the app in a cache per deploy and the sprites in one cache that
+outlives deploys, so a deploy downloads only the sprites that are new or
+changed. The dev server never registers it, so use `pnpm build && pnpm preview`
+to try offline behaviour. `public/_headers` is Cloudflare Pages config; it marks
+`/assets/*` and `/sprites/*` immutable, which is only safe because both URLs
+change with their contents.

@@ -13,7 +13,9 @@ import {
   type BoxWidth,
   type PlacedEntry,
 } from "./layout";
+import { startOffline } from "./offline";
 import { optionsFor } from "./options";
+import { preloadBoxes } from "./preload";
 import { search } from "./search";
 import { useSettings, useTheme } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
@@ -82,6 +84,12 @@ export default function App() {
   useEffect(() => {
     setViewBox((b) => Math.min(b, boxes));
   }, [boxes]);
+
+  // The boxes either side load ahead of paging. The first time this settles,
+  // the box on screen is drawn and the offline download can start.
+  useEffect(() => {
+    if (layout) preloadBoxes(layout, viewBox).then(startOffline);
+  }, [layout, viewBox]);
 
   const goToBox = useCallback((box: number) => {
     setFocused(null);
