@@ -49,7 +49,7 @@
     ]
   },
   "game_forms": {
-    "_comment": "Per-game form availability - the one thing PokeAPI cannot express. It records where a form debuted, not where it is obtainable. Entries here come from validation against real boxes, never from inference.",
+    "_comment": "Per-dex allowlists for cosmetic sets a game holds only part of. PokeAPI records where a form debuted, not where it is obtainable. Entries here come from validation against real boxes, never from inference.",
     "lumiose-city": {
       "vivillon": [
         "vivillon-meadow",
@@ -57,6 +57,34 @@
         "vivillon-garden"
       ]
     }
+  },
+  "game_exclusions": {
+    "_comment": "Forms a game's save cannot hold, keyed by game. A form counts wherever it can be caught, bred or moved in through HOME; each game's own data flags which forms it holds (PKHeX personal tables, IsPresentInGame). See docs/research.md.",
+    "legends-arceus": [
+      "raichu-alola",
+      "geodude-alola", "graveler-alola", "golem-alola",
+      "ponyta-galar", "rapidash-galar",
+      "mr-mime-galar",
+      "ursaluna-bloodmoon",
+      "growlithe", "arcanine",
+      "voltorb", "electrode",
+      "typhlosion", "samurott", "decidueye",
+      "qwilfish", "lilligant",
+      "sliggoo", "goodra", "avalugg",
+      "zorua", "zoroark", "braviary",
+      "basculin-red-striped", "basculin-blue-striped"
+    ],
+    "sword-shield": [
+      "growlithe-hisui", "arcanine-hisui",
+      "voltorb-hisui", "electrode-hisui",
+      "typhlosion-hisui", "samurott-hisui", "decidueye-hisui",
+      "qwilfish-hisui", "sneasel-hisui", "lilligant-hisui",
+      "sliggoo-hisui", "goodra-hisui", "avalugg-hisui",
+      "zorua-hisui", "zoroark-hisui", "braviary-hisui",
+      "basculin-white-striped",
+      "wooper-paldea",
+      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed"
+    ]
   },
   "reducible_sets": {
     "_comment": "Sets large enough that collecting all of them is a real decision, so the player can dial them down. Everything else is all-or-nothing on purpose: Furfrou's 10 and Minior's 7 are small enough to just collect. Rank 0 is kept at every level, rank 1 survives 'reduced', rank 2 needs 'all'.",

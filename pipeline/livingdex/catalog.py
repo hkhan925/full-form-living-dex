@@ -28,7 +28,7 @@ DEX_LABELS = {
 }
 
 
-def expand_species(species, dex):
+def expand_species(species, dex, game):
     """Every box entry one dex number could contribute, in box order.
 
     Each entry carries its upstream sprite URL under "_source".
@@ -65,6 +65,8 @@ def expand_species(species, dex):
         for form in forms:
             fj = get(f"pokemon-form/{form}")
             if fj["is_battle_only"] or fj["is_mega"] or not rules.form_allowed(form):
+                continue
+            if rules.game_excludes(game, form):
                 continue
             if game_forms is not None and form not in game_forms:
                 continue
@@ -129,7 +131,7 @@ def build_catalog(game):
         dex_entries = get(f"pokedex/{dex}")["pokemon_entries"]
         for slot in sorted(dex_entries, key=lambda e: e["entry_number"]):
             species = slot["pokemon_species"]["name"]
-            for raw in expand_species(species, dex):
+            for raw in expand_species(species, dex, game):
                 entry = _entry(raw, slot["entry_number"], species in seen)
                 sources[entry["sprite"]] = raw["_source"]
                 # Appendix entries go after the whole numbered sequence.

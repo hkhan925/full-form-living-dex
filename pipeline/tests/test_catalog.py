@@ -98,3 +98,17 @@ def test_reducible_sets_are_ranked(catalogs):
     ranks = [e["reduce_rank"] for e in alcremie]
     assert (len(alcremie), ranks.count(0), ranks.count(1)) == (63, 1, 8)
     assert catalogs["sword-shield"]["reducible"] == {"alcremie": ["one", "reduced", "all"]}
+
+
+def forms_in(catalogs, game):
+    return {e["form"] for s in catalogs[game]["sections"] for e in s["entries"]}
+
+
+def test_a_form_is_kept_only_where_the_save_can_hold_it(catalogs):
+    """Legends Arceus holds only the Hisuian Growlithe; Sword/Shield predates it;
+    Scarlet/Violet takes it by HOME transfer and breeding."""
+    la, swsh, sv = (forms_in(catalogs, g) for g in ("legends-arceus", "sword-shield", "scarlet-violet"))
+    assert "raichu-alola" not in la and "vulpix-alola" in la
+    assert ("growlithe" in la, "growlithe-hisui" in la) == (False, True)
+    assert ("growlithe" in swsh, "growlithe-hisui" in swsh) == (True, False)
+    assert {"growlithe", "growlithe-hisui", "sneasel-hisui"} <= sv
