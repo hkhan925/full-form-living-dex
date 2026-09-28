@@ -1,9 +1,11 @@
 // The committed catalogues, loaded synchronously for tests.
 import type { Catalog, Entry, GameId } from "./catalog";
 
+import brilliantDiamondShiningPearl from "../../data/catalog/brilliant-diamond-shining-pearl.json";
 import legendsArceus from "../../data/catalog/legends-arceus.json";
 import legendsZa from "../../data/catalog/legends-za.json";
 import scarletViolet from "../../data/catalog/scarlet-violet.json";
+import letsGo from "../../data/catalog/lets-go.json";
 import swordShield from "../../data/catalog/sword-shield.json";
 
 export const CATALOGS: Record<GameId, Catalog> = {
@@ -11,6 +13,8 @@ export const CATALOGS: Record<GameId, Catalog> = {
   "scarlet-violet": scarletViolet as Catalog,
   "sword-shield": swordShield as Catalog,
   "legends-arceus": legendsArceus as Catalog,
+  "brilliant-diamond-shining-pearl": brilliantDiamondShiningPearl as Catalog,
+  "lets-go": letsGo as Catalog,
 };
 
 export const GAME_IDS = Object.keys(CATALOGS) as GameId[];

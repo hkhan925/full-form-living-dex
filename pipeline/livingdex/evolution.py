@@ -26,6 +26,9 @@ VERSION_GROUPS = {
     "scarlet-violet": ("scarlet-violet", "the-teal-mask", "the-indigo-disk"),
     "legends-za": ("legends-za",),
     "legends-arceus": ("legends-arceus",),
+    # Upstream has no BDSP rows; the remake keeps Diamond/Pearl's methods.
+    "brilliant-diamond-shining-pearl": ("brilliant-diamond-and-shining-pearl", "diamond-pearl"),
+    "lets-go": ("lets-go-pikachu-lets-go-eevee",),
 }
 assert set(VERSION_GROUPS) == set(GAMES)
 

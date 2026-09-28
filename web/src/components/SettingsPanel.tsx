@@ -47,7 +47,7 @@ export function SettingsPanel({
     </label>
   );
 
-  const { legendary, gender, repeats, appendix, reducible } = options;
+  const { legendary, gender, repeats, national, appendix, reducible } = options;
 
   return (
     <div className="settings" role="dialog" aria-label="Settings">
@@ -67,6 +67,15 @@ export function SettingsPanel({
       </header>
 
       <div className="settings__list">
+        {national.species > 0 &&
+          toggle(
+            settings.national_dex,
+            (on) => set("national_dex", on),
+            "National dex",
+            `instead of ${listNames(national.replaces)}`,
+            String(national.species),
+          )}
+
         {legendary.extra > 0 &&
           toggle(
             settings.legendary_forms === "all",
