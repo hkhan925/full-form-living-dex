@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
 // Vitest only auto-registers testing-library's cleanup when globals are on.
@@ -170,7 +170,56 @@ describe("paging with the wheel and the arrow keys", () => {
     await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
 
     fireEvent.keyDown(window, { key: "ArrowRight" });
+    swipe(document.querySelector(".box")!, -120, 0);
     expect(boxHeading()).toBe("Box 1");
+  });
+});
+
+/** One finger from the middle of the element, moved by dx, dy. */
+function swipe(el: Element, dx: number, dy: number, fingers = 1) {
+  const at = (x: number, y: number) => ({ clientX: 200 + x, clientY: 300 + y });
+  const down = Array.from({ length: fingers }, (_, i) => at(i * 40, 0));
+  fireEvent.touchStart(el, { touches: down, changedTouches: down });
+  fireEvent.touchMove(el, { touches: [at(dx, dy)], changedTouches: [at(dx, dy)] });
+  fireEvent.touchEnd(el, { touches: [], changedTouches: [at(dx, dy)] });
+}
+
+describe("swiping between boxes", () => {
+  const grid = () => document.querySelector(".box")!;
+
+  it("pages one box each way", async () => {
+    await ready();
+
+    swipe(grid(), -120, 10);
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+
+    swipe(grid(), 120, -10);
+    await waitFor(() => expect(boxHeading()).toBe("Box 1"));
+  });
+
+  it("leaves a vertical scroll alone, even one that drifts sideways", async () => {
+    await ready();
+
+    swipe(grid(), 70, 200);
+    swipe(grid(), 20, 0);
+    expect(boxHeading()).toBe("Box 1");
+  });
+
+  it("leaves a pinch alone", async () => {
+    await ready();
+
+    swipe(grid(), -120, 0, 2);
+    expect(boxHeading()).toBe("Box 1");
+  });
+
+  it("clears the focused slot, like the arrows", async () => {
+    await ready();
+    fireEvent.click(document.querySelector(".cell")!);
+    expect(document.querySelector(".cell--focused")).toBeTruthy();
+
+    swipe(grid(), -120, 0);
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+    expect(document.querySelector(".cell--focused")).toBeNull();
   });
 });
 
@@ -518,5 +567,58 @@ describe("the box rail", () => {
     // Once released, passing over it does nothing.
     fireEvent.pointerMove(rail(), { clientX: 4 });
     expect(boxHeading()).toBe("Box 10");
+  });
+});
+
+describe("telling a screen reader what changed", () => {
+  const status = () => screen.getByRole("status").textContent;
+
+  it("reads the answer once typing pauses", async () => {
+    await ready();
+    search("py");
+    search("pyroar");
+    await waitFor(() => expect(status()).toBe("Pyroar, Box 3, slots 6 – 7"), { timeout: 2000 });
+
+    search("zzz");
+    await waitFor(() => expect(status()).toBe("No match for “zzz” in Legends Z-A."), {
+      timeout: 2000,
+    });
+  });
+
+  it("reads the box and its dex when paging", async () => {
+    await ready();
+    fireEvent.click(screen.getByLabelText("Next box"));
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+    expect(status()).toBe(`Box 2, ${document.querySelector(".box__dex")!.textContent}`);
+  });
+});
+
+describe("bringing the change into view on a phone", () => {
+  const scrolled: Element[] = [];
+
+  beforeEach(() => {
+    scrolled.length = 0;
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 900px)" }));
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this);
+    };
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+  });
+
+  it("scrolls to the panel on a tap, and back to the box from the panel", async () => {
+    await ready();
+    search("pichu");
+    fireEvent.click(await screen.findByTitle(/— Pichu$/));
+    await waitFor(() => expect(scrolled.at(-1)?.className).toBe("panel"));
+
+    const pikachu = [...document.querySelectorAll(".evo__face")].find((el) =>
+      /Pikachu/.test(el.textContent ?? ""),
+    )!;
+    fireEvent.click(pikachu);
+    await waitFor(() => expect(scrolled.at(-1)?.className).toBe("stage"));
   });
 });
