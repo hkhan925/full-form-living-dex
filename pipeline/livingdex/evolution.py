@@ -5,7 +5,8 @@ Three things make this more than walking PokéAPI's chain tree:
 - A chain is not a line. Paldean Wooper shares a chain with Quagsire but its
   line is Wooper -> Clodsire. An edge gated to a form (`required_pokemon_form`,
   `evolved_pokemon_form`) belongs to that form; an ungated edge belongs to every
-  form that no sibling edge names.
+  form that no sibling edge names, except where rules.json says every form
+  takes it (each Burmy cloak becomes Mothim).
 - An edge has one row per era, and rows are not in chronological order. A
   game's own version groups win; otherwise the row marked `is_default` stands.
 - Legends Arceus has no trading, and PokéAPI has no Hisui row for any trade
@@ -18,6 +19,7 @@ game's conditions, and for each form the indices of the edges in its line.
 from .catalog import GAMES
 from .names import display_name, resource_name, species_name, titleise
 from .pokeapi import get
+from .rules import shared_evolutions
 
 VERSION_GROUPS = {
     "sword-shield": ("sword-shield", "the-isle-of-armor", "the-crown-tundra"),
@@ -146,12 +148,13 @@ def _conditions(rows):
     return out
 
 
-def _edges(chain):
+def _edges(chain, forms=frozenset()):
     """A chain's edges keyed (source, gate, target, result), rows grouped.
 
     Rows of one key are the same evolution in different eras; different keys
     are different evolutions (Kubfu's two towers). A gate naming the species'
     own base slug is no gate: upstream writes Pikachu both ways in one chain.
+    A shared evolution becomes one edge per catalogue form of its source.
     """
     grouped = {}
 
@@ -168,6 +171,14 @@ def _edges(chain):
             walk(child)
 
     walk(chain)
+    for (src, gate, dst, result), rows in list(grouped.items()):
+        if gate is not None or result is not None or dst not in shared_evolutions(src):
+            continue
+        del grouped[(src, gate, dst, result)]
+        for species, form in sorted(forms):
+            if species == src:
+                kept = dst + form.removeprefix(src)
+                grouped[(src, form, dst, kept if (dst, kept) in forms else None)] = rows
     return list(grouped.items())
 
 
@@ -205,13 +216,14 @@ def _node(species, form):
 
 def build(forms):
     """The evolution file for a set of (species, form) pairs."""
+    forms = set(forms)
     chains, index, lines = [], {}, {}
     for species, form in sorted(forms):
         url = (get(f"pokemon-species/{species}").get("evolution_chain") or {}).get("url")
         if not url:
             continue
         if url not in index:
-            edges = _edges(get(url)["chain"])
+            edges = _edges(get(url)["chain"], forms)
             index[url] = len(chains)
             chains.append((edges, {"edges": [
                 {"from": _node(src, gate), "to": _node(dst, result),

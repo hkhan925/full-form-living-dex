@@ -42,6 +42,17 @@ def test_clodsire_looks_back_at_the_paldean_wooper(data):
     assert line(data, "clodsire") == [("Wooper (Paldean)", "Clodsire")]
 
 
+@pytest.mark.parametrize("cloak", ["plant", "sandy", "trash"])
+def test_every_burmy_cloak_can_become_mothim(data, cloak):
+    """Burmy is shaped like Wooper upstream, an ungated step beside gated ones,
+    but here every form takes the ungated step and keeps its cloak."""
+    burmy = f"Burmy ({cloak.title()} Cloak)"
+    expected = [(burmy, f"Wormadam ({cloak.title()} Cloak)"),
+                (burmy, f"Mothim ({cloak.title()})")]
+    for form in (f"burmy-{cloak}", f"wormadam-{cloak}", f"mothim-{cloak}"):
+        assert line(data, form) == expected, form
+
+
 def test_gallade_still_shows_the_whole_ralts_line(data):
     """A line is the family, not the path you took to reach it. Gallade is a
     leaf of Kirlia's, and Gardevoir is the sibling it must not hide."""
@@ -137,9 +148,7 @@ def test_a_line_reads_the_same_from_every_point_in_it(data):
     do not - half a line is still a tree.
 
     Only members the catalogues name are checked, because only those have a
-    line of their own to compare. A node with no form of its own - the `Burmy`
-    that Mothim evolves from, where the catalogues hold only cloaks - is not a
-    catalogue form and goes unexamined here.
+    line of their own to compare.
     """
     disagree = []
     for form, entry in data["lines"].items():

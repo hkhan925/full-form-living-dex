@@ -132,6 +132,11 @@ it apart.
   its line is Wooper → Clodsire. An edge gated by `required_pokemon_form` or
   `evolved_pokemon_form` belongs to that form. An ungated edge belongs to every
   form no sibling edge names.
+- **Burmy is shaped like Wooper and means the opposite.** Upstream gates its
+  three steps to Wormadam by cloak and leaves the step to Mothim ungated, yet
+  every cloak can become Mothim, which keeps the cloak. The shape can't tell
+  the two apart, so `shared_evolutions` in `rules.json` names the exception;
+  it is the only family among the 21 with this shape that needs it.
 - **Pikachu is written both ways.** Pichu's step produces an ungated Pikachu,
   while Raichu's steps are gated to the form `pikachu`. A gate naming the
   species' own base form is treated as no gate, or the walk from Pichu stops at
