@@ -74,7 +74,8 @@ the catalogue and numbers what's left:
 - An offset of N moves everything along by N whole boxes.
 
 The catalogues are built from [PokéAPI](https://pokeapi.co) and then corrected
-against a finished Legends Z-A dex. PokéAPI's form data can't be used as it
+against a finished Legends Z-A dex. Which forms each game can hold comes from
+the game's own data, read through [PKHeX](https://github.com/kwsch/PKHeX). PokéAPI's form data can't be used as it
 stands. Forms sit at two levels (varieties and forms) and both need filtering.
 Gender differences are recorded per variety. It can't say which forms a given
 game offers. The rules, and how each was established, are in
@@ -142,7 +143,9 @@ without saying so.
 ## Credits
 
 Pokémon data and most sprites come from [PokéAPI](https://pokeapi.co) and its
-[sprites repository](https://github.com/PokeAPI/sprites). Four female artworks
+[sprites repository](https://github.com/PokeAPI/sprites). Per-game form
+availability was checked against the personal tables in
+[PKHeX](https://github.com/kwsch/PKHeX) by Kurt (kwsch) and its contributors. Four female artworks
 come from the [Bulbagarden Archives](https://archives.bulbagarden.net), and
 species links go to [Bulbapedia](https://bulbapedia.bulbagarden.net). Pokémon
 and its artwork are © Nintendo, Creatures Inc. and GAME FREAK inc. This is an

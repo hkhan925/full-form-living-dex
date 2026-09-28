@@ -59,7 +59,7 @@
     }
   },
   "game_exclusions": {
-    "_comment": "Forms a game's save cannot hold, keyed by game. A form counts wherever it can be caught, bred or moved in through HOME; each game's own data flags which forms it holds (PKHeX personal tables, IsPresentInGame). See docs/research.md.",
+    "_comment": "Forms a game's save cannot hold, keyed by game. A form counts wherever it can be caught, bred or moved in through HOME; each game's own data flags which forms it holds (PKHeX personal tables, IsPresentInGame; https://github.com/kwsch/PKHeX by kwsch). See docs/research.md.",
     "legends-arceus": [
       "raichu-alola",
       "geodude-alola", "graveler-alola", "golem-alola",
