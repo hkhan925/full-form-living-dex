@@ -56,8 +56,9 @@ setting that changes nothing in the current game isn't shown.
 
 Open the link in Safari, then **Share → Add to Home Screen**. It runs full
 screen and, once opened, works offline: the first visit caches everything,
-about 13 MB. New versions download in the background and load the next time you
-open the app. The home-screen app stores its settings separately from Safari.
+about 9 MB. New versions download in the background, only what changed, and
+load the next time you open the app. The home-screen app stores its settings
+separately from Safari.
 
 ## How positions are worked out
 

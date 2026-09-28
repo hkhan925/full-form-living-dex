@@ -12,3 +12,8 @@
 /assets/*
   # Content-hashed file names, so a given URL never changes.
   Cache-Control: public, max-age=31536000, immutable
+
+/sprites/*
+  # The app asks for each with ?v=<hash of the file>, so a given URL never
+  # changes either.
+  Cache-Control: public, max-age=31536000, immutable
