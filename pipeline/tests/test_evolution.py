@@ -6,23 +6,15 @@ that wrong does not crash anything, it just quietly shows a Paldean Wooper the
 wrong evolution, which is the failure this whole file exists to catch.
 """
 
-import glob
-import json
-import os
-
 import pytest
+from conftest import entries
 
-from livingdex.evolution import GAME_VERSION_GROUPS
-
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATALOGS = sorted(glob.glob(os.path.join(ROOT, "data", "catalog", "*.json")))
-GAMES = sorted(GAME_VERSION_GROUPS)
+from livingdex.catalog import GAMES
 
 
 @pytest.fixture(scope="module")
-def data():
-    with open(os.path.join(ROOT, "data", "evolutions.json"), encoding="utf-8") as f:
-        return json.load(f)
+def data(evolutions):
+    return evolutions
 
 
 def line(data, form):
@@ -171,26 +163,15 @@ def test_every_line_points_at_edges_that_exist(data):
             assert 0 <= i < len(edges), f"{form} points at edge {i}"
 
 
-@pytest.mark.parametrize("path", CATALOGS, ids=lambda p: os.path.basename(p))
-def test_every_catalogue_form_was_considered(path):
-    """A form absent from the file must be absent because it has no evolution,
-    not because the build skipped it. The file is keyed by form slug, so a
-    catalogue entry whose slug never reached it would go quietly blank."""
-    with open(path, encoding="utf-8") as f:
-        catalog = json.load(f)
-    with open(os.path.join(ROOT, "data", "evolutions.json"), encoding="utf-8") as f:
-        data = json.load(f)
-
-    known = set(data["lines"])
+@pytest.mark.parametrize("game", GAMES)
+def test_every_catalogue_form_was_considered(data, catalogs, game):
+    """A form missing from `lines` must have no evolution, not have been
+    skipped: a skipped form's panel would silently show no line."""
     in_a_chain = {name for chain in data["chains"] for e in chain["edges"]
                   for name in (e["from"]["species"], e["to"]["species"])}
-
-    missed = sorted({e["form"] for e in catalog["entries"]
-                     if e["form"] not in known and e["species"] in in_a_chain})
-    # Whatever is left evolves neither way despite sharing a chain with things
-    # that do. Pinned as a set so a rule change has to account for each one
-    # rather than growing the list unnoticed.
-    assert set(missed) <= EVOLVES_NEITHER_WAY, sorted(set(missed) - EVOLVES_NEITHER_WAY)
+    missed = {e["form"] for e in entries(catalogs[game])
+              if e["form"] not in data["lines"] and e["species"] in in_a_chain}
+    assert missed <= EVOLVES_NEITHER_WAY, sorted(missed - EVOLVES_NEITHER_WAY)
 
 
 # Forms in a chain that belong to no edge of it, which is the form rule getting

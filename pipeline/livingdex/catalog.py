@@ -1,0 +1,157 @@
+"""Build a game's catalogue: every entry it could put in a box, in box order.
+
+A catalogue holds candidates, not positions. Which candidates take a slot is a
+player's setting, so each entry carries the tags a setting acts on and the web
+app numbers them (web/src/layout.ts). An entry absent here can never be switched
+on, so the catalogue includes entries the defaults leave out; facts still
+exclude (a Mega cannot be stored, Z-A has 3 of Vivillon's 20 patterns).
+"""
+
+import json
+
+from . import rules, sprites
+from .names import display_name, species_name
+from .pokeapi import get
+
+GAMES = {
+    "sword-shield": ["galar", "isle-of-armor", "crown-tundra"],
+    "scarlet-violet": ["paldea", "kitakami", "blueberry"],
+    "legends-za": ["lumiose-city", "hyperspace"],
+    "legends-arceus": ["hisui"],
+}
+
+DEX_LABELS = {
+    "galar": "Galar", "isle-of-armor": "Isle of Armor",
+    "crown-tundra": "Crown Tundra", "paldea": "Paldea", "kitakami": "Kitakami",
+    "blueberry": "Blueberry", "lumiose-city": "Lumiose",
+    "hyperspace": "Hyperspace", "hisui": "Hisui",
+}
+
+
+def expand_species(species, dex):
+    """Every box entry one dex number could contribute, in box order.
+
+    Each entry carries its upstream sprite URL under "_source".
+    """
+    sp = get(f"pokemon-species/{species}")
+    legendary = sp["is_legendary"] or sp["is_mythical"]
+    varieties = [v["pokemon"]["name"] for v in sp["varieties"]]
+    default = next(v["pokemon"]["name"] for v in sp["varieties"] if v["is_default"])
+
+    kept = [v for v in varieties if rules.variety_allowed(v)]
+    # An appendix variety is kept only in the dex it is stored after.
+    appendix = rules.appendix_varieties(dex)
+    kept = [v for v in kept if v not in rules.all_appendix_varieties() or v in appendix]
+    allow = rules.variety_allowlist(species)
+    if allow is not None:
+        kept = [v for v in kept if v in allow]
+    # The default first, so a legendary's single slot is its canonical form.
+    if legendary and default in kept:
+        kept = [default] + [v for v in kept if v != default]
+
+    # Meowstic, Indeedee, Basculegion and Oinkologne are gendered by variety
+    # and also set the gender flag; multiplying them would double-count.
+    gender_is_variety = any(v.endswith(("-male", "-female")) for v in varieties)
+    game_forms = rules.game_form_allowlist(dex, species)
+
+    entries = []
+    for variety in kept:
+        vj = get(f"pokemon/{variety}")
+        forms = [f["name"] for f in vj["forms"]]
+        if rules.collapses_to_default(species):
+            forms = forms[:1]
+
+        pairs = []
+        for form in forms:
+            fj = get(f"pokemon-form/{form}")
+            if fj["is_battle_only"] or fj["is_mega"] or not rules.form_allowed(form):
+                continue
+            if game_forms is not None and form not in game_forms:
+                continue
+            pairs.append((form, fj))
+        # The first surviving form is the one the variety's artwork depicts. It
+        # is not always index 0: Xerneas's first form is battle-only.
+        if pairs:
+            pairs[0] = (pairs[0][0], None)
+
+        # Gender is per variety: Raichu has a female sprite, Alolan Raichu not.
+        genders = ["M", "F"] if vj["sprites"].get("front_female") and not gender_is_variety else [None]
+        for form, fj in pairs:
+            for gender in genders:
+                source = sprites.resolve(species, form, gender, vj, fj)
+                # Nothing depicts it, so it is not a storable appearance
+                # (Koraidon's and Miraidon's ride builds).
+                if source is None:
+                    continue
+                entries.append({"species": species, "variety": variety, "form": form,
+                                "gender": gender, "_source": source})
+
+    reducible = rules.reducible_set(species)
+    reduced = set((reducible or {}).get("reduced", ()))
+    for i, e in enumerate(entries):
+        # Catchable once per save, so the other forms cannot carry your own OT.
+        e["legendary_alt"] = legendary and i > 0
+        e["appendix"] = e["variety"] in appendix
+        if reducible:
+            e["reducible"] = species
+            # 0 survives every level, 1 survives "reduced", 2 needs "all".
+            e["reduce_rank"] = 0 if i == 0 else 1 if e["form"] in reduced else 2
+    return entries
+
+
+def _entry(raw, dex_no, repeat):
+    """The published shape of an entry. Tags are written only when set."""
+    out = {
+        "species": raw["species"],
+        "form": raw["form"],
+        "gender": raw["gender"],
+        "species_name": species_name(raw["species"]),
+        "display_name": display_name(raw["species"], raw["form"], raw["gender"]),
+        "sprite": sprites.local_path(raw["_source"]),
+        "dex_no": dex_no,
+    }
+    for tag in ("legendary_alt", "appendix"):
+        if raw[tag]:
+            out[tag] = True
+    if repeat:
+        out["repeat"] = True
+    if "reducible" in raw:
+        out["reducible"] = raw["reducible"]
+        out["reduce_rank"] = raw["reduce_rank"]
+    return out
+
+
+def build_catalog(game):
+    """(catalogue, {local sprite path: upstream URL}) for one game."""
+    sections, sources, seen = [], {}, set()
+    for dex in GAMES[game]:
+        numbered, appendix = [], []
+        dex_entries = get(f"pokedex/{dex}")["pokemon_entries"]
+        for slot in sorted(dex_entries, key=lambda e: e["entry_number"]):
+            species = slot["pokemon_species"]["name"]
+            for raw in expand_species(species, dex):
+                entry = _entry(raw, slot["entry_number"], species in seen)
+                sources[entry["sprite"]] = raw["_source"]
+                # Appendix entries go after the whole numbered sequence.
+                (appendix if raw["appendix"] else numbered).append(entry)
+        entries = numbered + appendix
+        seen.update(e["species"] for e in entries)
+        sections.append({"dex": dex, "label": DEX_LABELS[dex], "entries": entries})
+
+    present = {e["reducible"] for s in sections for e in s["entries"] if "reducible" in e}
+    reducible = {species: rules.reducible_set(species)["levels"] for species in sorted(present)}
+    return {"game": game, "reducible": reducible, "sections": sections}, sources
+
+
+def dumps(catalog):
+    """JSON with one entry per line, so a rule change reads as a small diff."""
+    line = lambda value: json.dumps(value, ensure_ascii=False)  # noqa: E731
+    sections = []
+    for s in catalog["sections"]:
+        entries = ",\n".join("        " + line(e) for e in s["entries"])
+        sections.append(
+            f'    {{"dex": {line(s["dex"])}, "label": {line(s["label"])}, "entries": [\n'
+            f"{entries}\n    ]}}")
+    return (f'{{\n  "game": {line(catalog["game"])},\n'
+            f'  "reducible": {line(catalog["reducible"])},\n'
+            f'  "sections": [\n' + ",\n".join(sections) + "\n  ]\n}\n")

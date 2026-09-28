@@ -1,0 +1,54 @@
+"""Accessors for rules.json: facts about what each game contains."""
+
+import json
+
+from .paths import RULES
+
+_rules = None
+
+
+def _strip_comments(value):
+    if isinstance(value, dict):
+        return {k: _strip_comments(v) for k, v in value.items() if k != "_comment"}
+    return value
+
+
+def _load():
+    global _rules
+    if _rules is None:
+        _rules = _strip_comments(json.loads(RULES.read_text("utf-8")))
+    return _rules
+
+
+def variety_allowed(name):
+    return not any(s in name for s in _load()["variety_exclusions"]["substrings"])
+
+
+def form_allowed(name):
+    return not any(s in name for s in _load()["form_exclusions"]["substrings"])
+
+
+def collapses_to_default(species):
+    return species in _load()["collapse_to_default"]["species"]
+
+
+def variety_allowlist(species):
+    """Varieties kept for this species in every game, or None for all."""
+    return _load()["variety_allowlist"].get(species)
+
+
+def game_form_allowlist(dex, species):
+    """Forms of this species obtainable in this dex, or None for all."""
+    return _load()["game_forms"].get(dex, {}).get(species)
+
+
+def reducible_set(species):
+    return _load()["reducible_sets"].get(species)
+
+
+def appendix_varieties(dex):
+    return set(_load()["appendix"].get(dex, []))
+
+
+def all_appendix_varieties():
+    return {v for vs in _load()["appendix"].values() for v in vs}

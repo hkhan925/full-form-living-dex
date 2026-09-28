@@ -1,0 +1,100 @@
+"""The committed catalogues: reproducible from the pipeline, and shaped by the
+form rules. Layout and settings are tested in web/src/layout.test.ts."""
+
+import json
+
+import pytest
+from conftest import entries
+
+from livingdex.catalog import GAMES, dumps
+from livingdex.cli import build_all
+from livingdex.paths import CATALOG_DIR
+
+
+@pytest.fixture(scope="module")
+def fresh():
+    return build_all()
+
+
+@pytest.mark.parametrize("game", GAMES)
+def test_committed_catalogue_is_what_the_pipeline_builds(fresh, game):
+    """Fails when rules.json or the code changed without `livingdex build`."""
+    assert (CATALOG_DIR / f"{game}.json").read_text("utf-8") == dumps(fresh[0][game])
+
+
+def test_committed_evolutions_are_what_the_pipeline_builds(fresh, evolutions):
+    assert evolutions == json.loads(json.dumps(fresh[1]))
+
+
+@pytest.mark.parametrize("game", GAMES)
+def test_dex_numbers_are_in_order_and_each_is_one_run(catalogs, game):
+    for section in catalogs[game]["sections"]:
+        numbered = [e["dex_no"] for e in section["entries"] if not e.get("appendix")]
+        assert numbered == sorted(numbered), section["dex"]
+
+
+@pytest.mark.parametrize("game", GAMES)
+def test_no_form_appears_twice_in_one_dex(catalogs, game):
+    for section in catalogs[game]["sections"]:
+        keys = [(e["form"], e["gender"]) for e in section["entries"]]
+        assert len(keys) == len(set(keys)), section["dex"]
+
+
+def za(catalogs, species, dex="lumiose-city"):
+    return [e for e in entries(catalogs["legends-za"], dex) if e["species"] == species]
+
+
+def test_spiky_eared_pichu_is_excluded_at_the_form_level(catalogs):
+    assert [e["form"] for e in za(catalogs, "pichu")] == ["pichu"]
+
+
+def test_gender_is_per_variety(catalogs):
+    """Raichu has a female sprite; Alolan Raichu does not."""
+    assert [(e["form"], e["gender"]) for e in za(catalogs, "raichu")] == [
+        ("raichu", "M"), ("raichu", "F"), ("raichu-alola", None)]
+
+
+def test_genders_that_are_varieties_are_not_doubled(catalogs):
+    assert len(za(catalogs, "meowstic")) == 2
+
+
+def test_battle_only_forms_and_megas_are_excluded(catalogs):
+    forms = [e["form"] for e in entries(catalogs["legends-za"])]
+    assert not [f for f in forms if f.endswith("-mega") or "-mega-" in f]
+
+
+def test_roaming_gimmighoul_is_excluded(catalogs):
+    assert [e["form"] for e in entries(catalogs["scarlet-violet"])
+            if e["species"] == "gimmighoul"] == ["gimmighoul-chest"]
+
+
+def test_vivillon_is_restricted_per_game(catalogs):
+    assert len(za(catalogs, "vivillon")) == 3
+    assert len([e for e in entries(catalogs["scarlet-violet"], "paldea")
+                if e["species"] == "vivillon"]) == 20
+
+
+def test_legendary_forms_are_tagged_not_dropped(catalogs):
+    """One slot by default, but every form stays switchable."""
+    ogerpon = [e for e in entries(catalogs["scarlet-violet"]) if e["species"] == "ogerpon"]
+    assert [bool(e.get("legendary_alt")) for e in ogerpon] == [False, True, True, True]
+
+
+def test_eternal_floette_is_an_appendix_of_lumiose_only(catalogs):
+    lumiose = entries(catalogs["legends-za"], "lumiose-city")
+    assert lumiose[-1]["form"] == "floette-eternal" and lumiose[-1]["appendix"]
+    others = [e for g in GAMES if g != "legends-za" for e in entries(catalogs[g])]
+    assert not [e for e in others if e["form"] == "floette-eternal"]
+
+
+def test_species_in_several_dexes_repeat_in_each(catalogs):
+    oricorio = [e for e in entries(catalogs["scarlet-violet"]) if e["species"] == "oricorio"]
+    assert len(oricorio) == 12  # 4 styles in each of 3 dexes
+    assert [bool(e.get("repeat")) for e in oricorio] == [False] * 4 + [True] * 8
+
+
+def test_reducible_sets_are_ranked(catalogs):
+    alcremie = [e for e in entries(catalogs["sword-shield"], "galar") if e["species"] == "alcremie"]
+    ranks = [e["reduce_rank"] for e in alcremie]
+    assert (len(alcremie), ranks.count(0), ranks.count(1)) == (63, 1, 8)
+    assert catalogs["sword-shield"]["reducible"] == {"alcremie": ["one", "reduced", "all"]}
