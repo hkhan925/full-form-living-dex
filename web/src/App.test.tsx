@@ -170,7 +170,56 @@ describe("paging with the wheel and the arrow keys", () => {
     await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
 
     fireEvent.keyDown(window, { key: "ArrowRight" });
+    swipe(document.querySelector(".box")!, -120, 0);
     expect(boxHeading()).toBe("Box 1");
+  });
+});
+
+/** One finger from the middle of the element, moved by dx, dy. */
+function swipe(el: Element, dx: number, dy: number, fingers = 1) {
+  const at = (x: number, y: number) => ({ clientX: 200 + x, clientY: 300 + y });
+  const down = Array.from({ length: fingers }, (_, i) => at(i * 40, 0));
+  fireEvent.touchStart(el, { touches: down, changedTouches: down });
+  fireEvent.touchMove(el, { touches: [at(dx, dy)], changedTouches: [at(dx, dy)] });
+  fireEvent.touchEnd(el, { touches: [], changedTouches: [at(dx, dy)] });
+}
+
+describe("swiping between boxes", () => {
+  const grid = () => document.querySelector(".box")!;
+
+  it("pages one box each way", async () => {
+    await ready();
+
+    swipe(grid(), -120, 10);
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+
+    swipe(grid(), 120, -10);
+    await waitFor(() => expect(boxHeading()).toBe("Box 1"));
+  });
+
+  it("leaves a vertical scroll alone, even one that drifts sideways", async () => {
+    await ready();
+
+    swipe(grid(), 70, 200);
+    swipe(grid(), 20, 0);
+    expect(boxHeading()).toBe("Box 1");
+  });
+
+  it("leaves a pinch alone", async () => {
+    await ready();
+
+    swipe(grid(), -120, 0, 2);
+    expect(boxHeading()).toBe("Box 1");
+  });
+
+  it("clears the focused slot, like the arrows", async () => {
+    await ready();
+    fireEvent.click(document.querySelector(".cell")!);
+    expect(document.querySelector(".cell--focused")).toBeTruthy();
+
+    swipe(grid(), -120, 0);
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+    expect(document.querySelector(".cell--focused")).toBeNull();
   });
 });
 
