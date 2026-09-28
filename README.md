@@ -20,7 +20,7 @@ whole box so you can match it against the one on your screen.
 |---|---|---|---|---|
 | Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 | Yes, slot by slot |
 | Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 | Not yet |
-| Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 237 | 1027 | 36 | Not yet |
+| Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 | Not yet |
 | Legends Arceus | Hisui 344 | 344 | 12 | Not yet |
 
 Counts use the default settings.

@@ -40,7 +40,7 @@ filter alone misses it.
 
 | Case | PokéAPI shape | Rule |
 |---|---|---|
-| Legendaries and mythicals | several varieties/forms | **One slot**, the default form. Each is caught once per save, so the other forms can't carry your own OT. Confirmed on Zygarde, Genesect, Hoopa and Magearna in the finished Z-A dex. The other forms stay in the catalogue behind a setting. |
+| Legendaries and mythicals | several varieties/forms | **One slot**, the default form. Each is caught once per save, so the other forms can't carry your own OT. Confirmed on Zygarde, Genesect, Hoopa and Magearna in the finished Z-A dex. The other forms stay in the catalogue behind a setting. A regional variant is not one of those forms: Galarian Articuno, Zapdos and Moltres are caught separately from the Kanto birds, so each gets its own slot. |
 | Hippowdon, Venusaur, Pikachu… | `front_female` sprite on the variety | Two slots, ♂ and ♀. |
 | Raichu vs Alolan Raichu | species-level gender flag covers both | Gender is read **per variety** from `sprites.front_female`: Raichu ♂/♀ plus Alolan Raichu makes 3. |
 | Meowstic, Indeedee, Basculegion, Oinkologne | the sexes are varieties *and* the variety has a female sprite | Don't multiply again, or 2 becomes 4. |
