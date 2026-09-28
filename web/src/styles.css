@@ -32,8 +32,8 @@
   --edge: #242a33;
   --text: #e8eaed;
   --soft: #c3c9d1;
-  --muted: #8b939e;
-  --faint: #6c7480;
+  --muted: #98a0ab;
+  --faint: #7f8793;
   --accent: #f2a541;
   --accent-deep: #8a6526;
   --accent-wash: #241d12;
@@ -49,7 +49,7 @@
   --cell-hover: #384250;
   --void-bg: #131519;
   --void-line: #20242b;
-  --slot-ink: #5a626c;
+  --slot-ink: #7f8793;
   --tick: #2b313a;
   --tick-hover: #3d4652;
   --rule: #333a44;
@@ -80,9 +80,9 @@
   --edge: #ddd3c3;
   --text: #1e1a15;
   --soft: #3f3830;
-  --muted: #6f6559;
-  --faint: #9a8f80;
-  --accent: #b4622a;
+  --muted: #605749;
+  --faint: #736a5c;
+  --accent: #9f521c;
   --accent-deep: #dcae7d;
   --accent-wash: #fbeddd;
   --on-accent: #fffdf8;
@@ -97,7 +97,7 @@
   --cell-hover: #c9bda9;
   --void-bg: #efe9dd;
   --void-line: #ded4c4;
-  --slot-ink: #a89c8c;
+  --slot-ink: #6f6559;
   --tick: #ded4c4;
   --tick-hover: #c4b7a2;
   --rule: #cdc0ab;
@@ -140,6 +140,12 @@ button {
   cursor: pointer;
 }
 
+/* Text colour, not accent: accent already marks lit cells and active tabs. */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
 svg {
   fill: none;
   stroke: currentColor;
@@ -160,7 +166,7 @@ svg {
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
@@ -209,6 +215,11 @@ svg {
   white-space: nowrap;
 }
 
+/* The tab strip scrolls, which clips anything drawn outside a tab. */
+.games__tab:focus-visible {
+  outline-offset: -2px;
+}
+
 .games__tab:hover {
   color: var(--text);
 }
@@ -241,6 +252,11 @@ svg {
   border-color: var(--accent);
   background: var(--find-active);
   color: var(--accent);
+}
+
+.find:focus-within {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 .find svg {
@@ -551,7 +567,7 @@ svg {
   top: 3px;
   left: 5px;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 10.5px;
   color: var(--slot-ink);
 }
 
@@ -647,7 +663,7 @@ svg {
 
 .rail__label {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--faint);
@@ -740,7 +756,7 @@ svg {
   gap: 10px;
   padding: 14px 0 6px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
