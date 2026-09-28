@@ -96,9 +96,10 @@ def expand_species(species, dex, game):
 
     reducible = rules.reducible_set(species)
     reduced = set((reducible or {}).get("reduced", ()))
-    for i, e in enumerate(entries):
+    for i, (e, label) in enumerate(zip(entries, labels)):
         # Catchable once per save, so the other forms cannot carry your own OT.
-        e["legendary_alt"] = legendary and i > 0
+        # A regional variant is caught on its own (Galarian Articuno).
+        e["legendary_alt"] = legendary and i > 0 and not is_regional(label)
         e["appendix"] = e["variety"] in appendix
         if reducible:
             e["reducible"] = species

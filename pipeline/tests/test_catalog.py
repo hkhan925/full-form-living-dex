@@ -80,6 +80,12 @@ def test_legendary_forms_are_tagged_not_dropped(catalogs):
     assert [bool(e.get("legendary_alt")) for e in ogerpon] == [False, True, True, True]
 
 
+def test_regional_legendaries_are_not_alternate_forms(catalogs):
+    birds = [e for e in entries(catalogs["sword-shield"], "crown-tundra")
+             if e["species"] in ("articuno", "zapdos", "moltres")]
+    assert len(birds) == 6 and not [e for e in birds if e.get("legendary_alt")]
+
+
 def test_eternal_floette_is_an_appendix_of_lumiose_only(catalogs):
     lumiose = entries(catalogs["legends-za"], "lumiose-city")
     assert lumiose[-1]["form"] == "floette-eternal" and lumiose[-1]["appendix"]

@@ -80,13 +80,13 @@ describe("Legends Z-A, as verified", () => {
 describe("settings", () => {
   it("default to these totals", () => {
     expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
-      ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1027], ["legends-arceus", 344],
+      ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1030], ["legends-arceus", 344],
     ]);
   });
 
   it("collapse DLC repeats to one slot per species per game", () => {
     expect(layout("scarlet-violet", { dlc_repeats: false }).entries.length).toBe(913);
-    expect(layout("sword-shield", { dlc_repeats: false }).entries.length).toBe(751);
+    expect(layout("sword-shield", { dlc_repeats: false }).entries.length).toBe(754);
   });
 
   it("dial the large form sets down", () => {
