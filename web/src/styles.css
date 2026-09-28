@@ -790,6 +790,16 @@ svg {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  position: relative;
+}
+
+.portrait__slot {
+  position: absolute;
+  top: 8px;
+  left: 11px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
 }
 
 .portrait__sprite {
@@ -831,19 +841,11 @@ svg {
   color: var(--accent);
 }
 
-.portrait__where {
+.portrait__dex {
   margin: 2px 0 0;
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--soft);
-}
-
-.portrait__fact {
-  white-space: nowrap;
-}
-
-.portrait__key {
-  color: var(--accent);
 }
 
 /* --- the evolution line -------------------------------------------------- */

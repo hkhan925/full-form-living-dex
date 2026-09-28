@@ -13,7 +13,7 @@ interface Props {
   onSelectEntry: (entry: PlacedEntry) => void;
 }
 
-/** What is in the tapped slot: name, position, evolution line, the run. */
+/** What is in the tapped slot: name, dex number, evolution line, the run. */
 export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
   // Retried on each new selection until it loads; see loadEvolutions.
   const [evolutions, setEvolutions] = useState<Evolutions | null>(null);
@@ -40,6 +40,11 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
   return (
     <div className="panel__body">
       <div className="portrait">
+        {/* Mirrors the tapped cell's corner. */}
+        <span className="portrait__slot">
+          <span className="sr-only">Slot </span>
+          {entry.slot}
+        </span>
         <Sprite entry={entry} className="portrait__sprite" alt="" />
         <div className="portrait__ident">
           <h2 className="portrait__name">
@@ -53,15 +58,8 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
             </a>
           </h2>
           {form && <FormLabel label={form} className="portrait__form" />}
-          {/* Each fact wraps as a whole on a narrow panel. */}
-          <p className="portrait__where">
-            <span className="portrait__fact">Box {entry.box} ·</span>{" "}
-            <span className="portrait__fact">
-              Slot <span className="portrait__key">{entry.slot}</span> ·
-            </span>{" "}
-            <span className="portrait__fact">
-              {dex} #{entry.dex_no}
-            </span>
+          <p className="portrait__dex">
+            {dex} #{entry.dex_no}
           </p>
         </div>
       </div>

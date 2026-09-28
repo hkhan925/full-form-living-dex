@@ -434,6 +434,17 @@ describe("a form label", () => {
   });
 });
 
+describe("the tapped slot", () => {
+  it("names the dex number under the name and the slot in the corner", async () => {
+    await ready();
+    clickCell(screen.getByLabelText(/, slot 3$/));
+
+    await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
+    expect(document.querySelector(".portrait__dex")!.textContent).toBe("Lumiose #3");
+    expect(document.querySelector(".portrait__slot")!.textContent).toBe("Slot 3");
+  });
+});
+
 describe("searching for a name you cannot type", () => {
   const found = () =>
     document.querySelector(".answer .eyebrow")!.textContent!.split(" · ")[0];
