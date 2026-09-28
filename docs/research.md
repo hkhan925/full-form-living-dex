@@ -1,0 +1,143 @@
+# Research record
+
+Why the pipeline's rules are what they are, and how each was established. The
+rules themselves live in [`pipeline/rules.json`](../pipeline/rules.json) and
+[`pipeline/livingdex/catalog.py`](../pipeline/livingdex/catalog.py).
+
+## PokéAPI as the source
+
+PokéAPI has every dex this project covers:
+
+| Dex | PokéAPI id | Dex numbers |
+|---|---|---|
+| Galar | `galar` | 400 |
+| Isle of Armor | `isle-of-armor` | 211 |
+| Crown Tundra | `crown-tundra` | 210 |
+| Paldea | `paldea` | 400 |
+| Kitakami | `kitakami` | 200 |
+| Blueberry | `blueberry` | 243 |
+| Lumiose City (Z-A) | `lumiose-city` | 232 |
+| Hyperspace (Z-A DLC) | `hyperspace` | 132 |
+| Hisui | `hisui` | 242 |
+
+It is a usable skeleton but can't be read naively. "One species, one slot" is
+wrong in several ways, and one question (which forms a game offers) it can't
+answer at all.
+
+## The form tree has two levels
+
+- **Varieties** (`pokemon-species.varieties`) hold regional forms and some
+  colour sets: Slowpoke 2, Squawkabilly 4, Gourgeist 4, Ogerpon 4.
+- **Forms** (`pokemon.forms` → `pokemon-form`) hold cosmetic sets one level
+  deeper: Furfrou 10 trims, Unown 28 letters, Alcremie 63 sweets, Vivillon 20
+  patterns. These are not varieties.
+
+Either level on its own miscounts in both directions, and exclusions have to run
+at both. Spiky-eared Pichu is a *form* of the `pichu` variety, so a variety
+filter alone misses it.
+
+## Rules, and the case that established each
+
+| Case | PokéAPI shape | Rule |
+|---|---|---|
+| Legendaries and mythicals | several varieties/forms | **One slot**, the default form. Each is caught once per save, so the other forms can't carry your own OT. Confirmed on Zygarde, Genesect, Hoopa and Magearna in the finished Z-A dex. The other forms stay in the catalogue behind a setting. |
+| Hippowdon, Venusaur, Pikachu… | `front_female` sprite on the variety | Two slots, ♂ and ♀. |
+| Raichu vs Alolan Raichu | species-level gender flag covers both | Gender is read **per variety** from `sprites.front_female`: Raichu ♂/♀ plus Alolan Raichu makes 3. |
+| Meowstic, Indeedee, Basculegion, Oinkologne | the sexes are varieties *and* the variety has a female sprite | Don't multiply again, or 2 becomes 4. |
+| Megas, Zacian Crowned | `is_battle_only` / `is_mega` | Excluded. Z-A adds `zygarde-mega` and `floette-mega`; the finished dex holds neither. |
+| Roaming Gimmighoul | ordinary variety | Excluded: collected as coins, never caught. |
+| Minior | 14 varieties (7 meteor + 7 core), none battle-only | Only the 7 core colours. Meteor/core is a battle state. |
+| Scatterbug, Spewpa | 20 pattern forms each | One each; the pattern only shows on Vivillon. |
+| Zygarde Power Construct, Greninja Battle Bond | varieties | Excluded: an ability, not a different Pokémon. |
+| Pikachu caps and cosplay, Gigantamax, totems, starters | varieties/forms | Excluded by name. |
+| Koraidon and Miraidon ride builds | forms with no sprite anywhere | Excluded: traversal states, not storable. |
+| Eternal Flower Floette | ordinary variety | An **appendix** of Lumiose: stored after Mewtwo, not beside the other Floette, and off by default. |
+
+`pipeline/rules.json` holds the name-based exclusions, allowlists, per-game
+availability, reducible sets and appendix. The rest is code in `catalog.py`.
+
+## Per-game availability
+
+`pokemon-form.version_group` records where a form *debuted*, not where it can be
+obtained. `furfrou-kabuki` says `x-y`, and nothing says whether Z-A has all ten
+trims. So per-game availability is never inferred. It comes only from a finished
+dex, and starts empty.
+
+So far there is one entry: **Z-A has 3 Vivillon patterns** (Meadow, Marine,
+Garden), not 20. Expect more once Scarlet/Violet and Sword/Shield are checked.
+
+## Sprites
+
+Art coverage runs opposite to need. Varieties have official artwork and HOME
+renders, while cosmetic forms (the Furfrou trims, the Alcremie sweets) have only
+a 96px pixel sprite. PokéAPI has no female official artwork at any path. Each
+entry takes the first available of: override, the form's pixel sprite,
+official artwork, HOME render, pixel sprite.
+
+Four entries are overridden with Sugimori artwork from the Bulbagarden Archives:
+Pyroar, Frillish and Jellicent (female forms that drew the male picture) and
+female Unfezant. Of the 93 gender-flagged female entries across the catalogues,
+Unfezant is the only one with artwork of its own. The rest have none anywhere,
+so they fall back to the HOME render or the male picture.
+
+The antique Sinistea/Polteageist and Poltchageist/Sinistcha forms share the base
+picture on purpose. They differ only on the underside, and upstream's
+`854-antique.png` is pixel-identical to `854.png`.
+
+## Names
+
+Display names come from PokéAPI's English name lists, not from slugs: a slug
+can't hold "Flabébé", "Mr. Mime" or "Farfetch’d". Form labels drop the trailing
+"Form"/"Forme". Paldean Tauros's bracket becomes a comma ("Paldean, Aqua Breed")
+so it doesn't nest inside the display name's own brackets. Five forms have no
+English name upstream and fall back to their slug.
+
+## Evolution lines
+
+- **A chain is not a line.** Paldean Wooper shares a chain with Quagsire, but
+  its line is Wooper → Clodsire. An edge gated by `required_pokemon_form` or
+  `evolved_pokemon_form` belongs to that form. An ungated edge belongs to every
+  form no sibling edge names.
+- **Pikachu is written both ways.** Pichu's step produces an ungated Pikachu,
+  while Raichu's steps are gated to the form `pikachu`. A gate naming the
+  species' own base form is treated as no gate, or the walk from Pichu stops at
+  Pikachu.
+- **An edge has a row per era**, not in chronological order. A game's own
+  version groups win; otherwise the row marked `is_default`. All 529 edges have
+  a default row.
+- **Legends Arceus has no trading**, and PokéAPI has no Hisui row for any of the
+  28 trade evolutions. There, a trade becomes "Use <held item>", or "Use a
+  Linking Cord" when nothing was held.
+
+## Validation: Legends Z-A
+
+Checked against a finished Z-A dex in Pokémon HOME.
+
+| Dex | Computed | Real boxes |
+|---|---|---|
+| Lumiose | 298 | 298, plus Eternal Flower Floette after Mewtwo |
+| Hyperspace | 163 | 163 (header reads "Hyperspace 6 – 13") |
+
+Slot by slot: Lumiose box 7, all 30 slots (female Venusaur at 11, Galarian
+Stunfisk at 19, Furfrou 20–29, Inkay at 30); Lumiose box 3 rows 3–4; Lumiose box
+10; Hyperspace boxes 2 and 6. Every slot checked matched. Totals alone would not
+have been enough: at one point an over-counted Spiky-eared Pichu and a
+miscounted Zygarde cancelled out into the right total with both rules wrong.
+
+A purple/gold mark on some sprites in HOME means the Pokémon was used in
+*Pokémon Champions*. It has no bearing on layout.
+
+These landmarks are pinned in `web/src/layout.test.ts`.
+
+## Open questions
+
+- **Scarlet/Violet, Sword/Shield and Legends Arceus are unverified.** No
+  finished dex has been checked against them yet.
+- **Rule-1 legendaries with permanent forms.** Urshifu's styles are permanent
+  and Ogerpon has four masks. If either should take several slots by default,
+  the Sword/Shield and Scarlet/Violet totals change.
+- **Untested by Z-A:** Minior's 7 colours, Alcremie's 63 forms and the
+  Gigantamax exclusion.
+- **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 37 here. If
+  that exceeds the in-game PC, the dex only fits in HOME, and an offset can't be
+  afforded in-game.

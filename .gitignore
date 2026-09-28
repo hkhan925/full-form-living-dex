@@ -1,16 +1,11 @@
 __pycache__/
-*.pyc
 *.egg-info/
-.pytest_cache/
 build/
-dist/
+.pytest_cache/
 node_modules/
-web/dist/
+dist/
 *.tsbuildinfo
 
-# The web app is pnpm's, and web/pnpm-lock.yaml is the lockfile the image builds
-# from. npm and yarn will each happily write their own beside it, resolved from
-# their own dependency tree, and two lockfiles that agree today will not after
-# the next bump. Ignored so the mistake cannot reach a commit.
+# web/ uses pnpm; another package manager's lockfile would drift from pnpm's.
 package-lock.json
 yarn.lock

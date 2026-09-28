@@ -1,8 +1,5 @@
-# Start the web app with no host toolchain beyond a container runtime:
-#
-#   podman-compose up --build      (or: docker compose up --build)
-#
-# Then open http://localhost:5173
+# podman-compose up -d --build   (or: docker compose up -d --build)
+# then open http://localhost:5173
 services:
   web:
     build:
@@ -10,15 +7,11 @@ services:
     ports:
       - "5173:5173"
     environment:
-      # Bind mounts do not deliver inotify events reliably through a WSL2 VM,
-      # so the file watcher polls instead. Without this, edits need a restart.
+      # Bind mounts through a WSL2 VM drop file events, so the watcher polls.
       VITE_POLL: "1"
     volumes:
-      # Mounted so edits appear live without rebuilding the image. Read-only:
-      # the dev server only ever reads these. node_modules stays in the image,
-      # which is what keeps the host free of a Node install.
+      # Live-reloaded. node_modules stays in the image.
       - ./web/src:/app/web/src:ro
-      # The directory rather than the two files in it: build_evolutions.py
-      # writes a fresh evolutions.json, and a single-file bind mount points at
-      # the inode it was made from, so it would go stale on the first rebuild.
+      # The directory, not its files: `livingdex build` replaces the files, and
+      # a single-file mount would keep pointing at the old one.
       - ./data:/app/data:ro

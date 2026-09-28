@@ -1,14 +1,8 @@
-# Builds the web app and publishes it to Cloudflare Pages, so it can be opened
-# (and installed to a phone's home screen) from anywhere. See "On a phone" in
-# the README for the one-time Cloudflare setup.
-#
-# main is the real site. A pull request gets a preview at its own address, so
-# a change can be tried on the phone before it is merged.
-#
-# Without the two Cloudflare secrets the job still tests and builds, and skips
-# only the upload, so main does not go red before the setup is done.
+# Tests both halves, builds the web app, and publishes it to Cloudflare Pages:
+# main is the live site, a pull request gets a preview at its own address.
+# Without the Cloudflare secrets everything runs except the upload.
 
-name: Deploy web app
+name: CI
 
 on:
   push:
@@ -16,13 +10,27 @@ on:
   pull_request:
   workflow_dispatch:
 
-# One deploy per branch at a time; a newer push supersedes one still running.
+# A newer push to the same branch supersedes one still running.
 concurrency:
-  group: deploy-${{ github.head_ref || github.ref_name }}
+  group: ci-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  pipeline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - run: pytest
+
+  web:
+    needs: pipeline
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -34,27 +42,22 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@v4
-
       - uses: pnpm/action-setup@v4
         with:
-          # The version comes from packageManager here.
           package_json_file: web/package.json
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
-
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm build
 
       - name: Create the Pages project if this is the first deploy
         if: env.CLOUDFLARE_API_TOKEN != ''
-        # The list is fetched on its own line so a failure (a bad token) stops
-        # here. Piped straight into grep, it read as "no such project" and went
-        # on to try creating one.
+        # Listed on its own line so a failed listing (a bad token) stops here
+        # instead of reading as "no such project".
         run: |
           projects=$(npx --yes wrangler@4 pages project list)
           grep -qw "$PROJECT" <<< "$projects" \
@@ -63,6 +66,5 @@ jobs:
       - name: Upload to Cloudflare Pages
         if: env.CLOUDFLARE_API_TOKEN != ''
         env:
-          # Any branch but main is a preview; the log prints its address.
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$BRANCH"
