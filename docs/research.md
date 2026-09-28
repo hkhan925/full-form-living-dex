@@ -89,8 +89,8 @@ outside the form number, so all 63 stay.
 
 `game_forms` is the other direction, a per-dex allowlist from a finished dex.
 There is one entry: **Z-A has 3 Vivillon patterns** (Meadow, Marine, Garden),
-not 20. Z-A's data marks all 20 as present, so the other 17 may be storable by
-transfer; see the open questions.
+not 20. Z-A's data marks all 20 as present, but a finished dex confirms only
+these 3 can be kept, so the flag is not the whole story for cosmetic sets.
 
 ## Sprites
 
@@ -160,8 +160,6 @@ These landmarks are pinned in `web/src/layout.test.ts`.
 - **Scarlet/Violet, Sword/Shield and Legends Arceus are unverified.** No
   finished dex has been checked against them yet. Their forms follow each
   game's data, not a real box.
-- **Z-A Vivillon.** The finished dex has 3 patterns, but Z-A's data holds all
-  20. If HOME accepts the rest, `game_forms` should drop the Vivillon entry.
 - **Noble forms.** Legends Arceus flags Lord and Lady forms (Arcanine,
   Electrode, Lilligant, Avalugg, Kleavor) as present, but they can't be caught
   or kept. PokéAPI lists none of them, so they never reach a catalogue.
