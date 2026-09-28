@@ -22,9 +22,12 @@ PokéAPI has every dex this project covers:
 | Sinnoh (BDSP) | `original-sinnoh` | 151 |
 | National (BDSP) | `national`, cut at 493 | 493 |
 | Kanto (Let's Go) | `letsgo-kanto` | 153 |
+| Kanto (FireRed/LeafGreen) | `kanto` | 151 |
+| Hoenn (Ruby/Sapphire) | `hoenn` | 202 |
+| National (Gen III) | `national`, cut at 386 | 386 |
 
 PokéAPI's `national` dex runs to the newest species, so BDSP's is cut at
-Arceus (`DEX_END` in `catalog.py`). `extended-sinnoh` is Platinum's dex, not
+Arceus and the Gen III games' at Deoxys (`DEX_END` in `catalog.py`). `extended-sinnoh` is Platinum's dex, not
 BDSP's.
 
 It is a usable skeleton but can't be read naively. "One species, one slot" is
@@ -90,6 +93,8 @@ in `rules.json` `game_exclusions`:
 | Sword/Shield | Every Hisuian form, White-Striped Basculin, Paldean Wooper and Tauros (all post-date it) | 25 |
 | Brilliant Diamond/Shining Pearl | Every Alolan, Galarian, Hisuian and Paldean form; Origin Dialga and Palkia; ??? Arceus | 47 |
 | Let's Go Pikachu/Eevee | Every Galarian, Hisuian and Paldean form of a Kanto species | 18 |
+| FireRed/LeafGreen | Every Alolan, Galarian, Hisuian and Paldean form; Normal and Speed Deoxys | 46 |
+| Ruby/Sapphire | Every Alolan, Galarian, Hisuian and Paldean form; Attack, Defense and Speed Deoxys | 47 |
 | Scarlet/Violet | Nothing | 0 |
 | Legends Z-A | Nothing | 0 |
 
@@ -105,6 +110,16 @@ moved in from GO). HOME can't send anything into Let's Go. Partner Pikachu and
 Eevee stay excluded everywhere: they can't be put in a box or moved to HOME.
 Let's Go stores Pokémon in one sorted list rather than boxes, so its slots are
 counted as 30-slot boxes like every other game.
+
+FireRed/LeafGreen and Ruby/Sapphire hold all 386 species once the National
+dex is unlocked, so they work like BDSP: the regional dex by default, National
+behind the setting. Gen III personal tables carry no forms at all, so the forms
+here come from the games themselves. Unown has all 28 letters (! and ? are Gen
+III's own). Castform's weather forms exist only in battle. Deoxys takes the form
+of the cartridge it is in: Normal in Ruby/Sapphire, Attack in FireRed, Defense
+in LeafGreen, so one save holds one of them; FR/LG lists Attack with Defense as
+its alternate form. Sprites began showing gender differences in Gen IV, so these
+games have no female entries (`no_gender_differences` in `rules.json`).
 
 Legends Arceus keeps Alolan Vulpix/Ninetales and both Sneasels; it holds both
 forms of each. The flags show a few things that are not exclusions: female
@@ -179,6 +194,9 @@ it apart.
   a default row.
 - **BDSP has no rows of its own** upstream. It takes Diamond/Pearl's, so
   Leafeon, Glaceon, Magnezone and Probopass evolve by location there.
+- **Gen III methods are split across its games** upstream (Feebas's Beauty
+  evolution sits only on Ruby/Sapphire and Emerald), so FireRed/LeafGreen and
+  Ruby/Sapphire fall back to each other's rows.
 - **Legends Arceus has no trading**, and PokéAPI has no Hisui row for any of the
   28 trade evolutions. There, a trade becomes "Use <held item>", or "Use a
   Linking Cord" when nothing was held.
@@ -205,8 +223,8 @@ These landmarks are pinned in `web/src/layout.test.ts`.
 
 ## Open questions
 
-- **Scarlet/Violet, Sword/Shield, Legends Arceus, BDSP and Let's Go are
-  unverified.** No finished dex has been checked against them yet. Their forms
+- **Scarlet/Violet, Sword/Shield, Legends Arceus, BDSP, Let's Go,
+  FireRed/LeafGreen and Ruby/Sapphire are unverified.** No finished dex has been checked against them yet. Their forms
   follow each game's data, not a real box.
 - **Noble forms.** Legends Arceus flags Lord and Lady forms (Arcanine,
   Electrode, Lilligant, Avalugg, Kleavor) as present, but they can't be caught

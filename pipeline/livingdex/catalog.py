@@ -20,10 +20,14 @@ GAMES = {
     "legends-arceus": ["hisui"],
     "brilliant-diamond-shining-pearl": ["original-sinnoh", "national"],
     "lets-go": ["letsgo-kanto"],
+    "firered-leafgreen": ["kanto", "national"],
+    "ruby-sapphire": ["hoenn", "national"],
 }
 
-# BDSP's National dex stops at Arceus; PokéAPI's runs to the newest species.
-DEX_END = {("brilliant-diamond-shining-pearl", "national"): 493}
+# A game's National dex stops at its own last species; PokéAPI's runs to the newest.
+DEX_END = {("brilliant-diamond-shining-pearl", "national"): 493,
+           ("firered-leafgreen", "national"): 386,
+           ("ruby-sapphire", "national"): 386}
 
 # A dex that replaces the game's other dexes rather than following them, so it
 # repeats nothing. Which one a player sees is a setting.
@@ -35,6 +39,7 @@ DEX_LABELS = {
     "blueberry": "Blueberry", "lumiose-city": "Lumiose",
     "hyperspace": "Hyperspace", "hisui": "Hisui",
     "original-sinnoh": "Sinnoh", "national": "National", "letsgo-kanto": "Kanto",
+    "kanto": "Kanto", "hoenn": "Hoenn",
 }
 
 
@@ -89,7 +94,8 @@ def expand_species(species, dex, game):
         # Gender is per variety: Raichu has a female sprite, Alolan Raichu not.
         # Therian Enamorus lists its default sprite as the female one; it has no male.
         female = vj["sprites"].get("front_female")
-        split = female and female != vj["sprites"].get("front_default") and not gender_is_variety
+        split = (female and female != vj["sprites"].get("front_default")
+                 and not gender_is_variety and rules.shows_gender(game))
         genders = ["M", "F"] if split else [None]
         for form, fj in pairs:
             for gender in genders:

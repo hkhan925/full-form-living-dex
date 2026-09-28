@@ -109,7 +109,45 @@
       "articuno-galar", "zapdos-galar", "moltres-galar",
       "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
       "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed"
+    ],
+    "firered-leafgreen": [
+      "rattata-alola", "raticate-alola", "raichu-alola",
+      "sandshrew-alola", "sandslash-alola", "vulpix-alola", "ninetales-alola",
+      "diglett-alola", "dugtrio-alola", "meowth-alola", "persian-alola",
+      "geodude-alola", "graveler-alola", "golem-alola", "grimer-alola", "muk-alola",
+      "exeggutor-alola", "marowak-alola",
+      "meowth-galar", "ponyta-galar", "rapidash-galar",
+      "slowpoke-galar", "slowbro-galar", "slowking-galar", "farfetchd-galar",
+      "weezing-galar", "mr-mime-galar", "corsola-galar",
+      "zigzagoon-galar", "linoone-galar",
+      "articuno-galar", "zapdos-galar", "moltres-galar",
+      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
+      "typhlosion-hisui", "qwilfish-hisui", "sneasel-hisui",
+      "wooper-paldea",
+      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed",
+      "deoxys-normal", "deoxys-speed"
+    ],
+    "ruby-sapphire": [
+      "rattata-alola", "raticate-alola", "raichu-alola",
+      "sandshrew-alola", "sandslash-alola", "vulpix-alola", "ninetales-alola",
+      "diglett-alola", "dugtrio-alola", "meowth-alola", "persian-alola",
+      "geodude-alola", "graveler-alola", "golem-alola", "grimer-alola", "muk-alola",
+      "exeggutor-alola", "marowak-alola",
+      "meowth-galar", "ponyta-galar", "rapidash-galar",
+      "slowpoke-galar", "slowbro-galar", "slowking-galar", "farfetchd-galar",
+      "weezing-galar", "mr-mime-galar", "corsola-galar",
+      "zigzagoon-galar", "linoone-galar",
+      "articuno-galar", "zapdos-galar", "moltres-galar",
+      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
+      "typhlosion-hisui", "qwilfish-hisui", "sneasel-hisui",
+      "wooper-paldea",
+      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed",
+      "deoxys-attack", "deoxys-defense", "deoxys-speed"
     ]
+  },
+  "no_gender_differences": {
+    "_comment": "Games that draw a species' male and female alike. Gender differences in sprites began in Generation IV.",
+    "games": ["firered-leafgreen", "ruby-sapphire"]
   },
   "reducible_sets": {
     "_comment": "Sets large enough that collecting all of them is a real decision, so the player can dial them down. Everything else is all-or-nothing on purpose: Furfrou's 10 and Minior's 7 are small enough to just collect. Rank 0 is kept at every level, rank 1 survives 'reduced', rank 2 needs 'all'.",

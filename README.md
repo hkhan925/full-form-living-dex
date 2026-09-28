@@ -24,9 +24,12 @@ whole box so you can match it against the one on your screen.
 | Legends Arceus | Hisui 344 | 344 | 12 | Not yet |
 | Brilliant Diamond / Shining Pearl (BD / SP) | Sinnoh 240, or National 627 | 240 | 8 | Not yet |
 | Let's Go Pikachu / Eevee | Kanto 194 | 194 | 7 | Not yet |
+| FireRed / LeafGreen (FR / LG) | Kanto 151, or National 413 | 151 | 6 | Not yet |
+| Ruby / Sapphire | Hoenn 202, or National 413 | 202 | 7 | Not yet |
 
 Counts use the default settings. BD / SP shows the Sinnoh dex until the
-**National dex** setting swaps in all 493 species (21 boxes).
+**National dex** setting swaps in all 493 species (21 boxes). FR / LG and
+Ruby / Sapphire work the same way, with all 386 species (14 boxes).
 
 ## Using it
 

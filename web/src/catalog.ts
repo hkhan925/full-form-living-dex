@@ -50,7 +50,9 @@ export type GameId =
   | "sword-shield"
   | "legends-arceus"
   | "brilliant-diamond-shining-pearl"
-  | "lets-go";
+  | "lets-go"
+  | "firered-leafgreen"
+  | "ruby-sapphire";
 
 export const GAMES: { id: GameId; name: string; verified: boolean }[] = [
   { id: "legends-za", name: "Legends Z-A", verified: true },
@@ -59,6 +61,8 @@ export const GAMES: { id: GameId; name: string; verified: boolean }[] = [
   { id: "legends-arceus", name: "Legends Arceus", verified: false },
   { id: "brilliant-diamond-shining-pearl", name: "BD / SP", verified: false },
   { id: "lets-go", name: "Let's Go", verified: false },
+  { id: "firered-leafgreen", name: "FR / LG", verified: false },
+  { id: "ruby-sapphire", name: "Ruby / Sapphire", verified: false },
 ];
 
 // One lazily loaded chunk per game.
