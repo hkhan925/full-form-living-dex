@@ -60,27 +60,74 @@ export interface Game {
   /** Roman numeral; the game sheet groups by it. */
   generation: string;
   verified: boolean;
+  /** One colour token per version, in the order `name` lists them. */
+  versions: string[];
 }
 
 /** Newest first, the order the game sheet shows them in. */
 export const GAMES: Game[] = [
-  { id: "legends-za", name: "Legends Z-A", generation: "IX", verified: true },
-  { id: "scarlet-violet", name: "Scarlet / Violet", generation: "IX", verified: false },
-  { id: "sword-shield", name: "Sword / Shield", generation: "VIII", verified: false },
-  { id: "legends-arceus", name: "Legends Arceus", generation: "VIII", verified: false },
+  {
+    id: "legends-za",
+    name: "Legends Z-A",
+    generation: "IX",
+    verified: true,
+    versions: ["za"],
+  },
+  {
+    id: "scarlet-violet",
+    name: "Scarlet / Violet",
+    generation: "IX",
+    verified: false,
+    versions: ["scarlet", "violet"],
+  },
+  {
+    id: "sword-shield",
+    name: "Sword / Shield",
+    generation: "VIII",
+    verified: false,
+    versions: ["sword", "shield"],
+  },
+  {
+    id: "legends-arceus",
+    name: "Legends Arceus",
+    generation: "VIII",
+    verified: false,
+    versions: ["arceus"],
+  },
   {
     id: "brilliant-diamond-shining-pearl",
     name: "Brilliant Diamond / Shining Pearl",
     generation: "VIII",
     verified: false,
+    versions: ["diamond", "pearl"],
   },
-  { id: "lets-go", name: "Let's Go Pikachu / Eevee", generation: "VII", verified: false },
-  { id: "firered-leafgreen", name: "FireRed / LeafGreen", generation: "III", verified: false },
-  { id: "ruby-sapphire", name: "Ruby / Sapphire", generation: "III", verified: false },
+  {
+    id: "lets-go",
+    name: "Let's Go Pikachu / Eevee",
+    generation: "VII",
+    verified: false,
+    versions: ["pikachu", "eevee"],
+  },
+  {
+    id: "firered-leafgreen",
+    name: "FireRed / LeafGreen",
+    generation: "III",
+    verified: false,
+    versions: ["firered", "leafgreen"],
+  },
+  {
+    id: "ruby-sapphire",
+    name: "Ruby / Sapphire",
+    generation: "III",
+    verified: false,
+    versions: ["ruby", "sapphire"],
+  },
 ];
 
 // One lazily loaded chunk per game.
-const modules = import.meta.glob<{ default: Catalog }>("../../data/catalog/*.json");
+const modules = import.meta.glob<{ default: Catalog }>(
+  "../../data/catalog/*.json",
+);
 
 export async function loadCatalog(game: GameId): Promise<Catalog> {
   return (await modules[`../../data/catalog/${game}.json`]()).default;

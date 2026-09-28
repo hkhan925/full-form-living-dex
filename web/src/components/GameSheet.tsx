@@ -1,5 +1,6 @@
 import { GAMES, type Game, type GameId } from "../catalog";
 import { useModal } from "../useModal";
+import { GameTitle, versionTint } from "./GameTitle";
 
 interface Props {
   current: GameId;
@@ -44,9 +45,12 @@ export function GameSheet({ current, onPick, onClose }: Props) {
                   key={g.id}
                   className={"sheet__tile" + (g.id === current ? " is-active" : "")}
                   aria-current={g.id === current ? "true" : undefined}
+                  // The coloured spans would otherwise split the spoken name.
+                  aria-label={g.name}
+                  style={versionTint(g)}
                   onClick={() => onPick(g.id)}
                 >
-                  {g.name}
+                  <GameTitle game={g} />
                 </button>
               ))}
             </div>
