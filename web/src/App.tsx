@@ -231,7 +231,7 @@ export default function App() {
             {found ? (
               <ResultPanel
                 result={found}
-                gameName={game.name}
+              gameName={game.name}
                 onSelectBox={goToBox}
                 onSelectEntry={goToEntry}
               />
@@ -260,18 +260,15 @@ export default function App() {
       )}
 
       {showSettings && options && (
-        <>
-          <div className="scrim" onClick={() => setShowSettings(false)} />
-          <SettingsPanel
-            settings={settings}
-            onChange={setSettings}
-            options={options}
-            gameName={game.name}
-            dirty={!isDefault(settings)}
-            onReset={() => setSettings(defaultSettings())}
-            onClose={() => setShowSettings(false)}
-          />
-        </>
+        <SettingsPanel
+          settings={settings}
+          onChange={setSettings}
+          options={options}
+          gameName={game.name}
+          dirty={!isDefault(settings)}
+          onReset={() => setSettings(defaultSettings())}
+          onClose={() => setShowSettings(false)}
+        />
       )}
     </div>
   );

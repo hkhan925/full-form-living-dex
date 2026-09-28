@@ -607,6 +607,8 @@ svg {
   align-items: flex-end;
   gap: 14px;
   flex: none;
+  /* Sideways drags page along the rail; vertical ones still scroll. */
+  touch-action: pan-y;
 }
 
 .rail__band {
@@ -955,6 +957,12 @@ button.evo__face:focus-visible {
   background: var(--scrim);
 }
 
+/* Focus lands on the dialog itself so it is announced; the ring would frame
+   the whole panel. */
+.settings:focus {
+  outline: none;
+}
+
 .settings {
   position: fixed;
   top: 50%;
@@ -1186,6 +1194,7 @@ button.evo__face:focus-visible {
     width: 100%;
     margin-left: 0;
     order: 3;
+    gap: 8px;
   }
 
   .games {
@@ -1196,7 +1205,19 @@ button.evo__face:focus-visible {
   .find {
     flex: 1;
     width: auto;
+    min-width: 0;
     height: 44px;
+    padding: 0 10px;
+  }
+
+  /* Room for the whole placeholder beside four 44px buttons at 375px. */
+  .find svg {
+    display: none;
+  }
+
+  .widths,
+  .iconbtn {
+    flex: none;
   }
 
   .widths__btn,
@@ -1222,5 +1243,31 @@ button.evo__face:focus-visible {
 
   .rail {
     gap: 10px;
+  }
+
+  /* 44px is the smallest comfortable tap. Ticks stay narrow, so the rail also
+     answers presses between them (BoxRail); the bars keep their size. */
+  .rail__ticks,
+  .rail__tick {
+    height: 44px;
+  }
+
+  .find__clear {
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+  }
+
+  .games__tab,
+  .settings__reset,
+  .levels__btn,
+  .opt__select {
+    min-height: 44px;
+  }
+
+  .widths__btn,
+  .settings__close {
+    width: 44px;
+    height: 44px;
   }
 }
