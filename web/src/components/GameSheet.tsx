@@ -1,0 +1,58 @@
+import { GAMES, type Game, type GameId } from "../catalog";
+import { useModal } from "../useModal";
+
+interface Props {
+  current: GameId;
+  onPick: (game: GameId) => void;
+  onClose: () => void;
+}
+
+const generations = GAMES.reduce<[string, Game[]][]>((groups, game) => {
+  const last = groups.at(-1);
+  if (last?.[0] === game.generation) last[1].push(game);
+  else groups.push([game.generation, [game]]);
+  return groups;
+}, []);
+
+/** Every game as a tile, grouped by generation. */
+export function GameSheet({ current, onPick, onClose }: Props) {
+  const dialog = useModal(onClose);
+
+  return (
+    <div className="modal">
+      <div className="scrim" onClick={onClose} />
+      <div
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Game"
+        tabIndex={-1}
+        ref={dialog}
+      >
+        <header className="sheet__head">
+          <h2 className="sheet__title">Game</h2>
+          <button className="settings__close" onClick={onClose} aria-label="Close games">
+            &times;
+          </button>
+        </header>
+        {generations.map(([generation, games]) => (
+          <section key={generation} className="sheet__gen" aria-label={`Generation ${generation}`}>
+            <h3 className="sheet__era">Gen {generation}</h3>
+            <div className="sheet__tiles">
+              {games.map((g) => (
+                <button
+                  key={g.id}
+                  className={"sheet__tile" + (g.id === current ? " is-active" : "")}
+                  aria-current={g.id === current ? "true" : undefined}
+                  onClick={() => onPick(g.id)}
+                >
+                  {g.name}
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}

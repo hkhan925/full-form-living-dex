@@ -82,6 +82,7 @@ describe("settings", () => {
     expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
       ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1030], ["legends-arceus", 344],
       ["brilliant-diamond-shining-pearl", 240], ["lets-go", 194],
+      ["firered-leafgreen", 151], ["ruby-sapphire", 202],
     ]);
   });
 
@@ -97,6 +98,20 @@ describe("settings", () => {
     expect(new Set(national.entries.map((e) => e.species)).size).toBe(493);
     expect(national.entries[0]).toMatchObject({ species: "bulbasaur", box: 1, slot: 1 });
     expect(layout("brilliant-diamond-shining-pearl").sections.map((s) => s.label)).toEqual(["Sinnoh"]);
+  });
+
+  it("stop the Generation III National dex at Deoxys, with no gender differences", () => {
+    for (const [game, regional] of [["firered-leafgreen", "Kanto"], ["ruby-sapphire", "Hoenn"]] as const) {
+      const national = layout(game, { national_dex: true });
+      expect(national.entries.length).toBe(413);
+      expect(new Set(national.entries.map((e) => e.species)).size).toBe(386);
+      expect(national.entries.some((e) => e.gender)).toBe(false);
+      expect(layout(game).sections.map((s) => s.label)).toEqual([regional]);
+    }
+    // The cartridge sets Deoxys's form: Normal in Ruby/Sapphire, Attack in FireRed, Defense in LeafGreen.
+    expect(layout("ruby-sapphire").entries.at(-1)?.form).toBe("deoxys-normal");
+    expect(layout("firered-leafgreen", { national_dex: true, legendary_forms: "all" }).entries
+      .filter((e) => e.species === "deoxys").map((e) => e.form)).toEqual(["deoxys-attack", "deoxys-defense"]);
   });
 
   it("dial the large form sets down", () => {

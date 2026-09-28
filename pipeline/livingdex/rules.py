@@ -47,6 +47,11 @@ def game_excludes(game, form):
     return form in _load()["game_exclusions"].get(game, ())
 
 
+def shows_gender(game):
+    """False for games that draw both genders alike (before Gen 4)."""
+    return game not in _load()["no_gender_differences"]["games"]
+
+
 def reducible_set(species):
     return _load()["reducible_sets"].get(species)
 

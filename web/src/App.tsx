@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
-import { CheckIcon, GearIcon, MoonIcon, SearchIcon, SunIcon, WarningIcon } from "./components/icons";
+import { GameSheet } from "./components/GameSheet";
+import { CheckIcon, GearIcon, GridIcon, MoonIcon, SearchIcon, SunIcon, WarningIcon } from "./components/icons";
 import { Inspector } from "./components/Inspector";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
@@ -28,6 +29,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [width, setWidth] = useState<BoxWidth>(6);
   const [showSettings, setShowSettings] = useState(false);
+  const [showGames, setShowGames] = useState(false);
   const [viewBox, setViewBox] = useState(1);
   const [focused, setFocused] = useState<PlacedEntry | null>(null);
   const [theme, setTheme] = useTheme();
@@ -145,7 +147,7 @@ export default function App() {
     setScrollTo("stage");
   };
 
-  useBoxNavigation({ stage, paused: showSettings || !layout, step: stepBox });
+  useBoxNavigation({ stage, paused: showSettings || showGames || !layout, step: stepBox });
 
   const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
 
@@ -154,20 +156,16 @@ export default function App() {
       <header className="top">
         <span className="top__brand">Full Form</span>
 
-        <nav className="games">
-          {GAMES.map((g) => (
-            <button
-              key={g.id}
-              className={"games__tab" + (g.id === gameId ? " is-active" : "")}
-              onClick={() => {
-                setAwake(true);
-                setGameId(g.id);
-              }}
-            >
-              {g.name}
-            </button>
-          ))}
-        </nav>
+        <button
+          className="pick"
+          onClick={() => setShowGames(true)}
+          aria-haspopup="dialog"
+          aria-expanded={showGames}
+          aria-label={`Game: ${game.name}`}
+        >
+          <span className="pick__name">{game.name}</span>
+          <GridIcon />
+        </button>
 
         <div className="top__tools">
           <div className={"find" + (found ? " is-active" : "")}>
@@ -301,6 +299,18 @@ export default function App() {
       <p className="sr-only" role="status" aria-live="polite">
         {spoken}
       </p>
+
+      {showGames && (
+        <GameSheet
+          current={gameId}
+          onPick={(id) => {
+            setShowGames(false);
+            setAwake(true);
+            setGameId(id);
+          }}
+          onClose={() => setShowGames(false)}
+        />
+      )}
 
       {showSettings && options && (
         <SettingsPanel

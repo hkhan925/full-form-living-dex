@@ -6,7 +6,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
 
 | | |
 |---|---|
-| `catalog.ts` | Catalogue types, `GAMES` (names and verified status), lazy loading. |
+| `catalog.ts` | Catalogue types, `GAMES` (names, generation, verified status), lazy loading. |
 | `layout.ts` | Settings, `includes`, `computeLayout`, box and grid arithmetic. The only place positions are computed. |
 | `search.ts` | Name and dex-number search, grouped by species and dex. |
 | `evolution.ts` | Loads `data/evolutions.json` on first use; lines and stages. |
@@ -16,6 +16,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
 | `App.tsx` | State and composition. Components in `components/`. |
 | `offline.ts` | Registers the service worker, in production only, once the first box has its sprites. |
 | `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
+| `useModal.ts` | Focus, inert background and Escape for the game sheet and settings dialogs. |
 | `reveal.ts` | On a phone, scrolls the box or panel back on screen when the other changes it. |
 | `main.tsx` | Entry point. |
 

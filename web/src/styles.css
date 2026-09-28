@@ -195,37 +195,32 @@ svg {
   white-space: nowrap;
 }
 
-.games {
+.pick {
   display: flex;
-  gap: 3px;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.games::-webkit-scrollbar {
-  display: none;
-}
-
-.games__tab {
   padding: 7px 12px;
   border-radius: 5px;
+  background: var(--tab-active);
   font-size: 13px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-/* The tab strip scrolls, which clips anything drawn outside a tab. */
-.games__tab:focus-visible {
-  outline-offset: -2px;
-}
-
-.games__tab:hover {
   color: var(--text);
 }
 
-.games__tab.is-active {
-  background: var(--tab-active);
+.pick__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pick svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.pick:hover svg {
   color: var(--text);
 }
 
@@ -962,6 +957,76 @@ button.evo__face:focus-visible {
   color: var(--soft);
 }
 
+/* --- game sheet --------------------------------------------------------- */
+
+.sheet:focus {
+  outline: none;
+}
+
+/* Hangs under the game button on a wide screen; fills the screen on a phone. */
+.sheet {
+  position: fixed;
+  top: 64px;
+  left: 20px;
+  width: min(560px, calc(100vw - 40px));
+  max-height: calc(100vh - 84px);
+  overflow-y: auto;
+  padding: 6px 18px 18px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  box-shadow: var(--lift);
+}
+
+.sheet__head {
+  display: none;
+}
+
+.sheet__title {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sheet__era {
+  margin: 14px 0 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.sheet__tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sheet__tile {
+  min-height: 56px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.sheet__tile:hover {
+  border-color: var(--edge);
+}
+
+.sheet__tile.is-active {
+  border-color: var(--accent);
+  background: var(--tab-active);
+}
+
 /* --- settings ----------------------------------------------------------- */
 
 .scrim {
@@ -1210,9 +1275,30 @@ button.evo__face:focus-visible {
     gap: 8px;
   }
 
-  .games {
+  .pick {
     order: 2;
     width: 100%;
+    min-height: 44px;
+    justify-content: space-between;
+  }
+
+  .sheet {
+    inset: 0;
+    width: auto;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    padding: max(10px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sheet__tiles {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .find {
@@ -1271,7 +1357,6 @@ button.evo__face:focus-visible {
     margin-right: -10px;
   }
 
-  .games__tab,
   .settings__reset,
   .levels__btn,
   .opt__select {

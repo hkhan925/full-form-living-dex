@@ -29,6 +29,9 @@ VERSION_GROUPS = {
     # Upstream has no BDSP rows; the remake keeps Diamond/Pearl's methods.
     "brilliant-diamond-shining-pearl": ("brilliant-diamond-and-shining-pearl", "diamond-pearl"),
     "lets-go": ("lets-go-pikachu-lets-go-eevee",),
+    # Upstream marks Gen III methods on whichever of its games had them first.
+    "firered-leafgreen": ("firered-leafgreen", "ruby-sapphire", "emerald"),
+    "ruby-sapphire": ("ruby-sapphire", "emerald", "firered-leafgreen"),
 }
 assert set(VERSION_GROUPS) == set(GAMES)
 

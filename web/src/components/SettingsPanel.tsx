@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
 import { listNames } from "../format";
 import type { Settings } from "../layout";
 import type { Options } from "../options";
+import { useModal } from "../useModal";
 
 interface Props {
   settings: Settings;
@@ -23,31 +23,7 @@ export function SettingsPanel({
   onReset,
   onClose,
 }: Props) {
-  const dialog = useRef<HTMLDivElement>(null);
-  const latestClose = useRef(onClose);
-  latestClose.current = onClose;
-
-  // A modal: focus moves in, the page behind is inert, Escape closes it, and
-  // focus goes back to whatever opened it.
-  useEffect(() => {
-    const el = dialog.current!;
-    const opener = document.activeElement as HTMLElement | null;
-    const outside = Array.from(el.parentElement!.parentElement!.children).filter(
-      (node) => node !== el.parentElement && !node.hasAttribute("inert"),
-    );
-    outside.forEach((node) => node.setAttribute("inert", ""));
-    el.focus();
-
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") latestClose.current();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      outside.forEach((node) => node.removeAttribute("inert"));
-      opener?.focus();
-    };
-  }, []);
+  const dialog = useModal(onClose);
 
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     onChange({ ...settings, [key]: value });
