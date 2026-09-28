@@ -200,26 +200,60 @@ keeps its upstream URL in `sprite_source` as a render fallback.
 
 ### On a phone
 
-The dev server listens on all interfaces and the port is published, so any device
-on the same Wi-Fi can reach it at `http://<your-computer-ip>:5173`. Windows
-blocks that by default; allow it once from an **admin** PowerShell:
+The built app is published to Cloudflare Pages on every push to `main`, by
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Open
+`https://full-form-living-dex.pages.dev` in Safari, then **Share → Add to Home
+Screen**. It installs standalone, with its own icon and no browser chrome.
+
+**It works offline.** On first open a service worker caches the whole app,
+sprites included (about 13 MB, once), so it keeps working in airplane mode or on
+no signal. A new deploy downloads in the background the next time the app comes
+to the foreground, and the app reloads onto it by itself once it has.
+
+The home-screen app keeps its own storage, separate from Safari's, so settings
+chosen in Safari do not carry over to it.
+
+**One-time Cloudflare setup.** Until the two secrets below exist, the workflow
+still tests and builds on every push to `main`, and skips only the upload.
+
+1. Create a free account at <https://dash.cloudflare.com>.
+2. Copy the **Account ID** from the right-hand side of the account's overview page.
+3. **My Profile → API Tokens → Create Token → Create Custom Token**. Give it one
+   permission, **Account → Cloudflare Pages → Edit**, and create it.
+4. In this repo on GitHub, **Settings → Secrets and variables → Actions**, add
+   `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
+5. **Actions → Deploy web app → Run workflow**, or push to `main`. The first run
+   creates the Pages project. If the `full-form-living-dex.pages.dev` subdomain
+   is taken, Cloudflare adds a suffix; the run log prints the real address.
+
+A pull request deploys a preview at its own address, printed at the end of the
+**Upload to Cloudflare Pages** step, so a change can be tried on the phone
+before it reaches `main`.
+
+**Who can see it.** The URL is unlisted and every response carries
+`X-Robots-Tag: noindex`, so search engines leave it alone, but anyone with the
+link can open it. The sprites are Nintendo's, so to lock it down, put Cloudflare
+Access in front: **Zero Trust → Access → Applications → Add → Self-hosted**, with the
+`pages.dev` domain and a policy allowing your email. One catch: the app opens
+from its cache without asking the server, so once the Access login lapses,
+updates stop arriving silently until you sign in again. Set a long session
+duration.
+
+**Without Cloudflare**, on the same Wi-Fi as the computer running the container.
+The dev server listens on all interfaces and the port is published, so the phone
+can reach it at `http://<your-computer-ip>:5173`. Windows blocks that by default;
+allow it once from an **admin** PowerShell:
 
 ```powershell
 New-NetFirewallRule -DisplayName "livingdex 5173" -Direction Inbound -Protocol TCP -LocalPort 5173 -Action Allow -Profile Private
 ```
 
-Open that address in Safari, then **Share → Add to Home Screen**. The app ships a
-web manifest and icons, so it installs standalone with its own icon and no
-browser chrome. The layout is responsive, tap targets meet the 44px minimum, and
-it pads around the notch and home indicator.
+That route has no offline mode: the dev server never registers the service
+worker.
 
-That needs the computer awake and on the same network. To use it anywhere, build
-the static bundle — it is fully static with no server behind it, so any static
-host will serve it:
-
-```bash
-cd web && pnpm build
-```
+To serve the build anywhere else, `cd web && pnpm build` writes a fully static
+`web/dist/` with no server behind it. `pnpm preview` serves it locally,
+service worker included.
 
 ---
 
@@ -301,8 +335,10 @@ tests/                   regression tests pinned to the verified Z-A dex
 scripts/                 sprite fetch, chain fetch, cache pruning, evolution build,
                          conformance fixture, audit, Bulbapedia link check
 docs/FINDINGS.md         the research record and what each correction cost
+web/sw.js                offline service worker; the build stamps in what it caches
 Dockerfile               runs the web app
 docker-compose.yml       one service, port 5173
+.github/workflows/       deploy.yml: test, build, publish to Cloudflare Pages
 ```
 
 The `Dockerfile` sits at the repo root rather than in `web/` because the build
