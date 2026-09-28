@@ -2,7 +2,7 @@ import { FormLabel } from "./FormLabel";
 import { Sprite } from "./Sprite";
 import { formLabel, plural, spanParts } from "../format";
 import type { Group, SearchResult } from "../search";
-import { DEX_LABELS, type PlacedEntry } from "../types";
+import type { PlacedEntry } from "../layout";
 
 interface Props {
   result: SearchResult;
@@ -12,12 +12,8 @@ interface Props {
 }
 
 /**
- * The answer to a search, stated before the detail.
- *
- * A dex number expands to anything from one slot to sixty-three, so the span
- * comes first at full size and the forms follow. Long runs get a rule wherever
- * they cross into a new box - which is the thing you actually act on, since you
- * fill one box at a time.
+ * One species in one dex: the span first, then every form, with a rule where
+ * the run crosses into a new box.
  */
 function Answer({
   group,
@@ -32,13 +28,12 @@ function Answer({
   const first = entries[0];
   const last = entries[entries.length - 1];
   const { lead, detail } = spanParts(first, last);
-  const dex = DEX_LABELS[group.dex] ?? group.dex;
 
   return (
     <article className="answer">
       <button className="answer__head" onClick={() => onSelectBox(first.box)}>
         <span className="eyebrow">
-          {group.displaySpecies} · {dex} #{group.dexNo}
+          {group.displaySpecies} · {group.dexLabel} #{group.dexNo}
         </span>
         <span className="answer__lead">{lead}</span>
         <span className="answer__detail">{detail}</span>
@@ -63,9 +58,7 @@ function Answer({
                     className="forms__row"
                     onClick={() => onSelectEntry(entry)}
                   >
-                    {/* A form list can be twenty Vivillon long and scrolls
-                        inside the panel, so this is the one place where a
-                        sprite is worth waiting until it is looked at. */}
+                    {/* Lazy: this list can run past the panel. */}
                     <Sprite entry={entry} className="forms__sprite" alt="" lazy />
                     <FormLabel
                       className="forms__name"

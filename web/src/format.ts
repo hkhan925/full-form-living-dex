@@ -1,29 +1,14 @@
-import type { Gender } from "./gender";
-import type { PlacedEntry } from "./types";
+import type { Entry, Gender } from "./catalog";
+import type { PlacedEntry } from "./layout";
 
-/**
- * How a run of slots is written out.
- *
- * A run that stays inside one box needs the box named once; a run that crosses
- * a boundary needs both, or the label is nonsense. Three of Alcremie's seven
- * sweets cross one, so "Box 8 · 23–1" is a shape this has to not produce.
- */
+/** "Box 8 · slots 14–22", or both boxes when a run crosses a boundary. */
 export function spanLabel(first: PlacedEntry, last: PlacedEntry): string {
-  if (first.position === last.position) {
-    return `Box ${first.box} · slot ${first.slot}`;
-  }
-  if (first.box === last.box) {
-    return `Box ${first.box} · slots ${first.slot}–${last.slot}`;
-  }
+  if (first.position === last.position) return `Box ${first.box} · slot ${first.slot}`;
+  if (first.box === last.box) return `Box ${first.box} · slots ${first.slot}–${last.slot}`;
   return `Box ${first.box} · slot ${first.slot} → Box ${last.box} · slot ${last.slot}`;
 }
 
-/**
- * The headline answer, split so the box can be set larger than the slots.
- *
- * A run inside one box leads with that box; a run across several leads with the
- * range, because which boxes to clear is the first thing you need to know.
- */
+/** The headline answer, split so the box can be set larger than the slots. */
 export function spanParts(first: PlacedEntry, last: PlacedEntry) {
   if (first.box === last.box) {
     return {
@@ -40,49 +25,51 @@ export function spanParts(first: PlacedEntry, last: PlacedEntry) {
   };
 }
 
-/** "alcremie" -> "Alcremie", "mr-mime" -> "Mr Mime". */
-export const titleise = (slug: string) =>
-  slug
-    .split("-")
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-
-/**
- * The part of a display name that distinguishes it from its siblings.
- *
- * "Alcremie (Ruby Cream Strawberry Sweet)" -> "Ruby Cream Strawberry Sweet";
- * a species with one form has nothing to add, so it returns null and the row
- * falls back to the species name.
- */
+/** "Alcremie (Ruby Cream Strawberry Sweet)" -> "Ruby Cream Strawberry Sweet". */
 export function formLabel(displayName: string): string | null {
   const open = displayName.indexOf("(");
   if (open === -1 || !displayName.endsWith(")")) return null;
   return displayName.slice(open + 1, -1);
 }
 
-/**
- * A form label broken into its comma-separated parts, each marked for whether
- * it is the gender.
- *
- * "Hisuian, ♀" is two facts sharing a label, and only the second one is pink.
- * Everything else passes through untouched and unreordered, which is the whole
- * requirement: "Ruby Cream Strawberry Sweet" has no comma and "Paldean, Aqua
- * Breed" has one without a gender in it.
- */
-export function labelParts(
-  label: string,
-): { text: string; gender: Gender | null }[] {
+/** A form label split on commas, with the gender part marked: "Hisuian, ♀". */
+export function labelParts(label: string): { text: string; gender: Gender | null }[] {
   return label.split(", ").map((text) => ({
     text,
     gender:
-      text === "♂" || text === "Male"
-        ? "M"
-        : text === "♀" || text === "Female"
-          ? "F"
-          : null,
+      text === "♂" || text === "Male" ? "M" : text === "♀" || text === "Female" ? "F" : null,
   }));
 }
 
-/** Pluralise a count of things: 1 form, 63 forms. */
+export const GENDER_SYMBOL: Record<Gender, string> = { M: "♂", F: "♀" };
+
+/**
+ * An entry's sex. Most species carry it as a flag; a few (Pyroar, Meowstic,
+ * Oinkologne...) are separate `-male`/`-female` forms with no flag.
+ */
+export function genderOf(entry: Pick<Entry, "gender" | "form">): Gender | null {
+  if (entry.gender) return entry.gender;
+  if (entry.form.endsWith("-female")) return "F";
+  if (entry.form.endsWith("-male")) return "M";
+  return null;
+}
+
+/**
+ * The species' Bulbapedia page. Titles use a straight apostrophe where PokéAPI
+ * writes Farfetch’d with a curly one; `livingdex check-links` checks them all.
+ */
+export function bulbapediaUrl(speciesName: string): string {
+  const page = `${speciesName.replace(/[‘’ʼ]/g, "'")} (Pokémon)`;
+  return `https://bulbapedia.bulbagarden.net/wiki/${encodeURIComponent(page.replace(/ /g, "_"))}`;
+}
+
+/** 1 form, 63 forms. */
 export const plural = (n: number, one: string, many = `${one}s`) =>
   `${n} ${n === 1 ? one : many}`;
+
+/** "Zygarde, Genesect and Hoopa", or "... and 2 others". */
+export function listNames(names: string[], more = 0): string {
+  const all = more > 0 ? [...names, plural(more, "other")] : names;
+  if (all.length <= 1) return all[0] ?? "";
+  return `${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}`;
+}

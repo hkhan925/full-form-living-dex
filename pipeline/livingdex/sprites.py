@@ -1,0 +1,135 @@
+"""Which picture each entry gets, and the local copies the app serves.
+
+Upstream coverage is inverted from need: varieties (Galarian Slowbro) have
+official artwork, while cosmetic sub-forms (Furfrou's trims, Alcremie's creams)
+have only a small pixel sprite, and female entries never have artwork. So each
+entry takes the best of: override, form pixel sprite, artwork, HOME render,
+pixel sprite.
+
+The app never hotlinks. `sync` downloads what is missing into
+web/public/sprites, downscaled to 160px WebP (about 2x the largest size the UI
+draws), and deletes files nothing references.
+"""
+
+import concurrent.futures
+import io
+import random
+import time
+import urllib.request
+
+from . import USER_AGENT
+from .paths import SPRITE_DIR
+
+BULBAPEDIA = "https://archives.bulbagarden.net/wiki/Special:FilePath/"
+
+# PokéAPI has no female artwork at any path, and Pyroar, Frillish and Jellicent
+# spell gender as a form, so the chain below lands on the male picture for them.
+# Bulbapedia has the Sugimori artwork. Keyed by file title, which survives a
+# re-upload. The antique Sinistea/Poltchageist lines are not here: they differ
+# only on the underside, so every front-facing image is the base one.
+OVERRIDES = {
+    ("pyroar", "pyroar-female", None): "0668Pyroar-Female.png",
+    ("frillish", "frillish-female", None): "0592Frillish-Female.png",
+    ("jellicent", "jellicent-female", None): "0593Jellicent-Female.png",
+    ("unfezant", "unfezant", "F"): "0521Unfezant-Female.png",
+}
+
+MAX_PX = 160
+
+
+def _dig(d, *keys):
+    for k in keys:
+        if not isinstance(d, dict):
+            return None
+        d = d.get(k)
+    return d
+
+
+def resolve(species, form, gender, variety_json, form_json):
+    """The upstream URL for one entry, or None when nothing depicts it.
+
+    `form_json` is None for a variety's headline form, which is what the
+    variety's artwork depicts; genuine sub-forms pass their own record.
+    """
+    if (species, form, gender) in OVERRIDES:
+        return BULBAPEDIA + OVERRIDES[(species, form, gender)]
+
+    sprites = variety_json.get("sprites", {})
+    candidates = []
+    if gender == "F":
+        candidates += [_dig(sprites, "other", "home", "front_female"),
+                       sprites.get("front_female")]
+    if form_json is not None:
+        candidates.append(_dig(form_json, "sprites", "front_default"))
+    candidates += [_dig(sprites, "other", "official-artwork", "front_default"),
+                   _dig(sprites, "other", "home", "front_default"),
+                   sprites.get("front_default")]
+    return next((url for url in candidates if url), None)
+
+
+def local_path(url):
+    """The path the app serves an upstream URL's copy from."""
+    if url.startswith(BULBAPEDIA):
+        stem = "bulbapedia-" + url.removeprefix(BULBAPEDIA)
+    else:
+        stem = url.split("/sprites/pokemon/", 1)[1].replace("/", "-")
+    return "/sprites/" + stem.rsplit(".", 1)[0] + ".webp"
+
+
+def _download(url, attempts=4):
+    for attempt in range(attempts):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read()
+            # A busy CDN can answer 200 with an error page.
+            if not data.startswith(b"\x89PNG"):
+                raise ValueError(f"not a PNG ({len(data)} bytes)")
+            return data
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(2 ** attempt + random.random())
+
+
+def _fetch(url, dest):
+    from PIL import Image, ImageFile
+
+    # The Alcremie PNGs carry a colour-profile chunk with a bad CRC, which
+    # browsers ignore and Pillow rejects. The pixels are intact.
+    ImageFile.LOAD_TRUNCATED_IMAGES = True
+    im = Image.open(io.BytesIO(_download(url))).convert("RGBA")
+    if im.width > MAX_PX:
+        im.resize((MAX_PX, MAX_PX), Image.LANCZOS).save(dest, "WEBP", quality=82, method=6)
+    else:
+        # Pixel art stays at native size, lossless.
+        im.save(dest, "WEBP", lossless=True, method=6)
+
+
+def sync(sources):
+    """Make web/public/sprites hold exactly the files in `sources`.
+
+    `sources` maps each local path to its upstream URL. Returns (fetched,
+    removed) counts; raises if any download fails, before anything is removed.
+    """
+    SPRITE_DIR.mkdir(parents=True, exist_ok=True)
+    wanted = {path.removeprefix("/sprites/"): url for path, url in sources.items()}
+    todo = [(url, SPRITE_DIR / name) for name, url in wanted.items()
+            if not (SPRITE_DIR / name).exists()]
+
+    failed = []
+    # Three workers: gentle on the hosts, which is the point of a local copy.
+    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+        futures = {pool.submit(_fetch, url, dest): url for url, dest in todo}
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                future.result()
+            except Exception as exc:  # noqa: BLE001 - reported together below
+                failed.append(f"{futures[future]}: {exc}")
+    if failed:
+        raise RuntimeError("sprite downloads failed:\n  " + "\n  ".join(failed))
+
+    orphans = [p for p in SPRITE_DIR.glob("*.webp") if p.name not in wanted]
+    for p in orphans:
+        p.unlink()
+    return len(todo), len(orphans)

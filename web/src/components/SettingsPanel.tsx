@@ -1,38 +1,29 @@
-import { listNames, type Applicability } from "../applicability";
-import type { ReduceLevel, Settings } from "../types";
+import { listNames } from "../format";
+import type { Settings } from "../layout";
+import type { Options } from "../options";
 
 interface Props {
   settings: Settings;
   onChange: (next: Settings) => void;
-  /** What each setting would do to the game on screen. */
-  info: Applicability;
+  options: Options;
   gameName: string;
-  onReset: () => void;
   dirty: boolean;
+  onReset: () => void;
   onClose: () => void;
 }
 
-/**
- * Per-game, and only what this game has.
- *
- * Every figure is read out of that game's catalogue, so a toggle that would
- * change nothing is absent and the numbers beside the ones that remain are the
- * slots they actually add or remove.
- */
+/** Per game, offering only the settings that change something in it. */
 export function SettingsPanel({
   settings,
   onChange,
-  info,
+  options,
   gameName,
-  onReset,
   dirty,
+  onReset,
   onClose,
 }: Props) {
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) =>
     onChange({ ...settings, [key]: value });
-
-  const setReduce = (species: string, level: ReduceLevel) =>
-    onChange({ ...settings, reduce: { ...settings.reduce, [species]: level } });
 
   const toggle = (
     on: boolean,
@@ -56,6 +47,8 @@ export function SettingsPanel({
     </label>
   );
 
+  const { legendary, gender, repeats, appendix, reducible } = options;
+
   return (
     <div className="settings" role="dialog" aria-label="Settings">
       <header className="settings__head">
@@ -67,78 +60,72 @@ export function SettingsPanel({
               Reset
             </button>
           )}
-          <button
-            className="settings__close"
-            onClick={onClose}
-            aria-label="Close settings"
-          >
+          <button className="settings__close" onClick={onClose} aria-label="Close settings">
             &times;
           </button>
         </div>
       </header>
 
       <div className="settings__list">
-        {info.legendary.applies &&
+        {legendary.extra > 0 &&
           toggle(
             settings.legendary_forms === "all",
             (on) => set("legendary_forms", on ? "all" : "one"),
             "Every legendary form",
-            listNames(info.legendary.examples, info.legendary.more),
-            `+${info.legendary.extra}`,
+            listNames(legendary.species.slice(0, 3), Math.max(0, legendary.species.length - 3)),
+            `+${legendary.extra}`,
           )}
 
-        {info.gender.applies &&
+        {gender.species > 0 &&
           toggle(
             settings.gender_differences,
             (on) => set("gender_differences", on),
             "Gender differences",
             "species",
-            String(info.gender.species),
+            String(gender.species),
           )}
 
-        {info.repeats.applies &&
+        {repeats.slots > 0 &&
           toggle(
             settings.dlc_repeats,
             (on) => set("dlc_repeats", on),
             "Repeat across dexes",
             "slots",
-            String(info.repeats.slots),
+            String(repeats.slots),
           )}
 
-        {info.appendix.applies &&
+        {appendix.names.length > 0 &&
           toggle(
             settings.appendix,
             (on) => set("appendix", on),
-            listNames(info.appendix.names, 0),
+            listNames(appendix.names),
             "after the last numbered slot",
-            `+${info.appendix.names.length}`,
+            `+${appendix.names.length}`,
           )}
 
-        {info.reducible.map(({ species, label, levels, count, counts }) => (
-          <div className="opt opt--levels" key={species}>
-            <span className="opt__text">
-              <span className="opt__label">{label}</span>
-              <span className="opt__sub">{count} forms</span>
-            </span>
-            <div className="levels">
-              {levels.map((level) => (
-                <button
-                  key={level}
-                  className={
-                    "levels__btn" +
-                    ((settings.reduce[species] ?? "all") === level
-                      ? " is-active"
-                      : "")
-                  }
-                  onClick={() => setReduce(species, level)}
-                  aria-pressed={(settings.reduce[species] ?? "all") === level}
-                >
-                  {counts[level]}
-                </button>
-              ))}
+        {reducible.map(({ species, label, forms, levels }) => {
+          const current = settings.reduce[species] ?? "all";
+          return (
+            <div className="opt opt--levels" key={species}>
+              <span className="opt__text">
+                <span className="opt__label">{label}</span>
+                <span className="opt__sub">{forms} forms</span>
+              </span>
+              <div className="levels">
+                {levels.map(({ level, slots }) => (
+                  <button
+                    key={level}
+                    className={"levels__btn" + (current === level ? " is-active" : "")}
+                    onClick={() => set("reduce", { ...settings.reduce, [species]: level })}
+                    aria-pressed={current === level}
+                  >
+                    {slots}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         <label className="opt opt--levels">
           <span className="opt__text">

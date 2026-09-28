@@ -1,12 +1,8 @@
-import type { Layout, PlacedEntry } from "./types";
+import type { Layout, PlacedEntry } from "./layout";
 
 /**
- * Name search and number search are different questions.
- *
- * Searching "applin" finds one species in several dexes - the multi-dex answer
- * the Gen 8/9 DLC problem demands. Searching "100" finds several *unrelated*
- * species that happen to share a dex number across sections. The UI has to say
- * which of those it is doing.
+ * A name finds one species, in every dex it appears in; a number finds every
+ * species with that number in any dex, which may be unrelated.
  */
 export type SearchKind = "name" | "number";
 
@@ -15,6 +11,7 @@ export interface Group {
   species: string;
   displaySpecies: string;
   dex: string;
+  dexLabel: string;
   dexNo: number;
   entries: PlacedEntry[];
 }
@@ -27,14 +24,7 @@ export interface SearchResult {
   speciesCount: number;
 }
 
-/**
- * A name reduced to what someone can actually type.
- *
- * Names are spelt the way the games spell them - Flabébé, Farfetch'd, Nidoran♀
- * - and none of those characters are on a keyboard. Accents come off, the
- * apostrophe closes up rather than splitting the word in two, and everything
- * else that is not a letter or a digit becomes a space.
- */
+/** A name reduced to what can be typed: "Farfetch’d" -> "farfetchd". */
 export const fold = (text: string) =>
   text
     .normalize("NFD")
@@ -44,10 +34,9 @@ export const fold = (text: string) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 
-function matches(entry: PlacedEntry, query: string): boolean {
-  const q = fold(query);
-  // The slug stays in the set alongside the names. "Nidoran♀" folds to
-  // "nidoran", so "nidoran f" reaches it through "nidoran-f" and nothing else.
+function matches(entry: PlacedEntry, q: string): boolean {
+  // The slugs too: "Nidoran♀" folds to "nidoran", so only "nidoran-f" matches
+  // "nidoran f".
   return (
     fold(entry.species).includes(q) ||
     fold(entry.species_name).includes(q) ||
@@ -63,8 +52,9 @@ export function search(layout: Layout, raw: string): SearchResult | null {
   const isNumber = /^\d+$/.test(query);
   const hits = isNumber
     ? layout.entries.filter((e) => e.dex_no === Number(query))
-    : layout.entries.filter((e) => matches(e, query));
+    : layout.entries.filter((e) => matches(e, fold(query)));
 
+  const labels = new Map(layout.sections.map((s) => [s.dex, s.label]));
   const byGroup = new Map<string, Group>();
   for (const entry of hits) {
     const key = `${entry.dex}:${entry.dex_no}:${entry.species}`;
@@ -75,6 +65,7 @@ export function search(layout: Layout, raw: string): SearchResult | null {
         species: entry.species,
         displaySpecies: entry.species_name,
         dex: entry.dex,
+        dexLabel: labels.get(entry.dex) ?? entry.dex,
         dexNo: entry.dex_no,
         entries: [],
       };

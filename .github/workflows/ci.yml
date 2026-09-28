@@ -1,0 +1,70 @@
+# Tests both halves, builds the web app, and publishes it to Cloudflare Pages:
+# main is the live site, a pull request gets a preview at its own address.
+# Without the Cloudflare secrets everything runs except the upload.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch supersedes one still running.
+concurrency:
+  group: ci-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test]"
+      - run: pytest
+
+  web:
+    needs: pipeline
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      # Also the subdomain: <project>.pages.dev.
+      PROJECT: full-form-living-dex
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+      - run: pnpm build
+
+      - name: Create the Pages project if this is the first deploy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        # Listed on its own line so a failed listing (a bad token) stops here
+        # instead of reading as "no such project".
+        run: |
+          projects=$(npx --yes wrangler@4 pages project list)
+          grep -qw "$PROJECT" <<< "$projects" \
+            || npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main
+
+      - name: Upload to Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$BRANCH"

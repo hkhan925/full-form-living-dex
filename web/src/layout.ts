@@ -1,95 +1,138 @@
-import { includes } from "./settings";
-import type { Catalog, Layout, PlacedEntry, Settings } from "./types";
+import type { Catalog, Entry, ReduceLevel } from "./catalog";
+
+/** A player's choices for one game. Stored per game, so keep the shape stable. */
+export interface Settings {
+  legendary_forms: "one" | "all";
+  gender_differences: boolean;
+  dlc_repeats: boolean;
+  appendix: boolean;
+  /** Missing species mean "all". */
+  reduce: Record<string, ReduceLevel>;
+  offset_boxes: number;
+}
+
+export const defaultSettings = (): Settings => ({
+  legendary_forms: "one",
+  gender_differences: true,
+  dlc_repeats: true,
+  appendix: false,
+  reduce: {},
+  offset_boxes: 0,
+});
+
+export function isDefault(s: Settings): boolean {
+  const d = defaultSettings();
+  return (
+    s.legendary_forms === d.legendary_forms &&
+    s.gender_differences === d.gender_differences &&
+    s.dlc_repeats === d.dlc_repeats &&
+    s.appendix === d.appendix &&
+    s.offset_boxes === d.offset_boxes &&
+    Object.values(s.reduce).every((level) => level === "all")
+  );
+}
+
+const REDUCE_RANK: Record<ReduceLevel, number> = { one: 0, reduced: 1, all: 2 };
+
+/** Whether an entry takes a slot under these settings. */
+export function includes(entry: Entry, s: Settings): boolean {
+  if (entry.appendix && !s.appendix) return false;
+  if (entry.legendary_alt && s.legendary_forms !== "all") return false;
+  if (entry.gender === "F" && !s.gender_differences) return false;
+  if (entry.repeat && !s.dlc_repeats) return false;
+  if (entry.reducible) {
+    const level = s.reduce[entry.reducible] ?? "all";
+    if ((entry.reduce_rank ?? 0) > REDUCE_RANK[level]) return false;
+  }
+  return true;
+}
 
 export const BOX_SIZE = 30;
 
-export const boxOf = (position: number) =>
-  Math.floor((position - 1) / BOX_SIZE) + 1;
-
+export const boxOf = (position: number) => Math.floor((position - 1) / BOX_SIZE) + 1;
 export const slotOf = (position: number) => ((position - 1) % BOX_SIZE) + 1;
 
-const padToBox = (total: number) => Math.ceil(total / BOX_SIZE) * BOX_SIZE;
+export interface PlacedEntry extends Entry {
+  dex: string;
+  position: number;
+  box: number;
+  slot: number;
+}
+
+export interface Section {
+  dex: string;
+  label: string;
+  entries: number;
+  start_position: number;
+  start_box: number;
+  start_slot: number;
+  end_position: number;
+  end_box: number;
+  end_slot: number;
+}
+
+export interface Layout {
+  game: string;
+  sections: Section[];
+  entries: PlacedEntry[];
+  /** The last box anything reaches. */
+  boxes: number;
+}
 
 /**
- * Select entries, then number them into boxes.
- *
- * Each dex section opens on a clean box, so the running total is padded up to a
- * whole box before the next one starts. An offset of N is a uniform +30N, which
- * preserves those clean starts rather than disturbing them.
- *
- * Mirrors compute_layout in src/livingdex/layout.py.
+ * Number the included entries into boxes. Each dex opens on a fresh box, and an
+ * offset of N leaves N empty boxes in front.
  */
 export function computeLayout(catalog: Catalog, s: Settings): Layout {
-  const byDex = new Map<string, typeof catalog.entries>();
-  for (const entry of catalog.entries) {
-    const list = byDex.get(entry.dex);
-    if (list) list.push(entry);
-    else byDex.set(entry.dex, [entry]);
-  }
-
   const entries: PlacedEntry[] = [];
-  const sections: Layout["sections"] = [];
+  const sections: Section[] = [];
   let cursor = s.offset_boxes * BOX_SIZE;
 
-  for (const section of catalog.sections) {
-    const chosen = (byDex.get(section.dex) ?? []).filter((e) => includes(e, s));
+  for (const { dex, label, entries: candidates } of catalog.sections) {
     const start = cursor + 1;
-    chosen.forEach((entry, i) => {
-      const position = start + i;
-      entries.push({
-        ...entry,
-        position,
-        box: boxOf(position),
-        slot: slotOf(position),
-      });
-    });
-    cursor += chosen.length;
+    for (const entry of candidates) {
+      if (!includes(entry, s)) continue;
+      cursor += 1;
+      entries.push({ ...entry, dex, position: cursor, box: boxOf(cursor), slot: slotOf(cursor) });
+    }
+    const count = cursor - start + 1;
     sections.push({
-      dex: section.dex,
-      label: section.label,
-      entries: chosen.length,
+      dex,
+      label,
+      entries: count,
       start_position: start,
       start_box: boxOf(start),
       start_slot: slotOf(start),
       end_position: cursor,
-      end_box: chosen.length ? boxOf(cursor) : boxOf(start),
-      end_slot: chosen.length ? slotOf(cursor) : 0,
+      end_box: count ? boxOf(cursor) : boxOf(start),
+      end_slot: count ? slotOf(cursor) : 0,
     });
-    cursor = padToBox(cursor);
+    cursor = Math.ceil(cursor / BOX_SIZE) * BOX_SIZE;
   }
 
-  return {
-    game: catalog.game,
-    sections,
-    total_entries: entries.length,
-    entries,
-  };
+  const last = sections[sections.length - 1];
+  return { game: catalog.game, sections, entries, boxes: Math.max(1, last?.end_box ?? 1) };
 }
 
-/** Highest box the layout reaches, so browsing knows where to stop. */
-export function boxCount(layout: Layout): number {
-  const last = layout.sections[layout.sections.length - 1];
-  return Math.max(1, last?.end_box ?? 1);
-}
-
-/** Every entry in a given box, keyed by slot. */
+/** Every entry in one box, keyed by slot. */
 export function boxContents(layout: Layout, box: number) {
   const map = new Map<number, PlacedEntry>();
-  for (const entry of layout.entries) {
-    if (entry.box === box) map.set(entry.slot, entry);
-  }
+  for (const entry of layout.entries) if (entry.box === box) map.set(entry.slot, entry);
   return map;
 }
 
-/**
- * Every slot the same species holds in the same dex.
- *
- * Grouped by dex rather than globally: a species in the base dex and a DLC dex
- * occupies two unrelated runs, and calling them one run would report a span
- * covering most of the game.
- */
-export function runOf(layout: Layout, entry: PlacedEntry): PlacedEntry[] {
-  return layout.entries.filter(
-    (e) => e.dex === entry.dex && e.species === entry.species,
-  );
-}
+/** The dex a box belongs to; undefined for an offset box. */
+export const sectionOf = (layout: Layout, box: number) =>
+  layout.sections.find((s) => s.entries > 0 && box >= s.start_box && box <= s.end_box);
+
+/** Every slot the same species holds in the same dex. */
+export const runOf = (layout: Layout, entry: PlacedEntry) =>
+  layout.entries.filter((e) => e.dex === entry.dex && e.species === entry.species);
+
+/** 6 wide as the games and HOME on Switch draw a box; 5 wide as HOME on mobile. */
+export type BoxWidth = 6 | 5;
+
+export const gridCoords = (slot: number, width: BoxWidth) => ({
+  row: Math.floor((slot - 1) / width) + 1,
+  col: ((slot - 1) % width) + 1,
+});

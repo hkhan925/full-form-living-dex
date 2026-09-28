@@ -22,10 +22,7 @@ async function ready() {
 
 describe("browsing while a search is active", () => {
   it("still pages between boxes", async () => {
-    // A search used to pin you to its first hit: the settings object was
-    // re-allocated every render, which invalidated the layout and results
-    // memos, which re-fired the effect that jumps to the first match. Every
-    // navigation was undone on the very next render.
+    // Regression: unstable settings identity re-fired the jump to the first hit.
     await ready();
 
     search("furfrou");
@@ -154,10 +151,7 @@ describe("paging with the wheel and the arrow keys", () => {
   });
 
   it("keeps the wheel alive after you switch games", async () => {
-    // Switching games takes the box away while the new catalogue loads and
-    // brings a different one back. Binding through a ref left the wheel
-    // listening to the element that went away, so it went dead for the rest of
-    // the session - while the arrow keys, bound to the window, carried on.
+    // Regression: the wheel stayed bound to the box element the switch removed.
     await ready();
 
     fireEvent.click(screen.getByText("Sword / Shield"));
@@ -389,9 +383,7 @@ describe("the evolution line in the panel", () => {
   }
 
   it("shows the whole line from the bottom of it", async () => {
-    // Pichu is the one that used to stop short: upstream gates Raichu's steps
-    // to the form `pikachu` while Pichu's step produces an ungated one, so the
-    // walk up from below arrived at a Pikachu with no way out.
+    // Upstream writes Pikachu both gated and ungated in this chain.
     await ready();
     await openPichu();
 
@@ -401,8 +393,7 @@ describe("the evolution line in the panel", () => {
   });
 
   it("marks the one row you are on, not every row it could be", async () => {
-    // Alolan Raichu against plain Raichu: the plain one's node carries no form
-    // of its own, and asking it "are you my species" said yes to both.
+    // Plain Raichu's node has no form, so matching by species marks both.
     await ready();
     await openPichu();
 

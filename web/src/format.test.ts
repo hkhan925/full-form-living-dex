@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { formLabel, labelParts, spanLabel, spanParts } from "./format";
-import type { PlacedEntry } from "./types";
+import type { Entry } from "./catalog";
+import {
+  bulbapediaUrl,
+  formLabel,
+  genderOf,
+  labelParts,
+  listNames,
+  spanLabel,
+  spanParts,
+} from "./format";
+import { CATALOGS, GAME_IDS, entriesOf } from "./testCatalogs";
+import type { PlacedEntry } from "./layout";
 
 /** Only the fields the span helpers read. */
 const at = (box: number, slot: number): PlacedEntry =>
@@ -91,7 +101,7 @@ describe("labelParts", () => {
 
   it("leaves a comma'd label with no gender in it alone", () => {
     // Paldean Tauros is the one form written with a bracket of its own, which
-    // expand.py rewrites into a comma. Nothing here may claim it.
+    // the pipeline rewrites into a comma. Nothing here may claim it.
     expect(labelParts("Paldean, Aqua Breed")).toEqual([
       { text: "Paldean", gender: null },
       { text: "Aqua Breed", gender: null },
@@ -102,5 +112,97 @@ describe("labelParts", () => {
     expect(labelParts("Ruby Cream Strawberry Sweet")).toEqual([
       { text: "Ruby Cream Strawberry Sweet", gender: null },
     ]);
+  });
+});
+
+const entry = (form: string, gender: Entry["gender"]) =>
+  ({ form, gender }) as Entry;
+
+describe("genderOf", () => {
+  it("reads the flag where there is one", () => {
+    expect(genderOf(entry("venusaur", "F"))).toBe("F");
+    expect(genderOf(entry("venusaur", "M"))).toBe("M");
+  });
+
+  it("reads the form slug where gender is spelled as a form", () => {
+    expect(genderOf(entry("pyroar-female", null))).toBe("F");
+    expect(genderOf(entry("oinkologne-male", null))).toBe("M");
+  });
+
+  it("says nothing for a species with no gender difference", () => {
+    expect(genderOf(entry("alcremie-ruby-cream", null))).toBeNull();
+  });
+
+  it("is not fooled by a form that merely ends in those letters", () => {
+    // No such slug today. Pinned so that adding one does not silently paint a
+    // gender onto it - the suffix has to be its own hyphenated part.
+    expect(genderOf(entry("shaymin-sky", null))).toBeNull();
+    expect(genderOf(entry("female", null))).toBeNull();
+  });
+});
+
+describe.each(GAME_IDS)("%s", (game) => {
+  const entries = entriesOf(CATALOGS[game]);
+  it("has a gender for every entry that spells one as a form", () => {
+    const missed = entries
+      .filter((e) => /-(male|female)$/.test(e.form) && genderOf(e) === null)
+      .map((e) => e.form);
+    expect(missed).toEqual([]);
+  });
+
+  it("marks both sexes of every species that has two entries", () => {
+    // If a species contributes a male entry it must contribute a female one,
+    // whichever way it spells them. A species marked on one side only would
+    // read as "this one is female and that one is just a Pokemon".
+    const byGender = new Map<string, Set<string>>();
+    for (const e of entries) {
+      const g = genderOf(e);
+      if (!g) continue;
+      const seen = byGender.get(e.species) ?? new Set<string>();
+      seen.add(g);
+      byGender.set(e.species, seen);
+    }
+    const lopsided = [...byGender]
+      .filter(([, seen]) => seen.size !== 2)
+      .map(([species]) => species);
+    expect(lopsided).toEqual([]);
+  });
+});
+
+const wiki = "https://bulbapedia.bulbagarden.net/wiki";
+
+describe("the Bulbapedia URL of a species", () => {
+  it("names the page and says it is a species", () => {
+    expect(bulbapediaUrl("Pikachu")).toBe(`${wiki}/Pikachu_(Pok%C3%A9mon)`);
+  });
+
+  it("joins a multi-word name with underscores", () => {
+    expect(bulbapediaUrl("Great Tusk")).toBe(`${wiki}/Great_Tusk_(Pok%C3%A9mon)`);
+  });
+
+  it("straightens the apostrophe, which is the one Bulbapedia files under", () => {
+    expect(bulbapediaUrl("Farfetch’d")).toBe(
+      `${wiki}/Farfetch'd_(Pok%C3%A9mon)`,
+    );
+  });
+
+  it("escapes what a URL cannot carry literally", () => {
+    expect(bulbapediaUrl("Nidoran♀")).toBe(
+      `${wiki}/Nidoran%E2%99%80_(Pok%C3%A9mon)`,
+    );
+    expect(bulbapediaUrl("Flabébé")).toBe(
+      `${wiki}/Flab%C3%A9b%C3%A9_(Pok%C3%A9mon)`,
+    );
+    expect(bulbapediaUrl("Type: Null")).toBe(`${wiki}/Type%3A_Null_(Pok%C3%A9mon)`);
+  });
+});
+
+describe("listNames", () => {
+  it("joins with commas and a final and", () => {
+    expect(listNames(["Zygarde"])).toBe("Zygarde");
+    expect(listNames(["Zygarde", "Hoopa"])).toBe("Zygarde and Hoopa");
+    expect(listNames(["Zygarde", "Genesect", "Hoopa"], 2)).toBe(
+      "Zygarde, Genesect, Hoopa and 2 others",
+    );
   });
 });
