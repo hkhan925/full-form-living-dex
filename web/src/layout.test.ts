@@ -81,12 +81,14 @@ describe("settings", () => {
   it("default to these totals", () => {
     expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
       ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1030], ["legends-arceus", 344],
+      ["brilliant-diamond-shining-pearl", 867], ["lets-go", 194],
     ]);
   });
 
   it("collapse DLC repeats to one slot per species per game", () => {
     expect(layout("scarlet-violet", { dlc_repeats: false }).entries.length).toBe(913);
     expect(layout("sword-shield", { dlc_repeats: false }).entries.length).toBe(754);
+    expect(layout("brilliant-diamond-shining-pearl", { dlc_repeats: false }).entries.length).toBe(627);
   });
 
   it("dial the large form sets down", () => {

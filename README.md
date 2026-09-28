@@ -22,6 +22,8 @@ whole box so you can match it against the one on your screen.
 | Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 | Not yet |
 | Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 | Not yet |
 | Legends Arceus | Hisui 344 | 344 | 12 | Not yet |
+| Brilliant Diamond / Shining Pearl (BD / SP) | Sinnoh 240 · National 627 | 867 | 29 | Not yet |
+| Let's Go Pikachu / Eevee | Kanto 194 | 194 | 7 | Not yet |
 
 Counts use the default settings.
 

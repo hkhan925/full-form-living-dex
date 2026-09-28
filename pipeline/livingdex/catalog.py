@@ -18,13 +18,19 @@ GAMES = {
     "scarlet-violet": ["paldea", "kitakami", "blueberry"],
     "legends-za": ["lumiose-city", "hyperspace"],
     "legends-arceus": ["hisui"],
+    "brilliant-diamond-shining-pearl": ["original-sinnoh", "national"],
+    "lets-go": ["letsgo-kanto"],
 }
+
+# BDSP's National dex stops at Arceus; PokéAPI's runs to the newest species.
+DEX_END = {("brilliant-diamond-shining-pearl", "national"): 493}
 
 DEX_LABELS = {
     "galar": "Galar", "isle-of-armor": "Isle of Armor",
     "crown-tundra": "Crown Tundra", "paldea": "Paldea", "kitakami": "Kitakami",
     "blueberry": "Blueberry", "lumiose-city": "Lumiose",
     "hyperspace": "Hyperspace", "hisui": "Hisui",
+    "original-sinnoh": "Sinnoh", "national": "National", "letsgo-kanto": "Kanto",
 }
 
 
@@ -135,7 +141,9 @@ def build_catalog(game):
     sections, sources, seen = [], {}, set()
     for dex in GAMES[game]:
         numbered, appendix = [], []
-        dex_entries = get(f"pokedex/{dex}")["pokemon_entries"]
+        end = DEX_END.get((game, dex))
+        dex_entries = [e for e in get(f"pokedex/{dex}")["pokemon_entries"]
+                       if end is None or e["entry_number"] <= end]
         for slot in sorted(dex_entries, key=lambda e: e["entry_number"]):
             species = slot["pokemon_species"]["name"]
             for raw in expand_species(species, dex, game):
