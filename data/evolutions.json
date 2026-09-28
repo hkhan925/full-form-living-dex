@@ -3120,13 +3120,65 @@
     {
      "from": {
       "species": "burmy",
-      "form": null,
-      "name": "Burmy"
+      "form": "burmy-plant",
+      "name": "Burmy (Plant Cloak)"
      },
      "to": {
       "species": "mothim",
-      "form": null,
-      "name": "Mothim"
+      "form": "mothim-plant",
+      "name": "Mothim (Plant)"
+     },
+     "conditions": {
+      "sword-shield": [
+       "Level 20, Male only"
+      ],
+      "scarlet-violet": [
+       "Level 20, Male only"
+      ],
+      "legends-za": [
+       "Level 20, Male only"
+      ],
+      "legends-arceus": [
+       "Level 20, Male only"
+      ]
+     }
+    },
+    {
+     "from": {
+      "species": "burmy",
+      "form": "burmy-sandy",
+      "name": "Burmy (Sandy Cloak)"
+     },
+     "to": {
+      "species": "mothim",
+      "form": "mothim-sandy",
+      "name": "Mothim (Sandy)"
+     },
+     "conditions": {
+      "sword-shield": [
+       "Level 20, Male only"
+      ],
+      "scarlet-violet": [
+       "Level 20, Male only"
+      ],
+      "legends-za": [
+       "Level 20, Male only"
+      ],
+      "legends-arceus": [
+       "Level 20, Male only"
+      ]
+     }
+    },
+    {
+     "from": {
+      "species": "burmy",
+      "form": "burmy-trash",
+      "name": "Burmy (Trash Cloak)"
+     },
+     "to": {
+      "species": "mothim",
+      "form": "mothim-trash",
+      "name": "Mothim (Trash)"
      },
      "conditions": {
       "sword-shield": [
@@ -16543,19 +16595,22 @@
   "burmy-plant": {
    "chain": 80,
    "edges": [
-    0
+    0,
+    3
    ]
   },
   "burmy-sandy": {
    "chain": 80,
    "edges": [
-    1
+    1,
+    4
    ]
   },
   "burmy-trash": {
    "chain": 80,
    "edges": [
-    2
+    2,
+    5
    ]
   },
   "butterfree": {
@@ -19341,19 +19396,22 @@
   "mothim-plant": {
    "chain": 80,
    "edges": [
+    0,
     3
    ]
   },
   "mothim-sandy": {
    "chain": 80,
    "edges": [
-    3
+    1,
+    4
    ]
   },
   "mothim-trash": {
    "chain": 80,
    "edges": [
-    3
+    2,
+    5
    ]
   },
   "mr-mime": {
@@ -22025,19 +22083,22 @@
   "wormadam-plant": {
    "chain": 80,
    "edges": [
-    0
+    0,
+    3
    ]
   },
   "wormadam-sandy": {
    "chain": 80,
    "edges": [
-    1
+    1,
+    4
    ]
   },
   "wormadam-trash": {
    "chain": 80,
    "edges": [
-    2
+    2,
+    5
    ]
   },
   "wugtrio": {

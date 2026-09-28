@@ -122,6 +122,12 @@
       "note": "20 patterns. Z-A already restricts it to 3 by availability."
     }
   },
+  "shared_evolutions": {
+    "_comment": "Ungated evolutions every form of the source takes, keeping its form. An ungated edge beside gated ones normally belongs only to the forms no gate names (Wooper -> Quagsire), and the data cannot tell the two apart. Every Burmy cloak becomes Mothim, which keeps the cloak.",
+    "burmy": [
+      "mothim"
+    ]
+  },
   "appendix": {
     "_comment": "Storable, but deliberately outside the numbered sequence - they sit after the last entry of their section rather than beside their dex number. Keyed by dex because availability is per-game.",
     "lumiose-city": [

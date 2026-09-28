@@ -57,3 +57,8 @@ def appendix_varieties(dex):
 
 def all_appendix_varieties():
     return {v for vs in _load()["appendix"].values() for v in vs}
+
+
+def shared_evolutions(species):
+    """Species every form of this one evolves into, keeping its form."""
+    return _load()["shared_evolutions"].get(species, ())
