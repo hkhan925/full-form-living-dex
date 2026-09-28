@@ -495,6 +495,81 @@ describe("the evolution line in the panel", () => {
   });
 });
 
+describe("the settings dialog", () => {
+  const gear = () => screen.getByLabelText("Settings", { selector: "button" });
+  const dialog = () => document.querySelector<HTMLElement>(".settings");
+
+  async function open() {
+    await ready();
+    // A real click focuses the button; fireEvent.click does not.
+    gear().focus();
+    fireEvent.click(gear());
+    await waitFor(() => expect(dialog()).toBeTruthy());
+  }
+
+  it("takes focus and hides the page behind it", async () => {
+    await open();
+
+    expect(document.activeElement).toBe(dialog());
+    expect(dialog()!.getAttribute("aria-modal")).toBe("true");
+    expect(document.querySelector(".top")!.hasAttribute("inert")).toBe(true);
+    expect(document.querySelector(".main")!.hasAttribute("inert")).toBe(true);
+  });
+
+  it("closes on Escape and hands focus back to the gear", async () => {
+    await open();
+
+    fireEvent.keyDown(dialog()!, { key: "Escape" });
+    await waitFor(() => expect(dialog()).toBeNull());
+    expect(document.activeElement).toBe(gear());
+    expect(document.querySelector(".top")!.hasAttribute("inert")).toBe(false);
+  });
+
+  it("closes on the scrim and hands focus back to the gear", async () => {
+    await open();
+
+    fireEvent.click(document.querySelector(".scrim")!);
+    await waitFor(() => expect(dialog()).toBeNull());
+    expect(document.activeElement).toBe(gear());
+  });
+});
+
+describe("the box rail", () => {
+  /** jsdom has no layout, so lay the ticks out 10px apart with 2px gaps. */
+  function layOutTicks() {
+    document.querySelectorAll<HTMLElement>(".rail__tick").forEach((tick) => {
+      const left = (Number(tick.dataset.box) - 1) * 10;
+      tick.getBoundingClientRect = () => ({ left, right: left + 8 }) as DOMRect;
+    });
+  }
+  const rail = () => document.querySelector(".rail")!;
+
+  it("goes to the nearest box when pressed between ticks", async () => {
+    await ready();
+    layOutTicks();
+
+    fireEvent.pointerDown(rail(), { button: 0, clientX: 49 });
+    fireEvent.pointerUp(rail(), { button: 0, clientX: 49 });
+    await waitFor(() => expect(boxHeading()).toBe("Box 5"));
+  });
+
+  it("pages along as a press slides across it", async () => {
+    await ready();
+    layOutTicks();
+
+    fireEvent.pointerDown(rail(), { button: 0, clientX: 4 });
+    fireEvent.pointerMove(rail(), { clientX: 34 });
+    await waitFor(() => expect(boxHeading()).toBe("Box 4"));
+    fireEvent.pointerMove(rail(), { clientX: 94 });
+    await waitFor(() => expect(boxHeading()).toBe("Box 10"));
+    fireEvent.pointerUp(rail(), { clientX: 94 });
+
+    // Once released, passing over it does nothing.
+    fireEvent.pointerMove(rail(), { clientX: 4 });
+    expect(boxHeading()).toBe("Box 10");
+  });
+});
+
 describe("telling a screen reader what changed", () => {
   const status = () => screen.getByRole("status").textContent;
 

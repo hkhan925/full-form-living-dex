@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import type { Section } from "../layout";
 
 interface Props {
@@ -12,9 +13,49 @@ interface Props {
 /** Every box in the game as one strip, banded by dex and weighted by size. */
 export function BoxRail({ sections, box, run, onNavigate }: Props) {
   const filled = sections.filter((s) => s.entries > 0);
+  const pressed = useRef(false);
+
+  // A tick can be a few pixels wide on a phone, so a press anywhere on the
+  // rail goes to the nearest box, and sliding along it pages as you go.
+  const nearest = (rail: HTMLElement, x: number) => {
+    let best = 0;
+    let bestGap = Infinity;
+    rail.querySelectorAll<HTMLElement>(".rail__tick").forEach((tick) => {
+      const { left, right } = tick.getBoundingClientRect();
+      const gap = Math.max(left - x, x - right, 0);
+      if (gap < bestGap) {
+        bestGap = gap;
+        best = Number(tick.dataset.box);
+      }
+    });
+    return best;
+  };
+
+  const follow = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pressed.current) return;
+    const n = nearest(event.currentTarget, event.clientX);
+    if (n && n !== box) onNavigate(n);
+  };
 
   return (
-    <div className="rail">
+    <div
+      className="rail"
+      onPointerDown={(e) => {
+        pressed.current = e.button === 0;
+      }}
+      onPointerMove={follow}
+      onPointerUp={(e) => {
+        follow(e);
+        pressed.current = false;
+      }}
+      // A vertical drag scrolls the page instead, and cancels the press.
+      onPointerCancel={() => {
+        pressed.current = false;
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") pressed.current = false;
+      }}
+    >
       {filled.map((section) => {
         const count = section.end_box - section.start_box + 1;
         const boxes = Array.from(
@@ -27,6 +68,7 @@ export function BoxRail({ sections, box, run, onNavigate }: Props) {
               {boxes.map((n) => (
                 <button
                   key={n}
+                  data-box={n}
                   className={
                     "rail__tick" +
                     (n === box ? " is-here" : run.has(n) ? " is-run" : "")
