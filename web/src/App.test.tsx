@@ -62,9 +62,7 @@ describe("browsing while a search is active", () => {
     await waitFor(() => expect(boxHeading()).toBe("Box 7"));
 
     search("");
-    await waitFor(() =>
-      expect(screen.getByText("Tap a slot in box 7.")).toBeTruthy(),
-    );
+    await waitFor(() => expect(document.querySelector(".overview")).toBeTruthy());
     expect(boxHeading()).toBe("Box 7");
   });
 });
@@ -442,6 +440,46 @@ describe("the tapped slot", () => {
     await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
     expect(document.querySelector(".portrait__dex")!.textContent).toBe("Lumiose #3");
     expect(document.querySelector(".portrait__slot")!.textContent).toBe("Slot 3");
+    // Meganium's two forms share box 1, which the grid already shows.
+    expect(document.querySelector(".run")).toBeNull();
+  });
+});
+
+describe("before a slot is tapped", () => {
+  it("shows the game's totals and jumps to where each dex starts", async () => {
+    await ready();
+
+    const totals = [...document.querySelectorAll(".overview__number")].map((n) => n.textContent);
+    expect(totals).toEqual(["462", "16"]);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Hyperspace/ }));
+    await waitFor(() => expect(boxHeading()).toBe("Box 11"));
+  });
+});
+
+describe("box width and theme", () => {
+  async function open() {
+    await ready();
+    fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
+    await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
+  }
+
+  it("sets the box to 5 wide from settings", async () => {
+    await open();
+    const stage = document.querySelector<HTMLElement>(".stage")!;
+    expect(stage.style.getPropertyValue("--box-ratio")).toBe("1.2");
+
+    fireEvent.click(screen.getByRole("button", { name: "5" }));
+
+    expect(stage.style.getPropertyValue("--box-ratio")).toBe(String(5 / 6));
+  });
+
+  it("switches theme from settings", async () => {
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: "Light" }));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    fireEvent.click(screen.getByRole("button", { name: "Dark" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
   });
 });
 

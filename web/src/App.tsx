@@ -3,8 +3,9 @@ import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { GameSheet } from "./components/GameSheet";
 import { GameTitle } from "./components/GameTitle";
-import { CheckIcon, GearIcon, GridIcon, MoonIcon, SearchIcon, SunIcon, WarningIcon } from "./components/icons";
+import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./components/icons";
 import { Inspector } from "./components/Inspector";
+import { Overview } from "./components/Overview";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { GAMES, loadCatalog, type Catalog, type GameId } from "./catalog";
@@ -150,8 +151,6 @@ export default function App() {
 
   useBoxNavigation({ stage, paused: showSettings || showGames || !layout, step: stepBox });
 
-  const themeLabel = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
-
   return (
     <div className="app">
       <header className="top">
@@ -204,29 +203,6 @@ export default function App() {
             )}
           </div>
 
-          <div className="widths" role="group" aria-label="Box width">
-            {([6, 5] as BoxWidth[]).map((w) => (
-              <button
-                key={w}
-                className={"widths__btn" + (w === width ? " is-active" : "")}
-                onClick={() => setWidth(w)}
-                aria-pressed={w === width}
-                title={w === 6 ? "6 wide — the games, and HOME on Switch" : "5 wide — HOME on mobile"}
-              >
-                {w}
-              </button>
-            ))}
-          </div>
-
-          <button
-            className="iconbtn"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={themeLabel}
-            title={themeLabel}
-          >
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
-
           <button
             className={"iconbtn gear" + (isDefault(settings) ? "" : " is-dirty")}
             onClick={() => setShowSettings((v) => !v)}
@@ -275,8 +251,10 @@ export default function App() {
                 onSelectBox={selectBox}
                 onSelectEntry={goToEntry}
               />
+            ) : focused ? (
+              <Inspector layout={layout} entry={focused} onSelectEntry={goToEntry} />
             ) : (
-              <Inspector layout={layout} entry={focused} box={viewBox} onSelectEntry={goToEntry} />
+              <Overview layout={layout} gameName={game.name} onSelectBox={selectBox} />
             )}
 
             <footer className="panel__foot">
@@ -291,9 +269,6 @@ export default function App() {
                 {game.verified ? <CheckIcon /> : <WarningIcon />}
                 {game.verified ? "Verified" : "Unverified"}
               </div>
-              <span className="panel__total">
-                {layout.entries.length.toLocaleString()} slots · {boxes} boxes
-              </span>
             </footer>
           </aside>
         </main>
@@ -323,6 +298,10 @@ export default function App() {
           gameName={game.name}
           dirty={!isDefault(settings)}
           onReset={() => setSettings(defaultSettings())}
+          width={width}
+          onWidth={setWidth}
+          theme={theme}
+          onTheme={setTheme}
           onClose={() => setShowSettings(false)}
         />
       )}
