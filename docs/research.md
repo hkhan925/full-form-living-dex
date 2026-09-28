@@ -75,10 +75,12 @@ Sneasel can't be caught in Scarlet/Violet, but it can be moved in and bred with
 an Everstone, so it belongs in that dex.
 
 Each game's own data answers this. Its personal table carries a present-in-game
-flag per species and form, which HOME uses to decide what a game accepts. PKHeX
-publishes these tables (`PKHeX.Core/Resources/byte/personal/personal_*`,
-`IsPresentInGame` in `PersonalInfo8LA`, `8SWSH`, `9SV`, `9ZA`). Every catalogue
-form was checked against them (September 2026). Forms the game marks absent go
+flag per species and form, which HOME uses to decide what a game accepts.
+[PKHeX](https://github.com/kwsch/PKHeX), the save editor by Kurt (kwsch) and
+contributors, publishes these tables
+(`PKHeX.Core/Resources/byte/personal/personal_*`, `IsPresentInGame` in
+`PersonalInfo8LA`, `8SWSH`, `9SV`, `9ZA`). Every catalogue form was checked
+against them (September 2026). Forms the game marks absent go
 in `rules.json` `game_exclusions`:
 
 | Game | Can't hold | Entries |
