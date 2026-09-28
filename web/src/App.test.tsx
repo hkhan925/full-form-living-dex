@@ -15,6 +15,11 @@ const search = (text: string) =>
   });
 
 /** The app opens on Legends Z-A and loads its catalogue asynchronously. */
+function pickGame(name: string) {
+  fireEvent.click(screen.getByRole("button", { name: /^Game: / }));
+  fireEvent.click(screen.getByRole("button", { name }));
+}
+
 async function ready() {
   render(<App />);
   await waitFor(() => expect(boxHeading()).toBe("Box 1"), { timeout: 5000 });
@@ -154,7 +159,7 @@ describe("paging with the wheel and the arrow keys", () => {
     // Regression: the wheel stayed bound to the box element the switch removed.
     await ready();
 
-    fireEvent.click(screen.getByText("Sword / Shield"));
+    pickGame("Sword / Shield");
     await waitFor(
       () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
       { timeout: 5000 },
@@ -162,6 +167,31 @@ describe("paging with the wheel and the arrow keys", () => {
 
     fireEvent.wheel(stage(), { deltaY: 120 });
     await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+  });
+
+  it("opens every game in a sheet grouped by generation", async () => {
+    await ready();
+    const opener = screen.getByRole("button", { name: "Game: Legends Z-A" });
+    opener.focus();
+    fireEvent.click(opener);
+    const sheet = screen.getByRole("dialog", { name: "Game" });
+    expect(Array.from(sheet.querySelectorAll(".sheet__era"), (h) => h.textContent)).toEqual([
+      "Gen IX", "Gen VIII", "Gen VII", "Gen III",
+    ]);
+    expect(sheet.querySelectorAll(".sheet__tile")).toHaveLength(8);
+    expect(screen.getByRole("button", { name: "Legends Z-A" }).getAttribute("aria-current")).toBe("true");
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
+    expect(document.activeElement).toBe(opener);
+
+    pickGame("Ruby / Sapphire");
+    expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Hoenn"),
+      { timeout: 5000 },
+    );
+    expect(screen.getByRole("button", { name: "Game: Ruby / Sapphire" })).toBeTruthy();
   });
 
   it("stops paging while the settings dialog is open", async () => {
@@ -430,7 +460,7 @@ describe("searching for a name you cannot type", () => {
 
   it("finds one whose name carries a colon", async () => {
     await ready();
-    fireEvent.click(screen.getByText("Sword / Shield"));
+    pickGame("Sword / Shield");
     await waitFor(
       () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
       { timeout: 5000 },
@@ -441,7 +471,7 @@ describe("searching for a name you cannot type", () => {
 
   it("still finds an ordinary name, which is the path this could break", async () => {
     await ready();
-    fireEvent.click(screen.getByText("Scarlet / Violet"));
+    pickGame("Scarlet / Violet");
     await waitFor(
       () => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"),
       { timeout: 5000 },

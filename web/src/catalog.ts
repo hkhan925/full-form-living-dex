@@ -54,15 +54,29 @@ export type GameId =
   | "firered-leafgreen"
   | "ruby-sapphire";
 
-export const GAMES: { id: GameId; name: string; verified: boolean }[] = [
-  { id: "legends-za", name: "Legends Z-A", verified: true },
-  { id: "scarlet-violet", name: "Scarlet / Violet", verified: false },
-  { id: "sword-shield", name: "Sword / Shield", verified: false },
-  { id: "legends-arceus", name: "Legends Arceus", verified: false },
-  { id: "brilliant-diamond-shining-pearl", name: "BD / SP", verified: false },
-  { id: "lets-go", name: "Let's Go", verified: false },
-  { id: "firered-leafgreen", name: "FR / LG", verified: false },
-  { id: "ruby-sapphire", name: "Ruby / Sapphire", verified: false },
+export interface Game {
+  id: GameId;
+  name: string;
+  /** Roman numeral; the game sheet groups by it. */
+  generation: string;
+  verified: boolean;
+}
+
+/** Newest first, the order the game sheet shows them in. */
+export const GAMES: Game[] = [
+  { id: "legends-za", name: "Legends Z-A", generation: "IX", verified: true },
+  { id: "scarlet-violet", name: "Scarlet / Violet", generation: "IX", verified: false },
+  { id: "sword-shield", name: "Sword / Shield", generation: "VIII", verified: false },
+  { id: "legends-arceus", name: "Legends Arceus", generation: "VIII", verified: false },
+  {
+    id: "brilliant-diamond-shining-pearl",
+    name: "Brilliant Diamond / Shining Pearl",
+    generation: "VIII",
+    verified: false,
+  },
+  { id: "lets-go", name: "Let's Go Pikachu / Eevee", generation: "VII", verified: false },
+  { id: "firered-leafgreen", name: "FireRed / LeafGreen", generation: "III", verified: false },
+  { id: "ruby-sapphire", name: "Ruby / Sapphire", generation: "III", verified: false },
 ];
 
 // One lazily loaded chunk per game.
