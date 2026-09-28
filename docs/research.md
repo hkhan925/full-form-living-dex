@@ -51,7 +51,7 @@ filter alone misses it.
 | Zygarde Power Construct, Greninja Battle Bond | varieties | Excluded: an ability, not a different Pokémon. |
 | Pikachu caps and cosplay, Gigantamax, totems, starters | varieties/forms | Excluded by name. |
 | Koraidon and Miraidon ride builds | forms with no sprite anywhere | Excluded: traversal states, not storable. |
-| Eternal Flower Floette | ordinary variety | An **appendix** of Lumiose: stored after Mewtwo, not beside the other Floette, and off by default. |
+| Eternal Flower Floette | ordinary variety | An **appendix** of Lumiose: stored after Mewtwo, not beside the other Floette. On by default: it plays the part of a legendary that can Mega Evolve. |
 
 `pipeline/rules.json` holds the name-based exclusions, allowlists, per-game
 availability, reducible sets and appendix. The rest is code in `catalog.py`.
@@ -154,7 +154,7 @@ Checked against a finished Z-A dex in Pokémon HOME.
 
 | Dex | Computed | Real boxes |
 |---|---|---|
-| Lumiose | 298 | 298, plus Eternal Flower Floette after Mewtwo |
+| Lumiose | 299 | 298, plus Eternal Flower Floette after Mewtwo |
 | Hyperspace | 163 | 163 (header reads "Hyperspace 6 – 13") |
 
 Slot by slot: Lumiose box 7, all 30 slots (female Venusaur at 11, Galarian
