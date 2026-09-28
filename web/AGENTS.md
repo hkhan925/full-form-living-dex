@@ -16,6 +16,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
 | `App.tsx` | State and composition. Components in `components/`. |
 | `offline.ts` | Registers the service worker, in production only, once the first box has its sprites. |
 | `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
+| `reveal.ts` | On a phone, scrolls the box or panel back on screen when the other changes it. |
 | `main.tsx` | Entry point. |
 
 ## Conventions
