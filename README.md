@@ -48,7 +48,7 @@ setting that changes nothing in the current game isn't shown.
 | Every legendary form | off | A legendary gets one slot, since each can be caught once per save. On, Ogerpon's masks, Urshifu's styles and the rest get a slot each. |
 | Gender differences | on | A separate slot for each visibly different sex. |
 | Repeat across dexes | on | A species in several dexes gets a slot in each. Off, one per game. |
-| Eternal Flower Floette | off | Z-A only; placed after the last numbered slot. |
+| Eternal Flower Floette | on | Z-A only; placed after the last numbered slot. |
 | Alcremie, Unown, Vivillon | every form | Dial a large set down to fewer forms, or one. |
 | Offset | 0 | Empty boxes kept in front of the dex. |
 

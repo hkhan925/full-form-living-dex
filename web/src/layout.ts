@@ -15,7 +15,7 @@ export const defaultSettings = (): Settings => ({
   legendary_forms: "one",
   gender_differences: true,
   dlc_repeats: true,
-  appendix: false,
+  appendix: true,
   reduce: {},
   offset_boxes: 0,
 });

@@ -30,10 +30,10 @@ const hits = (l: Layout, query: string) =>
 describe("Legends Z-A, as verified", () => {
   const za = layout("legends-za");
 
-  it("fills Lumiose to box 10 slot 28 and Hyperspace from box 11 to box 16 slot 13", () => {
+  it("fills Lumiose to box 10 slot 29 and Hyperspace from box 11 to box 16 slot 13", () => {
     const lumiose = section(za, "lumiose-city");
     const hyperspace = section(za, "hyperspace");
-    expect([lumiose.entries, lumiose.end_box, lumiose.end_slot]).toEqual([298, 10, 28]);
+    expect([lumiose.entries, lumiose.end_box, lumiose.end_slot]).toEqual([299, 10, 29]);
     expect([hyperspace.entries, hyperspace.start_box, hyperspace.start_slot]).toEqual([163, 11, 1]);
     expect([hyperspace.end_box, hyperspace.end_slot]).toEqual([16, 13]);
   });
@@ -59,13 +59,14 @@ describe("Legends Z-A, as verified", () => {
     }
   });
 
-  it("holds 299 in Lumiose with Eternal Flower Floette parked after Mewtwo", () => {
-    const withAppendix = layout("legends-za", { appendix: true });
-    const lumiose = withAppendix.entries.filter((e) => e.dex === "lumiose-city");
-    expect(lumiose.length).toBe(299);
+  it("parks Eternal Flower Floette after Mewtwo, or leaves it out when off", () => {
+    const lumiose = za.entries.filter((e) => e.dex === "lumiose-city");
     expect(lumiose.slice(-2).map((e) => e.form)).toEqual(["mewtwo", "floette-eternal"]);
     expect([lumiose[298].box, lumiose[298].slot]).toEqual([10, 29]);
-    expect(count(za, "floette")).toBe(5);
+    expect(count(za, "floette")).toBe(6);
+    const without = layout("legends-za", { appendix: false });
+    expect(section(without, "lumiose-city").entries).toBe(298);
+    expect(section(without, "hyperspace").start_box).toBe(11);
   });
 
   it("finds names typed without accents or punctuation", () => {
@@ -79,7 +80,7 @@ describe("Legends Z-A, as verified", () => {
 describe("settings", () => {
   it("default to these totals", () => {
     expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
-      ["legends-za", 461], ["scarlet-violet", 1178], ["sword-shield", 1027], ["legends-arceus", 344],
+      ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1027], ["legends-arceus", 344],
     ]);
   });
 
@@ -123,7 +124,7 @@ describe("settings", () => {
 
 const VARIANTS: Partial<Settings>[] = [
   {},
-  { appendix: true },
+  { appendix: false },
   { legendary_forms: "all" },
   { gender_differences: false },
   { dlc_repeats: false },
