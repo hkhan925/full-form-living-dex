@@ -317,28 +317,6 @@ svg {
   color: var(--text);
 }
 
-.widths {
-  display: flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 6px;
-  background: var(--panel);
-}
-
-.widths__btn {
-  width: 28px;
-  height: 32px;
-  border-radius: 4px;
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.widths__btn.is-active {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
 .iconbtn {
   width: 38px;
   height: 38px;
@@ -443,6 +421,55 @@ svg {
   font-size: 13.5px;
 }
 
+.overview__totals {
+  display: flex;
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.overview__total {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.overview__number {
+  font-family: var(--mono);
+  font-size: 34px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.overview__dexes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overview__dex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--text);
+  text-align: left;
+}
+
+.overview__dex:hover .overview__label {
+  color: var(--accent);
+}
+
+.overview__where {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--soft);
+}
+
 .panel__note {
   margin: 0;
 }
@@ -455,13 +482,6 @@ svg {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.panel__total {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--faint);
 }
 
 .verdict {
@@ -822,6 +842,16 @@ svg {
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  position: relative;
+}
+
+.portrait__slot {
+  position: absolute;
+  top: 8px;
+  left: 11px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--accent);
 }
 
 .portrait__sprite {
@@ -863,19 +893,11 @@ svg {
   color: var(--accent);
 }
 
-.portrait__where {
+.portrait__dex {
   margin: 2px 0 0;
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--soft);
-}
-
-.portrait__fact {
-  white-space: nowrap;
-}
-
-.portrait__key {
-  color: var(--accent);
 }
 
 /* --- the evolution line -------------------------------------------------- */
@@ -1171,6 +1193,12 @@ button.evo__face:focus-visible {
   cursor: pointer;
 }
 
+.settings__group {
+  margin: 0;
+  padding: 18px 20px 6px;
+  font-weight: inherit;
+}
+
 .opt:last-child {
   border-bottom: 0;
 }
@@ -1307,6 +1335,7 @@ button.evo__face:focus-visible {
 }
 
 @media (max-width: 620px) {
+  /* Two rows: the game and settings, then search across the whole width. */
   .top {
     flex-wrap: wrap;
     height: auto;
@@ -1315,16 +1344,16 @@ button.evo__face:focus-visible {
     padding-top: max(10px, env(safe-area-inset-top));
   }
 
+  .top__brand {
+    display: none;
+  }
+
   .top__tools {
-    width: 100%;
-    margin-left: 0;
-    order: 3;
-    gap: 8px;
+    display: contents;
   }
 
   .pick {
-    order: 2;
-    width: 100%;
+    flex: 1;
     min-height: 44px;
     justify-content: space-between;
   }
@@ -1349,30 +1378,16 @@ button.evo__face:focus-visible {
   }
 
   .find {
-    flex: 1;
+    order: 1;
+    flex: 1 1 100%;
     width: auto;
-    min-width: 0;
     height: 44px;
-    padding: 0 10px;
   }
 
-  /* Room for the whole placeholder beside four 44px buttons at 375px. */
-  .find svg {
-    display: none;
-  }
-
-  .widths,
   .iconbtn {
     flex: none;
-  }
-
-  .widths__btn,
-  .iconbtn {
-    height: 44px;
-  }
-
-  .iconbtn {
     width: 44px;
+    height: 44px;
   }
 
   .box__number {
@@ -1410,7 +1425,6 @@ button.evo__face:focus-visible {
     min-height: 44px;
   }
 
-  .widths__btn,
   .settings__close {
     width: 44px;
     height: 44px;

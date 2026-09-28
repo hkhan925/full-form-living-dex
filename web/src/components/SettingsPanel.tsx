@@ -1,6 +1,7 @@
 import { listNames } from "../format";
-import type { Settings } from "../layout";
+import type { BoxWidth, Settings } from "../layout";
 import type { Options } from "../options";
+import type { Theme } from "../storage";
 import { useModal } from "../useModal";
 
 interface Props {
@@ -11,6 +12,10 @@ interface Props {
   dirty: boolean;
   onReset: () => void;
   onClose: () => void;
+  width: BoxWidth;
+  onWidth: (width: BoxWidth) => void;
+  theme: Theme;
+  onTheme: (theme: Theme) => void;
 }
 
 /** Per game, offering only the settings that change something in it. */
@@ -22,6 +27,10 @@ export function SettingsPanel({
   dirty,
   onReset,
   onClose,
+  width,
+  onWidth,
+  theme,
+  onTheme,
 }: Props) {
   const dialog = useModal(onClose);
 
@@ -48,6 +57,33 @@ export function SettingsPanel({
       </span>
       <span className="opt__value">{value}</span>
     </label>
+  );
+
+  const choice = <T extends string | number>(
+    label: string,
+    sub: string,
+    values: { value: T; text: string }[],
+    current: T,
+    onPick: (value: T) => void,
+  ) => (
+    <div className="opt opt--levels" role="group" aria-label={label}>
+      <span className="opt__text">
+        <span className="opt__label">{label}</span>
+        {sub && <span className="opt__sub">{sub}</span>}
+      </span>
+      <div className="levels">
+        {values.map(({ value, text }) => (
+          <button
+            key={value}
+            className={"levels__btn" + (current === value ? " is-active" : "")}
+            onClick={() => onPick(value)}
+            aria-pressed={current === value}
+          >
+            {text}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 
   const { legendary, gender, repeats, national, appendix, reducible } = options;
@@ -165,6 +201,28 @@ export function SettingsPanel({
               ))}
             </select>
           </label>
+
+          <h3 className="eyebrow settings__group">Every game</h3>
+          {choice(
+            "Box width",
+            "5 for HOME on mobile",
+            [
+              { value: 6, text: "6" },
+              { value: 5, text: "5" },
+            ],
+            width,
+            onWidth,
+          )}
+          {choice(
+            "Theme",
+            "",
+            [
+              { value: "dark", text: "Dark" },
+              { value: "light", text: "Light" },
+            ],
+            theme,
+            onTheme,
+          )}
         </div>
       </div>
     </div>

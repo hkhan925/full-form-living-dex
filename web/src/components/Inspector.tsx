@@ -8,17 +8,16 @@ import { runOf, type Layout, type PlacedEntry } from "../layout";
 
 interface Props {
   layout: Layout;
-  entry: PlacedEntry | null;
-  box: number;
+  entry: PlacedEntry;
   onSelectEntry: (entry: PlacedEntry) => void;
 }
 
-/** What is in the tapped slot: name, position, evolution line, the run. */
-export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
+/** What is in the tapped slot: name, dex number, evolution line, the run. */
+export function Inspector({ layout, entry, onSelectEntry }: Props) {
   // Retried on each new selection until it loads; see loadEvolutions.
   const [evolutions, setEvolutions] = useState<Evolutions | null>(null);
   useEffect(() => {
-    if (!entry || evolutions) return;
+    if (evolutions) return;
     let live = true;
     loadEvolutions().then((data) => {
       if (live && data) setEvolutions(data);
@@ -28,10 +27,6 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
     };
   }, [evolutions, entry]);
 
-  if (!entry) {
-    return <p className="panel__empty">Tap a slot in box {box}.</p>;
-  }
-
   const form = formLabel(entry.display_name);
   const dex = layout.sections.find((s) => s.dex === entry.dex)?.label ?? entry.dex;
   const run = runOf(layout, entry);
@@ -40,6 +35,11 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
   return (
     <div className="panel__body">
       <div className="portrait">
+        {/* Mirrors the tapped cell's corner. */}
+        <span className="portrait__slot">
+          <span className="sr-only">Slot </span>
+          {entry.slot}
+        </span>
         <Sprite entry={entry} className="portrait__sprite" alt="" />
         <div className="portrait__ident">
           <h2 className="portrait__name">
@@ -53,22 +53,16 @@ export function Inspector({ layout, entry, box, onSelectEntry }: Props) {
             </a>
           </h2>
           {form && <FormLabel label={form} className="portrait__form" />}
-          {/* Each fact wraps as a whole on a narrow panel. */}
-          <p className="portrait__where">
-            <span className="portrait__fact">Box {entry.box} ·</span>{" "}
-            <span className="portrait__fact">
-              Slot <span className="portrait__key">{entry.slot}</span> ·
-            </span>{" "}
-            <span className="portrait__fact">
-              {dex} #{entry.dex_no}
-            </span>
+          <p className="portrait__dex">
+            {dex} #{entry.dex_no}
           </p>
         </div>
       </div>
 
       <EvolutionLine layout={layout} steps={steps} current={entry} onSelect={onSelectEntry} />
 
-      {run.length > 1 && (
+      {/* Within one box the grid already shows the run. */}
+      {run[0].box !== run[run.length - 1].box && (
         <div className="run">
           <div className="eyebrow">{plural(run.length, "form")} here</div>
           <div className="run__span">{spanLabel(run[0], run[run.length - 1])}</div>
