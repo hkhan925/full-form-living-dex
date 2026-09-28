@@ -118,6 +118,14 @@ can't hold "Flabébé", "Mr. Mime" or "Farfetch’d". Form labels drop the trail
 so it doesn't nest inside the display name's own brackets. Five forms have no
 English name upstream and fall back to their slug.
 
+Where a game also has an Alolan, Galarian, Hisuian or Paldean form of a species,
+the original form is labelled with the region it was introduced in ("Meowth
+(Kanto)", "Wooper (Johto, ♂)"), so no form of the species is left unlabelled.
+The region comes from the national dex number. In a game with no regional
+sibling the original stays unlabelled. On screen the gender symbol follows the
+rest of the label without a comma ("Hisuian ♀"), since its colour already sets
+it apart.
+
 ## Evolution lines
 
 - **A chain is not a line.** Paldean Wooper shares a chain with Quagsire, but

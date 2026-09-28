@@ -10,7 +10,7 @@ exclude (a Mega cannot be stored, Z-A has 3 of Vivillon's 20 patterns).
 import json
 
 from . import rules, sprites
-from .names import display_name, species_name
+from .names import display_name, form_label, is_regional, origin_region, species_name
 from .pokeapi import get
 
 GAMES = {
@@ -88,6 +88,12 @@ def expand_species(species, dex, game):
                 entries.append({"species": species, "variety": variety, "form": form,
                                 "gender": gender, "_source": source})
 
+    # The original form is named for its region only beside a regional one.
+    labels = [form_label(species, e["form"]) for e in entries]
+    origin = origin_region(species) if any(map(is_regional, labels)) else None
+    for e, label in zip(entries, labels):
+        e["origin"] = origin if label is None else None
+
     reducible = rules.reducible_set(species)
     reduced = set((reducible or {}).get("reduced", ()))
     for i, e in enumerate(entries):
@@ -108,7 +114,7 @@ def _entry(raw, dex_no, repeat):
         "form": raw["form"],
         "gender": raw["gender"],
         "species_name": species_name(raw["species"]),
-        "display_name": display_name(raw["species"], raw["form"], raw["gender"]),
+        "display_name": display_name(raw["species"], raw["form"], raw["gender"], raw["origin"]),
         "sprite": sprites.local_path(raw["_source"]),
         "dex_no": dex_no,
     }

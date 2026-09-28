@@ -5,13 +5,13 @@ interface Props {
   className?: string;
 }
 
-/** A form label as the catalogue spells it, with the gender part coloured. */
+/** A form label with the gender part coloured, which sets it apart without a comma: "Hisuian ♀". */
 export function FormLabel({ label, className }: Props) {
   return (
     <span className={className}>
       {labelParts(label).map((part, i) => (
         <span key={i}>
-          {i > 0 && ", "}
+          {i > 0 && (part.gender ? " " : ", ")}
           {part.gender ? (
             <span className={`gender gender--${part.gender.toLowerCase()}`}>
               {part.text}
