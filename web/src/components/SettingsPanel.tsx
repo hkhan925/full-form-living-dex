@@ -86,7 +86,8 @@ export function SettingsPanel({
     </div>
   );
 
-  const { legendary, gender, repeats, national, appendix, reducible } = options;
+  const { legendary, gender, repeats, national, appendix, outside, undexed, reducible } = options;
+  const firstThree = (names: string[]) => listNames(names.slice(0, 3), Math.max(0, names.length - 3));
 
   return (
     <div className="modal">
@@ -129,7 +130,7 @@ export function SettingsPanel({
               settings.legendary_forms === "all",
               (on) => set("legendary_forms", on ? "all" : "one"),
               "Every legendary form",
-              listNames(legendary.species.slice(0, 3), Math.max(0, legendary.species.length - 3)),
+              firstThree(legendary.species),
               `+${legendary.extra}`,
             )}
 
@@ -158,6 +159,24 @@ export function SettingsPanel({
               listNames(appendix.names),
               "after the last numbered slot",
               `+${appendix.names.length}`,
+            )}
+
+          {outside.slots > 0 &&
+            toggle(
+              settings.outside_help,
+              (on) => set("outside_help", on),
+              "Requires another game",
+              firstThree(outside.species),
+              `+${outside.slots}`,
+            )}
+
+          {undexed.slots > 0 &&
+            toggle(
+              settings.undexed,
+              (on) => set("undexed", on),
+              "Unnumbered evolutions",
+              listNames(undexed.species),
+              `+${undexed.slots}`,
             )}
 
           {reducible.map(({ species, label, forms, levels }) => {

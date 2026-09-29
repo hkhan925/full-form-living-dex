@@ -15,11 +15,16 @@ export interface Entry {
   display_name: string;
   /** Under web/public, e.g. "/sprites/other-official-artwork-722.webp". */
   sprite: string;
-  dex_no: number;
+  /** Null for a species no dex of the game numbers (`undexed`). */
+  dex_no: number | null;
   /** A legendary's second and later forms. */
   legendary_alt?: true;
   /** Storable, but kept after the numbered sequence (Eternal Flower Floette). */
   appendix?: true;
+  /** Held by the game, but only with outside help: HOME, an event, or breeding from one. */
+  outside?: true;
+  /** No dex of the game numbers it; placed after its evolution family. */
+  undexed?: true;
   /** The species already appeared in an earlier dex of this game. */
   repeat?: true;
   /** A large form set the player can dial down, and this entry's rank in it. */

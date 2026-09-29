@@ -69,8 +69,15 @@ export default function App() {
     [catalog, loading, settings],
   );
   const options = useMemo(
-    () => (catalog && !loading ? optionsFor(catalog, { national_dex: settings.national_dex }) : null),
-    [catalog, loading, settings.national_dex],
+    () =>
+      catalog && !loading
+        ? optionsFor(catalog, {
+            national_dex: settings.national_dex,
+            outside_help: settings.outside_help,
+            undexed: settings.undexed,
+          })
+        : null,
+    [catalog, loading, settings.national_dex, settings.outside_help, settings.undexed],
   );
   const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
 

@@ -7,6 +7,8 @@ export interface Settings {
   dlc_repeats: boolean;
   appendix: boolean;
   national_dex: boolean;
+  outside_help: boolean;
+  undexed: boolean;
   /** Missing species mean "all". */
   reduce: Record<string, ReduceLevel>;
 }
@@ -17,6 +19,8 @@ export const defaultSettings = (): Settings => ({
   dlc_repeats: true,
   appendix: true,
   national_dex: false,
+  outside_help: true,
+  undexed: false,
   reduce: {},
 });
 
@@ -28,6 +32,8 @@ export function isDefault(s: Settings): boolean {
     s.dlc_repeats === d.dlc_repeats &&
     s.appendix === d.appendix &&
     s.national_dex === d.national_dex &&
+    s.outside_help === d.outside_help &&
+    s.undexed === d.undexed &&
     Object.values(s.reduce).every((level) => level === "all")
   );
 }
@@ -40,6 +46,8 @@ export function includes(entry: Entry, s: Settings): boolean {
   if (entry.legendary_alt && s.legendary_forms !== "all") return false;
   if (entry.gender === "F" && !s.gender_differences) return false;
   if (entry.repeat && !s.dlc_repeats) return false;
+  if (entry.outside && !s.outside_help) return false;
+  if (entry.undexed && !s.undexed) return false;
   if (entry.reducible) {
     const level = s.reduce[entry.reducible] ?? "all";
     if ((entry.reduce_rank ?? 0) > REDUCE_RANK[level]) return false;

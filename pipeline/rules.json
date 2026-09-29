@@ -145,6 +145,32 @@
       "deoxys-attack", "deoxys-defense", "deoxys-speed"
     ]
   },
+  "outside_help": {
+    "_comment": "Forms a game's save holds but can't get without outside help: moved in through HOME, from an event, or bred from one that was. Keyed by game. Checked against each game's encounter, gift, trade and evolution tables (PKHeX Encounters*, evos_*) in September 2026; a version exclusive or an in-game trade counts as in the game. Forms that change in the game (Rotom, Silvally, Arceus) never need help. See docs/research.md.",
+    "scarlet-violet": [
+      "raichu-alola", "weezing-galar",
+      "voltorb-hisui", "electrode-hisui",
+      "typhlosion-hisui", "samurott-hisui", "decidueye-hisui",
+      "sneasel-hisui", "sneasler", "lilligant-hisui",
+      "sliggoo-hisui", "goodra-hisui", "avalugg-hisui",
+      "zorua-hisui", "zoroark-hisui", "braviary-hisui",
+      "wyrdeer", "ursaluna",
+      "walking-wake", "iron-leaves",
+      "vivillon-icy-snow", "vivillon-polar", "vivillon-tundra", "vivillon-continental",
+      "vivillon-garden", "vivillon-elegant", "vivillon-meadow", "vivillon-modern",
+      "vivillon-marine", "vivillon-archipelago", "vivillon-high-plains", "vivillon-sandstorm",
+      "vivillon-river", "vivillon-monsoon", "vivillon-savanna", "vivillon-sun",
+      "vivillon-ocean", "vivillon-jungle", "vivillon-poke-ball"
+    ],
+    "sword-shield": [
+      "shellos-west", "gastrodon-west",
+      "zarude", "zarude-dada"
+    ]
+  },
+  "undexed": {
+    "_comment": "Species a game's save holds that no dex of the game numbers, placed after the last of their evolution family in each dex that has one. Keyed by game. From the present flags of each game's personal table, where the species has no dex number. Species with no family in any dex (legendaries) are not listed.",
+    "scarlet-violet": ["perrserker", "sneasler", "wyrdeer"]
+  },
   "no_gender_differences": {
     "_comment": "Games that draw a species' male and female alike. Gender differences in sprites began in Generation IV.",
     "games": ["firered-leafgreen", "ruby-sapphire"]
