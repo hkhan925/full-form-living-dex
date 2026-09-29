@@ -120,14 +120,18 @@ def expand_species(species, dex, game):
         # A regional variant is caught on its own (Galarian Articuno).
         e["legendary_alt"] = legendary and i > 0 and not is_regional(label)
         e["appendix"] = e["variety"] in appendix
-        if reducible:
+        e["outside"] = rules.needs_outside_help(game, e["form"])
+    # The one form a set keeps at its lowest level is one the game can get itself.
+    first = next((i for i, e in enumerate(entries) if not e["outside"]), 0)
+    if reducible:
+        for i, e in enumerate(entries):
             e["reducible"] = species
             # 0 survives every level, 1 survives "reduced", 2 needs "all".
-            e["reduce_rank"] = 0 if i == 0 else 1 if e["form"] in reduced else 2
+            e["reduce_rank"] = 0 if i == first else 1 if e["form"] in reduced else 2
     return entries
 
 
-def _entry(raw, dex_no, repeat):
+def _entry(raw, dex_no, repeat, undexed=False):
     """The published shape of an entry. Tags are written only when set."""
     out = {
         "species": raw["species"],
@@ -138,15 +142,34 @@ def _entry(raw, dex_no, repeat):
         "sprite": sprites.local_path(raw["_source"]),
         "dex_no": dex_no,
     }
-    for tag in ("legendary_alt", "appendix"):
+    for tag in ("legendary_alt", "appendix", "outside"):
         if raw[tag]:
             out[tag] = True
     if repeat:
         out["repeat"] = True
+    if undexed:
+        out["undexed"] = True
     if "reducible" in raw:
         out["reducible"] = raw["reducible"]
         out["reduce_rank"] = raw["reduce_rank"]
     return out
+
+
+def _family(species):
+    return get(f"pokemon-species/{species}")["evolution_chain"]["url"]
+
+
+def _undexed_after(game, slots):
+    """{species in the dex: the unnumbered species that follow it}. Each goes
+    after the last of its evolution family the dex numbers (Sneasler after
+    Weavile), and nowhere if the dex has none of its family."""
+    last = {_family(s): s for s in slots}
+    after = {}
+    for species in rules.undexed_species(game):
+        anchor = last.get(_family(species))
+        if anchor:
+            after.setdefault(anchor, []).append(species)
+    return after
 
 
 def build_catalog(game):
@@ -155,13 +178,19 @@ def build_catalog(game):
     for dex in GAMES[game]:
         numbered, appendix = [], []
         end = DEX_END.get((game, dex))
-        dex_entries = [e for e in get(f"pokedex/{dex}")["pokemon_entries"]
-                       if end is None or e["entry_number"] <= end]
-        for slot in sorted(dex_entries, key=lambda e: e["entry_number"]):
+        dex_entries = sorted((e for e in get(f"pokedex/{dex}")["pokemon_entries"]
+                              if end is None or e["entry_number"] <= end),
+                             key=lambda e: e["entry_number"])
+        after = _undexed_after(game, [e["pokemon_species"]["name"] for e in dex_entries])
+        for slot in dex_entries:
             species = slot["pokemon_species"]["name"]
-            for raw in expand_species(species, dex, game):
-                repeat = species in seen and dex not in NATIONAL_DEXES
-                entry = _entry(raw, slot["entry_number"], repeat)
+            batch = [(species, slot["entry_number"], raw)
+                     for raw in expand_species(species, dex, game)]
+            batch += [(extra, None, raw) for extra in after.get(species, ())
+                      for raw in expand_species(extra, dex, game)]
+            for name, dex_no, raw in batch:
+                repeat = name in seen and dex not in NATIONAL_DEXES
+                entry = _entry(raw, dex_no, repeat, undexed=dex_no is None)
                 sources[entry["sprite"]] = raw["_source"]
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)

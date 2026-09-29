@@ -12,7 +12,7 @@ export interface Group {
   displaySpecies: string;
   dex: string;
   dexLabel: string;
-  dexNo: number;
+  dexNo: number | null;
   entries: PlacedEntry[];
 }
 

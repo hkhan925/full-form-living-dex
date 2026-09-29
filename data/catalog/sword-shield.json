@@ -344,9 +344,9 @@
         {"species": "shuckle", "form": "shuckle", "gender": null, "species_name": "Shuckle", "display_name": "Shuckle", "sprite": "/sprites/other-official-artwork-213.webp", "dex_no": 227},
         {"species": "barboach", "form": "barboach", "gender": null, "species_name": "Barboach", "display_name": "Barboach", "sprite": "/sprites/other-official-artwork-339.webp", "dex_no": 228},
         {"species": "whiscash", "form": "whiscash", "gender": null, "species_name": "Whiscash", "display_name": "Whiscash", "sprite": "/sprites/other-official-artwork-340.webp", "dex_no": 229},
-        {"species": "shellos", "form": "shellos-west", "gender": null, "species_name": "Shellos", "display_name": "Shellos (West Sea)", "sprite": "/sprites/other-official-artwork-422.webp", "dex_no": 230},
+        {"species": "shellos", "form": "shellos-west", "gender": null, "species_name": "Shellos", "display_name": "Shellos (West Sea)", "sprite": "/sprites/other-official-artwork-422.webp", "dex_no": 230, "outside": true},
         {"species": "shellos", "form": "shellos-east", "gender": null, "species_name": "Shellos", "display_name": "Shellos (East Sea)", "sprite": "/sprites/other-official-artwork-422-east.webp", "dex_no": 230},
-        {"species": "gastrodon", "form": "gastrodon-west", "gender": null, "species_name": "Gastrodon", "display_name": "Gastrodon (West Sea)", "sprite": "/sprites/other-official-artwork-423.webp", "dex_no": 231},
+        {"species": "gastrodon", "form": "gastrodon-west", "gender": null, "species_name": "Gastrodon", "display_name": "Gastrodon (West Sea)", "sprite": "/sprites/other-official-artwork-423.webp", "dex_no": 231, "outside": true},
         {"species": "gastrodon", "form": "gastrodon-east", "gender": null, "species_name": "Gastrodon", "display_name": "Gastrodon (East Sea)", "sprite": "/sprites/other-official-artwork-423-east.webp", "dex_no": 231},
         {"species": "wimpod", "form": "wimpod", "gender": null, "species_name": "Wimpod", "display_name": "Wimpod", "sprite": "/sprites/other-official-artwork-767.webp", "dex_no": 232},
         {"species": "golisopod", "form": "golisopod", "gender": null, "species_name": "Golisopod", "display_name": "Golisopod", "sprite": "/sprites/other-official-artwork-768.webp", "dex_no": 233},
@@ -813,8 +813,8 @@
         {"species": "porygon", "form": "porygon", "gender": null, "species_name": "Porygon", "display_name": "Porygon", "sprite": "/sprites/other-official-artwork-137.webp", "dex_no": 208},
         {"species": "porygon2", "form": "porygon2", "gender": null, "species_name": "Porygon2", "display_name": "Porygon2", "sprite": "/sprites/other-official-artwork-233.webp", "dex_no": 209},
         {"species": "porygon-z", "form": "porygon-z", "gender": null, "species_name": "Porygon-Z", "display_name": "Porygon-Z", "sprite": "/sprites/other-official-artwork-474.webp", "dex_no": 210},
-        {"species": "zarude", "form": "zarude", "gender": null, "species_name": "Zarude", "display_name": "Zarude", "sprite": "/sprites/other-official-artwork-893.webp", "dex_no": 211},
-        {"species": "zarude", "form": "zarude-dada", "gender": null, "species_name": "Zarude", "display_name": "Zarude (Dada)", "sprite": "/sprites/other-official-artwork-10192.webp", "dex_no": 211, "legendary_alt": true}
+        {"species": "zarude", "form": "zarude", "gender": null, "species_name": "Zarude", "display_name": "Zarude", "sprite": "/sprites/other-official-artwork-893.webp", "dex_no": 211, "outside": true},
+        {"species": "zarude", "form": "zarude-dada", "gender": null, "species_name": "Zarude", "display_name": "Zarude (Dada)", "sprite": "/sprites/other-official-artwork-10192.webp", "dex_no": 211, "legendary_alt": true, "outside": true}
     ]},
     {"dex": "crown-tundra", "label": "Crown Tundra", "entries": [
         {"species": "snom", "form": "snom", "gender": null, "species_name": "Snom", "display_name": "Snom", "sprite": "/sprites/other-official-artwork-872.webp", "dex_no": 1, "repeat": true},

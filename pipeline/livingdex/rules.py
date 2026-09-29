@@ -67,3 +67,13 @@ def all_appendix_varieties():
 def shared_evolutions(species):
     """Species every form of this one evolves into, keeping its form."""
     return _load()["shared_evolutions"].get(species, ())
+
+
+def needs_outside_help(game, form):
+    """True if the game holds the form but can't get it on its own."""
+    return form in _load()["outside_help"].get(game, ())
+
+
+def undexed_species(game):
+    """Species the game holds that none of its dexes number."""
+    return _load()["undexed"].get(game, ())

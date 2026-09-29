@@ -54,7 +54,8 @@ export function Inspector({ layout, entry, onSelectEntry }: Props) {
           </h2>
           {form && <FormLabel label={form} className="portrait__form" />}
           <p className="portrait__dex">
-            {dex} #{entry.dex_no}
+            {dex}
+            {entry.dex_no !== null && ` #${entry.dex_no}`}
           </p>
         </div>
       </div>

@@ -127,6 +127,28 @@ describe("settings", () => {
     expect(count(layout("sword-shield", { legendary_forms: "all" }), "urshifu")).toBe(2);
   });
 
+  it("leave out forms the game can't get on its own", () => {
+    const sv = layout("scarlet-violet", { outside_help: false });
+    expect(sv.entries.length).toBe(1133);
+    expect(sv.entries.filter((e) => e.species === "growlithe").map((e) => e.form)).toEqual([
+      "growlithe", "growlithe-hisui", "growlithe", "growlithe-hisui",
+    ]);
+    expect(sv.entries.some((e) => e.form === "sneasel-hisui")).toBe(false);
+    expect(sv.entries.filter((e) => e.species === "vivillon").map((e) => e.form)).toEqual(["vivillon-fancy"]);
+    expect(layout("sword-shield", { outside_help: false }).entries.length).toBe(1027);
+  });
+
+  it("add the evolutions no dex numbers after their family", () => {
+    const sv = layout("scarlet-violet", { undexed: true });
+    const paldea = sv.entries.filter((e) => e.dex === "paldea").map((e) => e.species);
+    expect(paldea[paldea.indexOf("sneasler") - 1]).toBe("weavile");
+    expect(paldea[paldea.indexOf("perrserker") - 1]).toBe("persian");
+    expect(paldea[paldea.indexOf("wyrdeer") - 1]).toBe("stantler");
+    expect(sv.entries.length).toBe(1183);
+    expect(layout("scarlet-violet", { undexed: true, outside_help: false }).entries
+      .filter((e) => e.undexed).map((e) => e.species)).toEqual(["perrserker"]);
+  });
+
   it("drop the female slots when gender differences are off", () => {
     const l = layout("legends-za", { gender_differences: false });
     expect(l.entries.filter((e) => e.gender === "F")).toEqual([]);
@@ -148,6 +170,8 @@ const VARIANTS: Partial<Settings>[] = [
   { dlc_repeats: false },
   { reduce: { alcremie: "one", unown: "one", vivillon: "one" } },
   { appendix: true, legendary_forms: "all" },
+  { outside_help: false },
+  { undexed: true },
 ];
 
 describe.each(GAME_IDS)("%s under every setting", (game) => {
@@ -159,7 +183,7 @@ describe.each(GAME_IDS)("%s under every setting", (game) => {
       expect(run.map((e) => e.position)).toEqual(
         Array.from({ length: run.length }, (_, i) => s.start_position + i),
       );
-      const numbered = run.filter((e) => !e.appendix).map((e) => e.dex_no);
+      const numbered = run.filter((e) => !e.appendix && !e.undexed).map((e) => e.dex_no!);
       expect(numbered).toEqual([...numbered].sort((a, b) => a - b));
     }
     for (const e of l.entries) expect([e.box, e.slot]).toEqual([boxOf(e.position), slotOf(e.position)]);

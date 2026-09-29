@@ -29,7 +29,8 @@ def test_committed_evolutions_are_what_the_pipeline_builds(fresh, evolutions):
 @pytest.mark.parametrize("game", GAMES)
 def test_dex_numbers_are_in_order_and_each_is_one_run(catalogs, game):
     for section in catalogs[game]["sections"]:
-        numbered = [e["dex_no"] for e in section["entries"] if not e.get("appendix")]
+        numbered = [e["dex_no"] for e in section["entries"]
+                    if not e.get("appendix") and not e.get("undexed")]
         assert numbered == sorted(numbered), section["dex"]
 
 
@@ -118,3 +119,24 @@ def test_a_form_is_kept_only_where_the_save_can_hold_it(catalogs):
     assert ("growlithe" in la, "growlithe-hisui" in la) == (False, True)
     assert ("growlithe" in swsh, "growlithe-hisui" in swsh) == (True, False)
     assert {"growlithe", "growlithe-hisui", "sneasel-hisui"} <= sv
+
+
+def test_forms_needing_outside_help_are_tagged_not_dropped(catalogs):
+    """Hisuian Growlithe is a gift in Kitakami; Hisuian Sneasel needs one moved in."""
+    sv = {e["form"]: e.get("outside", False) for e in entries(catalogs["scarlet-violet"])}
+    assert sv["growlithe-hisui"] is False
+    assert sv["sneasel-hisui"] is True
+
+
+def test_vivillons_one_slot_is_the_pattern_the_game_has(catalogs):
+    kept = [e["form"] for e in entries(catalogs["scarlet-violet"], "paldea")
+            if e["species"] == "vivillon" and e["reduce_rank"] == 0]
+    assert kept == ["vivillon-fancy"]
+
+
+def test_unnumbered_evolutions_follow_their_family(catalogs):
+    paldea = [e["species"] for e in entries(catalogs["scarlet-violet"], "paldea")]
+    assert paldea[paldea.index("sneasler") - 1] == "weavile"
+    assert paldea[paldea.index("perrserker") - 1] == "persian"
+    sneasler = [e for e in entries(catalogs["scarlet-violet"]) if e["species"] == "sneasler"]
+    assert all(e["undexed"] and e["dex_no"] is None for e in sneasler)

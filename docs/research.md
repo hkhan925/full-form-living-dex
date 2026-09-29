@@ -131,6 +131,37 @@ There is one entry: **Z-A has 3 Vivillon patterns** (Meadow, Marine, Garden),
 not 20. Z-A's data marks all 20 as present, but a finished dex confirms only
 these 3 can be kept, so the flag is not the whole story for cosmetic sets.
 
+### Outside help
+
+Holding a form is not the same as getting it. `outside_help` in `rules.json`
+tags the forms a game holds but can't get by itself: moved in through HOME,
+from an event, or bred from a parent that was. They stay in the catalogue
+behind the **Needs outside help** setting. The list comes from each game's
+encounter tables as PKHeX reads them (wild, raid, gift, static and trade
+encounters; not distributions or event raids), extended through its
+evolution table (`evos_*`) and breeding, which keeps the mother's form.
+Forms that change in the game (Rotom's catalogue, Silvally's memories,
+Arceus's plates, Ogerpon's masks) never need help. An in-game trade and a
+version exclusive count as the game's own.
+
+| Game | Needs outside help |
+|---|---|
+| Scarlet/Violet | Alolan Raichu; Galarian Weezing; every Hisuian form but Growlithe, Arcanine and Qwilfish (Growlithe is a Kitakami gift, Qwilfish is caught wild); Sneasler, Wyrdeer and Ursaluna (Bloodmoon is a gift); 19 of 20 Vivillon patterns (wild Vivillon are Fancy, so Fancy is the one Vivillon kept when the set is dialled down); Walking Wake and Iron Leaves (event raids) |
+| Sword/Shield | West Sea Shellos and Gastrodon; Zarude |
+| Legends Arceus | Nothing |
+
+Sword/Shield's Kanto Ponyta, Farfetch'd, Corsola and Darumaka are Isle of
+Armor trades for the Galarian form, so they count. BDSP, Let's Go, the Gen III
+games and Z-A haven't been checked this way yet.
+
+Scarlet/Violet's personal table also marks three evolutions present that no
+dex of the game numbers: Perrserker, Sneasler and Wyrdeer (`undexed` in
+`rules.json`). They go after the last of their family in each dex that has one,
+behind the **Unnumbered evolutions** setting. The table marks many legendaries
+the same way (Snacksworth's among them); with no family in a dex, they have no
+place yet and aren't in the catalogue. Ursaluna's Kitakami number belongs to
+its Bloodmoon form, so it keeps its slot.
+
 ## Sprites
 
 PokéAPI's records link official artwork and HOME renders only for varieties.
