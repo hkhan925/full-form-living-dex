@@ -136,7 +136,7 @@ these 3 can be kept, so the flag is not the whole story for cosmetic sets.
 Holding a form is not the same as getting it. `outside_help` in `rules.json`
 tags the forms a game holds but can't get by itself: moved in through HOME,
 from an event, or bred from a parent that was. They stay in the catalogue
-behind the **Needs outside help** setting. The list comes from each game's
+behind the **Requires another game** setting. The list comes from each game's
 encounter tables as PKHeX reads them (wild, raid, gift, static and trade
 encounters; not distributions or event raids), extended through its
 evolution table (`evos_*`) and breeding, which keeps the mother's form.

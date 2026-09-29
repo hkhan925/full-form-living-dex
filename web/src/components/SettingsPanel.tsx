@@ -165,7 +165,7 @@ export function SettingsPanel({
             toggle(
               settings.outside_help,
               (on) => set("outside_help", on),
-              "Needs outside help",
+              "Requires another game",
               firstThree(outside.species),
               `+${outside.slots}`,
             )}
