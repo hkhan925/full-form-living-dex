@@ -59,6 +59,10 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   progress. *Missing only* greys out what you have. Marks are kept per game and
   follow the form, not the slot, so changing a setting never loses or moves
   them; a form a setting hides keeps its mark for when it comes back.
+- **Take the list elsewhere** with *Checklist* in settings: *CSV* downloads the
+  game's slots under your settings (box, slot, dex, number, name, form, and
+  caught when tracking) for a spreadsheet, and *Print* prints them box by box
+  with a square to tick.
 
 ### Keyboard
 

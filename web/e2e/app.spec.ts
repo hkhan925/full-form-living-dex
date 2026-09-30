@@ -78,6 +78,32 @@ test("settings open and close", async ({ page }, info) => {
   await expect(dialog).toBeHidden();
 });
 
+test("settings export the checklist", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Settings" }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "CSV" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("legends-za.csv");
+  let csv = "";
+  const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
+  for await (const chunk of await download.createReadStream()) {
+    csv += decoder.decode(chunk, { stream: true });
+  }
+  const lines = csv.split("\r\n");
+  expect(lines[0]).toBe("\uFEFFbox,slot,dex,number,name,form");
+  expect(lines[1]).toMatch(/^1,1,Lumiose,1,Chikorita,$/);
+
+  // The print dialog can't be driven, so stand it in and look at the sheet.
+  await page.evaluate(() => {
+    window.print = () => {};
+  });
+  await page.getByRole("button", { name: "Print" }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".print-sheet__box")).toHaveCount(16);
+  await page.screenshot({ path: `screenshots/${info.project.name}/12-print.png` });
+});
+
 test("tracking marks slots caught", async ({ page }, info) => {
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByText("Track caught").click();

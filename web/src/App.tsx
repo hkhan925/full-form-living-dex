@@ -190,7 +190,7 @@ export default function App() {
         <GameSheet current={gameId} onPick={actions.pickGame} onClose={actions.closeDialog} />
       )}
 
-      {dialog === "settings" && options && (
+      {dialog === "settings" && options && layout && (
         <SettingsPanel
           settings={settings}
           onChange={setSettings}
@@ -202,6 +202,8 @@ export default function App() {
           onTheme={setTheme}
           tracking={tracking}
           onTracking={setTracking}
+          layout={layout}
+          caught={caught}
           onClose={actions.closeDialog}
         />
       )}
