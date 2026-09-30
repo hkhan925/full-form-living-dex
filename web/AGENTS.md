@@ -6,7 +6,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 
 | | |
 |---|---|
-| `catalog.ts` | Catalogue types, `GAMES` (names, generation, verified status), lazy loading. |
+| `catalog.ts` | Catalogue types, `GAMES` (names, generation, version colours), lazy loading. |
 | `layout.ts` | Settings, `includes`, `computeLayout`, box and grid arithmetic. The only place positions are computed. |
 | `search.ts` | Name and dex-number search, grouped by species and dex. |
 | `evolution.ts` | Loads the game's `data/evolutions/<game>.json` on first use; lines and stages. |
@@ -36,7 +36,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 
 ## Tests
 
-`src/testCatalogs.ts` loads the committed catalogues synchronously. The verified
+`src/testCatalogs.ts` loads the committed catalogues synchronously. The
 Z-A landmarks, the settings totals and the box invariants are in
 `layout.test.ts`. `App.test.tsx` drives the real app in jsdom.
 

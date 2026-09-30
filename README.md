@@ -16,17 +16,17 @@ whole box so you can match it against the one on your screen.
 
 **Open it at <https://full-form-living-dex.pages.dev>.**
 
-| Game | Dexes | Slots | Boxes | Checked against a finished dex |
-|---|---|---|---|---|
-| Pokémon HOME | National 1366 | 1366 | 46 | Not yet |
-| Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 | Yes, slot by slot |
-| Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 | Not yet |
-| Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 | Not yet |
-| Legends Arceus | Hisui 344 | 344 | 12 | Not yet |
-| Brilliant Diamond / Shining Pearl | Sinnoh 240, or National 627 | 240 | 8 | Not yet |
-| Let's Go Pikachu / Eevee | Kanto 194 | 194 | 7 | Not yet |
-| FireRed / LeafGreen | Kanto 151, or National 413 | 151 | 6 | Not yet |
-| Ruby / Sapphire | Hoenn 202, or National 413 | 202 | 7 | Not yet |
+| Game | Dexes | Slots | Boxes |
+|---|---|---|---|
+| Pokémon HOME | National 1366 | 1366 | 46 |
+| Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 |
+| Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 |
+| Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 |
+| Legends Arceus | Hisui 344 | 344 | 12 |
+| Brilliant Diamond / Shining Pearl | Sinnoh 240, or National 627 | 240 | 8 |
+| Let's Go Pikachu / Eevee | Kanto 194 | 194 | 7 |
+| FireRed / LeafGreen | Kanto 151, or National 413 | 151 | 6 |
+| Ruby / Sapphire | Hoenn 202, or National 413 | 202 | 7 |
 
 Counts use the default settings. Brilliant Diamond / Shining Pearl shows the Sinnoh dex until the
 **National dex** setting swaps in all 493 species (21 boxes). FireRed / LeafGreen and

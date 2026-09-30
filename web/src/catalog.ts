@@ -73,7 +73,6 @@ export interface Game {
   name: string;
   /** Roman numeral; the game sheet groups by it. HOME has none and sits on its own. */
   generation?: string;
-  verified: boolean;
   /** One colour token per version, in the order `name` lists them. */
   versions: string[];
 }
@@ -83,63 +82,54 @@ export const GAMES: Game[] = [
   {
     id: "home",
     name: "Pokémon HOME",
-    verified: false,
     versions: ["home"],
   },
   {
     id: "legends-za",
     name: "Legends Z-A",
     generation: "IX",
-    verified: true,
     versions: ["za"],
   },
   {
     id: "scarlet-violet",
     name: "Scarlet / Violet",
     generation: "IX",
-    verified: false,
     versions: ["scarlet", "violet"],
   },
   {
     id: "sword-shield",
     name: "Sword / Shield",
     generation: "VIII",
-    verified: false,
     versions: ["sword", "shield"],
   },
   {
     id: "legends-arceus",
     name: "Legends Arceus",
     generation: "VIII",
-    verified: false,
     versions: ["arceus"],
   },
   {
     id: "brilliant-diamond-shining-pearl",
     name: "Brilliant Diamond / Shining Pearl",
     generation: "VIII",
-    verified: false,
     versions: ["diamond", "pearl"],
   },
   {
     id: "lets-go",
     name: "Let's Go Pikachu / Eevee",
     generation: "VII",
-    verified: false,
     versions: ["pikachu", "eevee"],
   },
   {
     id: "firered-leafgreen",
     name: "FireRed / LeafGreen",
     generation: "III",
-    verified: false,
     versions: ["firered", "leafgreen"],
   },
   {
     id: "ruby-sapphire",
     name: "Ruby / Sapphire",
     generation: "III",
-    verified: false,
     versions: ["ruby", "sapphire"],
   },
 ];
