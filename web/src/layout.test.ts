@@ -228,10 +228,8 @@ describe("box arithmetic", () => {
     ]);
   });
 
-  it("draws a slot where each box width puts it", () => {
-    expect(gridCoords(7, 6)).toEqual({ row: 2, col: 1 });
-    expect(gridCoords(7, 5)).toEqual({ row: 2, col: 2 });
-    expect(gridCoords(30, 6)).toEqual({ row: 5, col: 6 });
-    expect(gridCoords(30, 5)).toEqual({ row: 6, col: 5 });
+  it("draws a slot 6 to a row", () => {
+    expect(gridCoords(7)).toEqual({ row: 2, col: 1 });
+    expect(gridCoords(30)).toEqual({ row: 5, col: 6 });
   });
 });

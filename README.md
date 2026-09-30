@@ -43,8 +43,6 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   to its slot) and a link to Bulbapedia.
 - **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The
   strip under the box has one tick per box, grouped by dex; tap one to jump there.
-- **6 or 5 wide.** The games and HOME on Switch draw a box 6 wide; HOME on
-  mobile draws it 5 wide. Slot numbers are the same either way.
 
 ### Settings
 

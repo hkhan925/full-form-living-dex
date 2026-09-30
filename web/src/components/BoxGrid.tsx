@@ -1,18 +1,10 @@
 import { GENDER_SYMBOL, genderOf, spokenName } from "../format";
-import {
-  type BoxWidth,
-  boxContents,
-  gridCoords,
-  type Layout,
-  type PlacedEntry,
-  sectionOf,
-} from "../layout";
+import { boxContents, gridCoords, type Layout, type PlacedEntry, sectionOf } from "../layout";
 import { Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
   box: number;
-  width: BoxWidth;
   /** Positions a search matched. Null browses, so nothing is played down. */
   hit: Set<number> | null;
   focused: PlacedEntry | null;
@@ -24,7 +16,7 @@ interface Props {
  * A whole PC box, so a slot can be matched against its neighbours on the game
  * screen. Cells are keyed by slot and reused as you page.
  */
-export function BoxGrid({ layout, box, width, hit, focused, onFocus, onNavigate }: Props) {
+export function BoxGrid({ layout, box, hit, focused, onFocus, onNavigate }: Props) {
   const contents = boxContents(layout, box);
   const section = sectionOf(layout, box);
   const slots = Array.from({ length: 30 }, (_, i) => i + 1);
@@ -60,15 +52,12 @@ export function BoxGrid({ layout, box, width, hit, focused, onFocus, onNavigate 
         </div>
       </header>
 
-      <div
-        className="box__grid"
-        style={{ gridTemplateColumns: `repeat(${width}, minmax(0, 1fr))` }}
-      >
+      <div className="box__grid">
         {slots.map((slot) => {
           const entry = contents.get(slot);
           const lit = entry != null && matchesHere && hit!.has(entry.position);
           const dim = entry != null && matchesHere && !hit!.has(entry.position);
-          const { row, col } = gridCoords(slot, width);
+          const { row, col } = gridCoords(slot);
           // Marked always: many sexes look identical in the sprite.
           const gender = entry ? genderOf(entry) : null;
           return (

@@ -484,22 +484,12 @@ describe("before a slot is tapped", () => {
   });
 });
 
-describe("box width and theme", () => {
+describe("theme", () => {
   async function open() {
     await ready();
     fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
     await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
   }
-
-  it("sets the box to 5 wide from settings", async () => {
-    await open();
-    const stage = document.querySelector<HTMLElement>(".stage")!;
-    expect(stage.style.getPropertyValue("--box-ratio")).toBe("1.2");
-
-    fireEvent.click(screen.getByRole("button", { name: "5" }));
-
-    expect(stage.style.getPropertyValue("--box-ratio")).toBe(String(5 / 6));
-  });
 
   it("switches theme from settings", async () => {
     await open();

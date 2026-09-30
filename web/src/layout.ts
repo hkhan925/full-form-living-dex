@@ -142,10 +142,10 @@ export const sectionOf = (layout: Layout, box: number) =>
 export const runOf = (layout: Layout, entry: PlacedEntry) =>
   layout.entries.filter((e) => e.dex === entry.dex && e.species === entry.species);
 
-/** 6 wide as the games and HOME on Switch draw a box; 5 wide as HOME on mobile. */
-export type BoxWidth = 6 | 5;
+/** 6 wide, as the games and HOME on Switch draw a box. */
+const BOX_WIDTH = 6;
 
-export const gridCoords = (slot: number, width: BoxWidth) => ({
-  row: Math.floor((slot - 1) / width) + 1,
-  col: ((slot - 1) % width) + 1,
+export const gridCoords = (slot: number) => ({
+  row: Math.floor((slot - 1) / BOX_WIDTH) + 1,
+  col: ((slot - 1) % BOX_WIDTH) + 1,
 });
