@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { GameId } from "../catalog";
 import { type Evolutions, lineOf, loadEvolutions } from "../evolution";
-import { bulbapediaUrl, formLabel, plural, spanLabel } from "../format";
+import { bulbapediaUrl, formLabel, plural } from "../format";
 import { type Layout, type PlacedEntry, runOf } from "../layout";
 import { EvolutionLine } from "./EvolutionLine";
 import { FormLabel } from "./FormLabel";
@@ -67,10 +67,7 @@ export function Inspector({ layout, entry, onSelectEntry }: Props) {
 
       {/* Within one box the grid already shows the run. */}
       {run[0].box !== run[run.length - 1].box && (
-        <div className="run">
-          <div className="eyebrow">{plural(run.length, "form")} here</div>
-          <div className="run__span">{spanLabel(run[0], run[run.length - 1])}</div>
-        </div>
+        <p className="eyebrow run">{plural(run.length, "form")}</p>
       )}
     </div>
   );

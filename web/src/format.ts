@@ -1,13 +1,6 @@
 import type { Entry, Gender } from "./catalog";
 import type { PlacedEntry } from "./layout";
 
-/** "Box 8 · slots 14–22", or both boxes when a run crosses a boundary. */
-export function spanLabel(first: PlacedEntry, last: PlacedEntry): string {
-  if (first.position === last.position) return `Box ${first.box} · slot ${first.slot}`;
-  if (first.box === last.box) return `Box ${first.box} · slots ${first.slot}–${last.slot}`;
-  return `Box ${first.box} · slot ${first.slot} → Box ${last.box} · slot ${last.slot}`;
-}
-
 /** The headline answer, split so the box can be set larger than the slots. */
 export function spanParts(first: PlacedEntry, last: PlacedEntry) {
   if (first.box === last.box) {
