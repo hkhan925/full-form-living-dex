@@ -60,7 +60,10 @@ function Answer({
                       className="forms__name"
                       label={formLabel(entry.display_name) ?? entry.display_name}
                     />
-                    <span className="forms__slot">slot {entry.slot}</span>
+                    <span className="forms__slot">
+                      <span className="sr-only">Slot </span>
+                      {entry.slot}
+                    </span>
                   </button>
                 </li>
               );
