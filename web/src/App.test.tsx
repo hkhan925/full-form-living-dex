@@ -724,3 +724,95 @@ describe("bringing the change into view on a phone", () => {
     await waitFor(() => expect(scrolled.at(-1)?.className).toBe("stage"));
   });
 });
+
+describe("tracking what is caught", () => {
+  const cell = (slot: number) => screen.getByLabelText(new RegExp(`, slot ${slot}(, caught)?$`));
+
+  async function track() {
+    await ready();
+    fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
+    fireEvent.click(screen.getByLabelText(/Track caught/));
+    fireEvent.click(screen.getByLabelText("Close settings"));
+  }
+
+  it("stays out of the way until it is turned on", async () => {
+    await ready();
+    expect(document.querySelector(".box__count")!.textContent).toBe("30 / 30 filled");
+    clickCell(cell(1));
+    await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
+    expect(screen.queryByRole("button", { name: "Caught" })).toBeNull();
+  });
+
+  it("marks a slot from its details and counts it in the box, the rail and the overview", async () => {
+    await track();
+    expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
+
+    clickCell(cell(1));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    expect(screen.getByRole("button", { name: "Caught" }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
+    expect(cell(1).getAttribute("aria-label")).toMatch(/, caught$/);
+    expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught");
+
+    // Paging lets go of the slot, so the panel shows the overview again.
+    fireEvent.click(screen.getByLabelText("Next box"));
+    const totals = [...document.querySelectorAll(".overview__number")].map((n) => n.textContent);
+    expect(totals).toEqual(["462", "16", "1"]);
+    expect(document.querySelector(".overview__where")!.textContent).toBe("boxes 1–10 · 1 / 299");
+  });
+
+  it("marks a slot with a long press, without opening it", async () => {
+    await track();
+    fireEvent.pointerDown(cell(2), { button: 0 });
+    await waitFor(() => expect(cell(2).getAttribute("aria-label")).toMatch(/, caught$/));
+    fireEvent.pointerUp(cell(2));
+    fireEvent.click(cell(2));
+    expect(document.querySelector(".portrait")).toBeNull();
+  });
+
+  it("finishes a box on the rail once every slot is caught", async () => {
+    await track();
+    for (let slot = 1; slot <= 30; slot++) {
+      clickCell(cell(slot));
+      fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    }
+    expect(screen.getByRole("button", { name: "Box 1, caught" })).toBeTruthy();
+  });
+
+  it("keeps the mark on the form when a setting moves it", async () => {
+    await track();
+    clickCell(cell(30));
+    const name = cell(30).getAttribute("aria-label")!.split(",")[0];
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+
+    fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
+    fireEvent.click(screen.getByLabelText(/Gender differences/));
+    fireEvent.click(screen.getByLabelText("Close settings"));
+    expect(screen.getAllByLabelText(new RegExp(`^${name}, slot \\d+, caught$`))).toHaveLength(1);
+  });
+
+  it("plays down what is caught when only the missing are wanted", async () => {
+    await track();
+    clickCell(cell(1));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    expect(document.querySelector(".cell--got")).toBeNull();
+
+    fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
+    fireEvent.click(screen.getByLabelText(/Missing only/));
+    expect(document.querySelectorAll(".cell--got")).toHaveLength(1);
+  });
+
+  it("remembers the marks per game", async () => {
+    await track();
+    clickCell(cell(1));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    cleanup();
+
+    await ready();
+    expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught");
+    pickGame("Scarlet / Violet");
+    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"));
+    expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
+  });
+});

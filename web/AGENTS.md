@@ -12,7 +12,8 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `evolution.ts` | Loads the game's `data/evolutions/<game>.json` on first use; lines and stages. |
 | `options.ts` | What each setting would change in a game, for the settings panel. |
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
-| `storage.ts` | Theme and per-game settings in localStorage. |
+| `storage.ts` | Theme, per-game settings, and caught tracking in localStorage. |
+| `caught.ts` | Caught counts per box, per dex and in all, for the layout on screen. |
 | `state.ts` | The app's state and the named actions that change it, as a reducer: how game, box, tapped slot, search and dialogs interact. |
 | `useApp.ts` | Holds that state, derives the layout and search from it, and runs the effects that follow it (loading, announcing, preloading, scrolling). |
 | `App.tsx` | Composition. Components in `components/`. |
@@ -31,7 +32,9 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
   `block--modifier`, states `is-active`/`is-here`/`is-dirty`.
 - **Stored state:** `livingdex.settings.v1` holds a `Settings` object per game.
   Only add fields (stored values are merged over the defaults); renaming or
-  removing one needs a new key. `index.html` reads `livingdex.theme.v1` before
+  removing one needs a new key. `livingdex.caught.v1` holds caught entry ids
+  per game and `livingdex.tracking.v1` whether tracking is on; key progress by
+  entry id, never by position. `index.html` reads `livingdex.theme.v1` before
   first paint, so keep it in step with `storage.ts`.
 - **Box cells are keyed by slot** and reused while paging, so anything derived
   from an entry must come from props, not state initialised from them.

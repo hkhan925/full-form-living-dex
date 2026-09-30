@@ -1,7 +1,7 @@
 import { listNames } from "../format";
 import type { Settings } from "../layout";
 import type { Options } from "../options";
-import type { Theme } from "../storage";
+import type { Theme, Tracking } from "../storage";
 import { useModal } from "../useModal";
 
 interface Props {
@@ -14,6 +14,8 @@ interface Props {
   onClose: () => void;
   theme: Theme;
   onTheme: (theme: Theme) => void;
+  tracking: Tracking;
+  onTracking: (next: Tracking) => void;
 }
 
 /** Per game, offering only the settings that change something in it. */
@@ -27,6 +29,8 @@ export function SettingsPanel({
   onClose,
   theme,
   onTheme,
+  tracking,
+  onTracking,
 }: Props) {
   const dialog = useModal(onClose);
 
@@ -49,9 +53,9 @@ export function SettingsPanel({
       />
       <span className="opt__text">
         <span className="opt__label">{label}</span>
-        <span className="opt__sub">{sub}</span>
+        {sub && <span className="opt__sub">{sub}</span>}
       </span>
-      <span className="opt__value">{value}</span>
+      {value && <span className="opt__value">{value}</span>}
     </label>
   );
 
@@ -230,6 +234,21 @@ export function SettingsPanel({
             theme,
             onTheme,
           )}
+          {toggle(
+            tracking.on,
+            (on) => onTracking({ ...tracking, on }),
+            "Track caught",
+            "hold a slot",
+            "",
+          )}
+          {tracking.on &&
+            toggle(
+              tracking.missing,
+              (missing) => onTracking({ ...tracking, missing }),
+              "Missing only",
+              "",
+              "",
+            )}
         </div>
       </div>
     </div>

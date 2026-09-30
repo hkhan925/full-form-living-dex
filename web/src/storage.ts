@@ -62,3 +62,48 @@ export function useSettings(game: GameId) {
   };
   return [settings, update] as const;
 }
+
+const TRACKING_KEY = "livingdex.tracking.v1";
+
+/** Caught tracking, for every game. Off by default, so the app stays a lookup. */
+export interface Tracking {
+  on: boolean;
+  /** Plays down the slots already caught. */
+  missing: boolean;
+}
+
+export function useTracking() {
+  const [tracking, setTracking] = useState<Tracking>(() => ({
+    on: false,
+    missing: false,
+    ...read<Partial<Tracking>>(TRACKING_KEY),
+  }));
+  const update = (next: Tracking) => {
+    setTracking(next);
+    write(TRACKING_KEY, next);
+  };
+  return [tracking, update] as const;
+}
+
+const CAUGHT_KEY = "livingdex.caught.v1";
+
+type AllCaught = Partial<Record<GameId, string[]>>;
+
+/** Entry ids marked caught, per game. Ids outlive settings, so a form a setting
+ * hides keeps its mark. */
+export function useCaught(game: GameId) {
+  const [all, setAll] = useState<AllCaught>(() => read<AllCaught>(CAUGHT_KEY) ?? {});
+  const stored = all[game];
+  const caught = useMemo(() => new Set(stored ?? []), [stored]);
+
+  const toggle = (id: string) =>
+    setAll((prev) => {
+      const ids = new Set(prev[game] ?? []);
+      if (ids.has(id)) ids.delete(id);
+      else ids.add(id);
+      const next = { ...prev, [game]: [...ids] };
+      write(CAUGHT_KEY, next);
+      return next;
+    });
+  return [caught, toggle] as const;
+}

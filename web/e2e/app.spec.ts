@@ -71,3 +71,29 @@ test("settings open and close", async ({ page }, info) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
+
+test("tracking marks slots caught", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByText("Track caught").click();
+  await page.keyboard.press("Escape");
+
+  // A held press marks the slot and leaves the panel as it was.
+  const second = page.getByLabel(/, slot 2$/);
+  const box = (await second.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await expect(page.getByLabel(/, slot 2, caught$/)).toBeVisible();
+  await page.mouse.up();
+  await expect(page.locator(".overview")).toBeVisible();
+
+  await page.getByLabel(/, slot 5$/).click();
+  await page.getByRole("button", { name: "Caught", exact: true }).click();
+  await expect(page.locator(".box__count")).toHaveText("2 / 30 caught");
+  await snap(page, info, "6-caught");
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByText("Missing only").click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".cell--got")).toHaveCount(2);
+  await snap(page, info, "7-missing");
+});

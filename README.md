@@ -44,6 +44,12 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   to its slot) and a link to Bulbapedia.
 - **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The
   strip under the box has one tick per box, grouped by dex; tap one to jump there.
+- **Track what you've caught** by turning on *Track caught* in settings (under
+  *Every game*). Then hold a slot, or tap it and press *Caught*, to mark it. The
+  box header, the ticks (green once a box is full), and the per-dex totals show
+  progress. *Missing only* greys out what you have. Marks are kept per game and
+  follow the form, not the slot, so changing a setting never loses or moves
+  them; a form a setting hides keeps its mark for when it comes back.
 
 ### Settings
 
