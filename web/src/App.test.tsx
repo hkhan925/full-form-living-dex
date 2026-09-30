@@ -158,9 +158,12 @@ describe("paging with the wheel and the arrow keys", () => {
     await ready();
 
     pickGame("Sword / Shield");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Galar /),
+      {
+        timeout: 5000,
+      },
+    );
 
     fireEvent.wheel(stage(), { deltaY: 120 });
     await waitFor(() => expect(boxHeading()).toBe("Box 2"));
@@ -190,9 +193,12 @@ describe("paging with the wheel and the arrow keys", () => {
 
     pickGame("Ruby / Sapphire");
     expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Hoenn"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Hoenn /),
+      {
+        timeout: 5000,
+      },
+    );
     expect(screen.getByRole("button", { name: "Game: Ruby / Sapphire" })).toBeTruthy();
   });
 
@@ -476,7 +482,7 @@ describe("a saved offset from before it was removed", () => {
       JSON.stringify({ "legends-za": { offset_boxes: 3 } }),
     );
     await ready();
-    expect(document.querySelector(".box__dex")!.textContent).toBe("Lumiose");
+    expect(document.querySelector(".box__dex")!.textContent).toBe("Lumiose 001–027");
     expect(document.querySelector(".gear")!.classList.contains("is-dirty")).toBe(false);
   });
 });
@@ -535,9 +541,12 @@ describe("searching for a name you cannot type", () => {
   it("finds one whose name carries a colon", async () => {
     await ready();
     pickGame("Sword / Shield");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Galar /),
+      {
+        timeout: 5000,
+      },
+    );
     search("type null");
     await waitFor(() => expect(found()).toBe("Type: Null"));
   });
@@ -545,9 +554,12 @@ describe("searching for a name you cannot type", () => {
   it("still finds an ordinary name, which is the path this could break", async () => {
     await ready();
     pickGame("Scarlet / Violet");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea /),
+      {
+        timeout: 5000,
+      },
+    );
     search("wo chien");
     await waitFor(() => expect(found()).toBe("Wo-Chien"));
   });

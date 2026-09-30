@@ -44,6 +44,9 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   to its slot) and a link to Bulbapedia.
 - **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The
   strip under the box has one tick per box, grouped by dex; tap one to jump there.
+- **Name your boxes** from the line beside each box number, the dex and the
+  numbers it holds (`Lumiose 001–027`), which follows your settings. Entries kept
+  after the numbered run, like Eternal Flower Floette, don't widen it.
 
 ### Settings
 
