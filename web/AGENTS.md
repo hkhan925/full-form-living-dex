@@ -13,7 +13,9 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `options.ts` | What each setting would change in a game, for the settings panel. |
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
 | `storage.ts` | Theme and per-game settings in localStorage. |
-| `App.tsx` | State and composition. Components in `components/`. |
+| `state.ts` | The app's state and the named actions that change it, as a reducer: how game, box, tapped slot, search and dialogs interact. |
+| `useApp.ts` | Holds that state, derives the layout and search from it, and runs the effects that follow it (loading, announcing, preloading, scrolling). |
+| `App.tsx` | Composition. Components in `components/`. |
 | `offline.ts` | Registers the service worker, in production only, once the first box has its sprites. |
 | `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
 | `useModal.ts` | Focus, inert background and Escape for the game sheet and settings dialogs. |
