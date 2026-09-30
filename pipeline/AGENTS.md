@@ -14,10 +14,12 @@ Builds everything the web app reads. Python 3.11+, one dependency (Pillow).
    change how one is built without a migration in `web/`.
 2. `evolution.build(forms)` resolves every catalogue form's evolution line and
    each game's conditions; `evolution.for_game` cuts one file per game from it.
-3. `sprites.sync` downloads any missing sprite into `web/public/sprites/` as
+3. `obtain.methods` tags each entry with how its game gives it (`how`), from
+   `encounters.json` and the game's evolution lines.
+4. `sprites.sync` downloads any missing sprite into `web/public/sprites/` as
    160px WebP and deletes unreferenced ones. It runs before anything is
    written, so a failed download leaves `data/` untouched.
-4. Writes `data/catalog/*.json` (one entry per line, so rule changes diff
+5. Writes `data/catalog/*.json` (one entry per line, so rule changes diff
    cleanly) and `data/evolutions/*.json`, then saves the API cache.
 
 ## Modules
@@ -30,6 +32,7 @@ Builds everything the web app reads. Python 3.11+, one dependency (Pillow).
 | `names.py` | Species names, form labels, display names. |
 | `sprites.py` | Picture choice per entry, Bulbapedia overrides, local copies. |
 | `evolution.py` | Chains → per-form lines and per-game condition text. |
+| `obtain.py` | How each game gives each form (`how` on an entry): `encounters.json`, then evolving, breeding and form changes. |
 | `links.py` | `livingdex check-links`: every Bulbapedia link against the live wiki. |
 
 ## Changing things

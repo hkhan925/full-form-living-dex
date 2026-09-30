@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { GameId } from "../catalog";
 import { type Evolutions, lineOf, loadEvolutions } from "../evolution";
-import { bulbapediaUrl, formLabel, plural } from "../format";
+import { bulbapediaUrl, formLabel, howLabels, plural } from "../format";
 import { type Layout, type PlacedEntry, runOf } from "../layout";
 import { EvolutionLine } from "./EvolutionLine";
 import { FormLabel } from "./FormLabel";
@@ -17,7 +17,7 @@ interface Props {
   onMark: (entry: PlacedEntry) => void;
 }
 
-/** What is in the tapped slot: name, dex number, evolution line, the run. */
+/** What is in the tapped slot: who it is, how to get it, and its evolution line. */
 export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) {
   // Retried on each new selection until it loads; see loadEvolutions.
   const [loaded, setLoaded] = useState<{ game: GameId; data: Evolutions } | null>(null);
@@ -38,6 +38,8 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
   const dex = layout.sections.find((s) => s.dex === entry.dex)?.label ?? entry.dex;
   const run = runOf(layout, entry);
   const steps = evolutions ? lineOf(evolutions, entry.form) : [];
+
+  const how = howLabels(entry);
 
   return (
     <div className="panel__body">
@@ -63,24 +65,33 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
           <p className="portrait__dex">
             {dex}
             {entry.dex_no !== null && ` #${entry.dex_no}`}
+            {run.length > 1 && <span className="run"> · {plural(run.length, "form")}</span>}
           </p>
-          {got !== null && (
-            <button
-              type="button"
-              className={`mark${got ? " is-on" : ""}`}
-              onClick={() => onMark(entry)}
-              aria-pressed={got}
-            >
-              <CheckIcon />
-              Caught
-            </button>
+          {how.length > 0 && (
+            <ul className="how" aria-label="How to get">
+              {how.map((label) => (
+                <li className="how__tag" key={label}>
+                  {label}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
+        {got !== null && (
+          <button
+            type="button"
+            className={`mark${got ? " is-on" : ""}`}
+            onClick={() => onMark(entry)}
+            aria-pressed={got}
+            aria-label="Caught"
+            title="Caught"
+          >
+            <CheckIcon />
+          </button>
+        )}
       </div>
 
       <EvolutionLine layout={layout} steps={steps} current={entry} onSelect={onSelectEntry} />
-
-      {run.length > 1 && <p className="eyebrow run">{plural(run.length, "form")}</p>}
     </div>
   );
 }

@@ -26,7 +26,13 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("opens on the first box", async ({ page }, info) => {
-  await expect(page.locator(".overview")).toBeVisible();
+  // A phone shows the game at a glance on the rail instead of the overview.
+  if (info.project.name.startsWith("phone")) {
+    await expect(page.locator(".overview")).toBeHidden();
+    await expect(page.locator(".rail__count").first()).toHaveText("299");
+  } else {
+    await expect(page.locator(".overview")).toBeVisible();
+  }
   // Nothing may push the page sideways at any width.
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -84,7 +90,7 @@ test("tracking marks slots caught", async ({ page }, info) => {
   await page.mouse.down();
   await expect(page.getByLabel(/, slot 2, caught$/)).toBeVisible();
   await page.mouse.up();
-  await expect(page.locator(".overview")).toBeVisible();
+  await expect(page.locator(".portrait")).toHaveCount(0);
 
   await page.getByLabel(/, slot 5$/).click();
   await page.getByRole("button", { name: "Caught", exact: true }).click();

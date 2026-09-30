@@ -197,6 +197,34 @@ legendaries, Kubfu and Meloetta; no raid or wild slot has one) and Kubfu
 evolves into both Urshifu with the scrolls, so those 27 and their form changes
 are the game's own. The Galarian birds and every other one need outside help.
 
+### How to get it
+
+The details panel says how a game gives a form: Wild, Raid, Gift, Trade,
+Evolve, Breed, Form change, or Another game. The first four come from each
+game's encounter tables as PKHeX reads them (`encounters.json` in the
+pipeline, read at PKHeX commit 542111f): wild slots and fixed overworld
+encounters are Wild; the game's own Tera raids, Max Raid dens and Dynamax
+Adventures are Raid; gifts, gift eggs and revived fossils are Gift; in-game
+trades are Trade. Event distributions, event raids and outbreaks, GO, and the
+Gen III statics behind event tickets are left out. So are Brilliant Diamond /
+Shining Pearl's Mew, Jirachi, Darkrai, Shaymin and Arceus, which need save data
+from Let's Go, Sword/Shield or Legends Arceus.
+
+A form with none of those gets Evolve if a form the game gives evolves into it
+(Z-A's Marine Vivillon, only from the gift Spewpa), then Breed if the game has
+eggs and a form it gives descends from this one (the Gen III babies), then Form
+change if the species switches forms in the game (`form_changes` in
+`rules.json`) and the game gives a sibling (Rotom's appliances, Furfrou's
+trims). Forms tagged `outside_help` say Another game. Everything else says
+nothing: in Brilliant Diamond / Shining Pearl, Let's Go and the Gen III games
+most of those are traded in from another game, but the outside-help check
+hasn't been run there. HOME gives nothing by itself, so it has no labels.
+
+Raid Alcremie count as Strawberry Sweet only, as PKHeX has it for Sword/Shield;
+the other sweets are Evolve from Milcery. Scatterbug and Spewpa are one form
+whatever their pattern, so a Vivillon pattern the game gives only through them
+is Evolve.
+
 ## Sprites
 
 PokéAPI's records link official artwork and HOME renders only for varieties.

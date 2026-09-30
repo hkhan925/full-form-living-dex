@@ -6,6 +6,9 @@
 
 export type Gender = "M" | "F";
 
+/** Ways a game gives a form; `change` is a form the Pokémon switches to in the game. */
+export type How = "wild" | "raid" | "gift" | "trade" | "evolve" | "breed" | "change";
+
 export interface Entry {
   /**
    * What the entry is, the same across settings and rebuilds: the form, ":m"
@@ -29,6 +32,8 @@ export interface Entry {
   appendix?: true;
   /** Held by the game, but only with outside help: HOME, an event, or breeding from one. */
   outside?: true;
+  /** How the game itself gives this form, where its encounter tables say. */
+  how?: How[];
   /** Only ever given at an event (Pikachu's caps in HOME). */
   gift?: true;
   /** No dex of the game numbers it; placed after its evolution family. */

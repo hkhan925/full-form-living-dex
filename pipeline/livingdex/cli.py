@@ -5,7 +5,7 @@ import argparse
 import json
 import sys
 
-from . import evolution, links, pokeapi, sprites
+from . import evolution, links, obtain, pokeapi, sprites
 from .catalog import GAMES, build_catalog, dumps
 from .paths import CATALOG_DIR, EVOLUTION_DIR, ROOT
 
@@ -24,6 +24,15 @@ def build_all():
         game: evolution.for_game(everything, game, {form for _, form in forms[game]})
         for game in GAMES
     }
+    # HOME gives nothing by itself; everything in it came from a game.
+    for game, catalog in catalogs.items():
+        if game == "home":
+            continue
+        how = obtain.methods(game, catalog, evolutions[game])
+        for section in catalog["sections"]:
+            for entry in section["entries"]:
+                if entry["form"] in how:
+                    entry["how"] = how[entry["form"]]
     return catalogs, evolutions, sources
 
 

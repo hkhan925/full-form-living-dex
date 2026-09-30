@@ -133,12 +133,13 @@ export default function App() {
               box={box}
               run={runBoxes}
               done={tracked?.done ?? null}
+              caught={tracked?.dexes ?? null}
               onNavigate={actions.goToBox}
             />
           </div>
 
           <aside
-            className="panel"
+            className={`panel${found || focused ? "" : " panel--idle"}`}
             ref={setPanel}
             // Up and down walk its buttons; up from the first goes back to the search.
             onKeyDown={(e) => {

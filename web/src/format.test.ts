@@ -4,6 +4,7 @@ import {
   bulbapediaUrl,
   formLabel,
   genderOf,
+  howLabels,
   labelParts,
   listNames,
   spanParts,
@@ -182,5 +183,13 @@ describe("listNames", () => {
     expect(listNames(["Zygarde", "Genesect", "Hoopa"], 2)).toBe(
       "Zygarde, Genesect, Hoopa and 2 others",
     );
+  });
+});
+
+describe("howLabels", () => {
+  it("names each way, and says Another game for a form the game can't give", () => {
+    expect(howLabels({ how: ["wild", "change"] })).toEqual(["Wild", "Form change"]);
+    expect(howLabels({ outside: true })).toEqual(["Another game"]);
+    expect(howLabels({})).toEqual([]);
   });
 });
