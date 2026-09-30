@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { GameId } from "../catalog";
 import { type Evolutions, lineOf, loadEvolutions } from "../evolution";
 import { bulbapediaUrl, formLabel, plural, spanLabel } from "../format";
 import { type Layout, type PlacedEntry, runOf } from "../layout";
@@ -15,22 +16,24 @@ interface Props {
 /** What is in the tapped slot: name, dex number, evolution line, the run. */
 export function Inspector({ layout, entry, onSelectEntry }: Props) {
   // Retried on each new selection until it loads; see loadEvolutions.
-  const [evolutions, setEvolutions] = useState<Evolutions | null>(null);
+  const [loaded, setLoaded] = useState<{ game: GameId; data: Evolutions } | null>(null);
+  const evolutions = loaded?.game === layout.game ? loaded.data : null;
   useEffect(() => {
     if (evolutions) return;
     let live = true;
-    loadEvolutions().then((data) => {
-      if (live && data) setEvolutions(data);
+    const game = layout.game;
+    loadEvolutions(game).then((data) => {
+      if (live && data) setLoaded({ game, data });
     });
     return () => {
       live = false;
     };
-  }, [evolutions, entry]);
+  }, [evolutions, layout.game, entry]);
 
   const form = formLabel(entry.display_name);
   const dex = layout.sections.find((s) => s.dex === entry.dex)?.label ?? entry.dex;
   const run = runOf(layout, entry);
-  const steps = evolutions ? lineOf(evolutions, entry.form, layout.game) : [];
+  const steps = evolutions ? lineOf(evolutions, entry.form) : [];
 
   return (
     <div className="panel__body">

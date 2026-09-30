@@ -1,6 +1,7 @@
+import type { GameId } from "./catalog";
 import type { Layout, PlacedEntry } from "./layout";
 
-/** data/evolutions.json, written by `livingdex build`. */
+/** data/evolutions/<game>.json, written by `livingdex build`. */
 export interface EvoNode {
   species: string;
   /** Null where any form of the species qualifies. */
@@ -11,8 +12,8 @@ export interface EvoNode {
 export interface EvoEdge {
   from: EvoNode;
   to: EvoNode;
-  /** Per game; never empty. */
-  conditions: Record<string, string[]>;
+  /** In this file's game; never empty. */
+  conditions: string[];
 }
 
 export interface Evolutions {
@@ -21,39 +22,37 @@ export interface Evolutions {
   lines: Record<string, { chain: number; edges: number[] }>;
 }
 
-let pending: Promise<Evolutions | null> | null = null;
+// One lazily loaded chunk per game.
+const modules = import.meta.glob<{ default: Evolutions }>("../../data/evolutions/*.json");
+const pending = new Map<GameId, Promise<Evolutions | null>>();
 
 /**
- * Loaded once, on the first slot tapped, as its own chunk. A failure resolves
- * null and is forgotten, so the next tap retries instead of the whole session
- * going without evolution lines.
+ * Loaded once per game, on the first slot tapped. A failure resolves null and
+ * is forgotten, so the next tap retries instead of the whole session going
+ * without evolution lines.
  */
-export function loadEvolutions(): Promise<Evolutions | null> {
-  pending ??= import("../../data/evolutions.json")
-    .then((m) => m.default as unknown as Evolutions)
-    .catch(() => {
-      pending = null;
-      return null;
-    });
-  return pending;
+export function loadEvolutions(game: GameId): Promise<Evolutions | null> {
+  let load = pending.get(game);
+  if (!load) {
+    load = modules[`../../data/evolutions/${game}.json`]()
+      .then((m) => m.default)
+      .catch(() => {
+        pending.delete(game);
+        return null;
+      });
+    pending.set(game, load);
+  }
+  return load;
 }
 
-export interface EvoStep {
-  from: EvoNode;
-  to: EvoNode;
-  conditions: string[];
-}
+export type EvoStep = EvoEdge;
 
-/** A form's line with one game's conditions picked out. */
-export function lineOf(data: Evolutions, form: string, game: string): EvoStep[] {
+/** A form's line, as the edges of its chain. */
+export function lineOf(data: Evolutions, form: string): EvoStep[] {
   const line = data.lines[form];
   if (!line) return [];
   const edges = data.chains[line.chain].edges;
-  return line.edges.map((i) => ({
-    from: edges[i].from,
-    to: edges[i].to,
-    conditions: edges[i].conditions[game] ?? [],
-  }));
+  return line.edges.map((i) => edges[i]);
 }
 
 export interface EvoStage {

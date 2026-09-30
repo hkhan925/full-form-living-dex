@@ -1,20 +1,24 @@
 import { describe, expect, it } from "vitest";
-import evolutionsJson from "../../data/evolutions.json";
 import type { GameId } from "./catalog";
 import { type Evolutions, type EvoNode, entryFor, lineOf, stagesOf } from "./evolution";
 import { computeLayout, defaultSettings } from "./layout";
 import { CATALOGS, entriesOf, GAME_IDS } from "./testCatalogs";
 
-const data = evolutionsJson as unknown as Evolutions;
+const files = import.meta.glob<Evolutions>("../../data/evolutions/*.json", {
+  eager: true,
+  import: "default",
+});
+const evolutionsOf = (game: GameId) => files[`../../data/evolutions/${game}.json`];
+const lineIn = (game: GameId, form: string) => lineOf(evolutionsOf(game), form);
 
 const layoutOf = (game: GameId) => computeLayout(CATALOGS[game], defaultSettings());
 
 const names = (game: GameId, form: string) =>
-  lineOf(data, form, game).map((s) => [s.from.name, s.to.name]);
+  lineIn(game, form).map((s) => [s.from.name, s.to.name]);
 
 describe("lineOf", () => {
   it("has nothing to say about a form that is in no chain", () => {
-    expect(lineOf(data, "not-a-pokemon", "scarlet-violet")).toEqual([]);
+    expect(lineIn("scarlet-violet", "not-a-pokemon")).toEqual([]);
   });
 
   it("keeps the two Woopers apart", () => {
@@ -29,16 +33,16 @@ describe("lineOf", () => {
   });
 
   it("answers each game in its own terms", () => {
-    const [step] = lineOf(data, "qwilfish-hisui", "legends-arceus");
+    const [step] = lineIn("legends-arceus", "qwilfish-hisui");
     expect(step.conditions.join()).toContain("Strong Style");
-    const [za] = lineOf(data, "qwilfish-hisui", "legends-za");
+    const [za] = lineIn("legends-za", "qwilfish-hisui");
     expect(za.conditions.join()).not.toContain("Strong Style");
   });
 
   it("never returns a step with nothing to do", () => {
     for (const game of GAME_IDS) {
-      for (const form of Object.keys(data.lines)) {
-        for (const step of lineOf(data, form, game)) {
+      for (const form of Object.keys(evolutionsOf(game).lines)) {
+        for (const step of lineIn(game, form)) {
           expect(step.conditions.length, `${form} in ${game}`).toBeGreaterThan(0);
         }
       }
@@ -48,7 +52,7 @@ describe("lineOf", () => {
 
 describe("stagesOf", () => {
   const staged = (game: GameId, form: string) =>
-    stagesOf(lineOf(data, form, game)).map((s) => [s.stage, s.node.name]);
+    stagesOf(lineIn(game, form)).map((s) => [s.stage, s.node.name]);
 
   it("has nothing for a form with no line", () => {
     expect(stagesOf([])).toEqual([]);
@@ -96,8 +100,8 @@ describe("stagesOf", () => {
 
   it("puts every Pokemon of every line in exactly once", () => {
     for (const game of GAME_IDS) {
-      for (const form of Object.keys(data.lines)) {
-        const stages = stagesOf(lineOf(data, form, game));
+      for (const form of Object.keys(evolutionsOf(game).lines)) {
+        const stages = stagesOf(lineIn(game, form));
         if (stages.length === 0) continue;
 
         const ids = stages.map((s) => `${s.node.species}/${s.node.form ?? ""}`);
@@ -115,8 +119,8 @@ describe("stagesOf", () => {
 
   it("gives the first form no conditions and every other one some", () => {
     for (const game of GAME_IDS) {
-      for (const form of Object.keys(data.lines)) {
-        for (const s of stagesOf(lineOf(data, form, game))) {
+      for (const form of Object.keys(evolutionsOf(game).lines)) {
+        for (const s of stagesOf(lineIn(game, form))) {
           const where = `${form} in ${game}: ${s.node.name}`;
           if (s.stage === 1) expect(s.conditions, where).toEqual([]);
           else expect(s.conditions.length, where).toBeGreaterThan(0);
@@ -151,11 +155,14 @@ describe("entryFor", () => {
 
 describe("the file the panel reads", () => {
   it("points every line at edges that exist", () => {
-    for (const [form, line] of Object.entries(data.lines)) {
-      const chain = data.chains[line.chain];
-      expect(chain, form).toBeDefined();
-      for (const i of line.edges) {
-        expect(chain.edges[i], `${form} edge ${i}`).toBeDefined();
+    for (const game of GAME_IDS) {
+      const data = evolutionsOf(game);
+      for (const [form, line] of Object.entries(data.lines)) {
+        const chain = data.chains[line.chain];
+        expect(chain, `${form} in ${game}`).toBeDefined();
+        for (const i of line.edges) {
+          expect(chain.edges[i], `${form} edge ${i} in ${game}`).toBeDefined();
+        }
       }
     }
   });
@@ -166,7 +173,7 @@ describe("the file the panel reads", () => {
     // is checked: more than half of a dex evolves one way or the other.
     for (const game of GAME_IDS) {
       const forms = entriesOf(CATALOGS[game]).map((e) => e.form);
-      const covered = forms.filter((f) => f in data.lines).length;
+      const covered = forms.filter((f) => f in evolutionsOf(game).lines).length;
       expect(covered / forms.length, game).toBeGreaterThan(0.5);
     }
   });
@@ -178,7 +185,7 @@ describe("the file the panel reads", () => {
     for (const game of GAME_IDS) {
       const layout = layoutOf(game);
       for (const entry of layout.entries) {
-        if (!(entry.form in data.lines)) continue;
+        if (!(entry.form in evolutionsOf(game).lines)) continue;
         const found = entryFor(layout, {
           species: entry.species,
           form: entry.form,

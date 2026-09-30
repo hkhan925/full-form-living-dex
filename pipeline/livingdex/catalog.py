@@ -152,9 +152,17 @@ def expand_species(species, dex, game):
     return entries
 
 
-def _entry(raw, dex_no, repeat, undexed=False):
+def entry_id(form, gender, dex=None):
+    """What an entry is, stable across settings and rebuilds: its form, its sex
+    where that is a flag, and the dex for a species repeated in a later one. A
+    national section's entries share ids with the regional ones they replace."""
+    return form + (f":{gender.lower()}" if gender else "") + (f"@{dex}" if dex else "")
+
+
+def _entry(raw, dex_no, repeat, undexed=False, dex=None):
     """The published shape of an entry. Tags are written only when set."""
     out = {
+        "id": entry_id(raw["form"], raw["gender"], dex if repeat else None),
         "species": raw["species"],
         "form": raw["form"],
         "gender": raw["gender"],
@@ -220,7 +228,7 @@ def build_catalog(game):
             ]
             for name, dex_no, raw in batch:
                 repeat = name in seen and dex not in NATIONAL_DEXES
-                entry = _entry(raw, dex_no, repeat, undexed=dex_no is None)
+                entry = _entry(raw, dex_no, repeat, undexed=dex_no is None, dex=dex)
                 sources[entry["sprite"]] = raw["_source"]
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)

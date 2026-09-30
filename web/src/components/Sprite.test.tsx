@@ -4,6 +4,7 @@ import type { Entry } from "../catalog";
 import { Sprite } from "./Sprite";
 
 const entry = (overrides: Partial<Entry> = {}): Entry => ({
+  id: "watchog",
   species: "watchog",
   form: "watchog",
   gender: null,

@@ -7,8 +7,8 @@ how to run it; this file covers what you need to change it safely.
 ## Shape
 
 - `pipeline/` (Python) builds the data from PokéAPI: `livingdex build` writes
-  `data/catalog/<game>.json`, `data/evolutions.json` and `web/public/sprites/`.
-  See `pipeline/AGENTS.md`.
+  `data/catalog/<game>.json`, `data/evolutions/<game>.json` and
+  `web/public/sprites/`. See `pipeline/AGENTS.md`.
 - `data/` is generated and committed. Never edit it by hand. A pipeline test
   fails if it differs from a fresh build.
 - `web/` (React, Vite, TypeScript) imports `data/` directly and does everything

@@ -7,22 +7,24 @@ import sys
 
 from . import evolution, links, pokeapi, sprites
 from .catalog import GAMES, build_catalog, dumps
-from .paths import CATALOG_DIR, EVOLUTIONS, ROOT
+from .paths import CATALOG_DIR, EVOLUTION_DIR, ROOT
 
 
 def build_all():
-    """Every catalogue, the evolution file, and the sprite sources they need."""
-    catalogs, sources = {}, {}
+    """Every catalogue, every evolution file, and the sprite sources they need."""
+    catalogs, sources, forms = {}, {}, {}
     for game in GAMES:
         catalogs[game], game_sources = build_catalog(game)
         sources.update(game_sources)
-    forms = {
-        (e["species"], e["form"])
-        for c in catalogs.values()
-        for s in c["sections"]
-        for e in s["entries"]
+        forms[game] = {
+            (e["species"], e["form"]) for s in catalogs[game]["sections"] for e in s["entries"]
+        }
+    everything = evolution.build(set().union(*forms.values()))
+    evolutions = {
+        game: evolution.for_game(everything, game, {form for _, form in forms[game]})
+        for game in GAMES
     }
-    return catalogs, evolution.build(forms), sources
+    return catalogs, evolutions, sources
 
 
 def build():
@@ -33,15 +35,18 @@ def build():
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     for game, catalog in catalogs.items():
         (CATALOG_DIR / f"{game}.json").write_text(dumps(catalog), "utf-8")
-    EVOLUTIONS.write_text(json.dumps(evolutions, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    EVOLUTION_DIR.mkdir(parents=True, exist_ok=True)
+    for game, data in evolutions.items():
+        text = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+        (EVOLUTION_DIR / f"{game}.json").write_text(text, "utf-8")
     pokeapi.save()
 
     for game, catalog in catalogs.items():
         counts = " · ".join(f"{s['label']} {len(s['entries'])}" for s in catalog["sections"])
-        print(f"{game:<15} {counts}")
-    print(f"evolutions     {len(evolutions['chains'])} chains, {len(evolutions['lines'])} forms")
+        lines = len(evolutions[game]["lines"])
+        print(f"{game:<15} {counts} · {lines} with an evolution line")
     print(f"sprites        {len(sources)} files, {fetched} fetched, {removed} removed")
-    print(f"wrote {CATALOG_DIR.relative_to(ROOT)}/, {EVOLUTIONS.relative_to(ROOT)}")
+    print(f"wrote {CATALOG_DIR.relative_to(ROOT)}/, {EVOLUTION_DIR.relative_to(ROOT)}/")
 
 
 def check_links():

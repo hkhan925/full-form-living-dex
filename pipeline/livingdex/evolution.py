@@ -12,8 +12,9 @@ Three things make this more than walking PokéAPI's chain tree:
 - Legends Arceus has no trading, and PokéAPI has no Hisui row for any trade
   evolution, so there a trade becomes "Use <held item>" or a Linking Cord.
 
-The output is data/evolutions.json: chains of edges, each edge with every
-game's conditions, and for each form the indices of the edges in its line.
+The output is data/evolutions/<game>.json: the chains of edges the game's forms
+use, each edge with that game's conditions, and for each form the indices of the
+edges in its line.
 """
 
 from .catalog import GAMES
@@ -240,7 +241,8 @@ def _node(species, form):
 
 
 def build(forms):
-    """The evolution file for a set of (species, form) pairs."""
+    """Every game's conditions for a set of (species, form) pairs. `for_game`
+    cuts one game's file from it."""
     forms = set(forms)
     chains, index, lines = [], {}, {}
     for species, form in sorted(forms):
@@ -270,3 +272,18 @@ def build(forms):
         if picked:
             lines[form] = {"chain": index[url], "edges": picked}
     return {"chains": [published for _, published in chains], "lines": lines}
+
+
+def for_game(evolutions, game, forms):
+    """One game's file: the lines of its forms, the chains they point at, and
+    only its own conditions. A line keeps steps that leave the game."""
+    chains, index, lines = [], {}, {}
+    for form, line in evolutions["lines"].items():
+        if form not in forms:
+            continue
+        if line["chain"] not in index:
+            index[line["chain"]] = len(chains)
+            edges = evolutions["chains"][line["chain"]]["edges"]
+            chains.append({"edges": [{**e, "conditions": e["conditions"][game]} for e in edges]})
+        lines[form] = {"chain": index[line["chain"]], "edges": line["edges"]}
+    return {"chains": chains, "lines": lines}

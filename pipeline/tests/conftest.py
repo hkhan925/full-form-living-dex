@@ -3,7 +3,7 @@ import json
 import pytest
 
 from livingdex.catalog import GAMES
-from livingdex.paths import CATALOG_DIR, EVOLUTIONS
+from livingdex.paths import CATALOG_DIR, EVOLUTION_DIR
 
 
 @pytest.fixture(scope="session")
@@ -13,7 +13,7 @@ def catalogs():
 
 @pytest.fixture(scope="session")
 def evolutions():
-    return json.loads(EVOLUTIONS.read_text("utf-8"))
+    return {g: json.loads((EVOLUTION_DIR / f"{g}.json").read_text("utf-8")) for g in GAMES}
 
 
 def entries(catalog, dex=None):
