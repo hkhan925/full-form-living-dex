@@ -84,8 +84,18 @@ export function SettingsPanel({
     </div>
   );
 
-  const { legendary, gender, repeats, national, appendix, outside, gifts, undexed, reducible } =
-    options;
+  const {
+    legendary,
+    gender,
+    repeats,
+    national,
+    appendix,
+    outside,
+    gifts,
+    undexed,
+    undexedLegendaries,
+    reducible,
+  } = options;
   const firstThree = (names: string[]) =>
     listNames(names.slice(0, 3), Math.max(0, names.length - 3));
 
@@ -192,6 +202,15 @@ export function SettingsPanel({
               "Unnumbered evolutions",
               listNames(undexed.species),
               `+${undexed.slots}`,
+            )}
+
+          {undexedLegendaries.slots > 0 &&
+            toggle(
+              settings.undexed_legendaries,
+              (on) => set("undexed_legendaries", on),
+              "Unnumbered legendaries",
+              "after the last numbered slot",
+              `+${undexedLegendaries.slots}`,
             )}
 
           {reducible.map(({ species, label, forms, levels }) => {

@@ -193,6 +193,32 @@ describe("settings", () => {
     ).toEqual(["perrserker"]);
   });
 
+  it("add the legendaries no dex places after the last numbered slot", () => {
+    const base = layout("scarlet-violet");
+    const sv = layout("scarlet-violet", { undexed_legendaries: true });
+    const late = sv.entries.filter((e) => e.undexed_legendary);
+    expect(late.length).toBe(69);
+    expect(sv.entries.slice(0, base.entries.length)).toEqual(base.entries);
+    expect(late[0]).toMatchObject({
+      dex: "blueberry",
+      species: "articuno",
+      dex_no: null,
+      position: base.entries.at(-1)!.position + 1,
+    });
+    expect(sv.entries.at(-1)!.species).toBe("enamorus");
+    // Snacksworth's legendaries and Kubfu are the game's own; the rest come through HOME.
+    const own = layout("scarlet-violet", { undexed_legendaries: true, outside_help: false });
+    expect(own.entries.filter((e) => e.undexed_legendary).length).toBe(27);
+    expect(own.entries.some((e) => e.form === "articuno-galar")).toBe(false);
+    const options = (s: Partial<Settings>) =>
+      optionsFor(CATALOGS["scarlet-violet"], { ...defaultSettings(), ...s });
+    expect(options({}).undexedLegendaries.slots).toBe(69);
+    expect(options({ outside_help: false }).undexedLegendaries.slots).toBe(27);
+    // Arceus's plates wait for both legendary toggles.
+    expect(options({}).legendary.species).not.toContain("Arceus");
+    expect(options({ undexed_legendaries: true }).legendary.species).toContain("Arceus");
+  });
+
   it("drop the female slots when gender differences are off", () => {
     const l = layout("legends-za", { gender_differences: false });
     expect(l.entries.filter((e) => e.gender === "F")).toEqual([]);
@@ -217,6 +243,8 @@ const VARIANTS: Partial<Settings>[] = [
   { outside_help: false },
   { undexed: true },
   { gifts: true },
+  { undexed_legendaries: true },
+  { undexed_legendaries: true, legendary_forms: "all", outside_help: false },
 ];
 
 describe.each(GAME_IDS)("%s under every setting", (game) => {
@@ -228,7 +256,9 @@ describe.each(GAME_IDS)("%s under every setting", (game) => {
       expect(run.map((e) => e.position)).toEqual(
         Array.from({ length: run.length }, (_, i) => s.start_position + i),
       );
-      const numbered = run.filter((e) => !e.appendix && !e.undexed).map((e) => e.dex_no!);
+      const numbered = run
+        .filter((e) => !e.appendix && !e.undexed && !e.undexed_legendary)
+        .map((e) => e.dex_no!);
       expect(numbered).toEqual([...numbered].sort((a, b) => a - b));
     }
     for (const e of l.entries)

@@ -87,3 +87,8 @@ def is_gift(game, form):
 def undexed_species(game):
     """Species the game holds that none of its dexes number."""
     return _load()["undexed"].get(game, ())
+
+
+def undexed_legendaries(game):
+    """Legendaries the game holds that no dex numbers and no family places."""
+    return _load()["undexed_legendaries"].get(game, ())

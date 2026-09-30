@@ -47,9 +47,19 @@ export function useApp() {
             national_dex: settings.national_dex,
             outside_help: settings.outside_help,
             undexed: settings.undexed,
+            undexed_legendaries: settings.undexed_legendaries,
+            legendary_forms: settings.legendary_forms,
           })
         : null,
-    [catalog, loading, settings.national_dex, settings.outside_help, settings.undexed],
+    [
+      catalog,
+      loading,
+      settings.national_dex,
+      settings.outside_help,
+      settings.undexed,
+      settings.undexed_legendaries,
+      settings.legendary_forms,
+    ],
   );
   const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
 

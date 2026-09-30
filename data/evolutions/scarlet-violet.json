@@ -1919,6 +1919,55 @@
    "edges": [
     {
      "from": {
+      "species": "cosmog",
+      "form": null,
+      "name": "Cosmog"
+     },
+     "to": {
+      "species": "cosmoem",
+      "form": null,
+      "name": "Cosmoem"
+     },
+     "conditions": [
+      "Level 43"
+     ]
+    },
+    {
+     "from": {
+      "species": "cosmoem",
+      "form": null,
+      "name": "Cosmoem"
+     },
+     "to": {
+      "species": "solgaleo",
+      "form": null,
+      "name": "Solgaleo"
+     },
+     "conditions": [
+      "Level 53"
+     ]
+    },
+    {
+     "from": {
+      "species": "cosmoem",
+      "form": null,
+      "name": "Cosmoem"
+     },
+     "to": {
+      "species": "lunala",
+      "form": null,
+      "name": "Lunala"
+     },
+     "conditions": [
+      "Level 53"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
       "species": "cottonee",
       "form": null,
       "name": "Cottonee"
@@ -4902,6 +4951,40 @@
    "edges": [
     {
      "from": {
+      "species": "kubfu",
+      "form": null,
+      "name": "Kubfu"
+     },
+     "to": {
+      "species": "urshifu",
+      "form": "urshifu-single-strike",
+      "name": "Urshifu (Single Strike Style)"
+     },
+     "conditions": [
+      "Use Scroll of Darkness"
+     ]
+    },
+    {
+     "from": {
+      "species": "kubfu",
+      "form": null,
+      "name": "Kubfu"
+     },
+     "to": {
+      "species": "urshifu",
+      "form": "urshifu-rapid-strike",
+      "name": "Urshifu (Rapid Strike Style)"
+     },
+     "conditions": [
+      "Use Scroll of Waters"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
       "species": "larvesta",
       "form": null,
       "name": "Larvesta"
@@ -7870,26 +7953,42 @@
     1
    ]
   },
-  "cottonee": {
+  "cosmoem": {
    "chain": 70,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "cosmog": {
+   "chain": 70,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "cottonee": {
+   "chain": 71,
    "edges": [
     0
    ]
   },
   "crabominable": {
-   "chain": 71,
+   "chain": 72,
    "edges": [
     0
    ]
   },
   "crabrawler": {
-   "chain": 71,
+   "chain": 72,
    "edges": [
     0
    ]
   },
   "cranidos": {
-   "chain": 72,
+   "chain": 73,
    "edges": [
     0
    ]
@@ -7901,20 +8000,20 @@
    ]
   },
   "croagunk": {
-   "chain": 73,
+   "chain": 74,
    "edges": [
     0
    ]
   },
   "crocalor": {
-   "chain": 74,
+   "chain": 75,
    "edges": [
     0,
     1
    ]
   },
   "croconaw": {
-   "chain": 75,
+   "chain": 76,
    "edges": [
     0,
     1
@@ -7933,13 +8032,13 @@
    ]
   },
   "cutiefly": {
-   "chain": 76,
+   "chain": 77,
    "edges": [
     0
    ]
   },
   "cyndaquil": {
-   "chain": 77,
+   "chain": 78,
    "edges": [
     0,
     1,
@@ -7947,13 +8046,13 @@
    ]
   },
   "dachsbun": {
-   "chain": 78,
+   "chain": 79,
    "edges": [
     0
    ]
   },
   "dartrix": {
-   "chain": 79,
+   "chain": 80,
    "edges": [
     0,
     1,
@@ -7961,7 +8060,7 @@
    ]
   },
   "decidueye": {
-   "chain": 79,
+   "chain": 80,
    "edges": [
     0,
     1,
@@ -7969,7 +8068,7 @@
    ]
   },
   "decidueye-hisui": {
-   "chain": 79,
+   "chain": 80,
    "edges": [
     0,
     1,
@@ -7977,31 +8076,31 @@
    ]
   },
   "deerling-autumn": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     2
    ]
   },
   "deerling-spring": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     0
    ]
   },
   "deerling-summer": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     1
    ]
   },
   "deerling-winter": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     3
    ]
   },
   "deino": {
-   "chain": 81,
+   "chain": 82,
    "edges": [
     0,
     1
@@ -8015,13 +8114,13 @@
    ]
   },
   "dewgong": {
-   "chain": 82,
+   "chain": 83,
    "edges": [
     0
    ]
   },
   "dewott": {
-   "chain": 83,
+   "chain": 84,
    "edges": [
     0,
     1,
@@ -8035,13 +8134,13 @@
    ]
   },
   "diglett": {
-   "chain": 84,
+   "chain": 85,
    "edges": [
     0
    ]
   },
   "diglett-alola": {
-   "chain": 84,
+   "chain": 85,
    "edges": [
     1
    ]
@@ -8056,13 +8155,13 @@
    ]
   },
   "dodrio": {
-   "chain": 85,
+   "chain": 86,
    "edges": [
     0
    ]
   },
   "doduo": {
-   "chain": 85,
+   "chain": 86,
    "edges": [
     0
    ]
@@ -8075,47 +8174,47 @@
    ]
   },
   "donphan": {
-   "chain": 86,
-   "edges": [
-    0
-   ]
-  },
-  "dragalge": {
    "chain": 87,
    "edges": [
     0
    ]
   },
-  "dragapult": {
+  "dragalge": {
    "chain": 88,
+   "edges": [
+    0
+   ]
+  },
+  "dragapult": {
+   "chain": 89,
    "edges": [
     0,
     1
    ]
   },
   "dragonair": {
-   "chain": 89,
+   "chain": 90,
    "edges": [
     0,
     1
    ]
   },
   "dragonite": {
-   "chain": 89,
+   "chain": 90,
    "edges": [
     0,
     1
    ]
   },
   "drakloak": {
-   "chain": 88,
+   "chain": 89,
    "edges": [
     0,
     1
    ]
   },
   "dratini": {
-   "chain": 89,
+   "chain": 90,
    "edges": [
     0,
     1
@@ -8128,84 +8227,84 @@
    ]
   },
   "dreepy": {
-   "chain": 88,
+   "chain": 89,
    "edges": [
     0,
     1
    ]
   },
   "drifblim": {
-   "chain": 90,
-   "edges": [
-    0
-   ]
-  },
-  "drifloon": {
-   "chain": 90,
-   "edges": [
-    0
-   ]
-  },
-  "drilbur": {
    "chain": 91,
    "edges": [
     0
    ]
   },
-  "drizzile": {
+  "drifloon": {
+   "chain": 91,
+   "edges": [
+    0
+   ]
+  },
+  "drilbur": {
    "chain": 92,
+   "edges": [
+    0
+   ]
+  },
+  "drizzile": {
+   "chain": 93,
    "edges": [
     0,
     1
    ]
   },
   "drowzee": {
-   "chain": 93,
-   "edges": [
-    0
-   ]
-  },
-  "ducklett": {
    "chain": 94,
    "edges": [
     0
    ]
   },
-  "dudunsparce-three-segment": {
+  "ducklett": {
    "chain": 95,
+   "edges": [
+    0
+   ]
+  },
+  "dudunsparce-three-segment": {
+   "chain": 96,
    "edges": [
     0,
     1
    ]
   },
   "dudunsparce-two-segment": {
-   "chain": 95,
+   "chain": 96,
    "edges": [
     0,
     1
    ]
   },
   "dugtrio": {
-   "chain": 84,
+   "chain": 85,
    "edges": [
     0
    ]
   },
   "dugtrio-alola": {
-   "chain": 84,
+   "chain": 85,
    "edges": [
     1
    ]
   },
   "dunsparce": {
-   "chain": 95,
+   "chain": 96,
    "edges": [
     0,
     1
    ]
   },
   "duosion": {
-   "chain": 96,
+   "chain": 97,
    "edges": [
     0,
     1
@@ -8218,42 +8317,42 @@
    ]
   },
   "dusclops": {
-   "chain": 97,
+   "chain": 98,
    "edges": [
     0,
     1
    ]
   },
   "dusknoir": {
-   "chain": 97,
+   "chain": 98,
    "edges": [
     0,
     1
    ]
   },
   "duskull": {
-   "chain": 97,
+   "chain": 98,
    "edges": [
     0,
     1
    ]
   },
   "eelektrik": {
-   "chain": 98,
+   "chain": 99,
    "edges": [
     0,
     1
    ]
   },
   "eelektross": {
-   "chain": 98,
+   "chain": 99,
    "edges": [
     0,
     1
    ]
   },
   "eevee": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -8272,60 +8371,60 @@
    ]
   },
   "electabuzz": {
-   "chain": 100,
+   "chain": 101,
    "edges": [
     0,
     1
    ]
   },
   "electivire": {
-   "chain": 100,
+   "chain": 101,
    "edges": [
     0,
     1
    ]
   },
   "electrode": {
-   "chain": 101,
+   "chain": 102,
    "edges": [
     0
    ]
   },
   "electrode-hisui": {
-   "chain": 101,
+   "chain": 102,
    "edges": [
     1
    ]
   },
   "elekid": {
-   "chain": 100,
+   "chain": 101,
    "edges": [
     0,
     1
    ]
   },
   "emboar": {
-   "chain": 102,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "empoleon": {
    "chain": 103,
    "edges": [
     0,
     1
    ]
   },
-  "espathra": {
+  "empoleon": {
    "chain": 104,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "espathra": {
+   "chain": 105,
    "edges": [
     0
    ]
   },
   "espeon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -8338,47 +8437,47 @@
    ]
   },
   "espurr": {
-   "chain": 105,
+   "chain": 106,
    "edges": [
     0,
     1
    ]
   },
   "excadrill": {
-   "chain": 91,
+   "chain": 92,
    "edges": [
     0
    ]
   },
   "exeggcute": {
-   "chain": 106,
+   "chain": 107,
    "edges": [
     0,
     1
    ]
   },
   "exeggutor": {
-   "chain": 106,
+   "chain": 107,
    "edges": [
     0,
     1
    ]
   },
   "exeggutor-alola": {
-   "chain": 106,
+   "chain": 107,
    "edges": [
     0,
     1
    ]
   },
   "farigiraf": {
-   "chain": 107,
+   "chain": 108,
    "edges": [
     0
    ]
   },
   "feebas": {
-   "chain": 108,
+   "chain": 109,
    "edges": [
     0
    ]
@@ -8391,26 +8490,26 @@
    ]
   },
   "feraligatr": {
-   "chain": 75,
+   "chain": 76,
    "edges": [
     0,
     1
    ]
   },
   "fidough": {
-   "chain": 78,
+   "chain": 79,
    "edges": [
     0
    ]
   },
   "finizen": {
-   "chain": 109,
+   "chain": 110,
    "edges": [
     0
    ]
   },
   "finneon": {
-   "chain": 110,
+   "chain": 111,
    "edges": [
     0
    ]
@@ -8423,35 +8522,35 @@
    ]
   },
   "flabebe-blue": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     3,
     8
    ]
   },
   "flabebe-orange": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     2,
     7
    ]
   },
   "flabebe-red": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     0,
     5
    ]
   },
   "flabebe-white": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     4,
     9
    ]
   },
   "flabebe-yellow": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     1,
     6
@@ -8467,7 +8566,7 @@
    ]
   },
   "flareon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -8480,21 +8579,21 @@
    ]
   },
   "fletchinder": {
-   "chain": 112,
+   "chain": 113,
    "edges": [
     0,
     1
    ]
   },
   "fletchling": {
-   "chain": 112,
+   "chain": 113,
    "edges": [
     0,
     1
    ]
   },
   "flittle": {
-   "chain": 104,
+   "chain": 105,
    "edges": [
     0
    ]
@@ -8506,91 +8605,91 @@
    ]
   },
   "floette-blue": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     3,
     8
    ]
   },
   "floette-orange": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     2,
     7
    ]
   },
   "floette-red": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     0,
     5
    ]
   },
   "floette-white": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     4,
     9
    ]
   },
   "floette-yellow": {
-   "chain": 111,
+   "chain": 112,
    "edges": [
     1,
     6
    ]
   },
   "floragato": {
-   "chain": 113,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "florges-blue": {
-   "chain": 111,
-   "edges": [
-    3,
-    8
-   ]
-  },
-  "florges-orange": {
-   "chain": 111,
-   "edges": [
-    2,
-    7
-   ]
-  },
-  "florges-red": {
-   "chain": 111,
-   "edges": [
-    0,
-    5
-   ]
-  },
-  "florges-white": {
-   "chain": 111,
-   "edges": [
-    4,
-    9
-   ]
-  },
-  "florges-yellow": {
-   "chain": 111,
-   "edges": [
-    1,
-    6
-   ]
-  },
-  "flygon": {
    "chain": 114,
    "edges": [
     0,
     1
    ]
   },
-  "fomantis": {
+  "florges-blue": {
+   "chain": 112,
+   "edges": [
+    3,
+    8
+   ]
+  },
+  "florges-orange": {
+   "chain": 112,
+   "edges": [
+    2,
+    7
+   ]
+  },
+  "florges-red": {
+   "chain": 112,
+   "edges": [
+    0,
+    5
+   ]
+  },
+  "florges-white": {
+   "chain": 112,
+   "edges": [
+    4,
+    9
+   ]
+  },
+  "florges-yellow": {
+   "chain": 112,
+   "edges": [
+    1,
+    6
+   ]
+  },
+  "flygon": {
    "chain": 115,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "fomantis": {
+   "chain": 116,
    "edges": [
     0
    ]
@@ -8602,7 +8701,7 @@
    ]
   },
   "forretress": {
-   "chain": 116,
+   "chain": 117,
    "edges": [
     0
    ]
@@ -8622,54 +8721,54 @@
    ]
   },
   "froakie": {
-   "chain": 117,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "frogadier": {
-   "chain": 117,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "froslass": {
    "chain": 118,
    "edges": [
     0,
     1
    ]
   },
-  "frosmoth": {
+  "frogadier": {
+   "chain": 118,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "froslass": {
    "chain": 119,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "frosmoth": {
+   "chain": 120,
    "edges": [
     0
    ]
   },
   "fuecoco": {
-   "chain": 74,
+   "chain": 75,
    "edges": [
     0,
     1
    ]
   },
   "furret": {
-   "chain": 120,
+   "chain": 121,
    "edges": [
     0
    ]
   },
   "gabite": {
-   "chain": 121,
+   "chain": 122,
    "edges": [
     0,
     1
    ]
   },
   "gallade": {
-   "chain": 122,
+   "chain": 123,
    "edges": [
     0,
     1,
@@ -8677,20 +8776,20 @@
    ]
   },
   "galvantula": {
-   "chain": 123,
+   "chain": 124,
    "edges": [
     0
    ]
   },
   "garchomp": {
-   "chain": 121,
+   "chain": 122,
    "edges": [
     0,
     1
    ]
   },
   "gardevoir": {
-   "chain": 122,
+   "chain": 123,
    "edges": [
     0,
     1,
@@ -8698,79 +8797,79 @@
    ]
   },
   "garganacl": {
-   "chain": 124,
+   "chain": 125,
    "edges": [
     0,
     1
    ]
   },
   "gastly": {
-   "chain": 125,
+   "chain": 126,
    "edges": [
     0,
     1
    ]
   },
   "gastrodon-east": {
-   "chain": 126,
+   "chain": 127,
    "edges": [
     1
    ]
   },
   "gastrodon-west": {
-   "chain": 126,
+   "chain": 127,
    "edges": [
     0
    ]
   },
   "gengar": {
-   "chain": 125,
+   "chain": 126,
    "edges": [
     0,
     1
    ]
   },
   "geodude": {
-   "chain": 127,
+   "chain": 128,
    "edges": [
     0,
     2
    ]
   },
   "geodude-alola": {
-   "chain": 127,
+   "chain": 128,
    "edges": [
     1,
     3
    ]
   },
   "gholdengo": {
-   "chain": 128,
+   "chain": 129,
    "edges": [
     0
    ]
   },
   "gible": {
-   "chain": 121,
+   "chain": 122,
    "edges": [
     0,
     1
    ]
   },
   "gimmighoul-chest": {
-   "chain": 128,
+   "chain": 129,
    "edges": [
     0
    ]
   },
   "girafarig": {
-   "chain": 107,
+   "chain": 108,
    "edges": [
     0
    ]
   },
   "glaceon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -8783,32 +8882,32 @@
    ]
   },
   "glalie": {
-   "chain": 118,
+   "chain": 119,
    "edges": [
     0,
     1
    ]
   },
   "gligar": {
-   "chain": 129,
+   "chain": 130,
    "edges": [
     0
    ]
   },
   "glimmet": {
-   "chain": 130,
+   "chain": 131,
    "edges": [
     0
    ]
   },
   "glimmora": {
-   "chain": 130,
+   "chain": 131,
    "edges": [
     0
    ]
   },
   "gliscor": {
-   "chain": 129,
+   "chain": 130,
    "edges": [
     0
    ]
@@ -8822,45 +8921,45 @@
    ]
   },
   "gogoat": {
-   "chain": 131,
-   "edges": [
-    0
-   ]
-  },
-  "golduck": {
    "chain": 132,
    "edges": [
     0
    ]
   },
+  "golduck": {
+   "chain": 133,
+   "edges": [
+    0
+   ]
+  },
   "golem": {
-   "chain": 127,
+   "chain": 128,
    "edges": [
     0,
     2
    ]
   },
   "golem-alola": {
-   "chain": 127,
+   "chain": 128,
    "edges": [
     1,
     3
    ]
   },
   "golett": {
-   "chain": 133,
+   "chain": 134,
    "edges": [
     0
    ]
   },
   "golurk": {
-   "chain": 133,
+   "chain": 134,
    "edges": [
     0
    ]
   },
   "goodra": {
-   "chain": 134,
+   "chain": 135,
    "edges": [
     0,
     1,
@@ -8869,7 +8968,7 @@
    ]
   },
   "goodra-hisui": {
-   "chain": 134,
+   "chain": 135,
    "edges": [
     0,
     1,
@@ -8878,7 +8977,7 @@
    ]
   },
   "goomy": {
-   "chain": 134,
+   "chain": 135,
    "edges": [
     0,
     1,
@@ -8887,106 +8986,106 @@
    ]
   },
   "gothita": {
-   "chain": 135,
+   "chain": 136,
    "edges": [
     0,
     1
    ]
   },
   "gothitelle": {
-   "chain": 135,
+   "chain": 136,
    "edges": [
     0,
     1
    ]
   },
   "gothorita": {
-   "chain": 135,
+   "chain": 136,
    "edges": [
     0,
     1
    ]
   },
   "grafaiai": {
-   "chain": 136,
-   "edges": [
-    0
-   ]
-  },
-  "granbull": {
    "chain": 137,
    "edges": [
     0
    ]
   },
+  "granbull": {
+   "chain": 138,
+   "edges": [
+    0
+   ]
+  },
   "graveler": {
-   "chain": 127,
+   "chain": 128,
    "edges": [
     0,
     2
    ]
   },
   "graveler-alola": {
-   "chain": 127,
+   "chain": 128,
    "edges": [
     1,
     3
    ]
   },
   "greavard": {
-   "chain": 138,
-   "edges": [
-    0
-   ]
-  },
-  "greedent": {
    "chain": 139,
    "edges": [
     0
    ]
   },
+  "greedent": {
+   "chain": 140,
+   "edges": [
+    0
+   ]
+  },
   "greninja": {
-   "chain": 117,
+   "chain": 118,
    "edges": [
     0,
     1
    ]
   },
   "grimer": {
-   "chain": 140,
+   "chain": 141,
    "edges": [
     0
    ]
   },
   "grimer-alola": {
-   "chain": 140,
+   "chain": 141,
    "edges": [
     1
    ]
   },
   "grimmsnarl": {
-   "chain": 141,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "grookey": {
    "chain": 142,
    "edges": [
     0,
     1
    ]
   },
-  "grotle": {
+  "grookey": {
    "chain": 143,
    "edges": [
     0,
     1
    ]
   },
-  "grovyle": {
+  "grotle": {
    "chain": 144,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grovyle": {
+   "chain": 145,
    "edges": [
     0,
     1
@@ -9012,19 +9111,19 @@
    ]
   },
   "grumpig": {
-   "chain": 145,
-   "edges": [
-    0
-   ]
-  },
-  "gulpin": {
    "chain": 146,
    "edges": [
     0
    ]
   },
-  "gumshoos": {
+  "gulpin": {
    "chain": 147,
+   "edges": [
+    0
+   ]
+  },
+  "gumshoos": {
+   "chain": 148,
    "edges": [
     0
    ]
@@ -9037,13 +9136,13 @@
    ]
   },
   "gyarados": {
-   "chain": 148,
+   "chain": 149,
    "edges": [
     0
    ]
   },
   "hakamo-o": {
-   "chain": 149,
+   "chain": 150,
    "edges": [
     0,
     1
@@ -9057,34 +9156,34 @@
    ]
   },
   "hariyama": {
-   "chain": 150,
+   "chain": 151,
    "edges": [
     0
    ]
   },
   "hatenna": {
-   "chain": 151,
+   "chain": 152,
    "edges": [
     0,
     1
    ]
   },
   "hatterene": {
-   "chain": 151,
+   "chain": 152,
    "edges": [
     0,
     1
    ]
   },
   "hattrem": {
-   "chain": 151,
+   "chain": 152,
    "edges": [
     0,
     1
    ]
   },
   "haunter": {
-   "chain": 125,
+   "chain": 126,
    "edges": [
     0,
     1
@@ -9098,19 +9197,19 @@
    ]
   },
   "hippopotas": {
-   "chain": 152,
+   "chain": 153,
    "edges": [
     0
    ]
   },
   "hippowdon": {
-   "chain": 152,
+   "chain": 153,
    "edges": [
     0
    ]
   },
   "hitmonchan": {
-   "chain": 153,
+   "chain": 154,
    "edges": [
     0,
     1,
@@ -9118,7 +9217,7 @@
    ]
   },
   "hitmonlee": {
-   "chain": 153,
+   "chain": 154,
    "edges": [
     0,
     1,
@@ -9126,7 +9225,7 @@
    ]
   },
   "hitmontop": {
-   "chain": 153,
+   "chain": 154,
    "edges": [
     0,
     1,
@@ -9134,45 +9233,45 @@
    ]
   },
   "honchkrow": {
-   "chain": 154,
-   "edges": [
-    0
-   ]
-  },
-  "hoothoot": {
    "chain": 155,
    "edges": [
     0
    ]
   },
-  "hoppip": {
+  "hoothoot": {
    "chain": 156,
    "edges": [
-    0,
-    1
+    0
    ]
   },
-  "horsea": {
+  "hoppip": {
    "chain": 157,
    "edges": [
     0,
     1
    ]
   },
-  "houndoom": {
+  "horsea": {
    "chain": 158,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "houndoom": {
+   "chain": 159,
    "edges": [
     0
    ]
   },
   "houndour": {
-   "chain": 158,
+   "chain": 159,
    "edges": [
     0
    ]
   },
   "houndstone": {
-   "chain": 138,
+   "chain": 139,
    "edges": [
     0
    ]
@@ -9187,34 +9286,34 @@
    ]
   },
   "hydreigon": {
-   "chain": 81,
+   "chain": 82,
    "edges": [
     0,
     1
    ]
   },
   "hypno": {
-   "chain": 93,
+   "chain": 94,
    "edges": [
     0
    ]
   },
   "igglybuff": {
-   "chain": 159,
+   "chain": 160,
    "edges": [
     0,
     1
    ]
   },
   "impidimp": {
-   "chain": 141,
+   "chain": 142,
    "edges": [
     0,
     1
    ]
   },
   "incineroar": {
-   "chain": 160,
+   "chain": 161,
    "edges": [
     0,
     1
@@ -9228,13 +9327,13 @@
    ]
   },
   "inkay": {
-   "chain": 161,
+   "chain": 162,
    "edges": [
     0
    ]
   },
   "inteleon": {
-   "chain": 92,
+   "chain": 93,
    "edges": [
     0,
     1
@@ -9248,21 +9347,21 @@
    ]
   },
   "jangmo-o": {
-   "chain": 149,
+   "chain": 150,
    "edges": [
     0,
     1
    ]
   },
   "jigglypuff": {
-   "chain": 159,
+   "chain": 160,
    "edges": [
     0,
     1
    ]
   },
   "jolteon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -9275,20 +9374,20 @@
    ]
   },
   "joltik": {
-   "chain": 123,
+   "chain": 124,
    "edges": [
     0
    ]
   },
   "jumpluff": {
-   "chain": 156,
+   "chain": 157,
    "edges": [
     0,
     1
    ]
   },
   "kilowattrel": {
-   "chain": 162,
+   "chain": 163,
    "edges": [
     0
    ]
@@ -9301,14 +9400,14 @@
    ]
   },
   "kingdra": {
-   "chain": 157,
+   "chain": 158,
    "edges": [
     0,
     1
    ]
   },
   "kirlia": {
-   "chain": 122,
+   "chain": 123,
    "edges": [
     0,
     1,
@@ -9316,47 +9415,54 @@
    ]
   },
   "kleavor": {
-   "chain": 163,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "koffing": {
    "chain": 164,
    "edges": [
     0,
     1
    ]
   },
+  "koffing": {
+   "chain": 165,
+   "edges": [
+    0,
+    1
+   ]
+  },
   "kommo-o": {
-   "chain": 149,
+   "chain": 150,
    "edges": [
     0,
     1
    ]
   },
   "kricketot": {
-   "chain": 165,
+   "chain": 166,
    "edges": [
     0
    ]
   },
   "kricketune": {
-   "chain": 165,
+   "chain": 166,
    "edges": [
     0
    ]
   },
   "krokorok": {
-   "chain": 166,
+   "chain": 167,
    "edges": [
     0,
     1
    ]
   },
   "krookodile": {
-   "chain": 166,
+   "chain": 167,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "kubfu": {
+   "chain": 168,
    "edges": [
     0,
     1
@@ -9376,20 +9482,20 @@
    ]
   },
   "larvesta": {
-   "chain": 167,
+   "chain": 169,
    "edges": [
     0
    ]
   },
   "larvitar": {
-   "chain": 168,
+   "chain": 170,
    "edges": [
     0,
     1
    ]
   },
   "leafeon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -9402,41 +9508,41 @@
    ]
   },
   "leavanny": {
-   "chain": 169,
+   "chain": 171,
    "edges": [
     0,
     1
    ]
   },
   "lechonk": {
-   "chain": 170,
+   "chain": 172,
    "edges": [
     0,
     1
    ]
   },
   "lilligant": {
-   "chain": 171,
+   "chain": 173,
    "edges": [
     0,
     1
    ]
   },
   "lilligant-hisui": {
-   "chain": 171,
+   "chain": 173,
    "edges": [
     0,
     1
    ]
   },
   "litleo": {
-   "chain": 172,
+   "chain": 174,
    "edges": [
     0
    ]
   },
   "litten": {
-   "chain": 160,
+   "chain": 161,
    "edges": [
     0,
     1
@@ -9450,165 +9556,173 @@
    ]
   },
   "lokix": {
-   "chain": 173,
+   "chain": 175,
    "edges": [
     0
    ]
   },
   "lombre": {
-   "chain": 174,
+   "chain": 176,
    "edges": [
     0,
     1
    ]
   },
   "lotad": {
-   "chain": 174,
+   "chain": 176,
    "edges": [
     0,
     1
    ]
   },
   "lucario": {
-   "chain": 175,
+   "chain": 177,
    "edges": [
     0
    ]
   },
   "ludicolo": {
-   "chain": 174,
+   "chain": 176,
    "edges": [
     0,
     1
    ]
   },
   "lumineon": {
-   "chain": 110,
+   "chain": 111,
    "edges": [
     0
    ]
   },
+  "lunala": {
+   "chain": 70,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
   "lurantis": {
-   "chain": 115,
+   "chain": 116,
    "edges": [
     0
    ]
   },
   "luxio": {
-   "chain": 176,
+   "chain": 178,
    "edges": [
     0,
     1
    ]
   },
   "luxray": {
-   "chain": 176,
+   "chain": 178,
    "edges": [
     0,
     1
    ]
   },
   "lycanroc-dusk": {
-   "chain": 177,
+   "chain": 179,
    "edges": [
     2
    ]
   },
   "lycanroc-midday": {
-   "chain": 177,
+   "chain": 179,
    "edges": [
     0,
     1
    ]
   },
   "lycanroc-midnight": {
-   "chain": 177,
+   "chain": 179,
    "edges": [
     0,
     1
    ]
   },
   "mabosstiff": {
-   "chain": 178,
+   "chain": 180,
    "edges": [
     0
    ]
   },
   "magby": {
-   "chain": 179,
+   "chain": 181,
    "edges": [
     0,
     1
    ]
   },
   "magcargo": {
-   "chain": 180,
+   "chain": 182,
    "edges": [
     0
    ]
   },
   "magikarp": {
-   "chain": 148,
+   "chain": 149,
    "edges": [
     0
    ]
   },
   "magmar": {
-   "chain": 179,
+   "chain": 181,
    "edges": [
     0,
     1
    ]
   },
   "magmortar": {
-   "chain": 179,
+   "chain": 181,
    "edges": [
     0,
     1
    ]
   },
   "magnemite": {
-   "chain": 181,
+   "chain": 183,
    "edges": [
     0,
     1
    ]
   },
   "magneton": {
-   "chain": 181,
+   "chain": 183,
    "edges": [
     0,
     1
    ]
   },
   "magnezone": {
-   "chain": 181,
+   "chain": 183,
    "edges": [
     0,
     1
    ]
   },
   "makuhita": {
-   "chain": 150,
+   "chain": 151,
    "edges": [
     0
    ]
   },
   "malamar": {
-   "chain": 161,
+   "chain": 162,
    "edges": [
     0
    ]
   },
   "mamoswine": {
-   "chain": 182,
+   "chain": 184,
    "edges": [
     0,
     1
    ]
   },
   "mandibuzz": {
-   "chain": 183,
+   "chain": 185,
    "edges": [
     0
    ]
@@ -9621,7 +9735,7 @@
    ]
   },
   "mareanie": {
-   "chain": 184,
+   "chain": 186,
    "edges": [
     0
    ]
@@ -9641,46 +9755,46 @@
    ]
   },
   "marshtomp": {
-   "chain": 185,
+   "chain": 187,
    "edges": [
     0,
     1
    ]
   },
   "maschiff": {
-   "chain": 178,
+   "chain": 180,
    "edges": [
     0
    ]
   },
   "masquerain": {
-   "chain": 186,
+   "chain": 188,
    "edges": [
     0
    ]
   },
   "maushold-family-of-four": {
-   "chain": 187,
+   "chain": 189,
    "edges": [
     0,
     1
    ]
   },
   "maushold-family-of-three": {
-   "chain": 187,
+   "chain": 189,
    "edges": [
     0,
     1
    ]
   },
   "medicham": {
-   "chain": 188,
+   "chain": 190,
    "edges": [
     0
    ]
   },
   "meditite": {
-   "chain": 188,
+   "chain": 190,
    "edges": [
     0
    ]
@@ -9693,40 +9807,40 @@
    ]
   },
   "meowscarada": {
-   "chain": 113,
+   "chain": 114,
    "edges": [
     0,
     1
    ]
   },
   "meowstic-female": {
-   "chain": 105,
+   "chain": 106,
    "edges": [
     0,
     1
    ]
   },
   "meowstic-male": {
-   "chain": 105,
+   "chain": 106,
    "edges": [
     0,
     1
    ]
   },
   "meowth": {
-   "chain": 189,
+   "chain": 191,
    "edges": [
     0
    ]
   },
   "meowth-alola": {
-   "chain": 189,
+   "chain": 191,
    "edges": [
     1
    ]
   },
   "meowth-galar": {
-   "chain": 189,
+   "chain": 191,
    "edges": [
     2
    ]
@@ -9746,19 +9860,19 @@
    ]
   },
   "mienfoo": {
-   "chain": 190,
+   "chain": 192,
    "edges": [
     0
    ]
   },
   "mienshao": {
-   "chain": 190,
+   "chain": 192,
    "edges": [
     0
    ]
   },
   "mightyena": {
-   "chain": 191,
+   "chain": 193,
    "edges": [
     0
    ]
@@ -9770,7 +9884,7 @@
    ]
   },
   "milotic": {
-   "chain": 108,
+   "chain": 109,
    "edges": [
     0
    ]
@@ -9782,13 +9896,13 @@
    ]
   },
   "misdreavus": {
-   "chain": 192,
+   "chain": 194,
    "edges": [
     0
    ]
   },
   "mismagius": {
-   "chain": 192,
+   "chain": 194,
    "edges": [
     0
    ]
@@ -9801,101 +9915,101 @@
    ]
   },
   "morgrem": {
-   "chain": 141,
+   "chain": 142,
    "edges": [
     0,
     1
    ]
   },
   "mudbray": {
-   "chain": 193,
+   "chain": 195,
    "edges": [
     0
    ]
   },
   "mudkip": {
-   "chain": 185,
+   "chain": 187,
    "edges": [
     0,
     1
    ]
   },
   "mudsdale": {
-   "chain": 193,
+   "chain": 195,
    "edges": [
     0
    ]
   },
   "muk": {
-   "chain": 140,
+   "chain": 141,
    "edges": [
     0
    ]
   },
   "muk-alola": {
-   "chain": 140,
+   "chain": 141,
    "edges": [
     1
    ]
   },
   "munchlax": {
-   "chain": 194,
+   "chain": 196,
    "edges": [
     0
    ]
   },
   "murkrow": {
-   "chain": 154,
+   "chain": 155,
    "edges": [
     0
    ]
   },
   "nacli": {
-   "chain": 124,
+   "chain": 125,
    "edges": [
     0,
     1
    ]
   },
   "naclstack": {
-   "chain": 124,
+   "chain": 125,
    "edges": [
     0,
     1
    ]
   },
   "ninetales": {
-   "chain": 195,
+   "chain": 197,
    "edges": [
     0
    ]
   },
   "ninetales-alola": {
-   "chain": 195,
+   "chain": 197,
    "edges": [
     1
    ]
   },
   "noctowl": {
-   "chain": 155,
+   "chain": 156,
    "edges": [
     0
    ]
   },
   "noibat": {
-   "chain": 196,
+   "chain": 198,
    "edges": [
     0
    ]
   },
   "noivern": {
-   "chain": 196,
+   "chain": 198,
    "edges": [
     0
    ]
   },
   "nosepass": {
-   "chain": 197,
+   "chain": 199,
    "edges": [
     0
    ]
@@ -9907,14 +10021,14 @@
    ]
   },
   "nuzleaf": {
-   "chain": 198,
+   "chain": 200,
    "edges": [
     0,
     1
    ]
   },
   "nymble": {
-   "chain": 173,
+   "chain": 175,
    "edges": [
     0
    ]
@@ -9928,21 +10042,21 @@
    ]
   },
   "oinkologne-female": {
-   "chain": 170,
+   "chain": 172,
    "edges": [
     0,
     1
    ]
   },
   "oinkologne-male": {
-   "chain": 170,
+   "chain": 172,
    "edges": [
     0,
     1
    ]
   },
   "oshawott": {
-   "chain": 83,
+   "chain": 84,
    "edges": [
     0,
     1,
@@ -9950,39 +10064,39 @@
    ]
   },
   "overqwil": {
-   "chain": 199,
+   "chain": 201,
    "edges": [
     0
    ]
   },
   "palafin-zero": {
-   "chain": 109,
+   "chain": 110,
    "edges": [
     0
    ]
   },
   "palossand": {
-   "chain": 200,
+   "chain": 202,
    "edges": [
     0
    ]
   },
   "pawmi": {
-   "chain": 201,
+   "chain": 203,
    "edges": [
     0,
     1
    ]
   },
   "pawmo": {
-   "chain": 201,
+   "chain": 203,
    "edges": [
     0,
     1
    ]
   },
   "pawmot": {
-   "chain": 201,
+   "chain": 203,
    "edges": [
     0,
     1
@@ -9996,50 +10110,50 @@
    ]
   },
   "pelipper": {
-   "chain": 202,
+   "chain": 204,
    "edges": [
     0
    ]
   },
   "perrserker": {
-   "chain": 189,
+   "chain": 191,
    "edges": [
     2
    ]
   },
   "persian": {
-   "chain": 189,
+   "chain": 191,
    "edges": [
     0
    ]
   },
   "persian-alola": {
-   "chain": 189,
+   "chain": 191,
    "edges": [
     1
    ]
   },
   "petilil": {
-   "chain": 171,
+   "chain": 173,
    "edges": [
     0,
     1
    ]
   },
   "phanpy": {
-   "chain": 86,
+   "chain": 87,
    "edges": [
     0
    ]
   },
   "phantump": {
-   "chain": 203,
+   "chain": 205,
    "edges": [
     0
    ]
   },
   "pichu": {
-   "chain": 204,
+   "chain": 206,
    "edges": [
     0,
     1,
@@ -10047,14 +10161,14 @@
    ]
   },
   "pignite": {
-   "chain": 102,
+   "chain": 103,
    "edges": [
     0,
     1
    ]
   },
   "pikachu": {
-   "chain": 204,
+   "chain": 206,
    "edges": [
     0,
     1,
@@ -10062,34 +10176,34 @@
    ]
   },
   "pikipek": {
-   "chain": 205,
+   "chain": 207,
    "edges": [
     0,
     1
    ]
   },
   "piloswine": {
-   "chain": 182,
+   "chain": 184,
    "edges": [
     0,
     1
    ]
   },
   "pineco": {
-   "chain": 116,
+   "chain": 117,
    "edges": [
     0
    ]
   },
   "piplup": {
-   "chain": 103,
+   "chain": 104,
    "edges": [
     0,
     1
    ]
   },
   "politoed": {
-   "chain": 206,
+   "chain": 208,
    "edges": [
     0,
     1,
@@ -10097,7 +10211,7 @@
    ]
   },
   "poliwag": {
-   "chain": 206,
+   "chain": 208,
    "edges": [
     0,
     1,
@@ -10105,7 +10219,7 @@
    ]
   },
   "poliwhirl": {
-   "chain": 206,
+   "chain": 208,
    "edges": [
     0,
     1,
@@ -10113,7 +10227,7 @@
    ]
   },
   "poliwrath": {
-   "chain": 206,
+   "chain": 208,
    "edges": [
     0,
     1,
@@ -10121,31 +10235,31 @@
    ]
   },
   "poltchageist-artisan": {
-   "chain": 207,
+   "chain": 209,
    "edges": [
     1
    ]
   },
   "poltchageist-counterfeit": {
-   "chain": 207,
+   "chain": 209,
    "edges": [
     0
    ]
   },
   "polteageist-antique": {
-   "chain": 208,
+   "chain": 210,
    "edges": [
     1
    ]
   },
   "polteageist-phony": {
-   "chain": 208,
+   "chain": 210,
    "edges": [
     0
    ]
   },
   "poochyena": {
-   "chain": 191,
+   "chain": 193,
    "edges": [
     0
    ]
@@ -10158,21 +10272,21 @@
    ]
   },
   "porygon": {
-   "chain": 209,
+   "chain": 211,
    "edges": [
     0,
     1
    ]
   },
   "porygon-z": {
-   "chain": 209,
+   "chain": 211,
    "edges": [
     0,
     1
    ]
   },
   "porygon2": {
-   "chain": 209,
+   "chain": 211,
    "edges": [
     0,
     1
@@ -10193,39 +10307,39 @@
    ]
   },
   "prinplup": {
-   "chain": 103,
+   "chain": 104,
    "edges": [
     0,
     1
    ]
   },
   "probopass": {
-   "chain": 197,
+   "chain": 199,
    "edges": [
     0
    ]
   },
   "psyduck": {
-   "chain": 132,
+   "chain": 133,
    "edges": [
     0
    ]
   },
   "pupitar": {
-   "chain": 168,
+   "chain": 170,
    "edges": [
     0,
     1
    ]
   },
   "pyroar-female": {
-   "chain": 172,
+   "chain": 174,
    "edges": [
     0
    ]
   },
   "pyroar-male": {
-   "chain": 172,
+   "chain": 174,
    "edges": [
     0
    ]
@@ -10237,28 +10351,28 @@
    ]
   },
   "quaquaval": {
-   "chain": 210,
+   "chain": 212,
    "edges": [
     0,
     1
    ]
   },
   "quaxly": {
-   "chain": 210,
+   "chain": 212,
    "edges": [
     0,
     1
    ]
   },
   "quaxwell": {
-   "chain": 210,
+   "chain": 212,
    "edges": [
     0,
     1
    ]
   },
   "quilava": {
-   "chain": 77,
+   "chain": 78,
    "edges": [
     0,
     1,
@@ -10273,7 +10387,7 @@
    ]
   },
   "qwilfish-hisui": {
-   "chain": 199,
+   "chain": 201,
    "edges": [
     0
    ]
@@ -10286,13 +10400,13 @@
    ]
   },
   "rabsca": {
-   "chain": 211,
+   "chain": 213,
    "edges": [
     0
    ]
   },
   "raichu": {
-   "chain": 204,
+   "chain": 206,
    "edges": [
     0,
     1,
@@ -10300,7 +10414,7 @@
    ]
   },
   "raichu-alola": {
-   "chain": 204,
+   "chain": 206,
    "edges": [
     0,
     1,
@@ -10308,7 +10422,7 @@
    ]
   },
   "ralts": {
-   "chain": 122,
+   "chain": 123,
    "edges": [
     0,
     1,
@@ -10316,72 +10430,72 @@
    ]
   },
   "rampardos": {
-   "chain": 72,
+   "chain": 73,
    "edges": [
     0
    ]
   },
   "rellor": {
-   "chain": 211,
+   "chain": 213,
    "edges": [
     0
    ]
   },
   "reuniclus": {
-   "chain": 96,
+   "chain": 97,
    "edges": [
     0,
     1
    ]
   },
   "revavroom": {
-   "chain": 212,
+   "chain": 214,
    "edges": [
     0
    ]
   },
   "rhydon": {
-   "chain": 213,
+   "chain": 215,
    "edges": [
     0,
     1
    ]
   },
   "rhyhorn": {
-   "chain": 213,
+   "chain": 215,
    "edges": [
     0,
     1
    ]
   },
   "rhyperior": {
-   "chain": 213,
+   "chain": 215,
    "edges": [
     0,
     1
    ]
   },
   "ribombee": {
-   "chain": 76,
+   "chain": 77,
    "edges": [
     0
    ]
   },
   "rillaboom": {
-   "chain": 142,
+   "chain": 143,
    "edges": [
     0,
     1
    ]
   },
   "riolu": {
-   "chain": 175,
+   "chain": 177,
    "edges": [
     0
    ]
   },
   "rockruff": {
-   "chain": 177,
+   "chain": 179,
    "edges": [
     0,
     1
@@ -10402,7 +10516,7 @@
    ]
   },
   "rowlet": {
-   "chain": 79,
+   "chain": 80,
    "edges": [
     0,
     1,
@@ -10424,19 +10538,19 @@
    ]
   },
   "salandit": {
-   "chain": 214,
+   "chain": 216,
    "edges": [
     0
    ]
   },
   "salazzle": {
-   "chain": 214,
+   "chain": 216,
    "edges": [
     0
    ]
   },
   "samurott": {
-   "chain": 83,
+   "chain": 84,
    "edges": [
     0,
     1,
@@ -10444,7 +10558,7 @@
    ]
   },
   "samurott-hisui": {
-   "chain": 83,
+   "chain": 84,
    "edges": [
     0,
     1,
@@ -10452,88 +10566,88 @@
    ]
   },
   "sandaconda": {
-   "chain": 215,
+   "chain": 217,
    "edges": [
     0
    ]
   },
   "sandile": {
-   "chain": 166,
+   "chain": 167,
    "edges": [
     0,
     1
    ]
   },
   "sandshrew": {
-   "chain": 216,
+   "chain": 218,
    "edges": [
     0
    ]
   },
   "sandshrew-alola": {
-   "chain": 216,
+   "chain": 218,
    "edges": [
     1
    ]
   },
   "sandslash": {
-   "chain": 216,
+   "chain": 218,
    "edges": [
     0
    ]
   },
   "sandslash-alola": {
-   "chain": 216,
+   "chain": 218,
    "edges": [
     1
    ]
   },
   "sandygast": {
-   "chain": 200,
+   "chain": 202,
    "edges": [
     0
    ]
   },
   "sawsbuck-autumn": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     2
    ]
   },
   "sawsbuck-spring": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     0
    ]
   },
   "sawsbuck-summer": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     1
    ]
   },
   "sawsbuck-winter": {
-   "chain": 80,
+   "chain": 81,
    "edges": [
     3
    ]
   },
   "scatterbug-icy-snow": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "sceptile": {
-   "chain": 144,
+   "chain": 145,
    "edges": [
     0,
     1
    ]
   },
   "scizor": {
-   "chain": 163,
+   "chain": 164,
    "edges": [
     0,
     1
@@ -10553,66 +10667,66 @@
    ]
   },
   "scrafty": {
-   "chain": 218,
+   "chain": 220,
    "edges": [
     0
    ]
   },
   "scraggy": {
-   "chain": 218,
+   "chain": 220,
    "edges": [
     0
    ]
   },
   "scyther": {
-   "chain": 163,
+   "chain": 164,
    "edges": [
     0,
     1
    ]
   },
   "seadra": {
-   "chain": 157,
+   "chain": 158,
    "edges": [
     0,
     1
    ]
   },
   "seedot": {
-   "chain": 198,
+   "chain": 200,
    "edges": [
     0,
     1
    ]
   },
   "seel": {
-   "chain": 82,
+   "chain": 83,
    "edges": [
     0
    ]
   },
   "sentret": {
-   "chain": 120,
+   "chain": 121,
    "edges": [
     0
    ]
   },
   "serperior": {
-   "chain": 219,
+   "chain": 221,
    "edges": [
     0,
     1
    ]
   },
   "servine": {
-   "chain": 219,
+   "chain": 221,
    "edges": [
     0,
     1
    ]
   },
   "sewaddle": {
-   "chain": 169,
+   "chain": 171,
    "edges": [
     0,
     1
@@ -10632,13 +10746,13 @@
    ]
   },
   "shellos-east": {
-   "chain": 126,
+   "chain": 127,
    "edges": [
     1
    ]
   },
   "shellos-west": {
-   "chain": 126,
+   "chain": 127,
    "edges": [
     0
    ]
@@ -10650,21 +10764,21 @@
    ]
   },
   "shiftry": {
-   "chain": 198,
+   "chain": 200,
    "edges": [
     0,
     1
    ]
   },
   "shinx": {
-   "chain": 176,
+   "chain": 178,
    "edges": [
     0,
     1
    ]
   },
   "shroodle": {
-   "chain": 136,
+   "chain": 137,
    "edges": [
     0
    ]
@@ -10682,89 +10796,89 @@
    ]
   },
   "silicobra": {
-   "chain": 215,
+   "chain": 217,
    "edges": [
     0
    ]
   },
   "sinistcha-masterpiece": {
-   "chain": 207,
+   "chain": 209,
    "edges": [
     1
    ]
   },
   "sinistcha-unremarkable": {
-   "chain": 207,
+   "chain": 209,
    "edges": [
     0
    ]
   },
   "sinistea-antique": {
-   "chain": 208,
+   "chain": 210,
    "edges": [
     1
    ]
   },
   "sinistea-phony": {
-   "chain": 208,
+   "chain": 210,
    "edges": [
     0
    ]
   },
   "skeledirge": {
-   "chain": 74,
+   "chain": 75,
    "edges": [
     0,
     1
    ]
   },
   "skiddo": {
-   "chain": 131,
+   "chain": 132,
    "edges": [
     0
    ]
   },
   "skiploom": {
-   "chain": 156,
+   "chain": 157,
    "edges": [
     0,
     1
    ]
   },
   "skrelp": {
-   "chain": 87,
+   "chain": 88,
    "edges": [
     0
    ]
   },
   "skuntank": {
-   "chain": 220,
+   "chain": 222,
    "edges": [
     0
    ]
   },
   "skwovet": {
-   "chain": 139,
+   "chain": 140,
    "edges": [
     0
    ]
   },
   "slaking": {
-   "chain": 221,
+   "chain": 223,
    "edges": [
     0,
     1
    ]
   },
   "slakoth": {
-   "chain": 221,
+   "chain": 223,
    "edges": [
     0,
     1
    ]
   },
   "sliggoo": {
-   "chain": 134,
+   "chain": 135,
    "edges": [
     0,
     1,
@@ -10773,7 +10887,7 @@
    ]
   },
   "sliggoo-hisui": {
-   "chain": 134,
+   "chain": 135,
    "edges": [
     0,
     1,
@@ -10782,49 +10896,49 @@
    ]
   },
   "slowbro": {
-   "chain": 222,
+   "chain": 224,
    "edges": [
     0,
     2
    ]
   },
   "slowbro-galar": {
-   "chain": 222,
+   "chain": 224,
    "edges": [
     1,
     3
    ]
   },
   "slowking": {
-   "chain": 222,
+   "chain": 224,
    "edges": [
     0,
     2
    ]
   },
   "slowking-galar": {
-   "chain": 222,
+   "chain": 224,
    "edges": [
     1,
     3
    ]
   },
   "slowpoke": {
-   "chain": 222,
+   "chain": 224,
    "edges": [
     0,
     2
    ]
   },
   "slowpoke-galar": {
-   "chain": 222,
+   "chain": 224,
    "edges": [
     1,
     3
    ]
   },
   "slugma": {
-   "chain": 180,
+   "chain": 182,
    "edges": [
     0
    ]
@@ -10837,44 +10951,44 @@
    ]
   },
   "sneasel": {
-   "chain": 223,
+   "chain": 225,
    "edges": [
     0
    ]
   },
   "sneasel-hisui": {
-   "chain": 223,
+   "chain": 225,
    "edges": [
     1
    ]
   },
   "sneasler": {
-   "chain": 223,
+   "chain": 225,
    "edges": [
     1
    ]
   },
   "snivy": {
-   "chain": 219,
+   "chain": 221,
    "edges": [
     0,
     1
    ]
   },
   "snom": {
-   "chain": 119,
+   "chain": 120,
    "edges": [
     0
    ]
   },
   "snorlax": {
-   "chain": 194,
+   "chain": 196,
    "edges": [
     0
    ]
   },
   "snorunt": {
-   "chain": 118,
+   "chain": 119,
    "edges": [
     0,
     1
@@ -10887,34 +11001,42 @@
    ]
   },
   "snubbull": {
-   "chain": 137,
+   "chain": 138,
    "edges": [
     0
    ]
   },
   "sobble": {
-   "chain": 92,
+   "chain": 93,
    "edges": [
     0,
     1
    ]
   },
+  "solgaleo": {
+   "chain": 70,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
   "solosis": {
-   "chain": 96,
+   "chain": 97,
    "edges": [
     0,
     1
    ]
   },
   "spewpa-icy-snow": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "spidops": {
-   "chain": 224,
+   "chain": 226,
    "edges": [
     0
    ]
@@ -10926,13 +11048,13 @@
    ]
   },
   "spoink": {
-   "chain": 145,
+   "chain": 146,
    "edges": [
     0
    ]
   },
   "sprigatito": {
-   "chain": 113,
+   "chain": 114,
    "edges": [
     0,
     1
@@ -10946,27 +11068,27 @@
    ]
   },
   "stantler": {
-   "chain": 225,
+   "chain": 227,
    "edges": [
     0
    ]
   },
   "staraptor": {
-   "chain": 226,
+   "chain": 228,
    "edges": [
     0,
     1
    ]
   },
   "staravia": {
-   "chain": 226,
+   "chain": 228,
    "edges": [
     0,
     1
    ]
   },
   "starly": {
-   "chain": 226,
+   "chain": 228,
    "edges": [
     0,
     1
@@ -10980,7 +11102,7 @@
    ]
   },
   "stunky": {
-   "chain": 220,
+   "chain": 222,
    "edges": [
     0
    ]
@@ -10992,19 +11114,19 @@
    ]
   },
   "sunflora": {
-   "chain": 227,
+   "chain": 229,
    "edges": [
     0
    ]
   },
   "sunkern": {
-   "chain": 227,
+   "chain": 229,
    "edges": [
     0
    ]
   },
   "surskit": {
-   "chain": 186,
+   "chain": 188,
    "edges": [
     0
    ]
@@ -11016,40 +11138,40 @@
    ]
   },
   "swadloon": {
-   "chain": 169,
+   "chain": 171,
    "edges": [
     0,
     1
    ]
   },
   "swalot": {
-   "chain": 146,
+   "chain": 147,
    "edges": [
     0
    ]
   },
   "swampert": {
-   "chain": 185,
+   "chain": 187,
    "edges": [
     0,
     1
    ]
   },
   "swanna": {
-   "chain": 94,
+   "chain": 95,
    "edges": [
     0
    ]
   },
   "swinub": {
-   "chain": 182,
+   "chain": 184,
    "edges": [
     0,
     1
    ]
   },
   "sylveon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -11068,53 +11190,53 @@
    ]
   },
   "talonflame": {
-   "chain": 112,
+   "chain": 113,
    "edges": [
     0,
     1
    ]
   },
   "tandemaus": {
-   "chain": 187,
+   "chain": 189,
    "edges": [
     0,
     1
    ]
   },
   "tarountula": {
-   "chain": 224,
+   "chain": 226,
    "edges": [
     0
    ]
   },
   "teddiursa": {
-   "chain": 228,
+   "chain": 230,
    "edges": [
     0,
     1
    ]
   },
   "tentacool": {
-   "chain": 229,
+   "chain": 231,
    "edges": [
     0
    ]
   },
   "tentacruel": {
-   "chain": 229,
+   "chain": 231,
    "edges": [
     0
    ]
   },
   "tepig": {
-   "chain": 102,
+   "chain": 103,
    "edges": [
     0,
     1
    ]
   },
   "thwackey": {
-   "chain": 142,
+   "chain": 143,
    "edges": [
     0,
     1
@@ -11128,34 +11250,34 @@
    ]
   },
   "tinkatink": {
-   "chain": 230,
+   "chain": 232,
    "edges": [
     0,
     1
    ]
   },
   "tinkaton": {
-   "chain": 230,
+   "chain": 232,
    "edges": [
     0,
     1
    ]
   },
   "tinkatuff": {
-   "chain": 230,
+   "chain": 232,
    "edges": [
     0,
     1
    ]
   },
   "toedscool": {
-   "chain": 231,
+   "chain": 233,
    "edges": [
     0
    ]
   },
   "toedscruel": {
-   "chain": 231,
+   "chain": 233,
    "edges": [
     0
    ]
@@ -11168,88 +11290,88 @@
    ]
   },
   "torracat": {
-   "chain": 160,
+   "chain": 161,
    "edges": [
     0,
     1
    ]
   },
   "torterra": {
-   "chain": 143,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "totodile": {
-   "chain": 75,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "toucannon": {
-   "chain": 205,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "toxapex": {
-   "chain": 184,
-   "edges": [
-    0
-   ]
-  },
-  "toxel": {
-   "chain": 232,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "toxicroak": {
-   "chain": 73,
-   "edges": [
-    0
-   ]
-  },
-  "toxtricity-amped": {
-   "chain": 232,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "toxtricity-low-key": {
-   "chain": 232,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "trapinch": {
-   "chain": 114,
-   "edges": [
-    0,
-    1
-   ]
-  },
-  "treecko": {
    "chain": 144,
    "edges": [
     0,
     1
    ]
   },
+  "totodile": {
+   "chain": 76,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toucannon": {
+   "chain": 207,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toxapex": {
+   "chain": 186,
+   "edges": [
+    0
+   ]
+  },
+  "toxel": {
+   "chain": 234,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toxicroak": {
+   "chain": 74,
+   "edges": [
+    0
+   ]
+  },
+  "toxtricity-amped": {
+   "chain": 234,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toxtricity-low-key": {
+   "chain": 234,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "trapinch": {
+   "chain": 115,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "treecko": {
+   "chain": 145,
+   "edges": [
+    0,
+    1
+   ]
+  },
   "trevenant": {
-   "chain": 203,
+   "chain": 205,
    "edges": [
     0
    ]
   },
   "trumbeak": {
-   "chain": 205,
+   "chain": 207,
    "edges": [
     0,
     1
@@ -11263,21 +11385,21 @@
    ]
   },
   "turtwig": {
-   "chain": 143,
+   "chain": 144,
    "edges": [
     0,
     1
    ]
   },
   "tynamo": {
-   "chain": 98,
+   "chain": 99,
    "edges": [
     0,
     1
    ]
   },
   "typhlosion": {
-   "chain": 77,
+   "chain": 78,
    "edges": [
     0,
     1,
@@ -11285,7 +11407,7 @@
    ]
   },
   "typhlosion-hisui": {
-   "chain": 77,
+   "chain": 78,
    "edges": [
     0,
     1,
@@ -11293,14 +11415,14 @@
    ]
   },
   "tyranitar": {
-   "chain": 168,
+   "chain": 170,
    "edges": [
     0,
     1
    ]
   },
   "tyrogue": {
-   "chain": 153,
+   "chain": 154,
    "edges": [
     0,
     1,
@@ -11308,7 +11430,7 @@
    ]
   },
   "umbreon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -11321,28 +11443,42 @@
    ]
   },
   "ursaluna": {
-   "chain": 228,
+   "chain": 230,
    "edges": [
     0,
     1
    ]
   },
   "ursaluna-bloodmoon": {
-   "chain": 228,
+   "chain": 230,
    "edges": [
     0,
     1
    ]
   },
   "ursaring": {
-   "chain": 228,
+   "chain": 230,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "urshifu-rapid-strike": {
+   "chain": 168,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "urshifu-single-strike": {
+   "chain": 168,
    "edges": [
     0,
     1
    ]
   },
   "vaporeon": {
-   "chain": 99,
+   "chain": 100,
    "edges": [
     0,
     1,
@@ -11355,19 +11491,19 @@
    ]
   },
   "varoom": {
-   "chain": 212,
+   "chain": 214,
    "edges": [
     0
    ]
   },
   "venomoth": {
-   "chain": 233,
+   "chain": 235,
    "edges": [
     0
    ]
   },
   "venonat": {
-   "chain": 233,
+   "chain": 235,
    "edges": [
     0
    ]
@@ -11386,7 +11522,7 @@
    ]
   },
   "vibrava": {
-   "chain": 114,
+   "chain": 115,
    "edges": [
     0,
     1
@@ -11400,7 +11536,7 @@
    ]
   },
   "vigoroth": {
-   "chain": 221,
+   "chain": 223,
    "edges": [
     0,
     1
@@ -11422,177 +11558,177 @@
    ]
   },
   "vivillon-archipelago": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-continental": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-elegant": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-fancy": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-garden": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-high-plains": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-icy-snow": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-jungle": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-marine": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-meadow": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-modern": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-monsoon": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-ocean": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-poke-ball": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-polar": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-river": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-sandstorm": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-savanna": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-sun": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "vivillon-tundra": {
-   "chain": 217,
+   "chain": 219,
    "edges": [
     0,
     1
    ]
   },
   "volcarona": {
-   "chain": 167,
+   "chain": 169,
    "edges": [
     0
    ]
   },
   "voltorb": {
-   "chain": 101,
+   "chain": 102,
    "edges": [
     0
    ]
   },
   "voltorb-hisui": {
-   "chain": 101,
+   "chain": 102,
    "edges": [
     1
    ]
   },
   "vullaby": {
-   "chain": 183,
+   "chain": 185,
    "edges": [
     0
    ]
   },
   "vulpix": {
-   "chain": 195,
+   "chain": 197,
    "edges": [
     0
    ]
   },
   "vulpix-alola": {
-   "chain": 195,
+   "chain": 197,
    "edges": [
     1
    ]
@@ -11605,13 +11741,13 @@
    ]
   },
   "wattrel": {
-   "chain": 162,
+   "chain": 163,
    "edges": [
     0
    ]
   },
   "weavile": {
-   "chain": 223,
+   "chain": 225,
    "edges": [
     0
    ]
@@ -11624,21 +11760,21 @@
    ]
   },
   "weezing": {
-   "chain": 164,
+   "chain": 165,
    "edges": [
     0,
     1
    ]
   },
   "weezing-galar": {
-   "chain": 164,
+   "chain": 165,
    "edges": [
     0,
     1
    ]
   },
   "whimsicott": {
-   "chain": 70,
+   "chain": 71,
    "edges": [
     0
    ]
@@ -11650,20 +11786,20 @@
    ]
   },
   "wigglytuff": {
-   "chain": 159,
+   "chain": 160,
    "edges": [
     0,
     1
    ]
   },
   "wiglett": {
-   "chain": 234,
+   "chain": 236,
    "edges": [
     0
    ]
   },
   "wingull": {
-   "chain": 202,
+   "chain": 204,
    "edges": [
     0
    ]
@@ -11681,31 +11817,31 @@
    ]
   },
   "wugtrio": {
-   "chain": 234,
+   "chain": 236,
    "edges": [
     0
    ]
   },
   "wyrdeer": {
-   "chain": 225,
+   "chain": 227,
    "edges": [
     0
    ]
   },
   "yanma": {
-   "chain": 235,
+   "chain": 237,
    "edges": [
     0
    ]
   },
   "yanmega": {
-   "chain": 235,
+   "chain": 237,
    "edges": [
     0
    ]
   },
   "yungoos": {
-   "chain": 147,
+   "chain": 148,
    "edges": [
     0
    ]
@@ -11717,31 +11853,31 @@
    ]
   },
   "zoroark": {
-   "chain": 236,
+   "chain": 238,
    "edges": [
     0
    ]
   },
   "zoroark-hisui": {
-   "chain": 236,
+   "chain": 238,
    "edges": [
     1
    ]
   },
   "zorua": {
-   "chain": 236,
+   "chain": 238,
    "edges": [
     0
    ]
   },
   "zorua-hisui": {
-   "chain": 236,
+   "chain": 238,
    "edges": [
     1
    ]
   },
   "zweilous": {
-   "chain": 81,
+   "chain": 82,
    "edges": [
     0,
     1

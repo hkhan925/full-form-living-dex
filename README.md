@@ -58,6 +58,7 @@ setting that changes nothing in the current game isn't shown.
 | Eternal Flower Floette | on | Z-A only; placed after the last numbered slot. |
 | Requires another game | on | Forms the game holds but can't get by itself: moved in through HOME, from an event, or bred from one that was (Hisuian Sneasel in Scarlet / Violet). Off, only what the game gets on its own, so Hisuian Growlithe, a Kitakami gift, stays. Scarlet / Violet and Sword / Shield. |
 | Unnumbered evolutions | off | Species the game holds that no dex numbers, each after its evolution family: Perrserker after Persian, Sneasler after Weavile, Wyrdeer after Stantler. Scarlet / Violet only. |
+| Unnumbered legendaries | off | Legendaries the game holds that no dex numbers, placed after the last numbered slot: Snacksworth's legendaries, Kubfu and Meloetta caught in the game, the rest moved in through HOME (behind Requires another game). Scarlet / Violet only. |
 | Alcremie, Unown, Vivillon | every form | Dial a large set down to fewer forms, or one. |
 
 ### On a phone
