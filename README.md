@@ -48,6 +48,21 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   numbers it holds (`Lumiose 001–027`), which follows your settings. Entries kept
   after the numbered run, like Eternal Flower Floette, don't widen it.
 
+### Keyboard
+
+| Key | Does |
+|---|---|
+| `/` | Search |
+| `G` | Pick a game |
+| `S` | Settings |
+| ← → | Page boxes, unless a slot or the search text has focus |
+| Arrows in the box | Move between slots; off the left or right edge into the next box |
+| ↓ ↑ from the search | Step through the results; ↑ from the first goes back |
+| Enter | Open the slot or result in focus |
+| Esc | Put a search to sleep, or close a dialog |
+
+Tab reaches the box once, on the slot you were last on.
+
 ### Settings
 
 The gear decides what counts as a slot. Settings are kept per game, and a

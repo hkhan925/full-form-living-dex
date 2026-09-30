@@ -165,9 +165,12 @@ export const runOf = (layout: Layout, entry: PlacedEntry) =>
   layout.entries.filter((e) => e.dex === entry.dex && e.species === entry.species);
 
 /** 6 wide, as the games and HOME on Switch draw a box. */
-const BOX_WIDTH = 6;
+export const BOX_WIDTH = 6;
+export const BOX_ROWS = BOX_SIZE / BOX_WIDTH;
 
 export const gridCoords = (slot: number) => ({
   row: Math.floor((slot - 1) / BOX_WIDTH) + 1,
   col: ((slot - 1) % BOX_WIDTH) + 1,
 });
+
+export const slotAt = (row: number, col: number) => (row - 1) * BOX_WIDTH + col;

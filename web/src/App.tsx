@@ -9,10 +9,11 @@ import { ResultPanel } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
 import { defaultSettings, isDefault } from "./layout";
 import { useApp } from "./useApp";
+import { stepThrough } from "./useShortcuts";
 
 export default function App() {
   const {
-    state: { game: gameId, box, focused, query, dialog, spoken },
+    state: { game: gameId, box, focused, cursor, query, dialog, spoken },
     actions,
     game,
     loading,
@@ -26,7 +27,9 @@ export default function App() {
     theme,
     setTheme,
     setStage,
+    panel,
     setPanel,
+    searchField,
   } = useApp();
 
   return (
@@ -41,6 +44,8 @@ export default function App() {
           aria-haspopup="dialog"
           aria-expanded={dialog === "games"}
           aria-label={`Game: ${game.name}`}
+          aria-keyshortcuts="G"
+          title="Game (G)"
         >
           <span className="pick__name">
             <GameTitle game={game} />
@@ -52,17 +57,23 @@ export default function App() {
           <div className={`find${found ? " is-active" : ""}`}>
             <SearchIcon />
             <input
+              ref={searchField}
               value={query}
               onChange={(e) => actions.type(e.target.value)}
               onFocus={actions.wakeSearch}
-              // Escape puts the search to sleep and hands the arrow keys back.
               onKeyDown={(e) => {
+                // Down steps into the results.
+                if (e.key === "ArrowDown" && panel && stepThrough(panel, null, 1)) {
+                  e.preventDefault();
+                }
+                // Escape puts the search to sleep and hands the arrow keys back.
                 if (e.key !== "Escape" || !query) return;
                 actions.sleepSearch();
                 e.currentTarget.blur();
               }}
               placeholder="Search a Pokémon"
               aria-label="Search a Pokémon"
+              aria-keyshortcuts="/"
               // biome-ignore lint/a11y/noAutofocus: searching is what the page is for
               autoFocus
             />
@@ -84,6 +95,8 @@ export default function App() {
             onClick={actions.toggleSettings}
             aria-expanded={dialog === "settings"}
             aria-label="Settings"
+            aria-keyshortcuts="S"
+            title="Settings (S)"
           >
             <GearIcon />
           </button>
@@ -100,8 +113,11 @@ export default function App() {
               box={box}
               hit={hit}
               focused={focused}
+              cursor={cursor}
               onFocus={actions.tapSlot}
               onNavigate={actions.goToBox}
+              onPoint={actions.pointAt}
+              onMove={actions.moveCursor}
             />
             <BoxRail
               sections={layout.sections}
@@ -111,7 +127,21 @@ export default function App() {
             />
           </div>
 
-          <aside className="panel" ref={setPanel}>
+          <aside
+            className="panel"
+            ref={setPanel}
+            // Up and down walk its buttons; up from the first goes back to the search.
+            onKeyDown={(e) => {
+              if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+              if (e.metaKey || e.ctrlKey || e.altKey) return;
+              const delta = e.key === "ArrowDown" ? 1 : -1;
+              if (
+                stepThrough(e.currentTarget, document.activeElement, delta, searchField.current)
+              ) {
+                e.preventDefault();
+              }
+            }}
+          >
             {found ? (
               <ResultPanel
                 result={found}

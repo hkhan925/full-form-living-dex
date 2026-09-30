@@ -18,6 +18,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `App.tsx` | Composition. Components in `components/`. |
 | `offline.ts` | Registers the service worker, in production only, once the first box has its sprites. |
 | `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
+| `useShortcuts.ts` | `/`, `G` and `S` from anywhere, and up/down through the panel's buttons. The box's own arrow keys are the `moveCursor` action. |
 | `useModal.ts` | Focus, inert background and Escape for the game sheet and settings dialogs. |
 | `reveal.ts` | On a phone, scrolls the box or panel back on screen when the other changes it. |
 | `main.tsx` | Entry point. |
