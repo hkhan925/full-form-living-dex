@@ -47,7 +47,7 @@ function Answer({
             {entries.map((entry, i) => {
               const opensBox = i > 0 && entry.box !== entries[i - 1].box;
               return (
-                <li key={entry.position}>
+                <li key={entry.id}>
                   {opensBox && (
                     <div className="forms__rule">
                       <span>Box {entry.box}</span>

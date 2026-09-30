@@ -1,0 +1,11751 @@
+{
+ "chains": [
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "snover",
+      "form": null,
+      "name": "Snover"
+     },
+     "to": {
+      "species": "abomasnow",
+      "form": null,
+      "name": "Abomasnow"
+     },
+     "conditions": [
+      "Level 40"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "aipom",
+      "form": null,
+      "name": "Aipom"
+     },
+     "to": {
+      "species": "ambipom",
+      "form": null,
+      "name": "Ambipom"
+     },
+     "conditions": [
+      "Level up, knowing Double Hit"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "milcery",
+      "form": null,
+      "name": "Milcery"
+     },
+     "to": {
+      "species": "alcremie",
+      "form": null,
+      "name": "Alcremie"
+     },
+     "conditions": [
+      "Spin while holding the Sweet"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "swablu",
+      "form": null,
+      "name": "Swablu"
+     },
+     "to": {
+      "species": "altaria",
+      "form": null,
+      "name": "Altaria"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "foongus",
+      "form": null,
+      "name": "Foongus"
+     },
+     "to": {
+      "species": "amoonguss",
+      "form": null,
+      "name": "Amoonguss"
+     },
+     "conditions": [
+      "Level 39"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "mareep",
+      "form": null,
+      "name": "Mareep"
+     },
+     "to": {
+      "species": "flaaffy",
+      "form": null,
+      "name": "Flaaffy"
+     },
+     "conditions": [
+      "Level 15"
+     ]
+    },
+    {
+     "from": {
+      "species": "flaaffy",
+      "form": null,
+      "name": "Flaaffy"
+     },
+     "to": {
+      "species": "ampharos",
+      "form": null,
+      "name": "Ampharos"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "mankey",
+      "form": null,
+      "name": "Mankey"
+     },
+     "to": {
+      "species": "primeape",
+      "form": null,
+      "name": "Primeape"
+     },
+     "conditions": [
+      "Level 28"
+     ]
+    },
+    {
+     "from": {
+      "species": "primeape",
+      "form": null,
+      "name": "Primeape"
+     },
+     "to": {
+      "species": "annihilape",
+      "form": null,
+      "name": "Annihilape"
+     },
+     "conditions": [
+      "Use Rage Fist 20 times"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "applin",
+      "form": null,
+      "name": "Applin"
+     },
+     "to": {
+      "species": "flapple",
+      "form": null,
+      "name": "Flapple"
+     },
+     "conditions": [
+      "Use Tart Apple"
+     ]
+    },
+    {
+     "from": {
+      "species": "applin",
+      "form": null,
+      "name": "Applin"
+     },
+     "to": {
+      "species": "appletun",
+      "form": null,
+      "name": "Appletun"
+     },
+     "conditions": [
+      "Use Sweet Apple"
+     ]
+    },
+    {
+     "from": {
+      "species": "applin",
+      "form": null,
+      "name": "Applin"
+     },
+     "to": {
+      "species": "dipplin",
+      "form": null,
+      "name": "Dipplin"
+     },
+     "conditions": [
+      "Use Syrupy Apple"
+     ]
+    },
+    {
+     "from": {
+      "species": "dipplin",
+      "form": null,
+      "name": "Dipplin"
+     },
+     "to": {
+      "species": "hydrapple",
+      "form": null,
+      "name": "Hydrapple"
+     },
+     "conditions": [
+      "Level up, knowing Dragon Cheer"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "dewpider",
+      "form": null,
+      "name": "Dewpider"
+     },
+     "to": {
+      "species": "araquanid",
+      "form": null,
+      "name": "Araquanid"
+     },
+     "conditions": [
+      "Level 22"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "ekans",
+      "form": null,
+      "name": "Ekans"
+     },
+     "to": {
+      "species": "arbok",
+      "form": null,
+      "name": "Arbok"
+     },
+     "conditions": [
+      "Level 22"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "smoliv",
+      "form": null,
+      "name": "Smoliv"
+     },
+     "to": {
+      "species": "dolliv",
+      "form": null,
+      "name": "Dolliv"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    },
+    {
+     "from": {
+      "species": "dolliv",
+      "form": null,
+      "name": "Dolliv"
+     },
+     "to": {
+      "species": "arboliva",
+      "form": null,
+      "name": "Arboliva"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "growlithe",
+      "form": null,
+      "name": "Growlithe"
+     },
+     "to": {
+      "species": "arcanine",
+      "form": null,
+      "name": "Arcanine"
+     },
+     "conditions": [
+      "Use Fire Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "growlithe",
+      "form": "growlithe-hisui",
+      "name": "Growlithe (Hisuian)"
+     },
+     "to": {
+      "species": "arcanine",
+      "form": "arcanine-hisui",
+      "name": "Arcanine (Hisuian)"
+     },
+     "conditions": [
+      "Use Fire Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "duraludon",
+      "form": null,
+      "name": "Duraludon"
+     },
+     "to": {
+      "species": "archaludon",
+      "form": null,
+      "name": "Archaludon"
+     },
+     "conditions": [
+      "Use Metal Alloy"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "frigibax",
+      "form": null,
+      "name": "Frigibax"
+     },
+     "to": {
+      "species": "arctibax",
+      "form": null,
+      "name": "Arctibax"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    },
+    {
+     "from": {
+      "species": "arctibax",
+      "form": null,
+      "name": "Arctibax"
+     },
+     "to": {
+      "species": "baxcalibur",
+      "form": null,
+      "name": "Baxcalibur"
+     },
+     "conditions": [
+      "Level 54"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "spinarak",
+      "form": null,
+      "name": "Spinarak"
+     },
+     "to": {
+      "species": "ariados",
+      "form": null,
+      "name": "Ariados"
+     },
+     "conditions": [
+      "Level 22"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "charcadet",
+      "form": null,
+      "name": "Charcadet"
+     },
+     "to": {
+      "species": "armarouge",
+      "form": null,
+      "name": "Armarouge"
+     },
+     "conditions": [
+      "Use Auspicious Armor"
+     ]
+    },
+    {
+     "from": {
+      "species": "charcadet",
+      "form": null,
+      "name": "Charcadet"
+     },
+     "to": {
+      "species": "ceruledge",
+      "form": null,
+      "name": "Ceruledge"
+     },
+     "conditions": [
+      "Use Malicious Armor"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "arrokuda",
+      "form": null,
+      "name": "Arrokuda"
+     },
+     "to": {
+      "species": "barraskewda",
+      "form": null,
+      "name": "Barraskewda"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bergmite",
+      "form": null,
+      "name": "Bergmite"
+     },
+     "to": {
+      "species": "avalugg",
+      "form": null,
+      "name": "Avalugg"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    },
+    {
+     "from": {
+      "species": "bergmite",
+      "form": null,
+      "name": "Bergmite"
+     },
+     "to": {
+      "species": "avalugg",
+      "form": "avalugg-hisui",
+      "name": "Avalugg (Hisuian)"
+     },
+     "conditions": [
+      "Level 37, in Hisui"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "axew",
+      "form": null,
+      "name": "Axew"
+     },
+     "to": {
+      "species": "fraxure",
+      "form": null,
+      "name": "Fraxure"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    },
+    {
+     "from": {
+      "species": "fraxure",
+      "form": null,
+      "name": "Fraxure"
+     },
+     "to": {
+      "species": "haxorus",
+      "form": null,
+      "name": "Haxorus"
+     },
+     "conditions": [
+      "Level 48"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "azurill",
+      "form": null,
+      "name": "Azurill"
+     },
+     "to": {
+      "species": "marill",
+      "form": null,
+      "name": "Marill"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    },
+    {
+     "from": {
+      "species": "marill",
+      "form": null,
+      "name": "Marill"
+     },
+     "to": {
+      "species": "azumarill",
+      "form": null,
+      "name": "Azumarill"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bagon",
+      "form": null,
+      "name": "Bagon"
+     },
+     "to": {
+      "species": "shelgon",
+      "form": null,
+      "name": "Shelgon"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "shelgon",
+      "form": null,
+      "name": "Shelgon"
+     },
+     "to": {
+      "species": "salamence",
+      "form": null,
+      "name": "Salamence"
+     },
+     "conditions": [
+      "Level 50"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shuppet",
+      "form": null,
+      "name": "Shuppet"
+     },
+     "to": {
+      "species": "banette",
+      "form": null,
+      "name": "Banette"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "barboach",
+      "form": null,
+      "name": "Barboach"
+     },
+     "to": {
+      "species": "whiscash",
+      "form": null,
+      "name": "Whiscash"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "basculin",
+      "form": "basculin-white-striped",
+      "name": "Basculin (White-Striped)"
+     },
+     "to": {
+      "species": "basculegion",
+      "form": "basculegion-male",
+      "name": "Basculegion (Male)"
+     },
+     "conditions": [
+      "Take 294 recoil damage, Male only"
+     ]
+    },
+    {
+     "from": {
+      "species": "basculin",
+      "form": "basculin-white-striped",
+      "name": "Basculin (White-Striped)"
+     },
+     "to": {
+      "species": "basculegion",
+      "form": "basculegion-female",
+      "name": "Basculegion (Female)"
+     },
+     "conditions": [
+      "Take 294 recoil damage, Female only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shieldon",
+      "form": null,
+      "name": "Shieldon"
+     },
+     "to": {
+      "species": "bastiodon",
+      "form": null,
+      "name": "Bastiodon"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "chikorita",
+      "form": null,
+      "name": "Chikorita"
+     },
+     "to": {
+      "species": "bayleef",
+      "form": null,
+      "name": "Bayleef"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "bayleef",
+      "form": null,
+      "name": "Bayleef"
+     },
+     "to": {
+      "species": "meganium",
+      "form": null,
+      "name": "Meganium"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cubchoo",
+      "form": null,
+      "name": "Cubchoo"
+     },
+     "to": {
+      "species": "beartic",
+      "form": null,
+      "name": "Beartic"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "beldum",
+      "form": null,
+      "name": "Beldum"
+     },
+     "to": {
+      "species": "metang",
+      "form": null,
+      "name": "Metang"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    },
+    {
+     "from": {
+      "species": "metang",
+      "form": null,
+      "name": "Metang"
+     },
+     "to": {
+      "species": "metagross",
+      "form": null,
+      "name": "Metagross"
+     },
+     "conditions": [
+      "Level 45"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tadbulb",
+      "form": null,
+      "name": "Tadbulb"
+     },
+     "to": {
+      "species": "bellibolt",
+      "form": null,
+      "name": "Bellibolt"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "oddish",
+      "form": null,
+      "name": "Oddish"
+     },
+     "to": {
+      "species": "gloom",
+      "form": null,
+      "name": "Gloom"
+     },
+     "conditions": [
+      "Level 21"
+     ]
+    },
+    {
+     "from": {
+      "species": "gloom",
+      "form": null,
+      "name": "Gloom"
+     },
+     "to": {
+      "species": "vileplume",
+      "form": null,
+      "name": "Vileplume"
+     },
+     "conditions": [
+      "Use Leaf Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "gloom",
+      "form": null,
+      "name": "Gloom"
+     },
+     "to": {
+      "species": "bellossom",
+      "form": null,
+      "name": "Bellossom"
+     },
+     "conditions": [
+      "Use Sun Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bellsprout",
+      "form": null,
+      "name": "Bellsprout"
+     },
+     "to": {
+      "species": "weepinbell",
+      "form": null,
+      "name": "Weepinbell"
+     },
+     "conditions": [
+      "Level 21"
+     ]
+    },
+    {
+     "from": {
+      "species": "weepinbell",
+      "form": null,
+      "name": "Weepinbell"
+     },
+     "to": {
+      "species": "victreebel",
+      "form": null,
+      "name": "Victreebel"
+     },
+     "conditions": [
+      "Use Leaf Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "pawniard",
+      "form": null,
+      "name": "Pawniard"
+     },
+     "to": {
+      "species": "bisharp",
+      "form": null,
+      "name": "Bisharp"
+     },
+     "conditions": [
+      "Level 52"
+     ]
+    },
+    {
+     "from": {
+      "species": "bisharp",
+      "form": null,
+      "name": "Bisharp"
+     },
+     "to": {
+      "species": "kingambit",
+      "form": null,
+      "name": "Kingambit"
+     },
+     "conditions": [
+      "Defeat three Bisharp"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "squirtle",
+      "form": null,
+      "name": "Squirtle"
+     },
+     "to": {
+      "species": "wartortle",
+      "form": null,
+      "name": "Wartortle"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "wartortle",
+      "form": null,
+      "name": "Wartortle"
+     },
+     "to": {
+      "species": "blastoise",
+      "form": null,
+      "name": "Blastoise"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "torchic",
+      "form": null,
+      "name": "Torchic"
+     },
+     "to": {
+      "species": "combusken",
+      "form": null,
+      "name": "Combusken"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "combusken",
+      "form": null,
+      "name": "Combusken"
+     },
+     "to": {
+      "species": "blaziken",
+      "form": null,
+      "name": "Blaziken"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "happiny",
+      "form": null,
+      "name": "Happiny"
+     },
+     "to": {
+      "species": "chansey",
+      "form": null,
+      "name": "Chansey"
+     },
+     "conditions": [
+      "Level up, holding Oval Stone, during the day"
+     ]
+    },
+    {
+     "from": {
+      "species": "chansey",
+      "form": null,
+      "name": "Chansey"
+     },
+     "to": {
+      "species": "blissey",
+      "form": null,
+      "name": "Blissey"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "blitzle",
+      "form": null,
+      "name": "Blitzle"
+     },
+     "to": {
+      "species": "zebstrika",
+      "form": null,
+      "name": "Zebstrika"
+     },
+     "conditions": [
+      "Level 27"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bonsly",
+      "form": null,
+      "name": "Bonsly"
+     },
+     "to": {
+      "species": "sudowoodo",
+      "form": null,
+      "name": "Sudowoodo"
+     },
+     "conditions": [
+      "Level up, knowing Mimic"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bounsweet",
+      "form": null,
+      "name": "Bounsweet"
+     },
+     "to": {
+      "species": "steenee",
+      "form": null,
+      "name": "Steenee"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "steenee",
+      "form": null,
+      "name": "Steenee"
+     },
+     "to": {
+      "species": "tsareena",
+      "form": null,
+      "name": "Tsareena"
+     },
+     "conditions": [
+      "Level up, knowing Stomp"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "fennekin",
+      "form": null,
+      "name": "Fennekin"
+     },
+     "to": {
+      "species": "braixen",
+      "form": null,
+      "name": "Braixen"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "braixen",
+      "form": null,
+      "name": "Braixen"
+     },
+     "to": {
+      "species": "delphox",
+      "form": null,
+      "name": "Delphox"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bramblin",
+      "form": null,
+      "name": "Bramblin"
+     },
+     "to": {
+      "species": "brambleghast",
+      "form": null,
+      "name": "Brambleghast"
+     },
+     "conditions": [
+      "Level up, after walking 1000 steps"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rufflet",
+      "form": null,
+      "name": "Rufflet"
+     },
+     "to": {
+      "species": "braviary",
+      "form": null,
+      "name": "Braviary"
+     },
+     "conditions": [
+      "Level 54"
+     ]
+    },
+    {
+     "from": {
+      "species": "rufflet",
+      "form": null,
+      "name": "Rufflet"
+     },
+     "to": {
+      "species": "braviary",
+      "form": "braviary-hisui",
+      "name": "Braviary (Hisuian)"
+     },
+     "conditions": [
+      "Level 54, in Hisui"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shroomish",
+      "form": null,
+      "name": "Shroomish"
+     },
+     "to": {
+      "species": "breloom",
+      "form": null,
+      "name": "Breloom"
+     },
+     "conditions": [
+      "Level 23"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "popplio",
+      "form": null,
+      "name": "Popplio"
+     },
+     "to": {
+      "species": "brionne",
+      "form": null,
+      "name": "Brionne"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "brionne",
+      "form": null,
+      "name": "Brionne"
+     },
+     "to": {
+      "species": "primarina",
+      "form": null,
+      "name": "Primarina"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bronzor",
+      "form": null,
+      "name": "Bronzor"
+     },
+     "to": {
+      "species": "bronzong",
+      "form": null,
+      "name": "Bronzong"
+     },
+     "conditions": [
+      "Level 33"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "buizel",
+      "form": null,
+      "name": "Buizel"
+     },
+     "to": {
+      "species": "floatzel",
+      "form": null,
+      "name": "Floatzel"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "bulbasaur",
+      "form": null,
+      "name": "Bulbasaur"
+     },
+     "to": {
+      "species": "ivysaur",
+      "form": null,
+      "name": "Ivysaur"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "ivysaur",
+      "form": null,
+      "name": "Ivysaur"
+     },
+     "to": {
+      "species": "venusaur",
+      "form": null,
+      "name": "Venusaur"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cacnea",
+      "form": null,
+      "name": "Cacnea"
+     },
+     "to": {
+      "species": "cacturne",
+      "form": null,
+      "name": "Cacturne"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "numel",
+      "form": null,
+      "name": "Numel"
+     },
+     "to": {
+      "species": "camerupt",
+      "form": null,
+      "name": "Camerupt"
+     },
+     "conditions": [
+      "Level 33"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "capsakid",
+      "form": null,
+      "name": "Capsakid"
+     },
+     "to": {
+      "species": "scovillain",
+      "form": null,
+      "name": "Scovillain"
+     },
+     "conditions": [
+      "Use Fire Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rolycoly",
+      "form": null,
+      "name": "Rolycoly"
+     },
+     "to": {
+      "species": "carkol",
+      "form": null,
+      "name": "Carkol"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "carkol",
+      "form": null,
+      "name": "Carkol"
+     },
+     "to": {
+      "species": "coalossal",
+      "form": null,
+      "name": "Coalossal"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cetoddle",
+      "form": null,
+      "name": "Cetoddle"
+     },
+     "to": {
+      "species": "cetitan",
+      "form": null,
+      "name": "Cetitan"
+     },
+     "conditions": [
+      "Use Ice Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "litwick",
+      "form": null,
+      "name": "Litwick"
+     },
+     "to": {
+      "species": "lampent",
+      "form": null,
+      "name": "Lampent"
+     },
+     "conditions": [
+      "Level 41"
+     ]
+    },
+    {
+     "from": {
+      "species": "lampent",
+      "form": null,
+      "name": "Lampent"
+     },
+     "to": {
+      "species": "chandelure",
+      "form": null,
+      "name": "Chandelure"
+     },
+     "conditions": [
+      "Use Dusk Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "charmander",
+      "form": null,
+      "name": "Charmander"
+     },
+     "to": {
+      "species": "charmeleon",
+      "form": null,
+      "name": "Charmeleon"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "charmeleon",
+      "form": null,
+      "name": "Charmeleon"
+     },
+     "to": {
+      "species": "charizard",
+      "form": null,
+      "name": "Charizard"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "grubbin",
+      "form": null,
+      "name": "Grubbin"
+     },
+     "to": {
+      "species": "charjabug",
+      "form": null,
+      "name": "Charjabug"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    },
+    {
+     "from": {
+      "species": "charjabug",
+      "form": null,
+      "name": "Charjabug"
+     },
+     "to": {
+      "species": "vikavolt",
+      "form": null,
+      "name": "Vikavolt"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "chespin",
+      "form": null,
+      "name": "Chespin"
+     },
+     "to": {
+      "species": "quilladin",
+      "form": null,
+      "name": "Quilladin"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "quilladin",
+      "form": null,
+      "name": "Quilladin"
+     },
+     "to": {
+      "species": "chesnaught",
+      "form": null,
+      "name": "Chesnaught"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "chewtle",
+      "form": null,
+      "name": "Chewtle"
+     },
+     "to": {
+      "species": "drednaw",
+      "form": null,
+      "name": "Drednaw"
+     },
+     "conditions": [
+      "Level 22"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "chimchar",
+      "form": null,
+      "name": "Chimchar"
+     },
+     "to": {
+      "species": "monferno",
+      "form": null,
+      "name": "Monferno"
+     },
+     "conditions": [
+      "Level 14"
+     ]
+    },
+    {
+     "from": {
+      "species": "monferno",
+      "form": null,
+      "name": "Monferno"
+     },
+     "to": {
+      "species": "infernape",
+      "form": null,
+      "name": "Infernape"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "chingling",
+      "form": null,
+      "name": "Chingling"
+     },
+     "to": {
+      "species": "chimecho",
+      "form": null,
+      "name": "Chimecho"
+     },
+     "conditions": [
+      "Level up, with high friendship, at night"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "chinchou",
+      "form": null,
+      "name": "Chinchou"
+     },
+     "to": {
+      "species": "lanturn",
+      "form": null,
+      "name": "Lanturn"
+     },
+     "conditions": [
+      "Level 27"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "minccino",
+      "form": null,
+      "name": "Minccino"
+     },
+     "to": {
+      "species": "cinccino",
+      "form": null,
+      "name": "Cinccino"
+     },
+     "conditions": [
+      "Use Shiny Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "scorbunny",
+      "form": null,
+      "name": "Scorbunny"
+     },
+     "to": {
+      "species": "raboot",
+      "form": null,
+      "name": "Raboot"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "raboot",
+      "form": null,
+      "name": "Raboot"
+     },
+     "to": {
+      "species": "cinderace",
+      "form": null,
+      "name": "Cinderace"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "clauncher",
+      "form": null,
+      "name": "Clauncher"
+     },
+     "to": {
+      "species": "clawitzer",
+      "form": null,
+      "name": "Clawitzer"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cleffa",
+      "form": null,
+      "name": "Cleffa"
+     },
+     "to": {
+      "species": "clefairy",
+      "form": null,
+      "name": "Clefairy"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    },
+    {
+     "from": {
+      "species": "clefairy",
+      "form": null,
+      "name": "Clefairy"
+     },
+     "to": {
+      "species": "clefable",
+      "form": null,
+      "name": "Clefable"
+     },
+     "conditions": [
+      "Use Moon Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "wooper",
+      "form": null,
+      "name": "Wooper"
+     },
+     "to": {
+      "species": "quagsire",
+      "form": null,
+      "name": "Quagsire"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    },
+    {
+     "from": {
+      "species": "wooper",
+      "form": "wooper-paldea",
+      "name": "Wooper (Paldean)"
+     },
+     "to": {
+      "species": "clodsire",
+      "form": null,
+      "name": "Clodsire"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shellder",
+      "form": null,
+      "name": "Shellder"
+     },
+     "to": {
+      "species": "cloyster",
+      "form": null,
+      "name": "Cloyster"
+     },
+     "conditions": [
+      "Use Water Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "combee",
+      "form": null,
+      "name": "Combee"
+     },
+     "to": {
+      "species": "vespiquen",
+      "form": null,
+      "name": "Vespiquen"
+     },
+     "conditions": [
+      "Level 21, Female only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "timburr",
+      "form": null,
+      "name": "Timburr"
+     },
+     "to": {
+      "species": "gurdurr",
+      "form": null,
+      "name": "Gurdurr"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    },
+    {
+     "from": {
+      "species": "gurdurr",
+      "form": null,
+      "name": "Gurdurr"
+     },
+     "to": {
+      "species": "conkeldurr",
+      "form": null,
+      "name": "Conkeldurr"
+     },
+     "conditions": [
+      "Trade"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cufant",
+      "form": null,
+      "name": "Cufant"
+     },
+     "to": {
+      "species": "copperajah",
+      "form": null,
+      "name": "Copperajah"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "corphish",
+      "form": null,
+      "name": "Corphish"
+     },
+     "to": {
+      "species": "crawdaunt",
+      "form": null,
+      "name": "Crawdaunt"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rookidee",
+      "form": null,
+      "name": "Rookidee"
+     },
+     "to": {
+      "species": "corvisquire",
+      "form": null,
+      "name": "Corvisquire"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "corvisquire",
+      "form": null,
+      "name": "Corvisquire"
+     },
+     "to": {
+      "species": "corviknight",
+      "form": null,
+      "name": "Corviknight"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cottonee",
+      "form": null,
+      "name": "Cottonee"
+     },
+     "to": {
+      "species": "whimsicott",
+      "form": null,
+      "name": "Whimsicott"
+     },
+     "conditions": [
+      "Use Sun Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "crabrawler",
+      "form": null,
+      "name": "Crabrawler"
+     },
+     "to": {
+      "species": "crabominable",
+      "form": null,
+      "name": "Crabominable"
+     },
+     "conditions": [
+      "Use Ice Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cranidos",
+      "form": null,
+      "name": "Cranidos"
+     },
+     "to": {
+      "species": "rampardos",
+      "form": null,
+      "name": "Rampardos"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "croagunk",
+      "form": null,
+      "name": "Croagunk"
+     },
+     "to": {
+      "species": "toxicroak",
+      "form": null,
+      "name": "Toxicroak"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "fuecoco",
+      "form": null,
+      "name": "Fuecoco"
+     },
+     "to": {
+      "species": "crocalor",
+      "form": null,
+      "name": "Crocalor"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "crocalor",
+      "form": null,
+      "name": "Crocalor"
+     },
+     "to": {
+      "species": "skeledirge",
+      "form": null,
+      "name": "Skeledirge"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "totodile",
+      "form": null,
+      "name": "Totodile"
+     },
+     "to": {
+      "species": "croconaw",
+      "form": null,
+      "name": "Croconaw"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "croconaw",
+      "form": null,
+      "name": "Croconaw"
+     },
+     "to": {
+      "species": "feraligatr",
+      "form": null,
+      "name": "Feraligatr"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cutiefly",
+      "form": null,
+      "name": "Cutiefly"
+     },
+     "to": {
+      "species": "ribombee",
+      "form": null,
+      "name": "Ribombee"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "cyndaquil",
+      "form": null,
+      "name": "Cyndaquil"
+     },
+     "to": {
+      "species": "quilava",
+      "form": null,
+      "name": "Quilava"
+     },
+     "conditions": [
+      "Level 14"
+     ]
+    },
+    {
+     "from": {
+      "species": "quilava",
+      "form": null,
+      "name": "Quilava"
+     },
+     "to": {
+      "species": "typhlosion",
+      "form": null,
+      "name": "Typhlosion"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    },
+    {
+     "from": {
+      "species": "quilava",
+      "form": null,
+      "name": "Quilava"
+     },
+     "to": {
+      "species": "typhlosion",
+      "form": "typhlosion-hisui",
+      "name": "Typhlosion (Hisuian)"
+     },
+     "conditions": [
+      "Level 36, in Hisui"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "fidough",
+      "form": null,
+      "name": "Fidough"
+     },
+     "to": {
+      "species": "dachsbun",
+      "form": null,
+      "name": "Dachsbun"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rowlet",
+      "form": null,
+      "name": "Rowlet"
+     },
+     "to": {
+      "species": "dartrix",
+      "form": null,
+      "name": "Dartrix"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "dartrix",
+      "form": null,
+      "name": "Dartrix"
+     },
+     "to": {
+      "species": "decidueye",
+      "form": null,
+      "name": "Decidueye"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    },
+    {
+     "from": {
+      "species": "dartrix",
+      "form": null,
+      "name": "Dartrix"
+     },
+     "to": {
+      "species": "decidueye",
+      "form": "decidueye-hisui",
+      "name": "Decidueye (Hisuian)"
+     },
+     "conditions": [
+      "Level 36, in Hisui"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "deerling",
+      "form": "deerling-spring",
+      "name": "Deerling (Spring)"
+     },
+     "to": {
+      "species": "sawsbuck",
+      "form": "sawsbuck-spring",
+      "name": "Sawsbuck (Spring)"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    },
+    {
+     "from": {
+      "species": "deerling",
+      "form": "deerling-summer",
+      "name": "Deerling (Summer)"
+     },
+     "to": {
+      "species": "sawsbuck",
+      "form": "sawsbuck-summer",
+      "name": "Sawsbuck (Summer)"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    },
+    {
+     "from": {
+      "species": "deerling",
+      "form": "deerling-autumn",
+      "name": "Deerling (Autumn)"
+     },
+     "to": {
+      "species": "sawsbuck",
+      "form": "sawsbuck-autumn",
+      "name": "Sawsbuck (Autumn)"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    },
+    {
+     "from": {
+      "species": "deerling",
+      "form": "deerling-winter",
+      "name": "Deerling (Winter)"
+     },
+     "to": {
+      "species": "sawsbuck",
+      "form": "sawsbuck-winter",
+      "name": "Sawsbuck (Winter)"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "deino",
+      "form": null,
+      "name": "Deino"
+     },
+     "to": {
+      "species": "zweilous",
+      "form": null,
+      "name": "Zweilous"
+     },
+     "conditions": [
+      "Level 50"
+     ]
+    },
+    {
+     "from": {
+      "species": "zweilous",
+      "form": null,
+      "name": "Zweilous"
+     },
+     "to": {
+      "species": "hydreigon",
+      "form": null,
+      "name": "Hydreigon"
+     },
+     "conditions": [
+      "Level 64"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "seel",
+      "form": null,
+      "name": "Seel"
+     },
+     "to": {
+      "species": "dewgong",
+      "form": null,
+      "name": "Dewgong"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "oshawott",
+      "form": null,
+      "name": "Oshawott"
+     },
+     "to": {
+      "species": "dewott",
+      "form": null,
+      "name": "Dewott"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "dewott",
+      "form": null,
+      "name": "Dewott"
+     },
+     "to": {
+      "species": "samurott",
+      "form": null,
+      "name": "Samurott"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    },
+    {
+     "from": {
+      "species": "dewott",
+      "form": null,
+      "name": "Dewott"
+     },
+     "to": {
+      "species": "samurott",
+      "form": "samurott-hisui",
+      "name": "Samurott (Hisuian)"
+     },
+     "conditions": [
+      "Level 36, in Hisui"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "diglett",
+      "form": null,
+      "name": "Diglett"
+     },
+     "to": {
+      "species": "dugtrio",
+      "form": null,
+      "name": "Dugtrio"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    },
+    {
+     "from": {
+      "species": "diglett",
+      "form": "diglett-alola",
+      "name": "Diglett (Alolan)"
+     },
+     "to": {
+      "species": "dugtrio",
+      "form": "dugtrio-alola",
+      "name": "Dugtrio (Alolan)"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "doduo",
+      "form": null,
+      "name": "Doduo"
+     },
+     "to": {
+      "species": "dodrio",
+      "form": null,
+      "name": "Dodrio"
+     },
+     "conditions": [
+      "Level 31"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "phanpy",
+      "form": null,
+      "name": "Phanpy"
+     },
+     "to": {
+      "species": "donphan",
+      "form": null,
+      "name": "Donphan"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "skrelp",
+      "form": null,
+      "name": "Skrelp"
+     },
+     "to": {
+      "species": "dragalge",
+      "form": null,
+      "name": "Dragalge"
+     },
+     "conditions": [
+      "Level 48"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "dreepy",
+      "form": null,
+      "name": "Dreepy"
+     },
+     "to": {
+      "species": "drakloak",
+      "form": null,
+      "name": "Drakloak"
+     },
+     "conditions": [
+      "Level 50"
+     ]
+    },
+    {
+     "from": {
+      "species": "drakloak",
+      "form": null,
+      "name": "Drakloak"
+     },
+     "to": {
+      "species": "dragapult",
+      "form": null,
+      "name": "Dragapult"
+     },
+     "conditions": [
+      "Level 60"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "dratini",
+      "form": null,
+      "name": "Dratini"
+     },
+     "to": {
+      "species": "dragonair",
+      "form": null,
+      "name": "Dragonair"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "dragonair",
+      "form": null,
+      "name": "Dragonair"
+     },
+     "to": {
+      "species": "dragonite",
+      "form": null,
+      "name": "Dragonite"
+     },
+     "conditions": [
+      "Level 55"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "drifloon",
+      "form": null,
+      "name": "Drifloon"
+     },
+     "to": {
+      "species": "drifblim",
+      "form": null,
+      "name": "Drifblim"
+     },
+     "conditions": [
+      "Level 28"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "drilbur",
+      "form": null,
+      "name": "Drilbur"
+     },
+     "to": {
+      "species": "excadrill",
+      "form": null,
+      "name": "Excadrill"
+     },
+     "conditions": [
+      "Level 31"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sobble",
+      "form": null,
+      "name": "Sobble"
+     },
+     "to": {
+      "species": "drizzile",
+      "form": null,
+      "name": "Drizzile"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "drizzile",
+      "form": null,
+      "name": "Drizzile"
+     },
+     "to": {
+      "species": "inteleon",
+      "form": null,
+      "name": "Inteleon"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "drowzee",
+      "form": null,
+      "name": "Drowzee"
+     },
+     "to": {
+      "species": "hypno",
+      "form": null,
+      "name": "Hypno"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "ducklett",
+      "form": null,
+      "name": "Ducklett"
+     },
+     "to": {
+      "species": "swanna",
+      "form": null,
+      "name": "Swanna"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "dunsparce",
+      "form": null,
+      "name": "Dunsparce"
+     },
+     "to": {
+      "species": "dudunsparce",
+      "form": "dudunsparce-two-segment",
+      "name": "Dudunsparce (Two-Segment)"
+     },
+     "conditions": [
+      "Level up, knowing Hyper Drill, 99% chance"
+     ]
+    },
+    {
+     "from": {
+      "species": "dunsparce",
+      "form": null,
+      "name": "Dunsparce"
+     },
+     "to": {
+      "species": "dudunsparce",
+      "form": "dudunsparce-three-segment",
+      "name": "Dudunsparce (Three-Segment)"
+     },
+     "conditions": [
+      "Level up, knowing Hyper Drill, 1% chance"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "solosis",
+      "form": null,
+      "name": "Solosis"
+     },
+     "to": {
+      "species": "duosion",
+      "form": null,
+      "name": "Duosion"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    },
+    {
+     "from": {
+      "species": "duosion",
+      "form": null,
+      "name": "Duosion"
+     },
+     "to": {
+      "species": "reuniclus",
+      "form": null,
+      "name": "Reuniclus"
+     },
+     "conditions": [
+      "Level 41"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "duskull",
+      "form": null,
+      "name": "Duskull"
+     },
+     "to": {
+      "species": "dusclops",
+      "form": null,
+      "name": "Dusclops"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    },
+    {
+     "from": {
+      "species": "dusclops",
+      "form": null,
+      "name": "Dusclops"
+     },
+     "to": {
+      "species": "dusknoir",
+      "form": null,
+      "name": "Dusknoir"
+     },
+     "conditions": [
+      "Trade, holding Reaper Cloth"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tynamo",
+      "form": null,
+      "name": "Tynamo"
+     },
+     "to": {
+      "species": "eelektrik",
+      "form": null,
+      "name": "Eelektrik"
+     },
+     "conditions": [
+      "Level 39"
+     ]
+    },
+    {
+     "from": {
+      "species": "eelektrik",
+      "form": null,
+      "name": "Eelektrik"
+     },
+     "to": {
+      "species": "eelektross",
+      "form": null,
+      "name": "Eelektross"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "vaporeon",
+      "form": null,
+      "name": "Vaporeon"
+     },
+     "conditions": [
+      "Use Water Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "jolteon",
+      "form": null,
+      "name": "Jolteon"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "flareon",
+      "form": null,
+      "name": "Flareon"
+     },
+     "conditions": [
+      "Use Fire Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "espeon",
+      "form": null,
+      "name": "Espeon"
+     },
+     "conditions": [
+      "Level up, with high friendship, during the day"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "umbreon",
+      "form": null,
+      "name": "Umbreon"
+     },
+     "conditions": [
+      "Level up, with high friendship, at night"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "leafeon",
+      "form": null,
+      "name": "Leafeon"
+     },
+     "conditions": [
+      "Use Leaf Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "glaceon",
+      "form": null,
+      "name": "Glaceon"
+     },
+     "conditions": [
+      "Use Ice Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "eevee",
+      "form": null,
+      "name": "Eevee"
+     },
+     "to": {
+      "species": "sylveon",
+      "form": null,
+      "name": "Sylveon"
+     },
+     "conditions": [
+      "Level up, knowing a Fairy-type move, with high friendship"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "elekid",
+      "form": null,
+      "name": "Elekid"
+     },
+     "to": {
+      "species": "electabuzz",
+      "form": null,
+      "name": "Electabuzz"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "electabuzz",
+      "form": null,
+      "name": "Electabuzz"
+     },
+     "to": {
+      "species": "electivire",
+      "form": null,
+      "name": "Electivire"
+     },
+     "conditions": [
+      "Trade, holding Electirizer"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "voltorb",
+      "form": null,
+      "name": "Voltorb"
+     },
+     "to": {
+      "species": "electrode",
+      "form": null,
+      "name": "Electrode"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "voltorb",
+      "form": "voltorb-hisui",
+      "name": "Voltorb (Hisuian)"
+     },
+     "to": {
+      "species": "electrode",
+      "form": "electrode-hisui",
+      "name": "Electrode (Hisuian)"
+     },
+     "conditions": [
+      "Use Leaf Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tepig",
+      "form": null,
+      "name": "Tepig"
+     },
+     "to": {
+      "species": "pignite",
+      "form": null,
+      "name": "Pignite"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "pignite",
+      "form": null,
+      "name": "Pignite"
+     },
+     "to": {
+      "species": "emboar",
+      "form": null,
+      "name": "Emboar"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "piplup",
+      "form": null,
+      "name": "Piplup"
+     },
+     "to": {
+      "species": "prinplup",
+      "form": null,
+      "name": "Prinplup"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "prinplup",
+      "form": null,
+      "name": "Prinplup"
+     },
+     "to": {
+      "species": "empoleon",
+      "form": null,
+      "name": "Empoleon"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "flittle",
+      "form": null,
+      "name": "Flittle"
+     },
+     "to": {
+      "species": "espathra",
+      "form": null,
+      "name": "Espathra"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "espurr",
+      "form": null,
+      "name": "Espurr"
+     },
+     "to": {
+      "species": "meowstic",
+      "form": "meowstic-male",
+      "name": "Meowstic (Male)"
+     },
+     "conditions": [
+      "Level 25, Male only"
+     ]
+    },
+    {
+     "from": {
+      "species": "espurr",
+      "form": null,
+      "name": "Espurr"
+     },
+     "to": {
+      "species": "meowstic",
+      "form": "meowstic-female",
+      "name": "Meowstic (Female)"
+     },
+     "conditions": [
+      "Level 25, Female only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "exeggcute",
+      "form": null,
+      "name": "Exeggcute"
+     },
+     "to": {
+      "species": "exeggutor",
+      "form": null,
+      "name": "Exeggutor"
+     },
+     "conditions": [
+      "Use Leaf Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "exeggcute",
+      "form": null,
+      "name": "Exeggcute"
+     },
+     "to": {
+      "species": "exeggutor",
+      "form": "exeggutor-alola",
+      "name": "Exeggutor (Alolan)"
+     },
+     "conditions": [
+      "Use Leaf Stone, in Alola"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "girafarig",
+      "form": null,
+      "name": "Girafarig"
+     },
+     "to": {
+      "species": "farigiraf",
+      "form": null,
+      "name": "Farigiraf"
+     },
+     "conditions": [
+      "Level up, knowing Twin Beam"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "feebas",
+      "form": null,
+      "name": "Feebas"
+     },
+     "to": {
+      "species": "milotic",
+      "form": null,
+      "name": "Milotic"
+     },
+     "conditions": [
+      "Trade, holding Prism Scale"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "finizen",
+      "form": null,
+      "name": "Finizen"
+     },
+     "to": {
+      "species": "palafin",
+      "form": null,
+      "name": "Palafin"
+     },
+     "conditions": [
+      "Level 38, with another player"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "finneon",
+      "form": null,
+      "name": "Finneon"
+     },
+     "to": {
+      "species": "lumineon",
+      "form": null,
+      "name": "Lumineon"
+     },
+     "conditions": [
+      "Level 31"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "flabebe",
+      "form": "flabebe-red",
+      "name": "Flabébé (Red Flower)"
+     },
+     "to": {
+      "species": "floette",
+      "form": "floette-red",
+      "name": "Floette (Red Flower)"
+     },
+     "conditions": [
+      "Level 19"
+     ]
+    },
+    {
+     "from": {
+      "species": "flabebe",
+      "form": "flabebe-yellow",
+      "name": "Flabébé (Yellow Flower)"
+     },
+     "to": {
+      "species": "floette",
+      "form": "floette-yellow",
+      "name": "Floette (Yellow Flower)"
+     },
+     "conditions": [
+      "Level 19"
+     ]
+    },
+    {
+     "from": {
+      "species": "flabebe",
+      "form": "flabebe-orange",
+      "name": "Flabébé (Orange Flower)"
+     },
+     "to": {
+      "species": "floette",
+      "form": "floette-orange",
+      "name": "Floette (Orange Flower)"
+     },
+     "conditions": [
+      "Level 19"
+     ]
+    },
+    {
+     "from": {
+      "species": "flabebe",
+      "form": "flabebe-blue",
+      "name": "Flabébé (Blue Flower)"
+     },
+     "to": {
+      "species": "floette",
+      "form": "floette-blue",
+      "name": "Floette (Blue Flower)"
+     },
+     "conditions": [
+      "Level 19"
+     ]
+    },
+    {
+     "from": {
+      "species": "flabebe",
+      "form": "flabebe-white",
+      "name": "Flabébé (White Flower)"
+     },
+     "to": {
+      "species": "floette",
+      "form": "floette-white",
+      "name": "Floette (White Flower)"
+     },
+     "conditions": [
+      "Level 19"
+     ]
+    },
+    {
+     "from": {
+      "species": "floette",
+      "form": "floette-red",
+      "name": "Floette (Red Flower)"
+     },
+     "to": {
+      "species": "florges",
+      "form": "florges-red",
+      "name": "Florges (Red Flower)"
+     },
+     "conditions": [
+      "Use Shiny Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "floette",
+      "form": "floette-yellow",
+      "name": "Floette (Yellow Flower)"
+     },
+     "to": {
+      "species": "florges",
+      "form": "florges-yellow",
+      "name": "Florges (Yellow Flower)"
+     },
+     "conditions": [
+      "Use Shiny Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "floette",
+      "form": "floette-orange",
+      "name": "Floette (Orange Flower)"
+     },
+     "to": {
+      "species": "florges",
+      "form": "florges-orange",
+      "name": "Florges (Orange Flower)"
+     },
+     "conditions": [
+      "Use Shiny Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "floette",
+      "form": "floette-blue",
+      "name": "Floette (Blue Flower)"
+     },
+     "to": {
+      "species": "florges",
+      "form": "florges-blue",
+      "name": "Florges (Blue Flower)"
+     },
+     "conditions": [
+      "Use Shiny Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "floette",
+      "form": "floette-white",
+      "name": "Floette (White Flower)"
+     },
+     "to": {
+      "species": "florges",
+      "form": "florges-white",
+      "name": "Florges (White Flower)"
+     },
+     "conditions": [
+      "Use Shiny Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "fletchling",
+      "form": null,
+      "name": "Fletchling"
+     },
+     "to": {
+      "species": "fletchinder",
+      "form": null,
+      "name": "Fletchinder"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "fletchinder",
+      "form": null,
+      "name": "Fletchinder"
+     },
+     "to": {
+      "species": "talonflame",
+      "form": null,
+      "name": "Talonflame"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sprigatito",
+      "form": null,
+      "name": "Sprigatito"
+     },
+     "to": {
+      "species": "floragato",
+      "form": null,
+      "name": "Floragato"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "floragato",
+      "form": null,
+      "name": "Floragato"
+     },
+     "to": {
+      "species": "meowscarada",
+      "form": null,
+      "name": "Meowscarada"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "trapinch",
+      "form": null,
+      "name": "Trapinch"
+     },
+     "to": {
+      "species": "vibrava",
+      "form": null,
+      "name": "Vibrava"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    },
+    {
+     "from": {
+      "species": "vibrava",
+      "form": null,
+      "name": "Vibrava"
+     },
+     "to": {
+      "species": "flygon",
+      "form": null,
+      "name": "Flygon"
+     },
+     "conditions": [
+      "Level 45"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "fomantis",
+      "form": null,
+      "name": "Fomantis"
+     },
+     "to": {
+      "species": "lurantis",
+      "form": null,
+      "name": "Lurantis"
+     },
+     "conditions": [
+      "Level 34, during the day"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "pineco",
+      "form": null,
+      "name": "Pineco"
+     },
+     "to": {
+      "species": "forretress",
+      "form": null,
+      "name": "Forretress"
+     },
+     "conditions": [
+      "Level 31"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "froakie",
+      "form": null,
+      "name": "Froakie"
+     },
+     "to": {
+      "species": "frogadier",
+      "form": null,
+      "name": "Frogadier"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "frogadier",
+      "form": null,
+      "name": "Frogadier"
+     },
+     "to": {
+      "species": "greninja",
+      "form": null,
+      "name": "Greninja"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "snorunt",
+      "form": null,
+      "name": "Snorunt"
+     },
+     "to": {
+      "species": "glalie",
+      "form": null,
+      "name": "Glalie"
+     },
+     "conditions": [
+      "Level 42"
+     ]
+    },
+    {
+     "from": {
+      "species": "snorunt",
+      "form": null,
+      "name": "Snorunt"
+     },
+     "to": {
+      "species": "froslass",
+      "form": null,
+      "name": "Froslass"
+     },
+     "conditions": [
+      "Use Dawn Stone, Female only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "snom",
+      "form": null,
+      "name": "Snom"
+     },
+     "to": {
+      "species": "frosmoth",
+      "form": null,
+      "name": "Frosmoth"
+     },
+     "conditions": [
+      "Level up, with high friendship, at night"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sentret",
+      "form": null,
+      "name": "Sentret"
+     },
+     "to": {
+      "species": "furret",
+      "form": null,
+      "name": "Furret"
+     },
+     "conditions": [
+      "Level 15"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "gible",
+      "form": null,
+      "name": "Gible"
+     },
+     "to": {
+      "species": "gabite",
+      "form": null,
+      "name": "Gabite"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    },
+    {
+     "from": {
+      "species": "gabite",
+      "form": null,
+      "name": "Gabite"
+     },
+     "to": {
+      "species": "garchomp",
+      "form": null,
+      "name": "Garchomp"
+     },
+     "conditions": [
+      "Level 48"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "ralts",
+      "form": null,
+      "name": "Ralts"
+     },
+     "to": {
+      "species": "kirlia",
+      "form": null,
+      "name": "Kirlia"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    },
+    {
+     "from": {
+      "species": "kirlia",
+      "form": null,
+      "name": "Kirlia"
+     },
+     "to": {
+      "species": "gardevoir",
+      "form": null,
+      "name": "Gardevoir"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "kirlia",
+      "form": null,
+      "name": "Kirlia"
+     },
+     "to": {
+      "species": "gallade",
+      "form": null,
+      "name": "Gallade"
+     },
+     "conditions": [
+      "Use Dawn Stone, Male only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "joltik",
+      "form": null,
+      "name": "Joltik"
+     },
+     "to": {
+      "species": "galvantula",
+      "form": null,
+      "name": "Galvantula"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "nacli",
+      "form": null,
+      "name": "Nacli"
+     },
+     "to": {
+      "species": "naclstack",
+      "form": null,
+      "name": "Naclstack"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    },
+    {
+     "from": {
+      "species": "naclstack",
+      "form": null,
+      "name": "Naclstack"
+     },
+     "to": {
+      "species": "garganacl",
+      "form": null,
+      "name": "Garganacl"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "gastly",
+      "form": null,
+      "name": "Gastly"
+     },
+     "to": {
+      "species": "haunter",
+      "form": null,
+      "name": "Haunter"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    },
+    {
+     "from": {
+      "species": "haunter",
+      "form": null,
+      "name": "Haunter"
+     },
+     "to": {
+      "species": "gengar",
+      "form": null,
+      "name": "Gengar"
+     },
+     "conditions": [
+      "Trade"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shellos",
+      "form": "shellos-west",
+      "name": "Shellos (West Sea)"
+     },
+     "to": {
+      "species": "gastrodon",
+      "form": "gastrodon-west",
+      "name": "Gastrodon (West Sea)"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "shellos",
+      "form": "shellos-east",
+      "name": "Shellos (East Sea)"
+     },
+     "to": {
+      "species": "gastrodon",
+      "form": "gastrodon-east",
+      "name": "Gastrodon (East Sea)"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "geodude",
+      "form": null,
+      "name": "Geodude"
+     },
+     "to": {
+      "species": "graveler",
+      "form": null,
+      "name": "Graveler"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    },
+    {
+     "from": {
+      "species": "geodude",
+      "form": "geodude-alola",
+      "name": "Geodude (Alolan)"
+     },
+     "to": {
+      "species": "graveler",
+      "form": "graveler-alola",
+      "name": "Graveler (Alolan)"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    },
+    {
+     "from": {
+      "species": "graveler",
+      "form": null,
+      "name": "Graveler"
+     },
+     "to": {
+      "species": "golem",
+      "form": null,
+      "name": "Golem"
+     },
+     "conditions": [
+      "Trade"
+     ]
+    },
+    {
+     "from": {
+      "species": "graveler",
+      "form": "graveler-alola",
+      "name": "Graveler (Alolan)"
+     },
+     "to": {
+      "species": "golem",
+      "form": "golem-alola",
+      "name": "Golem (Alolan)"
+     },
+     "conditions": [
+      "Trade"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "gimmighoul",
+      "form": null,
+      "name": "Gimmighoul"
+     },
+     "to": {
+      "species": "gholdengo",
+      "form": null,
+      "name": "Gholdengo"
+     },
+     "conditions": [
+      "Collect Gimmighoul Coins"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "gligar",
+      "form": null,
+      "name": "Gligar"
+     },
+     "to": {
+      "species": "gliscor",
+      "form": null,
+      "name": "Gliscor"
+     },
+     "conditions": [
+      "Level up, holding Razor Fang, at night"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "glimmet",
+      "form": null,
+      "name": "Glimmet"
+     },
+     "to": {
+      "species": "glimmora",
+      "form": null,
+      "name": "Glimmora"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "skiddo",
+      "form": null,
+      "name": "Skiddo"
+     },
+     "to": {
+      "species": "gogoat",
+      "form": null,
+      "name": "Gogoat"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "psyduck",
+      "form": null,
+      "name": "Psyduck"
+     },
+     "to": {
+      "species": "golduck",
+      "form": null,
+      "name": "Golduck"
+     },
+     "conditions": [
+      "Level 33"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "golett",
+      "form": null,
+      "name": "Golett"
+     },
+     "to": {
+      "species": "golurk",
+      "form": null,
+      "name": "Golurk"
+     },
+     "conditions": [
+      "Level 43"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "goomy",
+      "form": null,
+      "name": "Goomy"
+     },
+     "to": {
+      "species": "sliggoo",
+      "form": null,
+      "name": "Sliggoo"
+     },
+     "conditions": [
+      "Level 40"
+     ]
+    },
+    {
+     "from": {
+      "species": "goomy",
+      "form": null,
+      "name": "Goomy"
+     },
+     "to": {
+      "species": "sliggoo",
+      "form": "sliggoo-hisui",
+      "name": "Sliggoo (Hisuian)"
+     },
+     "conditions": [
+      "Level 40, in Hisui"
+     ]
+    },
+    {
+     "from": {
+      "species": "sliggoo",
+      "form": null,
+      "name": "Sliggoo"
+     },
+     "to": {
+      "species": "goodra",
+      "form": null,
+      "name": "Goodra"
+     },
+     "conditions": [
+      "Level 50, while it is raining"
+     ]
+    },
+    {
+     "from": {
+      "species": "sliggoo",
+      "form": "sliggoo-hisui",
+      "name": "Sliggoo (Hisuian)"
+     },
+     "to": {
+      "species": "goodra",
+      "form": "goodra-hisui",
+      "name": "Goodra (Hisuian)"
+     },
+     "conditions": [
+      "Level 50, while it is raining"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "gothita",
+      "form": null,
+      "name": "Gothita"
+     },
+     "to": {
+      "species": "gothorita",
+      "form": null,
+      "name": "Gothorita"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    },
+    {
+     "from": {
+      "species": "gothorita",
+      "form": null,
+      "name": "Gothorita"
+     },
+     "to": {
+      "species": "gothitelle",
+      "form": null,
+      "name": "Gothitelle"
+     },
+     "conditions": [
+      "Level 41"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shroodle",
+      "form": null,
+      "name": "Shroodle"
+     },
+     "to": {
+      "species": "grafaiai",
+      "form": null,
+      "name": "Grafaiai"
+     },
+     "conditions": [
+      "Level 28"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "snubbull",
+      "form": null,
+      "name": "Snubbull"
+     },
+     "to": {
+      "species": "granbull",
+      "form": null,
+      "name": "Granbull"
+     },
+     "conditions": [
+      "Level 23"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "greavard",
+      "form": null,
+      "name": "Greavard"
+     },
+     "to": {
+      "species": "houndstone",
+      "form": null,
+      "name": "Houndstone"
+     },
+     "conditions": [
+      "Level 30, at night"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "skwovet",
+      "form": null,
+      "name": "Skwovet"
+     },
+     "to": {
+      "species": "greedent",
+      "form": null,
+      "name": "Greedent"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "grimer",
+      "form": null,
+      "name": "Grimer"
+     },
+     "to": {
+      "species": "muk",
+      "form": null,
+      "name": "Muk"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    },
+    {
+     "from": {
+      "species": "grimer",
+      "form": "grimer-alola",
+      "name": "Grimer (Alolan)"
+     },
+     "to": {
+      "species": "muk",
+      "form": "muk-alola",
+      "name": "Muk (Alolan)"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "impidimp",
+      "form": null,
+      "name": "Impidimp"
+     },
+     "to": {
+      "species": "morgrem",
+      "form": null,
+      "name": "Morgrem"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    },
+    {
+     "from": {
+      "species": "morgrem",
+      "form": null,
+      "name": "Morgrem"
+     },
+     "to": {
+      "species": "grimmsnarl",
+      "form": null,
+      "name": "Grimmsnarl"
+     },
+     "conditions": [
+      "Level 42"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "grookey",
+      "form": null,
+      "name": "Grookey"
+     },
+     "to": {
+      "species": "thwackey",
+      "form": null,
+      "name": "Thwackey"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "thwackey",
+      "form": null,
+      "name": "Thwackey"
+     },
+     "to": {
+      "species": "rillaboom",
+      "form": null,
+      "name": "Rillaboom"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "turtwig",
+      "form": null,
+      "name": "Turtwig"
+     },
+     "to": {
+      "species": "grotle",
+      "form": null,
+      "name": "Grotle"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "grotle",
+      "form": null,
+      "name": "Grotle"
+     },
+     "to": {
+      "species": "torterra",
+      "form": null,
+      "name": "Torterra"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "treecko",
+      "form": null,
+      "name": "Treecko"
+     },
+     "to": {
+      "species": "grovyle",
+      "form": null,
+      "name": "Grovyle"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "grovyle",
+      "form": null,
+      "name": "Grovyle"
+     },
+     "to": {
+      "species": "sceptile",
+      "form": null,
+      "name": "Sceptile"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "spoink",
+      "form": null,
+      "name": "Spoink"
+     },
+     "to": {
+      "species": "grumpig",
+      "form": null,
+      "name": "Grumpig"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "gulpin",
+      "form": null,
+      "name": "Gulpin"
+     },
+     "to": {
+      "species": "swalot",
+      "form": null,
+      "name": "Swalot"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "yungoos",
+      "form": null,
+      "name": "Yungoos"
+     },
+     "to": {
+      "species": "gumshoos",
+      "form": null,
+      "name": "Gumshoos"
+     },
+     "conditions": [
+      "Level 20, during the day"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "magikarp",
+      "form": null,
+      "name": "Magikarp"
+     },
+     "to": {
+      "species": "gyarados",
+      "form": null,
+      "name": "Gyarados"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "jangmo-o",
+      "form": null,
+      "name": "Jangmo-o"
+     },
+     "to": {
+      "species": "hakamo-o",
+      "form": null,
+      "name": "Hakamo-o"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    },
+    {
+     "from": {
+      "species": "hakamo-o",
+      "form": null,
+      "name": "Hakamo-o"
+     },
+     "to": {
+      "species": "kommo-o",
+      "form": null,
+      "name": "Kommo-o"
+     },
+     "conditions": [
+      "Level 45"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "makuhita",
+      "form": null,
+      "name": "Makuhita"
+     },
+     "to": {
+      "species": "hariyama",
+      "form": null,
+      "name": "Hariyama"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "hatenna",
+      "form": null,
+      "name": "Hatenna"
+     },
+     "to": {
+      "species": "hattrem",
+      "form": null,
+      "name": "Hattrem"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    },
+    {
+     "from": {
+      "species": "hattrem",
+      "form": null,
+      "name": "Hattrem"
+     },
+     "to": {
+      "species": "hatterene",
+      "form": null,
+      "name": "Hatterene"
+     },
+     "conditions": [
+      "Level 42"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "hippopotas",
+      "form": null,
+      "name": "Hippopotas"
+     },
+     "to": {
+      "species": "hippowdon",
+      "form": null,
+      "name": "Hippowdon"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tyrogue",
+      "form": null,
+      "name": "Tyrogue"
+     },
+     "to": {
+      "species": "hitmonlee",
+      "form": null,
+      "name": "Hitmonlee"
+     },
+     "conditions": [
+      "Level 20, Attack above Defense"
+     ]
+    },
+    {
+     "from": {
+      "species": "tyrogue",
+      "form": null,
+      "name": "Tyrogue"
+     },
+     "to": {
+      "species": "hitmonchan",
+      "form": null,
+      "name": "Hitmonchan"
+     },
+     "conditions": [
+      "Level 20, Attack below Defense"
+     ]
+    },
+    {
+     "from": {
+      "species": "tyrogue",
+      "form": null,
+      "name": "Tyrogue"
+     },
+     "to": {
+      "species": "hitmontop",
+      "form": null,
+      "name": "Hitmontop"
+     },
+     "conditions": [
+      "Level 20, Attack equal to Defense"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "murkrow",
+      "form": null,
+      "name": "Murkrow"
+     },
+     "to": {
+      "species": "honchkrow",
+      "form": null,
+      "name": "Honchkrow"
+     },
+     "conditions": [
+      "Use Dusk Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "hoothoot",
+      "form": null,
+      "name": "Hoothoot"
+     },
+     "to": {
+      "species": "noctowl",
+      "form": null,
+      "name": "Noctowl"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "hoppip",
+      "form": null,
+      "name": "Hoppip"
+     },
+     "to": {
+      "species": "skiploom",
+      "form": null,
+      "name": "Skiploom"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "skiploom",
+      "form": null,
+      "name": "Skiploom"
+     },
+     "to": {
+      "species": "jumpluff",
+      "form": null,
+      "name": "Jumpluff"
+     },
+     "conditions": [
+      "Level 27"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "horsea",
+      "form": null,
+      "name": "Horsea"
+     },
+     "to": {
+      "species": "seadra",
+      "form": null,
+      "name": "Seadra"
+     },
+     "conditions": [
+      "Level 32"
+     ]
+    },
+    {
+     "from": {
+      "species": "seadra",
+      "form": null,
+      "name": "Seadra"
+     },
+     "to": {
+      "species": "kingdra",
+      "form": null,
+      "name": "Kingdra"
+     },
+     "conditions": [
+      "Trade, holding Dragon Scale"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "houndour",
+      "form": null,
+      "name": "Houndour"
+     },
+     "to": {
+      "species": "houndoom",
+      "form": null,
+      "name": "Houndoom"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "igglybuff",
+      "form": null,
+      "name": "Igglybuff"
+     },
+     "to": {
+      "species": "jigglypuff",
+      "form": null,
+      "name": "Jigglypuff"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    },
+    {
+     "from": {
+      "species": "jigglypuff",
+      "form": null,
+      "name": "Jigglypuff"
+     },
+     "to": {
+      "species": "wigglytuff",
+      "form": null,
+      "name": "Wigglytuff"
+     },
+     "conditions": [
+      "Use Moon Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "litten",
+      "form": null,
+      "name": "Litten"
+     },
+     "to": {
+      "species": "torracat",
+      "form": null,
+      "name": "Torracat"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "torracat",
+      "form": null,
+      "name": "Torracat"
+     },
+     "to": {
+      "species": "incineroar",
+      "form": null,
+      "name": "Incineroar"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "inkay",
+      "form": null,
+      "name": "Inkay"
+     },
+     "to": {
+      "species": "malamar",
+      "form": null,
+      "name": "Malamar"
+     },
+     "conditions": [
+      "Level 30, with the console upside down"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "wattrel",
+      "form": null,
+      "name": "Wattrel"
+     },
+     "to": {
+      "species": "kilowattrel",
+      "form": null,
+      "name": "Kilowattrel"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "scyther",
+      "form": null,
+      "name": "Scyther"
+     },
+     "to": {
+      "species": "scizor",
+      "form": null,
+      "name": "Scizor"
+     },
+     "conditions": [
+      "Trade, holding Metal Coat"
+     ]
+    },
+    {
+     "from": {
+      "species": "scyther",
+      "form": null,
+      "name": "Scyther"
+     },
+     "to": {
+      "species": "kleavor",
+      "form": null,
+      "name": "Kleavor"
+     },
+     "conditions": [
+      "Use Black Augurite"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "koffing",
+      "form": null,
+      "name": "Koffing"
+     },
+     "to": {
+      "species": "weezing",
+      "form": null,
+      "name": "Weezing"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    },
+    {
+     "from": {
+      "species": "koffing",
+      "form": null,
+      "name": "Koffing"
+     },
+     "to": {
+      "species": "weezing",
+      "form": "weezing-galar",
+      "name": "Weezing (Galarian)"
+     },
+     "conditions": [
+      "Level 35, in Galar"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "kricketot",
+      "form": null,
+      "name": "Kricketot"
+     },
+     "to": {
+      "species": "kricketune",
+      "form": null,
+      "name": "Kricketune"
+     },
+     "conditions": [
+      "Level 10"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sandile",
+      "form": null,
+      "name": "Sandile"
+     },
+     "to": {
+      "species": "krokorok",
+      "form": null,
+      "name": "Krokorok"
+     },
+     "conditions": [
+      "Level 29"
+     ]
+    },
+    {
+     "from": {
+      "species": "krokorok",
+      "form": null,
+      "name": "Krokorok"
+     },
+     "to": {
+      "species": "krookodile",
+      "form": null,
+      "name": "Krookodile"
+     },
+     "conditions": [
+      "Level 40"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "larvesta",
+      "form": null,
+      "name": "Larvesta"
+     },
+     "to": {
+      "species": "volcarona",
+      "form": null,
+      "name": "Volcarona"
+     },
+     "conditions": [
+      "Level 59"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "larvitar",
+      "form": null,
+      "name": "Larvitar"
+     },
+     "to": {
+      "species": "pupitar",
+      "form": null,
+      "name": "Pupitar"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "pupitar",
+      "form": null,
+      "name": "Pupitar"
+     },
+     "to": {
+      "species": "tyranitar",
+      "form": null,
+      "name": "Tyranitar"
+     },
+     "conditions": [
+      "Level 55"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sewaddle",
+      "form": null,
+      "name": "Sewaddle"
+     },
+     "to": {
+      "species": "swadloon",
+      "form": null,
+      "name": "Swadloon"
+     },
+     "conditions": [
+      "Level 20"
+     ]
+    },
+    {
+     "from": {
+      "species": "swadloon",
+      "form": null,
+      "name": "Swadloon"
+     },
+     "to": {
+      "species": "leavanny",
+      "form": null,
+      "name": "Leavanny"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "lechonk",
+      "form": null,
+      "name": "Lechonk"
+     },
+     "to": {
+      "species": "oinkologne",
+      "form": "oinkologne-male",
+      "name": "Oinkologne (Male)"
+     },
+     "conditions": [
+      "Level 18, Male only"
+     ]
+    },
+    {
+     "from": {
+      "species": "lechonk",
+      "form": null,
+      "name": "Lechonk"
+     },
+     "to": {
+      "species": "oinkologne",
+      "form": "oinkologne-female",
+      "name": "Oinkologne (Female)"
+     },
+     "conditions": [
+      "Level 18, Female only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "petilil",
+      "form": null,
+      "name": "Petilil"
+     },
+     "to": {
+      "species": "lilligant",
+      "form": null,
+      "name": "Lilligant"
+     },
+     "conditions": [
+      "Use Sun Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "petilil",
+      "form": null,
+      "name": "Petilil"
+     },
+     "to": {
+      "species": "lilligant",
+      "form": "lilligant-hisui",
+      "name": "Lilligant (Hisuian)"
+     },
+     "conditions": [
+      "Use Sun Stone, in Hisui"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "litleo",
+      "form": null,
+      "name": "Litleo"
+     },
+     "to": {
+      "species": "pyroar",
+      "form": null,
+      "name": "Pyroar"
+     },
+     "conditions": [
+      "Level 35"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "nymble",
+      "form": null,
+      "name": "Nymble"
+     },
+     "to": {
+      "species": "lokix",
+      "form": null,
+      "name": "Lokix"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "lotad",
+      "form": null,
+      "name": "Lotad"
+     },
+     "to": {
+      "species": "lombre",
+      "form": null,
+      "name": "Lombre"
+     },
+     "conditions": [
+      "Level 14"
+     ]
+    },
+    {
+     "from": {
+      "species": "lombre",
+      "form": null,
+      "name": "Lombre"
+     },
+     "to": {
+      "species": "ludicolo",
+      "form": null,
+      "name": "Ludicolo"
+     },
+     "conditions": [
+      "Use Water Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "riolu",
+      "form": null,
+      "name": "Riolu"
+     },
+     "to": {
+      "species": "lucario",
+      "form": null,
+      "name": "Lucario"
+     },
+     "conditions": [
+      "Level up, with high friendship, during the day"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "shinx",
+      "form": null,
+      "name": "Shinx"
+     },
+     "to": {
+      "species": "luxio",
+      "form": null,
+      "name": "Luxio"
+     },
+     "conditions": [
+      "Level 15"
+     ]
+    },
+    {
+     "from": {
+      "species": "luxio",
+      "form": null,
+      "name": "Luxio"
+     },
+     "to": {
+      "species": "luxray",
+      "form": null,
+      "name": "Luxray"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rockruff",
+      "form": null,
+      "name": "Rockruff"
+     },
+     "to": {
+      "species": "lycanroc",
+      "form": "lycanroc-midday",
+      "name": "Lycanroc (Midday)"
+     },
+     "conditions": [
+      "Level 25, during the day"
+     ]
+    },
+    {
+     "from": {
+      "species": "rockruff",
+      "form": null,
+      "name": "Rockruff"
+     },
+     "to": {
+      "species": "lycanroc",
+      "form": "lycanroc-midnight",
+      "name": "Lycanroc (Midnight)"
+     },
+     "conditions": [
+      "Level 25, at night"
+     ]
+    },
+    {
+     "from": {
+      "species": "rockruff",
+      "form": "rockruff-own-tempo",
+      "name": "Rockruff (Own Tempo)"
+     },
+     "to": {
+      "species": "lycanroc",
+      "form": "lycanroc-dusk",
+      "name": "Lycanroc (Dusk)"
+     },
+     "conditions": [
+      "Level 25, at dusk"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "maschiff",
+      "form": null,
+      "name": "Maschiff"
+     },
+     "to": {
+      "species": "mabosstiff",
+      "form": null,
+      "name": "Mabosstiff"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "magby",
+      "form": null,
+      "name": "Magby"
+     },
+     "to": {
+      "species": "magmar",
+      "form": null,
+      "name": "Magmar"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "magmar",
+      "form": null,
+      "name": "Magmar"
+     },
+     "to": {
+      "species": "magmortar",
+      "form": null,
+      "name": "Magmortar"
+     },
+     "conditions": [
+      "Trade, holding Magmarizer"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "slugma",
+      "form": null,
+      "name": "Slugma"
+     },
+     "to": {
+      "species": "magcargo",
+      "form": null,
+      "name": "Magcargo"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "magnemite",
+      "form": null,
+      "name": "Magnemite"
+     },
+     "to": {
+      "species": "magneton",
+      "form": null,
+      "name": "Magneton"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "magneton",
+      "form": null,
+      "name": "Magneton"
+     },
+     "to": {
+      "species": "magnezone",
+      "form": null,
+      "name": "Magnezone"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "swinub",
+      "form": null,
+      "name": "Swinub"
+     },
+     "to": {
+      "species": "piloswine",
+      "form": null,
+      "name": "Piloswine"
+     },
+     "conditions": [
+      "Level 33"
+     ]
+    },
+    {
+     "from": {
+      "species": "piloswine",
+      "form": null,
+      "name": "Piloswine"
+     },
+     "to": {
+      "species": "mamoswine",
+      "form": null,
+      "name": "Mamoswine"
+     },
+     "conditions": [
+      "Level up, knowing Ancient Power"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "vullaby",
+      "form": null,
+      "name": "Vullaby"
+     },
+     "to": {
+      "species": "mandibuzz",
+      "form": null,
+      "name": "Mandibuzz"
+     },
+     "conditions": [
+      "Level 54"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "mareanie",
+      "form": null,
+      "name": "Mareanie"
+     },
+     "to": {
+      "species": "toxapex",
+      "form": null,
+      "name": "Toxapex"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "mudkip",
+      "form": null,
+      "name": "Mudkip"
+     },
+     "to": {
+      "species": "marshtomp",
+      "form": null,
+      "name": "Marshtomp"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "marshtomp",
+      "form": null,
+      "name": "Marshtomp"
+     },
+     "to": {
+      "species": "swampert",
+      "form": null,
+      "name": "Swampert"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "surskit",
+      "form": null,
+      "name": "Surskit"
+     },
+     "to": {
+      "species": "masquerain",
+      "form": null,
+      "name": "Masquerain"
+     },
+     "conditions": [
+      "Level 22"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tandemaus",
+      "form": null,
+      "name": "Tandemaus"
+     },
+     "to": {
+      "species": "maushold",
+      "form": "maushold-family-of-four",
+      "name": "Maushold (Family of Four)"
+     },
+     "conditions": [
+      "Level 25 in battle, 99% chance"
+     ]
+    },
+    {
+     "from": {
+      "species": "tandemaus",
+      "form": null,
+      "name": "Tandemaus"
+     },
+     "to": {
+      "species": "maushold",
+      "form": "maushold-family-of-three",
+      "name": "Maushold (Family of Three)"
+     },
+     "conditions": [
+      "Level 25 in battle, 1% chance"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "meditite",
+      "form": null,
+      "name": "Meditite"
+     },
+     "to": {
+      "species": "medicham",
+      "form": null,
+      "name": "Medicham"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "meowth",
+      "form": null,
+      "name": "Meowth"
+     },
+     "to": {
+      "species": "persian",
+      "form": null,
+      "name": "Persian"
+     },
+     "conditions": [
+      "Level 28"
+     ]
+    },
+    {
+     "from": {
+      "species": "meowth",
+      "form": "meowth-alola",
+      "name": "Meowth (Alolan)"
+     },
+     "to": {
+      "species": "persian",
+      "form": "persian-alola",
+      "name": "Persian (Alolan)"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    },
+    {
+     "from": {
+      "species": "meowth",
+      "form": "meowth-galar",
+      "name": "Meowth (Galarian)"
+     },
+     "to": {
+      "species": "perrserker",
+      "form": null,
+      "name": "Perrserker"
+     },
+     "conditions": [
+      "Level 28"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "mienfoo",
+      "form": null,
+      "name": "Mienfoo"
+     },
+     "to": {
+      "species": "mienshao",
+      "form": null,
+      "name": "Mienshao"
+     },
+     "conditions": [
+      "Level 50"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "poochyena",
+      "form": null,
+      "name": "Poochyena"
+     },
+     "to": {
+      "species": "mightyena",
+      "form": null,
+      "name": "Mightyena"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "misdreavus",
+      "form": null,
+      "name": "Misdreavus"
+     },
+     "to": {
+      "species": "mismagius",
+      "form": null,
+      "name": "Mismagius"
+     },
+     "conditions": [
+      "Use Dusk Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "mudbray",
+      "form": null,
+      "name": "Mudbray"
+     },
+     "to": {
+      "species": "mudsdale",
+      "form": null,
+      "name": "Mudsdale"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "munchlax",
+      "form": null,
+      "name": "Munchlax"
+     },
+     "to": {
+      "species": "snorlax",
+      "form": null,
+      "name": "Snorlax"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "vulpix",
+      "form": null,
+      "name": "Vulpix"
+     },
+     "to": {
+      "species": "ninetales",
+      "form": null,
+      "name": "Ninetales"
+     },
+     "conditions": [
+      "Use Fire Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "vulpix",
+      "form": "vulpix-alola",
+      "name": "Vulpix (Alolan)"
+     },
+     "to": {
+      "species": "ninetales",
+      "form": "ninetales-alola",
+      "name": "Ninetales (Alolan)"
+     },
+     "conditions": [
+      "Use Ice Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "noibat",
+      "form": null,
+      "name": "Noibat"
+     },
+     "to": {
+      "species": "noivern",
+      "form": null,
+      "name": "Noivern"
+     },
+     "conditions": [
+      "Level 48"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "nosepass",
+      "form": null,
+      "name": "Nosepass"
+     },
+     "to": {
+      "species": "probopass",
+      "form": null,
+      "name": "Probopass"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "seedot",
+      "form": null,
+      "name": "Seedot"
+     },
+     "to": {
+      "species": "nuzleaf",
+      "form": null,
+      "name": "Nuzleaf"
+     },
+     "conditions": [
+      "Level 14"
+     ]
+    },
+    {
+     "from": {
+      "species": "nuzleaf",
+      "form": null,
+      "name": "Nuzleaf"
+     },
+     "to": {
+      "species": "shiftry",
+      "form": null,
+      "name": "Shiftry"
+     },
+     "conditions": [
+      "Use Leaf Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "qwilfish",
+      "form": "qwilfish-hisui",
+      "name": "Qwilfish (Hisuian)"
+     },
+     "to": {
+      "species": "overqwil",
+      "form": null,
+      "name": "Overqwil"
+     },
+     "conditions": [
+      "Level up, knowing Barb Barrage"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sandygast",
+      "form": null,
+      "name": "Sandygast"
+     },
+     "to": {
+      "species": "palossand",
+      "form": null,
+      "name": "Palossand"
+     },
+     "conditions": [
+      "Level 42"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "pawmi",
+      "form": null,
+      "name": "Pawmi"
+     },
+     "to": {
+      "species": "pawmo",
+      "form": null,
+      "name": "Pawmo"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "pawmo",
+      "form": null,
+      "name": "Pawmo"
+     },
+     "to": {
+      "species": "pawmot",
+      "form": null,
+      "name": "Pawmot"
+     },
+     "conditions": [
+      "Level up, after walking 1000 steps"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "wingull",
+      "form": null,
+      "name": "Wingull"
+     },
+     "to": {
+      "species": "pelipper",
+      "form": null,
+      "name": "Pelipper"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "phantump",
+      "form": null,
+      "name": "Phantump"
+     },
+     "to": {
+      "species": "trevenant",
+      "form": null,
+      "name": "Trevenant"
+     },
+     "conditions": [
+      "Trade"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "pichu",
+      "form": null,
+      "name": "Pichu"
+     },
+     "to": {
+      "species": "pikachu",
+      "form": null,
+      "name": "Pikachu"
+     },
+     "conditions": [
+      "Level up, with high friendship"
+     ]
+    },
+    {
+     "from": {
+      "species": "pikachu",
+      "form": null,
+      "name": "Pikachu"
+     },
+     "to": {
+      "species": "raichu",
+      "form": null,
+      "name": "Raichu"
+     },
+     "conditions": [
+      "Use Thunder Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "pikachu",
+      "form": null,
+      "name": "Pikachu"
+     },
+     "to": {
+      "species": "raichu",
+      "form": "raichu-alola",
+      "name": "Raichu (Alolan)"
+     },
+     "conditions": [
+      "Use Thunder Stone, in Alola"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "pikipek",
+      "form": null,
+      "name": "Pikipek"
+     },
+     "to": {
+      "species": "trumbeak",
+      "form": null,
+      "name": "Trumbeak"
+     },
+     "conditions": [
+      "Level 14"
+     ]
+    },
+    {
+     "from": {
+      "species": "trumbeak",
+      "form": null,
+      "name": "Trumbeak"
+     },
+     "to": {
+      "species": "toucannon",
+      "form": null,
+      "name": "Toucannon"
+     },
+     "conditions": [
+      "Level 28"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "poliwag",
+      "form": null,
+      "name": "Poliwag"
+     },
+     "to": {
+      "species": "poliwhirl",
+      "form": null,
+      "name": "Poliwhirl"
+     },
+     "conditions": [
+      "Level 25"
+     ]
+    },
+    {
+     "from": {
+      "species": "poliwhirl",
+      "form": null,
+      "name": "Poliwhirl"
+     },
+     "to": {
+      "species": "poliwrath",
+      "form": null,
+      "name": "Poliwrath"
+     },
+     "conditions": [
+      "Use Water Stone"
+     ]
+    },
+    {
+     "from": {
+      "species": "poliwhirl",
+      "form": null,
+      "name": "Poliwhirl"
+     },
+     "to": {
+      "species": "politoed",
+      "form": null,
+      "name": "Politoed"
+     },
+     "conditions": [
+      "Trade, holding King’s Rock"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "poltchageist",
+      "form": "poltchageist-counterfeit",
+      "name": "Poltchageist (Counterfeit)"
+     },
+     "to": {
+      "species": "sinistcha",
+      "form": "sinistcha-unremarkable",
+      "name": "Sinistcha (Unremarkable)"
+     },
+     "conditions": [
+      "Use Unremarkable Teacup"
+     ]
+    },
+    {
+     "from": {
+      "species": "poltchageist",
+      "form": "poltchageist-artisan",
+      "name": "Poltchageist (Artisan)"
+     },
+     "to": {
+      "species": "sinistcha",
+      "form": "sinistcha-masterpiece",
+      "name": "Sinistcha (Masterpiece)"
+     },
+     "conditions": [
+      "Use Masterpiece Teacup"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sinistea",
+      "form": "sinistea-phony",
+      "name": "Sinistea (Phony)"
+     },
+     "to": {
+      "species": "polteageist",
+      "form": "polteageist-phony",
+      "name": "Polteageist (Phony)"
+     },
+     "conditions": [
+      "Use Cracked Pot"
+     ]
+    },
+    {
+     "from": {
+      "species": "sinistea",
+      "form": "sinistea-antique",
+      "name": "Sinistea (Antique)"
+     },
+     "to": {
+      "species": "polteageist",
+      "form": "polteageist-antique",
+      "name": "Polteageist (Antique)"
+     },
+     "conditions": [
+      "Use Chipped Pot"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "porygon",
+      "form": null,
+      "name": "Porygon"
+     },
+     "to": {
+      "species": "porygon2",
+      "form": null,
+      "name": "Porygon2"
+     },
+     "conditions": [
+      "Trade, holding Upgrade"
+     ]
+    },
+    {
+     "from": {
+      "species": "porygon2",
+      "form": null,
+      "name": "Porygon2"
+     },
+     "to": {
+      "species": "porygon-z",
+      "form": null,
+      "name": "Porygon-Z"
+     },
+     "conditions": [
+      "Trade, holding Dubious Disc"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "quaxly",
+      "form": null,
+      "name": "Quaxly"
+     },
+     "to": {
+      "species": "quaxwell",
+      "form": null,
+      "name": "Quaxwell"
+     },
+     "conditions": [
+      "Level 16"
+     ]
+    },
+    {
+     "from": {
+      "species": "quaxwell",
+      "form": null,
+      "name": "Quaxwell"
+     },
+     "to": {
+      "species": "quaquaval",
+      "form": null,
+      "name": "Quaquaval"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rellor",
+      "form": null,
+      "name": "Rellor"
+     },
+     "to": {
+      "species": "rabsca",
+      "form": null,
+      "name": "Rabsca"
+     },
+     "conditions": [
+      "Level up, after walking 1000 steps"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "varoom",
+      "form": null,
+      "name": "Varoom"
+     },
+     "to": {
+      "species": "revavroom",
+      "form": null,
+      "name": "Revavroom"
+     },
+     "conditions": [
+      "Level 40"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "rhyhorn",
+      "form": null,
+      "name": "Rhyhorn"
+     },
+     "to": {
+      "species": "rhydon",
+      "form": null,
+      "name": "Rhydon"
+     },
+     "conditions": [
+      "Level 42"
+     ]
+    },
+    {
+     "from": {
+      "species": "rhydon",
+      "form": null,
+      "name": "Rhydon"
+     },
+     "to": {
+      "species": "rhyperior",
+      "form": null,
+      "name": "Rhyperior"
+     },
+     "conditions": [
+      "Trade, holding Protector"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "salandit",
+      "form": null,
+      "name": "Salandit"
+     },
+     "to": {
+      "species": "salazzle",
+      "form": null,
+      "name": "Salazzle"
+     },
+     "conditions": [
+      "Level 33, Female only"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "silicobra",
+      "form": null,
+      "name": "Silicobra"
+     },
+     "to": {
+      "species": "sandaconda",
+      "form": null,
+      "name": "Sandaconda"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sandshrew",
+      "form": null,
+      "name": "Sandshrew"
+     },
+     "to": {
+      "species": "sandslash",
+      "form": null,
+      "name": "Sandslash"
+     },
+     "conditions": [
+      "Level 22"
+     ]
+    },
+    {
+     "from": {
+      "species": "sandshrew",
+      "form": "sandshrew-alola",
+      "name": "Sandshrew (Alolan)"
+     },
+     "to": {
+      "species": "sandslash",
+      "form": "sandslash-alola",
+      "name": "Sandslash (Alolan)"
+     },
+     "conditions": [
+      "Use Ice Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "scatterbug",
+      "form": null,
+      "name": "Scatterbug"
+     },
+     "to": {
+      "species": "spewpa",
+      "form": null,
+      "name": "Spewpa"
+     },
+     "conditions": [
+      "Level 9"
+     ]
+    },
+    {
+     "from": {
+      "species": "spewpa",
+      "form": null,
+      "name": "Spewpa"
+     },
+     "to": {
+      "species": "vivillon",
+      "form": null,
+      "name": "Vivillon"
+     },
+     "conditions": [
+      "Level 12"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "scraggy",
+      "form": null,
+      "name": "Scraggy"
+     },
+     "to": {
+      "species": "scrafty",
+      "form": null,
+      "name": "Scrafty"
+     },
+     "conditions": [
+      "Level 39"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "snivy",
+      "form": null,
+      "name": "Snivy"
+     },
+     "to": {
+      "species": "servine",
+      "form": null,
+      "name": "Servine"
+     },
+     "conditions": [
+      "Level 17"
+     ]
+    },
+    {
+     "from": {
+      "species": "servine",
+      "form": null,
+      "name": "Servine"
+     },
+     "to": {
+      "species": "serperior",
+      "form": null,
+      "name": "Serperior"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "stunky",
+      "form": null,
+      "name": "Stunky"
+     },
+     "to": {
+      "species": "skuntank",
+      "form": null,
+      "name": "Skuntank"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "slakoth",
+      "form": null,
+      "name": "Slakoth"
+     },
+     "to": {
+      "species": "vigoroth",
+      "form": null,
+      "name": "Vigoroth"
+     },
+     "conditions": [
+      "Level 18"
+     ]
+    },
+    {
+     "from": {
+      "species": "vigoroth",
+      "form": null,
+      "name": "Vigoroth"
+     },
+     "to": {
+      "species": "slaking",
+      "form": null,
+      "name": "Slaking"
+     },
+     "conditions": [
+      "Level 36"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "slowpoke",
+      "form": null,
+      "name": "Slowpoke"
+     },
+     "to": {
+      "species": "slowbro",
+      "form": null,
+      "name": "Slowbro"
+     },
+     "conditions": [
+      "Level 37"
+     ]
+    },
+    {
+     "from": {
+      "species": "slowpoke",
+      "form": "slowpoke-galar",
+      "name": "Slowpoke (Galarian)"
+     },
+     "to": {
+      "species": "slowbro",
+      "form": "slowbro-galar",
+      "name": "Slowbro (Galarian)"
+     },
+     "conditions": [
+      "Use Galarica Cuff"
+     ]
+    },
+    {
+     "from": {
+      "species": "slowpoke",
+      "form": null,
+      "name": "Slowpoke"
+     },
+     "to": {
+      "species": "slowking",
+      "form": null,
+      "name": "Slowking"
+     },
+     "conditions": [
+      "Trade, holding King’s Rock"
+     ]
+    },
+    {
+     "from": {
+      "species": "slowpoke",
+      "form": "slowpoke-galar",
+      "name": "Slowpoke (Galarian)"
+     },
+     "to": {
+      "species": "slowking",
+      "form": "slowking-galar",
+      "name": "Slowking (Galarian)"
+     },
+     "conditions": [
+      "Use Galarica Wreath"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sneasel",
+      "form": null,
+      "name": "Sneasel"
+     },
+     "to": {
+      "species": "weavile",
+      "form": null,
+      "name": "Weavile"
+     },
+     "conditions": [
+      "Level up, holding Razor Claw, at night"
+     ]
+    },
+    {
+     "from": {
+      "species": "sneasel",
+      "form": "sneasel-hisui",
+      "name": "Sneasel (Hisuian)"
+     },
+     "to": {
+      "species": "sneasler",
+      "form": null,
+      "name": "Sneasler"
+     },
+     "conditions": [
+      "Level up, holding Razor Claw, during the day"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tarountula",
+      "form": null,
+      "name": "Tarountula"
+     },
+     "to": {
+      "species": "spidops",
+      "form": null,
+      "name": "Spidops"
+     },
+     "conditions": [
+      "Level 15"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "stantler",
+      "form": null,
+      "name": "Stantler"
+     },
+     "to": {
+      "species": "wyrdeer",
+      "form": null,
+      "name": "Wyrdeer"
+     },
+     "conditions": [
+      "Use Psyshield Bash in Agile Style 20 times"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "starly",
+      "form": null,
+      "name": "Starly"
+     },
+     "to": {
+      "species": "staravia",
+      "form": null,
+      "name": "Staravia"
+     },
+     "conditions": [
+      "Level 14"
+     ]
+    },
+    {
+     "from": {
+      "species": "staravia",
+      "form": null,
+      "name": "Staravia"
+     },
+     "to": {
+      "species": "staraptor",
+      "form": null,
+      "name": "Staraptor"
+     },
+     "conditions": [
+      "Level 34"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "sunkern",
+      "form": null,
+      "name": "Sunkern"
+     },
+     "to": {
+      "species": "sunflora",
+      "form": null,
+      "name": "Sunflora"
+     },
+     "conditions": [
+      "Use Sun Stone"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "teddiursa",
+      "form": null,
+      "name": "Teddiursa"
+     },
+     "to": {
+      "species": "ursaring",
+      "form": null,
+      "name": "Ursaring"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "ursaring",
+      "form": null,
+      "name": "Ursaring"
+     },
+     "to": {
+      "species": "ursaluna",
+      "form": null,
+      "name": "Ursaluna"
+     },
+     "conditions": [
+      "Use Peat Block, under a full moon"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tentacool",
+      "form": null,
+      "name": "Tentacool"
+     },
+     "to": {
+      "species": "tentacruel",
+      "form": null,
+      "name": "Tentacruel"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "tinkatink",
+      "form": null,
+      "name": "Tinkatink"
+     },
+     "to": {
+      "species": "tinkatuff",
+      "form": null,
+      "name": "Tinkatuff"
+     },
+     "conditions": [
+      "Level 24"
+     ]
+    },
+    {
+     "from": {
+      "species": "tinkatuff",
+      "form": null,
+      "name": "Tinkatuff"
+     },
+     "to": {
+      "species": "tinkaton",
+      "form": null,
+      "name": "Tinkaton"
+     },
+     "conditions": [
+      "Level 38"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "toedscool",
+      "form": null,
+      "name": "Toedscool"
+     },
+     "to": {
+      "species": "toedscruel",
+      "form": null,
+      "name": "Toedscruel"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "toxel",
+      "form": null,
+      "name": "Toxel"
+     },
+     "to": {
+      "species": "toxtricity",
+      "form": "toxtricity-amped",
+      "name": "Toxtricity (Amped)"
+     },
+     "conditions": [
+      "Level 30, with any of these natures: Adamant, Brave, Docile, Hardy, Hasty, Impish, Jolly, Lax, Naive, Naughty, Quirky, Rash, Sassy"
+     ]
+    },
+    {
+     "from": {
+      "species": "toxel",
+      "form": null,
+      "name": "Toxel"
+     },
+     "to": {
+      "species": "toxtricity",
+      "form": "toxtricity-low-key",
+      "name": "Toxtricity (Low Key)"
+     },
+     "conditions": [
+      "Level 30, with any of these natures: Bashful, Bold, Calm, Careful, Gentle, Lonely, Mild, Modest, Quiet, Relaxed, Serious, Timid"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "venonat",
+      "form": null,
+      "name": "Venonat"
+     },
+     "to": {
+      "species": "venomoth",
+      "form": null,
+      "name": "Venomoth"
+     },
+     "conditions": [
+      "Level 31"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "wiglett",
+      "form": null,
+      "name": "Wiglett"
+     },
+     "to": {
+      "species": "wugtrio",
+      "form": null,
+      "name": "Wugtrio"
+     },
+     "conditions": [
+      "Level 26"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "yanma",
+      "form": null,
+      "name": "Yanma"
+     },
+     "to": {
+      "species": "yanmega",
+      "form": null,
+      "name": "Yanmega"
+     },
+     "conditions": [
+      "Level up, knowing Ancient Power"
+     ]
+    }
+   ]
+  },
+  {
+   "edges": [
+    {
+     "from": {
+      "species": "zorua",
+      "form": null,
+      "name": "Zorua"
+     },
+     "to": {
+      "species": "zoroark",
+      "form": null,
+      "name": "Zoroark"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    },
+    {
+     "from": {
+      "species": "zorua",
+      "form": "zorua-hisui",
+      "name": "Zorua (Hisuian)"
+     },
+     "to": {
+      "species": "zoroark",
+      "form": "zoroark-hisui",
+      "name": "Zoroark (Hisuian)"
+     },
+     "conditions": [
+      "Level 30"
+     ]
+    }
+   ]
+  }
+ ],
+ "lines": {
+  "abomasnow": {
+   "chain": 0,
+   "edges": [
+    0
+   ]
+  },
+  "aipom": {
+   "chain": 1,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-caramel-swirl-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-lemon-cream-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-matcha-cream-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-mint-cream-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-rainbow-swirl-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-cream-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-ruby-swirl-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-salted-cream-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-berry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-clover-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-flower-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-love-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-ribbon-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-star-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "alcremie-vanilla-cream-strawberry-sweet": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "altaria": {
+   "chain": 3,
+   "edges": [
+    0
+   ]
+  },
+  "ambipom": {
+   "chain": 1,
+   "edges": [
+    0
+   ]
+  },
+  "amoonguss": {
+   "chain": 4,
+   "edges": [
+    0
+   ]
+  },
+  "ampharos": {
+   "chain": 5,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "annihilape": {
+   "chain": 6,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "appletun": {
+   "chain": 7,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "applin": {
+   "chain": 7,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "araquanid": {
+   "chain": 8,
+   "edges": [
+    0
+   ]
+  },
+  "arbok": {
+   "chain": 9,
+   "edges": [
+    0
+   ]
+  },
+  "arboliva": {
+   "chain": 10,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "arcanine": {
+   "chain": 11,
+   "edges": [
+    0
+   ]
+  },
+  "arcanine-hisui": {
+   "chain": 11,
+   "edges": [
+    1
+   ]
+  },
+  "archaludon": {
+   "chain": 12,
+   "edges": [
+    0
+   ]
+  },
+  "arctibax": {
+   "chain": 13,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ariados": {
+   "chain": 14,
+   "edges": [
+    0
+   ]
+  },
+  "armarouge": {
+   "chain": 15,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "arrokuda": {
+   "chain": 16,
+   "edges": [
+    0
+   ]
+  },
+  "avalugg": {
+   "chain": 17,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "avalugg-hisui": {
+   "chain": 17,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "axew": {
+   "chain": 18,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "azumarill": {
+   "chain": 19,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "azurill": {
+   "chain": 19,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bagon": {
+   "chain": 20,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "banette": {
+   "chain": 21,
+   "edges": [
+    0
+   ]
+  },
+  "barboach": {
+   "chain": 22,
+   "edges": [
+    0
+   ]
+  },
+  "barraskewda": {
+   "chain": 16,
+   "edges": [
+    0
+   ]
+  },
+  "basculegion-female": {
+   "chain": 23,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "basculegion-male": {
+   "chain": 23,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "basculin-white-striped": {
+   "chain": 23,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bastiodon": {
+   "chain": 24,
+   "edges": [
+    0
+   ]
+  },
+  "baxcalibur": {
+   "chain": 13,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bayleef": {
+   "chain": 25,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "beartic": {
+   "chain": 26,
+   "edges": [
+    0
+   ]
+  },
+  "beldum": {
+   "chain": 27,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bellibolt": {
+   "chain": 28,
+   "edges": [
+    0
+   ]
+  },
+  "bellossom": {
+   "chain": 29,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "bellsprout": {
+   "chain": 30,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bergmite": {
+   "chain": 17,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bisharp": {
+   "chain": 31,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "blastoise": {
+   "chain": 32,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "blaziken": {
+   "chain": 33,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "blissey": {
+   "chain": 34,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "blitzle": {
+   "chain": 35,
+   "edges": [
+    0
+   ]
+  },
+  "bonsly": {
+   "chain": 36,
+   "edges": [
+    0
+   ]
+  },
+  "bounsweet": {
+   "chain": 37,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "braixen": {
+   "chain": 38,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "brambleghast": {
+   "chain": 39,
+   "edges": [
+    0
+   ]
+  },
+  "bramblin": {
+   "chain": 39,
+   "edges": [
+    0
+   ]
+  },
+  "braviary": {
+   "chain": 40,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "braviary-hisui": {
+   "chain": 40,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "breloom": {
+   "chain": 41,
+   "edges": [
+    0
+   ]
+  },
+  "brionne": {
+   "chain": 42,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "bronzong": {
+   "chain": 43,
+   "edges": [
+    0
+   ]
+  },
+  "bronzor": {
+   "chain": 43,
+   "edges": [
+    0
+   ]
+  },
+  "buizel": {
+   "chain": 44,
+   "edges": [
+    0
+   ]
+  },
+  "bulbasaur": {
+   "chain": 45,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "cacnea": {
+   "chain": 46,
+   "edges": [
+    0
+   ]
+  },
+  "cacturne": {
+   "chain": 46,
+   "edges": [
+    0
+   ]
+  },
+  "camerupt": {
+   "chain": 47,
+   "edges": [
+    0
+   ]
+  },
+  "capsakid": {
+   "chain": 48,
+   "edges": [
+    0
+   ]
+  },
+  "carkol": {
+   "chain": 49,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ceruledge": {
+   "chain": 15,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "cetitan": {
+   "chain": 50,
+   "edges": [
+    0
+   ]
+  },
+  "cetoddle": {
+   "chain": 50,
+   "edges": [
+    0
+   ]
+  },
+  "chandelure": {
+   "chain": 51,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "chansey": {
+   "chain": 34,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "charcadet": {
+   "chain": 15,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "charizard": {
+   "chain": 52,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "charjabug": {
+   "chain": 53,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "charmander": {
+   "chain": 52,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "charmeleon": {
+   "chain": 52,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "chesnaught": {
+   "chain": 54,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "chespin": {
+   "chain": 54,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "chewtle": {
+   "chain": 55,
+   "edges": [
+    0
+   ]
+  },
+  "chikorita": {
+   "chain": 25,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "chimchar": {
+   "chain": 56,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "chimecho": {
+   "chain": 57,
+   "edges": [
+    0
+   ]
+  },
+  "chinchou": {
+   "chain": 58,
+   "edges": [
+    0
+   ]
+  },
+  "chingling": {
+   "chain": 57,
+   "edges": [
+    0
+   ]
+  },
+  "cinccino": {
+   "chain": 59,
+   "edges": [
+    0
+   ]
+  },
+  "cinderace": {
+   "chain": 60,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "clauncher": {
+   "chain": 61,
+   "edges": [
+    0
+   ]
+  },
+  "clawitzer": {
+   "chain": 61,
+   "edges": [
+    0
+   ]
+  },
+  "clefable": {
+   "chain": 62,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "clefairy": {
+   "chain": 62,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "cleffa": {
+   "chain": 62,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "clodsire": {
+   "chain": 63,
+   "edges": [
+    1
+   ]
+  },
+  "cloyster": {
+   "chain": 64,
+   "edges": [
+    0
+   ]
+  },
+  "coalossal": {
+   "chain": 49,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "combee": {
+   "chain": 65,
+   "edges": [
+    0
+   ]
+  },
+  "combusken": {
+   "chain": 33,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "conkeldurr": {
+   "chain": 66,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "copperajah": {
+   "chain": 67,
+   "edges": [
+    0
+   ]
+  },
+  "corphish": {
+   "chain": 68,
+   "edges": [
+    0
+   ]
+  },
+  "corviknight": {
+   "chain": 69,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "corvisquire": {
+   "chain": 69,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "cottonee": {
+   "chain": 70,
+   "edges": [
+    0
+   ]
+  },
+  "crabominable": {
+   "chain": 71,
+   "edges": [
+    0
+   ]
+  },
+  "crabrawler": {
+   "chain": 71,
+   "edges": [
+    0
+   ]
+  },
+  "cranidos": {
+   "chain": 72,
+   "edges": [
+    0
+   ]
+  },
+  "crawdaunt": {
+   "chain": 68,
+   "edges": [
+    0
+   ]
+  },
+  "croagunk": {
+   "chain": 73,
+   "edges": [
+    0
+   ]
+  },
+  "crocalor": {
+   "chain": 74,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "croconaw": {
+   "chain": 75,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "cubchoo": {
+   "chain": 26,
+   "edges": [
+    0
+   ]
+  },
+  "cufant": {
+   "chain": 67,
+   "edges": [
+    0
+   ]
+  },
+  "cutiefly": {
+   "chain": 76,
+   "edges": [
+    0
+   ]
+  },
+  "cyndaquil": {
+   "chain": 77,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "dachsbun": {
+   "chain": 78,
+   "edges": [
+    0
+   ]
+  },
+  "dartrix": {
+   "chain": 79,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "decidueye": {
+   "chain": 79,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "decidueye-hisui": {
+   "chain": 79,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "deerling-autumn": {
+   "chain": 80,
+   "edges": [
+    2
+   ]
+  },
+  "deerling-spring": {
+   "chain": 80,
+   "edges": [
+    0
+   ]
+  },
+  "deerling-summer": {
+   "chain": 80,
+   "edges": [
+    1
+   ]
+  },
+  "deerling-winter": {
+   "chain": 80,
+   "edges": [
+    3
+   ]
+  },
+  "deino": {
+   "chain": 81,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "delphox": {
+   "chain": 38,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dewgong": {
+   "chain": 82,
+   "edges": [
+    0
+   ]
+  },
+  "dewott": {
+   "chain": 83,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "dewpider": {
+   "chain": 8,
+   "edges": [
+    0
+   ]
+  },
+  "diglett": {
+   "chain": 84,
+   "edges": [
+    0
+   ]
+  },
+  "diglett-alola": {
+   "chain": 84,
+   "edges": [
+    1
+   ]
+  },
+  "dipplin": {
+   "chain": 7,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "dodrio": {
+   "chain": 85,
+   "edges": [
+    0
+   ]
+  },
+  "doduo": {
+   "chain": 85,
+   "edges": [
+    0
+   ]
+  },
+  "dolliv": {
+   "chain": 10,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "donphan": {
+   "chain": 86,
+   "edges": [
+    0
+   ]
+  },
+  "dragalge": {
+   "chain": 87,
+   "edges": [
+    0
+   ]
+  },
+  "dragapult": {
+   "chain": 88,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dragonair": {
+   "chain": 89,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dragonite": {
+   "chain": 89,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "drakloak": {
+   "chain": 88,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dratini": {
+   "chain": 89,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "drednaw": {
+   "chain": 55,
+   "edges": [
+    0
+   ]
+  },
+  "dreepy": {
+   "chain": 88,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "drifblim": {
+   "chain": 90,
+   "edges": [
+    0
+   ]
+  },
+  "drifloon": {
+   "chain": 90,
+   "edges": [
+    0
+   ]
+  },
+  "drilbur": {
+   "chain": 91,
+   "edges": [
+    0
+   ]
+  },
+  "drizzile": {
+   "chain": 92,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "drowzee": {
+   "chain": 93,
+   "edges": [
+    0
+   ]
+  },
+  "ducklett": {
+   "chain": 94,
+   "edges": [
+    0
+   ]
+  },
+  "dudunsparce-three-segment": {
+   "chain": 95,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dudunsparce-two-segment": {
+   "chain": 95,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dugtrio": {
+   "chain": 84,
+   "edges": [
+    0
+   ]
+  },
+  "dugtrio-alola": {
+   "chain": 84,
+   "edges": [
+    1
+   ]
+  },
+  "dunsparce": {
+   "chain": 95,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "duosion": {
+   "chain": 96,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "duraludon": {
+   "chain": 12,
+   "edges": [
+    0
+   ]
+  },
+  "dusclops": {
+   "chain": 97,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "dusknoir": {
+   "chain": 97,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "duskull": {
+   "chain": 97,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "eelektrik": {
+   "chain": 98,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "eelektross": {
+   "chain": 98,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "eevee": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ekans": {
+   "chain": 9,
+   "edges": [
+    0
+   ]
+  },
+  "electabuzz": {
+   "chain": 100,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "electivire": {
+   "chain": 100,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "electrode": {
+   "chain": 101,
+   "edges": [
+    0
+   ]
+  },
+  "electrode-hisui": {
+   "chain": 101,
+   "edges": [
+    1
+   ]
+  },
+  "elekid": {
+   "chain": 100,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "emboar": {
+   "chain": 102,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "empoleon": {
+   "chain": 103,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "espathra": {
+   "chain": 104,
+   "edges": [
+    0
+   ]
+  },
+  "espeon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "espurr": {
+   "chain": 105,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "excadrill": {
+   "chain": 91,
+   "edges": [
+    0
+   ]
+  },
+  "exeggcute": {
+   "chain": 106,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "exeggutor": {
+   "chain": 106,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "exeggutor-alola": {
+   "chain": 106,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "farigiraf": {
+   "chain": 107,
+   "edges": [
+    0
+   ]
+  },
+  "feebas": {
+   "chain": 108,
+   "edges": [
+    0
+   ]
+  },
+  "fennekin": {
+   "chain": 38,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "feraligatr": {
+   "chain": 75,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "fidough": {
+   "chain": 78,
+   "edges": [
+    0
+   ]
+  },
+  "finizen": {
+   "chain": 109,
+   "edges": [
+    0
+   ]
+  },
+  "finneon": {
+   "chain": 110,
+   "edges": [
+    0
+   ]
+  },
+  "flaaffy": {
+   "chain": 5,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "flabebe-blue": {
+   "chain": 111,
+   "edges": [
+    3,
+    8
+   ]
+  },
+  "flabebe-orange": {
+   "chain": 111,
+   "edges": [
+    2,
+    7
+   ]
+  },
+  "flabebe-red": {
+   "chain": 111,
+   "edges": [
+    0,
+    5
+   ]
+  },
+  "flabebe-white": {
+   "chain": 111,
+   "edges": [
+    4,
+    9
+   ]
+  },
+  "flabebe-yellow": {
+   "chain": 111,
+   "edges": [
+    1,
+    6
+   ]
+  },
+  "flapple": {
+   "chain": 7,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "flareon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "fletchinder": {
+   "chain": 112,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "fletchling": {
+   "chain": 112,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "flittle": {
+   "chain": 104,
+   "edges": [
+    0
+   ]
+  },
+  "floatzel": {
+   "chain": 44,
+   "edges": [
+    0
+   ]
+  },
+  "floette-blue": {
+   "chain": 111,
+   "edges": [
+    3,
+    8
+   ]
+  },
+  "floette-orange": {
+   "chain": 111,
+   "edges": [
+    2,
+    7
+   ]
+  },
+  "floette-red": {
+   "chain": 111,
+   "edges": [
+    0,
+    5
+   ]
+  },
+  "floette-white": {
+   "chain": 111,
+   "edges": [
+    4,
+    9
+   ]
+  },
+  "floette-yellow": {
+   "chain": 111,
+   "edges": [
+    1,
+    6
+   ]
+  },
+  "floragato": {
+   "chain": 113,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "florges-blue": {
+   "chain": 111,
+   "edges": [
+    3,
+    8
+   ]
+  },
+  "florges-orange": {
+   "chain": 111,
+   "edges": [
+    2,
+    7
+   ]
+  },
+  "florges-red": {
+   "chain": 111,
+   "edges": [
+    0,
+    5
+   ]
+  },
+  "florges-white": {
+   "chain": 111,
+   "edges": [
+    4,
+    9
+   ]
+  },
+  "florges-yellow": {
+   "chain": 111,
+   "edges": [
+    1,
+    6
+   ]
+  },
+  "flygon": {
+   "chain": 114,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "fomantis": {
+   "chain": 115,
+   "edges": [
+    0
+   ]
+  },
+  "foongus": {
+   "chain": 4,
+   "edges": [
+    0
+   ]
+  },
+  "forretress": {
+   "chain": 116,
+   "edges": [
+    0
+   ]
+  },
+  "fraxure": {
+   "chain": 18,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "frigibax": {
+   "chain": 13,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "froakie": {
+   "chain": 117,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "frogadier": {
+   "chain": 117,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "froslass": {
+   "chain": 118,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "frosmoth": {
+   "chain": 119,
+   "edges": [
+    0
+   ]
+  },
+  "fuecoco": {
+   "chain": 74,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "furret": {
+   "chain": 120,
+   "edges": [
+    0
+   ]
+  },
+  "gabite": {
+   "chain": 121,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gallade": {
+   "chain": 122,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "galvantula": {
+   "chain": 123,
+   "edges": [
+    0
+   ]
+  },
+  "garchomp": {
+   "chain": 121,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gardevoir": {
+   "chain": 122,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "garganacl": {
+   "chain": 124,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gastly": {
+   "chain": 125,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gastrodon-east": {
+   "chain": 126,
+   "edges": [
+    1
+   ]
+  },
+  "gastrodon-west": {
+   "chain": 126,
+   "edges": [
+    0
+   ]
+  },
+  "gengar": {
+   "chain": 125,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "geodude": {
+   "chain": 127,
+   "edges": [
+    0,
+    2
+   ]
+  },
+  "geodude-alola": {
+   "chain": 127,
+   "edges": [
+    1,
+    3
+   ]
+  },
+  "gholdengo": {
+   "chain": 128,
+   "edges": [
+    0
+   ]
+  },
+  "gible": {
+   "chain": 121,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gimmighoul-chest": {
+   "chain": 128,
+   "edges": [
+    0
+   ]
+  },
+  "girafarig": {
+   "chain": 107,
+   "edges": [
+    0
+   ]
+  },
+  "glaceon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "glalie": {
+   "chain": 118,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gligar": {
+   "chain": 129,
+   "edges": [
+    0
+   ]
+  },
+  "glimmet": {
+   "chain": 130,
+   "edges": [
+    0
+   ]
+  },
+  "glimmora": {
+   "chain": 130,
+   "edges": [
+    0
+   ]
+  },
+  "gliscor": {
+   "chain": 129,
+   "edges": [
+    0
+   ]
+  },
+  "gloom": {
+   "chain": 29,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "gogoat": {
+   "chain": 131,
+   "edges": [
+    0
+   ]
+  },
+  "golduck": {
+   "chain": 132,
+   "edges": [
+    0
+   ]
+  },
+  "golem": {
+   "chain": 127,
+   "edges": [
+    0,
+    2
+   ]
+  },
+  "golem-alola": {
+   "chain": 127,
+   "edges": [
+    1,
+    3
+   ]
+  },
+  "golett": {
+   "chain": 133,
+   "edges": [
+    0
+   ]
+  },
+  "golurk": {
+   "chain": 133,
+   "edges": [
+    0
+   ]
+  },
+  "goodra": {
+   "chain": 134,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "goodra-hisui": {
+   "chain": 134,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "goomy": {
+   "chain": 134,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "gothita": {
+   "chain": 135,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gothitelle": {
+   "chain": 135,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gothorita": {
+   "chain": 135,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grafaiai": {
+   "chain": 136,
+   "edges": [
+    0
+   ]
+  },
+  "granbull": {
+   "chain": 137,
+   "edges": [
+    0
+   ]
+  },
+  "graveler": {
+   "chain": 127,
+   "edges": [
+    0,
+    2
+   ]
+  },
+  "graveler-alola": {
+   "chain": 127,
+   "edges": [
+    1,
+    3
+   ]
+  },
+  "greavard": {
+   "chain": 138,
+   "edges": [
+    0
+   ]
+  },
+  "greedent": {
+   "chain": 139,
+   "edges": [
+    0
+   ]
+  },
+  "greninja": {
+   "chain": 117,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grimer": {
+   "chain": 140,
+   "edges": [
+    0
+   ]
+  },
+  "grimer-alola": {
+   "chain": 140,
+   "edges": [
+    1
+   ]
+  },
+  "grimmsnarl": {
+   "chain": 141,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grookey": {
+   "chain": 142,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grotle": {
+   "chain": 143,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grovyle": {
+   "chain": 144,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "growlithe": {
+   "chain": 11,
+   "edges": [
+    0
+   ]
+  },
+  "growlithe-hisui": {
+   "chain": 11,
+   "edges": [
+    1
+   ]
+  },
+  "grubbin": {
+   "chain": 53,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "grumpig": {
+   "chain": 145,
+   "edges": [
+    0
+   ]
+  },
+  "gulpin": {
+   "chain": 146,
+   "edges": [
+    0
+   ]
+  },
+  "gumshoos": {
+   "chain": 147,
+   "edges": [
+    0
+   ]
+  },
+  "gurdurr": {
+   "chain": 66,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "gyarados": {
+   "chain": 148,
+   "edges": [
+    0
+   ]
+  },
+  "hakamo-o": {
+   "chain": 149,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "happiny": {
+   "chain": 34,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "hariyama": {
+   "chain": 150,
+   "edges": [
+    0
+   ]
+  },
+  "hatenna": {
+   "chain": 151,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "hatterene": {
+   "chain": 151,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "hattrem": {
+   "chain": 151,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "haunter": {
+   "chain": 125,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "haxorus": {
+   "chain": 18,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "hippopotas": {
+   "chain": 152,
+   "edges": [
+    0
+   ]
+  },
+  "hippowdon": {
+   "chain": 152,
+   "edges": [
+    0
+   ]
+  },
+  "hitmonchan": {
+   "chain": 153,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "hitmonlee": {
+   "chain": 153,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "hitmontop": {
+   "chain": 153,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "honchkrow": {
+   "chain": 154,
+   "edges": [
+    0
+   ]
+  },
+  "hoothoot": {
+   "chain": 155,
+   "edges": [
+    0
+   ]
+  },
+  "hoppip": {
+   "chain": 156,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "horsea": {
+   "chain": 157,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "houndoom": {
+   "chain": 158,
+   "edges": [
+    0
+   ]
+  },
+  "houndour": {
+   "chain": 158,
+   "edges": [
+    0
+   ]
+  },
+  "houndstone": {
+   "chain": 138,
+   "edges": [
+    0
+   ]
+  },
+  "hydrapple": {
+   "chain": 7,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "hydreigon": {
+   "chain": 81,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "hypno": {
+   "chain": 93,
+   "edges": [
+    0
+   ]
+  },
+  "igglybuff": {
+   "chain": 159,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "impidimp": {
+   "chain": 141,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "incineroar": {
+   "chain": 160,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "infernape": {
+   "chain": 56,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "inkay": {
+   "chain": 161,
+   "edges": [
+    0
+   ]
+  },
+  "inteleon": {
+   "chain": 92,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ivysaur": {
+   "chain": 45,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "jangmo-o": {
+   "chain": 149,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "jigglypuff": {
+   "chain": 159,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "jolteon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "joltik": {
+   "chain": 123,
+   "edges": [
+    0
+   ]
+  },
+  "jumpluff": {
+   "chain": 156,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "kilowattrel": {
+   "chain": 162,
+   "edges": [
+    0
+   ]
+  },
+  "kingambit": {
+   "chain": 31,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "kingdra": {
+   "chain": 157,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "kirlia": {
+   "chain": 122,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "kleavor": {
+   "chain": 163,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "koffing": {
+   "chain": 164,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "kommo-o": {
+   "chain": 149,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "kricketot": {
+   "chain": 165,
+   "edges": [
+    0
+   ]
+  },
+  "kricketune": {
+   "chain": 165,
+   "edges": [
+    0
+   ]
+  },
+  "krokorok": {
+   "chain": 166,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "krookodile": {
+   "chain": 166,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lampent": {
+   "chain": 51,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lanturn": {
+   "chain": 58,
+   "edges": [
+    0
+   ]
+  },
+  "larvesta": {
+   "chain": 167,
+   "edges": [
+    0
+   ]
+  },
+  "larvitar": {
+   "chain": 168,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "leafeon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "leavanny": {
+   "chain": 169,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lechonk": {
+   "chain": 170,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lilligant": {
+   "chain": 171,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lilligant-hisui": {
+   "chain": 171,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "litleo": {
+   "chain": 172,
+   "edges": [
+    0
+   ]
+  },
+  "litten": {
+   "chain": 160,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "litwick": {
+   "chain": 51,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lokix": {
+   "chain": 173,
+   "edges": [
+    0
+   ]
+  },
+  "lombre": {
+   "chain": 174,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lotad": {
+   "chain": 174,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lucario": {
+   "chain": 175,
+   "edges": [
+    0
+   ]
+  },
+  "ludicolo": {
+   "chain": 174,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lumineon": {
+   "chain": 110,
+   "edges": [
+    0
+   ]
+  },
+  "lurantis": {
+   "chain": 115,
+   "edges": [
+    0
+   ]
+  },
+  "luxio": {
+   "chain": 176,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "luxray": {
+   "chain": 176,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lycanroc-dusk": {
+   "chain": 177,
+   "edges": [
+    2
+   ]
+  },
+  "lycanroc-midday": {
+   "chain": 177,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "lycanroc-midnight": {
+   "chain": 177,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "mabosstiff": {
+   "chain": 178,
+   "edges": [
+    0
+   ]
+  },
+  "magby": {
+   "chain": 179,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "magcargo": {
+   "chain": 180,
+   "edges": [
+    0
+   ]
+  },
+  "magikarp": {
+   "chain": 148,
+   "edges": [
+    0
+   ]
+  },
+  "magmar": {
+   "chain": 179,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "magmortar": {
+   "chain": 179,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "magnemite": {
+   "chain": 181,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "magneton": {
+   "chain": 181,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "magnezone": {
+   "chain": 181,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "makuhita": {
+   "chain": 150,
+   "edges": [
+    0
+   ]
+  },
+  "malamar": {
+   "chain": 161,
+   "edges": [
+    0
+   ]
+  },
+  "mamoswine": {
+   "chain": 182,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "mandibuzz": {
+   "chain": 183,
+   "edges": [
+    0
+   ]
+  },
+  "mankey": {
+   "chain": 6,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "mareanie": {
+   "chain": 184,
+   "edges": [
+    0
+   ]
+  },
+  "mareep": {
+   "chain": 5,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "marill": {
+   "chain": 19,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "marshtomp": {
+   "chain": 185,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "maschiff": {
+   "chain": 178,
+   "edges": [
+    0
+   ]
+  },
+  "masquerain": {
+   "chain": 186,
+   "edges": [
+    0
+   ]
+  },
+  "maushold-family-of-four": {
+   "chain": 187,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "maushold-family-of-three": {
+   "chain": 187,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "medicham": {
+   "chain": 188,
+   "edges": [
+    0
+   ]
+  },
+  "meditite": {
+   "chain": 188,
+   "edges": [
+    0
+   ]
+  },
+  "meganium": {
+   "chain": 25,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "meowscarada": {
+   "chain": 113,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "meowstic-female": {
+   "chain": 105,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "meowstic-male": {
+   "chain": 105,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "meowth": {
+   "chain": 189,
+   "edges": [
+    0
+   ]
+  },
+  "meowth-alola": {
+   "chain": 189,
+   "edges": [
+    1
+   ]
+  },
+  "meowth-galar": {
+   "chain": 189,
+   "edges": [
+    2
+   ]
+  },
+  "metagross": {
+   "chain": 27,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "metang": {
+   "chain": 27,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "mienfoo": {
+   "chain": 190,
+   "edges": [
+    0
+   ]
+  },
+  "mienshao": {
+   "chain": 190,
+   "edges": [
+    0
+   ]
+  },
+  "mightyena": {
+   "chain": 191,
+   "edges": [
+    0
+   ]
+  },
+  "milcery": {
+   "chain": 2,
+   "edges": [
+    0
+   ]
+  },
+  "milotic": {
+   "chain": 108,
+   "edges": [
+    0
+   ]
+  },
+  "minccino": {
+   "chain": 59,
+   "edges": [
+    0
+   ]
+  },
+  "misdreavus": {
+   "chain": 192,
+   "edges": [
+    0
+   ]
+  },
+  "mismagius": {
+   "chain": 192,
+   "edges": [
+    0
+   ]
+  },
+  "monferno": {
+   "chain": 56,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "morgrem": {
+   "chain": 141,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "mudbray": {
+   "chain": 193,
+   "edges": [
+    0
+   ]
+  },
+  "mudkip": {
+   "chain": 185,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "mudsdale": {
+   "chain": 193,
+   "edges": [
+    0
+   ]
+  },
+  "muk": {
+   "chain": 140,
+   "edges": [
+    0
+   ]
+  },
+  "muk-alola": {
+   "chain": 140,
+   "edges": [
+    1
+   ]
+  },
+  "munchlax": {
+   "chain": 194,
+   "edges": [
+    0
+   ]
+  },
+  "murkrow": {
+   "chain": 154,
+   "edges": [
+    0
+   ]
+  },
+  "nacli": {
+   "chain": 124,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "naclstack": {
+   "chain": 124,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ninetales": {
+   "chain": 195,
+   "edges": [
+    0
+   ]
+  },
+  "ninetales-alola": {
+   "chain": 195,
+   "edges": [
+    1
+   ]
+  },
+  "noctowl": {
+   "chain": 155,
+   "edges": [
+    0
+   ]
+  },
+  "noibat": {
+   "chain": 196,
+   "edges": [
+    0
+   ]
+  },
+  "noivern": {
+   "chain": 196,
+   "edges": [
+    0
+   ]
+  },
+  "nosepass": {
+   "chain": 197,
+   "edges": [
+    0
+   ]
+  },
+  "numel": {
+   "chain": 47,
+   "edges": [
+    0
+   ]
+  },
+  "nuzleaf": {
+   "chain": 198,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "nymble": {
+   "chain": 173,
+   "edges": [
+    0
+   ]
+  },
+  "oddish": {
+   "chain": 29,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "oinkologne-female": {
+   "chain": 170,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "oinkologne-male": {
+   "chain": 170,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "oshawott": {
+   "chain": 83,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "overqwil": {
+   "chain": 199,
+   "edges": [
+    0
+   ]
+  },
+  "palafin-zero": {
+   "chain": 109,
+   "edges": [
+    0
+   ]
+  },
+  "palossand": {
+   "chain": 200,
+   "edges": [
+    0
+   ]
+  },
+  "pawmi": {
+   "chain": 201,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pawmo": {
+   "chain": 201,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pawmot": {
+   "chain": 201,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pawniard": {
+   "chain": 31,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pelipper": {
+   "chain": 202,
+   "edges": [
+    0
+   ]
+  },
+  "perrserker": {
+   "chain": 189,
+   "edges": [
+    2
+   ]
+  },
+  "persian": {
+   "chain": 189,
+   "edges": [
+    0
+   ]
+  },
+  "persian-alola": {
+   "chain": 189,
+   "edges": [
+    1
+   ]
+  },
+  "petilil": {
+   "chain": 171,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "phanpy": {
+   "chain": 86,
+   "edges": [
+    0
+   ]
+  },
+  "phantump": {
+   "chain": 203,
+   "edges": [
+    0
+   ]
+  },
+  "pichu": {
+   "chain": 204,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "pignite": {
+   "chain": 102,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pikachu": {
+   "chain": 204,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "pikipek": {
+   "chain": 205,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "piloswine": {
+   "chain": 182,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pineco": {
+   "chain": 116,
+   "edges": [
+    0
+   ]
+  },
+  "piplup": {
+   "chain": 103,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "politoed": {
+   "chain": 206,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "poliwag": {
+   "chain": 206,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "poliwhirl": {
+   "chain": 206,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "poliwrath": {
+   "chain": 206,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "poltchageist-artisan": {
+   "chain": 207,
+   "edges": [
+    1
+   ]
+  },
+  "poltchageist-counterfeit": {
+   "chain": 207,
+   "edges": [
+    0
+   ]
+  },
+  "polteageist-antique": {
+   "chain": 208,
+   "edges": [
+    1
+   ]
+  },
+  "polteageist-phony": {
+   "chain": 208,
+   "edges": [
+    0
+   ]
+  },
+  "poochyena": {
+   "chain": 191,
+   "edges": [
+    0
+   ]
+  },
+  "popplio": {
+   "chain": 42,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "porygon": {
+   "chain": 209,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "porygon-z": {
+   "chain": 209,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "porygon2": {
+   "chain": 209,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "primarina": {
+   "chain": 42,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "primeape": {
+   "chain": 6,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "prinplup": {
+   "chain": 103,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "probopass": {
+   "chain": 197,
+   "edges": [
+    0
+   ]
+  },
+  "psyduck": {
+   "chain": 132,
+   "edges": [
+    0
+   ]
+  },
+  "pupitar": {
+   "chain": 168,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "pyroar-female": {
+   "chain": 172,
+   "edges": [
+    0
+   ]
+  },
+  "pyroar-male": {
+   "chain": 172,
+   "edges": [
+    0
+   ]
+  },
+  "quagsire": {
+   "chain": 63,
+   "edges": [
+    0
+   ]
+  },
+  "quaquaval": {
+   "chain": 210,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "quaxly": {
+   "chain": 210,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "quaxwell": {
+   "chain": 210,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "quilava": {
+   "chain": 77,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "quilladin": {
+   "chain": 54,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "qwilfish-hisui": {
+   "chain": 199,
+   "edges": [
+    0
+   ]
+  },
+  "raboot": {
+   "chain": 60,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "rabsca": {
+   "chain": 211,
+   "edges": [
+    0
+   ]
+  },
+  "raichu": {
+   "chain": 204,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "raichu-alola": {
+   "chain": 204,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "ralts": {
+   "chain": 122,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "rampardos": {
+   "chain": 72,
+   "edges": [
+    0
+   ]
+  },
+  "rellor": {
+   "chain": 211,
+   "edges": [
+    0
+   ]
+  },
+  "reuniclus": {
+   "chain": 96,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "revavroom": {
+   "chain": 212,
+   "edges": [
+    0
+   ]
+  },
+  "rhydon": {
+   "chain": 213,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "rhyhorn": {
+   "chain": 213,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "rhyperior": {
+   "chain": 213,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ribombee": {
+   "chain": 76,
+   "edges": [
+    0
+   ]
+  },
+  "rillaboom": {
+   "chain": 142,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "riolu": {
+   "chain": 175,
+   "edges": [
+    0
+   ]
+  },
+  "rockruff": {
+   "chain": 177,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "rolycoly": {
+   "chain": 49,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "rookidee": {
+   "chain": 69,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "rowlet": {
+   "chain": 79,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "rufflet": {
+   "chain": 40,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "salamence": {
+   "chain": 20,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "salandit": {
+   "chain": 214,
+   "edges": [
+    0
+   ]
+  },
+  "salazzle": {
+   "chain": 214,
+   "edges": [
+    0
+   ]
+  },
+  "samurott": {
+   "chain": 83,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "samurott-hisui": {
+   "chain": 83,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "sandaconda": {
+   "chain": 215,
+   "edges": [
+    0
+   ]
+  },
+  "sandile": {
+   "chain": 166,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "sandshrew": {
+   "chain": 216,
+   "edges": [
+    0
+   ]
+  },
+  "sandshrew-alola": {
+   "chain": 216,
+   "edges": [
+    1
+   ]
+  },
+  "sandslash": {
+   "chain": 216,
+   "edges": [
+    0
+   ]
+  },
+  "sandslash-alola": {
+   "chain": 216,
+   "edges": [
+    1
+   ]
+  },
+  "sandygast": {
+   "chain": 200,
+   "edges": [
+    0
+   ]
+  },
+  "sawsbuck-autumn": {
+   "chain": 80,
+   "edges": [
+    2
+   ]
+  },
+  "sawsbuck-spring": {
+   "chain": 80,
+   "edges": [
+    0
+   ]
+  },
+  "sawsbuck-summer": {
+   "chain": 80,
+   "edges": [
+    1
+   ]
+  },
+  "sawsbuck-winter": {
+   "chain": 80,
+   "edges": [
+    3
+   ]
+  },
+  "scatterbug-icy-snow": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "sceptile": {
+   "chain": 144,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "scizor": {
+   "chain": 163,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "scorbunny": {
+   "chain": 60,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "scovillain": {
+   "chain": 48,
+   "edges": [
+    0
+   ]
+  },
+  "scrafty": {
+   "chain": 218,
+   "edges": [
+    0
+   ]
+  },
+  "scraggy": {
+   "chain": 218,
+   "edges": [
+    0
+   ]
+  },
+  "scyther": {
+   "chain": 163,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "seadra": {
+   "chain": 157,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "seedot": {
+   "chain": 198,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "seel": {
+   "chain": 82,
+   "edges": [
+    0
+   ]
+  },
+  "sentret": {
+   "chain": 120,
+   "edges": [
+    0
+   ]
+  },
+  "serperior": {
+   "chain": 219,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "servine": {
+   "chain": 219,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "sewaddle": {
+   "chain": 169,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "shelgon": {
+   "chain": 20,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "shellder": {
+   "chain": 64,
+   "edges": [
+    0
+   ]
+  },
+  "shellos-east": {
+   "chain": 126,
+   "edges": [
+    1
+   ]
+  },
+  "shellos-west": {
+   "chain": 126,
+   "edges": [
+    0
+   ]
+  },
+  "shieldon": {
+   "chain": 24,
+   "edges": [
+    0
+   ]
+  },
+  "shiftry": {
+   "chain": 198,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "shinx": {
+   "chain": 176,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "shroodle": {
+   "chain": 136,
+   "edges": [
+    0
+   ]
+  },
+  "shroomish": {
+   "chain": 41,
+   "edges": [
+    0
+   ]
+  },
+  "shuppet": {
+   "chain": 21,
+   "edges": [
+    0
+   ]
+  },
+  "silicobra": {
+   "chain": 215,
+   "edges": [
+    0
+   ]
+  },
+  "sinistcha-masterpiece": {
+   "chain": 207,
+   "edges": [
+    1
+   ]
+  },
+  "sinistcha-unremarkable": {
+   "chain": 207,
+   "edges": [
+    0
+   ]
+  },
+  "sinistea-antique": {
+   "chain": 208,
+   "edges": [
+    1
+   ]
+  },
+  "sinistea-phony": {
+   "chain": 208,
+   "edges": [
+    0
+   ]
+  },
+  "skeledirge": {
+   "chain": 74,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "skiddo": {
+   "chain": 131,
+   "edges": [
+    0
+   ]
+  },
+  "skiploom": {
+   "chain": 156,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "skrelp": {
+   "chain": 87,
+   "edges": [
+    0
+   ]
+  },
+  "skuntank": {
+   "chain": 220,
+   "edges": [
+    0
+   ]
+  },
+  "skwovet": {
+   "chain": 139,
+   "edges": [
+    0
+   ]
+  },
+  "slaking": {
+   "chain": 221,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "slakoth": {
+   "chain": 221,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "sliggoo": {
+   "chain": 134,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "sliggoo-hisui": {
+   "chain": 134,
+   "edges": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "slowbro": {
+   "chain": 222,
+   "edges": [
+    0,
+    2
+   ]
+  },
+  "slowbro-galar": {
+   "chain": 222,
+   "edges": [
+    1,
+    3
+   ]
+  },
+  "slowking": {
+   "chain": 222,
+   "edges": [
+    0,
+    2
+   ]
+  },
+  "slowking-galar": {
+   "chain": 222,
+   "edges": [
+    1,
+    3
+   ]
+  },
+  "slowpoke": {
+   "chain": 222,
+   "edges": [
+    0,
+    2
+   ]
+  },
+  "slowpoke-galar": {
+   "chain": 222,
+   "edges": [
+    1,
+    3
+   ]
+  },
+  "slugma": {
+   "chain": 180,
+   "edges": [
+    0
+   ]
+  },
+  "smoliv": {
+   "chain": 10,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "sneasel": {
+   "chain": 223,
+   "edges": [
+    0
+   ]
+  },
+  "sneasel-hisui": {
+   "chain": 223,
+   "edges": [
+    1
+   ]
+  },
+  "sneasler": {
+   "chain": 223,
+   "edges": [
+    1
+   ]
+  },
+  "snivy": {
+   "chain": 219,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "snom": {
+   "chain": 119,
+   "edges": [
+    0
+   ]
+  },
+  "snorlax": {
+   "chain": 194,
+   "edges": [
+    0
+   ]
+  },
+  "snorunt": {
+   "chain": 118,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "snover": {
+   "chain": 0,
+   "edges": [
+    0
+   ]
+  },
+  "snubbull": {
+   "chain": 137,
+   "edges": [
+    0
+   ]
+  },
+  "sobble": {
+   "chain": 92,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "solosis": {
+   "chain": 96,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "spewpa-icy-snow": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "spidops": {
+   "chain": 224,
+   "edges": [
+    0
+   ]
+  },
+  "spinarak": {
+   "chain": 14,
+   "edges": [
+    0
+   ]
+  },
+  "spoink": {
+   "chain": 145,
+   "edges": [
+    0
+   ]
+  },
+  "sprigatito": {
+   "chain": 113,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "squirtle": {
+   "chain": 32,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "stantler": {
+   "chain": 225,
+   "edges": [
+    0
+   ]
+  },
+  "staraptor": {
+   "chain": 226,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "staravia": {
+   "chain": 226,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "starly": {
+   "chain": 226,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "steenee": {
+   "chain": 37,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "stunky": {
+   "chain": 220,
+   "edges": [
+    0
+   ]
+  },
+  "sudowoodo": {
+   "chain": 36,
+   "edges": [
+    0
+   ]
+  },
+  "sunflora": {
+   "chain": 227,
+   "edges": [
+    0
+   ]
+  },
+  "sunkern": {
+   "chain": 227,
+   "edges": [
+    0
+   ]
+  },
+  "surskit": {
+   "chain": 186,
+   "edges": [
+    0
+   ]
+  },
+  "swablu": {
+   "chain": 3,
+   "edges": [
+    0
+   ]
+  },
+  "swadloon": {
+   "chain": 169,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "swalot": {
+   "chain": 146,
+   "edges": [
+    0
+   ]
+  },
+  "swampert": {
+   "chain": 185,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "swanna": {
+   "chain": 94,
+   "edges": [
+    0
+   ]
+  },
+  "swinub": {
+   "chain": 182,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "sylveon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "tadbulb": {
+   "chain": 28,
+   "edges": [
+    0
+   ]
+  },
+  "talonflame": {
+   "chain": 112,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tandemaus": {
+   "chain": 187,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tarountula": {
+   "chain": 224,
+   "edges": [
+    0
+   ]
+  },
+  "teddiursa": {
+   "chain": 228,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tentacool": {
+   "chain": 229,
+   "edges": [
+    0
+   ]
+  },
+  "tentacruel": {
+   "chain": 229,
+   "edges": [
+    0
+   ]
+  },
+  "tepig": {
+   "chain": 102,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "thwackey": {
+   "chain": 142,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "timburr": {
+   "chain": 66,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tinkatink": {
+   "chain": 230,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tinkaton": {
+   "chain": 230,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tinkatuff": {
+   "chain": 230,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toedscool": {
+   "chain": 231,
+   "edges": [
+    0
+   ]
+  },
+  "toedscruel": {
+   "chain": 231,
+   "edges": [
+    0
+   ]
+  },
+  "torchic": {
+   "chain": 33,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "torracat": {
+   "chain": 160,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "torterra": {
+   "chain": 143,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "totodile": {
+   "chain": 75,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toucannon": {
+   "chain": 205,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toxapex": {
+   "chain": 184,
+   "edges": [
+    0
+   ]
+  },
+  "toxel": {
+   "chain": 232,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toxicroak": {
+   "chain": 73,
+   "edges": [
+    0
+   ]
+  },
+  "toxtricity-amped": {
+   "chain": 232,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "toxtricity-low-key": {
+   "chain": 232,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "trapinch": {
+   "chain": 114,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "treecko": {
+   "chain": 144,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "trevenant": {
+   "chain": 203,
+   "edges": [
+    0
+   ]
+  },
+  "trumbeak": {
+   "chain": 205,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tsareena": {
+   "chain": 37,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "turtwig": {
+   "chain": 143,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tynamo": {
+   "chain": 98,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "typhlosion": {
+   "chain": 77,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "typhlosion-hisui": {
+   "chain": 77,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "tyranitar": {
+   "chain": 168,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "tyrogue": {
+   "chain": 153,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "umbreon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ursaluna": {
+   "chain": 228,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ursaluna-bloodmoon": {
+   "chain": 228,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "ursaring": {
+   "chain": 228,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vaporeon": {
+   "chain": 99,
+   "edges": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "varoom": {
+   "chain": 212,
+   "edges": [
+    0
+   ]
+  },
+  "venomoth": {
+   "chain": 233,
+   "edges": [
+    0
+   ]
+  },
+  "venonat": {
+   "chain": 233,
+   "edges": [
+    0
+   ]
+  },
+  "venusaur": {
+   "chain": 45,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vespiquen": {
+   "chain": 65,
+   "edges": [
+    0
+   ]
+  },
+  "vibrava": {
+   "chain": 114,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "victreebel": {
+   "chain": 30,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vigoroth": {
+   "chain": 221,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vikavolt": {
+   "chain": 53,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vileplume": {
+   "chain": 29,
+   "edges": [
+    0,
+    1,
+    2
+   ]
+  },
+  "vivillon-archipelago": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-continental": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-elegant": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-fancy": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-garden": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-high-plains": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-icy-snow": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-jungle": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-marine": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-meadow": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-modern": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-monsoon": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-ocean": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-poke-ball": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-polar": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-river": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-sandstorm": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-savanna": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-sun": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "vivillon-tundra": {
+   "chain": 217,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "volcarona": {
+   "chain": 167,
+   "edges": [
+    0
+   ]
+  },
+  "voltorb": {
+   "chain": 101,
+   "edges": [
+    0
+   ]
+  },
+  "voltorb-hisui": {
+   "chain": 101,
+   "edges": [
+    1
+   ]
+  },
+  "vullaby": {
+   "chain": 183,
+   "edges": [
+    0
+   ]
+  },
+  "vulpix": {
+   "chain": 195,
+   "edges": [
+    0
+   ]
+  },
+  "vulpix-alola": {
+   "chain": 195,
+   "edges": [
+    1
+   ]
+  },
+  "wartortle": {
+   "chain": 32,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "wattrel": {
+   "chain": 162,
+   "edges": [
+    0
+   ]
+  },
+  "weavile": {
+   "chain": 223,
+   "edges": [
+    0
+   ]
+  },
+  "weepinbell": {
+   "chain": 30,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "weezing": {
+   "chain": 164,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "weezing-galar": {
+   "chain": 164,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "whimsicott": {
+   "chain": 70,
+   "edges": [
+    0
+   ]
+  },
+  "whiscash": {
+   "chain": 22,
+   "edges": [
+    0
+   ]
+  },
+  "wigglytuff": {
+   "chain": 159,
+   "edges": [
+    0,
+    1
+   ]
+  },
+  "wiglett": {
+   "chain": 234,
+   "edges": [
+    0
+   ]
+  },
+  "wingull": {
+   "chain": 202,
+   "edges": [
+    0
+   ]
+  },
+  "wooper": {
+   "chain": 63,
+   "edges": [
+    0
+   ]
+  },
+  "wooper-paldea": {
+   "chain": 63,
+   "edges": [
+    1
+   ]
+  },
+  "wugtrio": {
+   "chain": 234,
+   "edges": [
+    0
+   ]
+  },
+  "wyrdeer": {
+   "chain": 225,
+   "edges": [
+    0
+   ]
+  },
+  "yanma": {
+   "chain": 235,
+   "edges": [
+    0
+   ]
+  },
+  "yanmega": {
+   "chain": 235,
+   "edges": [
+    0
+   ]
+  },
+  "yungoos": {
+   "chain": 147,
+   "edges": [
+    0
+   ]
+  },
+  "zebstrika": {
+   "chain": 35,
+   "edges": [
+    0
+   ]
+  },
+  "zoroark": {
+   "chain": 236,
+   "edges": [
+    0
+   ]
+  },
+  "zoroark-hisui": {
+   "chain": 236,
+   "edges": [
+    1
+   ]
+  },
+  "zorua": {
+   "chain": 236,
+   "edges": [
+    0
+   ]
+  },
+  "zorua-hisui": {
+   "chain": 236,
+   "edges": [
+    1
+   ]
+  },
+  "zweilous": {
+   "chain": 81,
+   "edges": [
+    0,
+    1
+   ]
+  }
+ }
+}

@@ -11,5 +11,5 @@ CACHE = PIPELINE / "pokeapi-cache.json"
 
 # Outputs, all committed.
 CATALOG_DIR = ROOT / "data" / "catalog"
-EVOLUTIONS = ROOT / "data" / "evolutions.json"
+EVOLUTION_DIR = ROOT / "data" / "evolutions"
 SPRITE_DIR = ROOT / "web" / "public" / "sprites"

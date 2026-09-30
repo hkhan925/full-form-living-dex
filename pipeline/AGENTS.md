@@ -10,13 +10,15 @@ Builds everything the web app reads. Python 3.11+, one dependency (Pillow).
    dex number in each dex, `expand_species` applies the form rules and returns
    the entries with their tags (`legendary_alt`, `appendix`, `repeat`,
    `reducible`/`reduce_rank`). Appendix entries go to the end of their section.
+   Each entry gets an `id` (`entry_id`) that saved state can key on, so never
+   change how one is built without a migration in `web/`.
 2. `evolution.build(forms)` resolves every catalogue form's evolution line and
-   each game's conditions.
+   each game's conditions; `evolution.for_game` cuts one file per game from it.
 3. `sprites.sync` downloads any missing sprite into `web/public/sprites/` as
    160px WebP and deletes unreferenced ones. It runs before anything is
    written, so a failed download leaves `data/` untouched.
 4. Writes `data/catalog/*.json` (one entry per line, so rule changes diff
-   cleanly) and `data/evolutions.json`, then saves the API cache.
+   cleanly) and `data/evolutions/*.json`, then saves the API cache.
 
 ## Modules
 

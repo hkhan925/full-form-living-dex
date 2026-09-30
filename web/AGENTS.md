@@ -9,7 +9,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `catalog.ts` | Catalogue types, `GAMES` (names, generation, verified status), lazy loading. |
 | `layout.ts` | Settings, `includes`, `computeLayout`, box and grid arithmetic. The only place positions are computed. |
 | `search.ts` | Name and dex-number search, grouped by species and dex. |
-| `evolution.ts` | Loads `data/evolutions.json` on first use; lines and stages. |
+| `evolution.ts` | Loads the game's `data/evolutions/<game>.json` on first use; lines and stages. |
 | `options.ts` | What each setting would change in a game, for the settings panel. |
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
 | `storage.ts` | Theme and per-game settings in localStorage. |

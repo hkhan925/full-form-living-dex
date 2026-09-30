@@ -7,6 +7,12 @@
 export type Gender = "M" | "F";
 
 export interface Entry {
+  /**
+   * What the entry is, the same across settings and rebuilds: the form, ":m"
+   * or ":f" where the sex is a flag, and "@<dex>" on a repeat. A national
+   * section shares ids with the dexes it replaces.
+   */
+  id: string;
   species: string;
   form: string;
   /** Set where the sexes are one form with a flag. See genderOf in format.ts. */

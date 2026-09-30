@@ -1,4 +1,4 @@
-import type { Catalog, CatalogSection, Entry, ReduceLevel } from "./catalog";
+import type { Catalog, CatalogSection, Entry, GameId, ReduceLevel } from "./catalog";
 
 /** A player's choices for one game. Stored per game, so keep the shape stable. */
 export interface Settings {
@@ -86,7 +86,7 @@ export interface Section {
 }
 
 export interface Layout {
-  game: string;
+  game: GameId;
   sections: Section[];
   entries: PlacedEntry[];
   /** The last box anything reaches. */

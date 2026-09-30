@@ -214,6 +214,7 @@ describe.each(GAME_IDS)("%s under every setting", (game) => {
     }
     for (const e of l.entries)
       expect([e.box, e.slot]).toEqual([boxOf(e.position), slotOf(e.position)]);
+    expect(new Set(l.entries.map((e) => e.id)).size).toBe(l.entries.length);
   });
 });
 

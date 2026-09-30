@@ -22,8 +22,9 @@ def test_committed_catalogue_is_what_the_pipeline_builds(fresh, game):
     assert (CATALOG_DIR / f"{game}.json").read_text("utf-8") == dumps(fresh[0][game])
 
 
-def test_committed_evolutions_are_what_the_pipeline_builds(fresh, evolutions):
-    assert evolutions == json.loads(json.dumps(fresh[1]))
+@pytest.mark.parametrize("game", GAMES)
+def test_committed_evolutions_are_what_the_pipeline_builds(fresh, evolutions, game):
+    assert evolutions[game] == json.loads(json.dumps(fresh[1][game]))
 
 
 @pytest.mark.parametrize("game", GAMES)
@@ -35,6 +36,31 @@ def test_dex_numbers_are_in_order_and_each_is_one_run(catalogs, game):
             if not e.get("appendix") and not e.get("undexed")
         ]
         assert numbered == sorted(numbered), section["dex"]
+
+
+@pytest.mark.parametrize("game", GAMES)
+def test_every_id_names_one_entry(catalogs, game):
+    """Ids key saved state, so two slots shown together never share one. A
+    national section replaces the others, and shares their ids."""
+    shown = [
+        [
+            e["id"]
+            for s in catalogs[game]["sections"]
+            if bool(s.get("national")) == national
+            for e in s["entries"]
+        ]
+        for national in (False, True)
+    ]
+    for ids in shown:
+        assert len(ids) == len(set(ids))
+    if shown[1]:
+        assert set(shown[0]) <= set(shown[1])
+
+
+def test_ids_say_what_an_entry_is(catalogs):
+    ids = [e["id"] for e in entries(catalogs["sword-shield"])]
+    assert "meowstic-male" in ids
+    assert {"magikarp:m", "magikarp:f", "magikarp:m@isle-of-armor"} <= set(ids)
 
 
 @pytest.mark.parametrize("game", GAMES)
