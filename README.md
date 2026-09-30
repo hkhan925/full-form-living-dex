@@ -108,7 +108,9 @@ open `http://<computer-ip>:5173`. On Windows you have to allow the port through
 the firewall first, and this route has no offline mode.
 
 **Test** the app with `pnpm test` in `web/`, and the pipeline with `pytest` in
-`pipeline/`.
+`pipeline/`. **Lint and format** with `pnpm format` (Biome) in `web/` and
+`ruff check . && ruff format .` in `pipeline/`; CI fails on anything they would
+change.
 
 **Rebuild the data** after changing `pipeline/rules.json` or pipeline code:
 
