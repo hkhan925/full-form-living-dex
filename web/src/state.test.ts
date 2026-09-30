@@ -96,3 +96,33 @@ describe("the panel", () => {
     expect(state).toMatchObject({ box: 3, focused: null, scrollTo: "stage" });
   });
 });
+
+describe("the arrow keys in the box", () => {
+  const move = (state: AppState, dx: number, dy: number) =>
+    reduce(state, { type: "moveCursor", dx, dy, layout });
+
+  it("move between slots and stop at the top and bottom", () => {
+    const start = run({ type: "pointAt", slot: 8 });
+    expect(move(start, 1, 0).cursor).toBe(9);
+    expect(move(start, 0, 1).cursor).toBe(14);
+    expect(move(move(start, 0, -1), 0, -1).cursor).toBe(2);
+    expect(move(run({ type: "pointAt", slot: 27 }), 0, 1).cursor).toBe(27);
+  });
+
+  it("carry into the next box on the same row, letting go of the slot", () => {
+    const state = run({ type: "tapSlot", entry }, { type: "pointAt", slot: 12 });
+    const next = move(state, 1, 0);
+    expect(next).toMatchObject({ box: 2, cursor: 7, focused: null });
+    expect(next.spoken).toMatch(/^Box 2, /);
+    expect(move(next, -1, 0)).toMatchObject({ box: 1, cursor: 12 });
+  });
+
+  it("stay inside the dex", () => {
+    expect(move(run({ type: "pointAt", slot: 13 }), -1, 0)).toMatchObject({ box: 1, cursor: 13 });
+  });
+
+  it("start from the slot tapped or picked", () => {
+    expect(run({ type: "tapSlot", entry }).cursor).toBe(entry.slot);
+    expect(run({ type: "selectEntry", entry, layout }).cursor).toBe(entry.slot);
+  });
+});

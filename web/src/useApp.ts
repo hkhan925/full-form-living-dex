@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { GAMES, type GameId, loadCatalog } from "./catalog";
 import { spokenResult } from "./components/ResultPanel";
 import { computeLayout, type PlacedEntry } from "./layout";
@@ -10,6 +10,7 @@ import { search } from "./search";
 import { initialState, reduce } from "./state";
 import { useSettings, useTheme } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
+import { useShortcuts } from "./useShortcuts";
 
 /** The app's state, what follows from it, and the effects that keep the page
  * in step with it. The rules for how the state changes are in `state.ts`. */
@@ -22,6 +23,7 @@ export function useApp() {
   // switch replaces it.
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
+  const searchField = useRef<HTMLInputElement>(null);
 
   const game = GAMES.find((g) => g.id === gameId)!;
   const loading = catalog?.game !== gameId;
@@ -105,6 +107,9 @@ export function useApp() {
       sleepSearch: () => dispatch({ type: "sleepSearch" }),
       clearSearch: () => dispatch({ type: "clearSearch" }),
       tapSlot: (entry: PlacedEntry | null) => dispatch({ type: "tapSlot", entry }),
+      pointAt: (slot: number) => dispatch({ type: "pointAt", slot }),
+      moveCursor: (dx: number, dy: number) =>
+        layout && dispatch({ type: "moveCursor", dx, dy, layout }),
       goToBox: (box: number) => layout && dispatch({ type: "goToBox", box, layout }),
       stepBox: (delta: number) => layout && dispatch({ type: "stepBox", delta, layout }),
       selectBox: (box: number) => layout && dispatch({ type: "selectBox", box, layout }),
@@ -115,6 +120,12 @@ export function useApp() {
   );
 
   useBoxNavigation({ stage, paused: dialog !== null || !layout, step: actions.stepBox });
+  useShortcuts({
+    search: searchField,
+    paused: dialog !== null,
+    openGames: actions.openGames,
+    toggleSettings: actions.toggleSettings,
+  });
 
   return {
     state,
@@ -131,6 +142,8 @@ export function useApp() {
     theme,
     setTheme,
     setStage,
+    panel,
     setPanel,
+    searchField,
   };
 }

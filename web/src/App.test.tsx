@@ -213,6 +213,81 @@ describe("paging with the wheel and the arrow keys", () => {
   });
 });
 
+describe("the keyboard", () => {
+  const cell = (slot: number) => document.querySelector<HTMLElement>(`[data-slot="${slot}"]`)!;
+
+  it("walks the box with the arrow keys, one tab stop, and opens a slot on Enter", async () => {
+    await ready();
+    expect(document.querySelectorAll('.cell[tabindex="0"]')).toHaveLength(1);
+
+    cell(1).focus();
+    fireEvent.keyDown(cell(1), { key: "ArrowDown" });
+    expect(document.activeElement).toBe(cell(7));
+    fireEvent.keyDown(cell(7), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(cell(8));
+    // The box's own arrows, not a page.
+    expect(boxHeading()).toBe("Box 1");
+
+    fireEvent.click(cell(8)); // what Enter does on a button
+    expect(document.querySelector(".cell--focused")).toBe(cell(8));
+  });
+
+  it("carries across the edge into the next box", async () => {
+    await ready();
+    cell(12).focus();
+    fireEvent.keyDown(cell(12), { key: "ArrowRight" });
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+    expect(document.activeElement).toBe(cell(7));
+  });
+
+  it("still pages with left and right when the box does not have focus", async () => {
+    await ready();
+    screen.getByLabelText("Settings").focus();
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+  });
+
+  it("steps from the search into its results and back", async () => {
+    await ready();
+    const field = screen.getByPlaceholderText("Search a Pokémon");
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+    field.focus();
+
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    const head = document.querySelector(".answer__head");
+    expect(document.activeElement).toBe(head);
+
+    fireEvent.keyDown(head!, { key: "ArrowDown" });
+    const row = document.querySelector(".forms__row");
+    expect(document.activeElement).toBe(row);
+
+    fireEvent.keyDown(row!, { key: "ArrowUp" });
+    fireEvent.keyDown(head!, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(field);
+  });
+
+  it("focuses the search on / and opens the game sheet and settings on G and S", async () => {
+    await ready();
+    const field = screen.getByPlaceholderText("Search a Pokémon");
+    cell(1).focus();
+    fireEvent.keyDown(window, { key: "/" });
+    expect(document.activeElement).toBe(field);
+
+    // Typing in the field is typing, not a shortcut.
+    fireEvent.keyDown(window, { key: "g" });
+    expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
+
+    cell(1).focus();
+    fireEvent.keyDown(window, { key: "g" });
+    expect(screen.getByRole("dialog", { name: "Game" })).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    fireEvent.keyDown(window, { key: "s" });
+    await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
+  });
+});
+
 /** One finger from the middle of the element, moved by dx, dy. */
 function swipe(el: Element, dx: number, dy: number, fingers = 1) {
   const at = (x: number, y: number) => ({ clientX: 200 + x, clientY: 300 + y });

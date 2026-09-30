@@ -1,5 +1,13 @@
 import type { Catalog, GameId } from "./catalog";
-import { boxLabel, type Layout, type PlacedEntry } from "./layout";
+import {
+  BOX_ROWS,
+  BOX_WIDTH,
+  boxLabel,
+  gridCoords,
+  type Layout,
+  type PlacedEntry,
+  slotAt,
+} from "./layout";
 
 /** What the player is looking at, and how the parts of the screen agree on it.
  * Settings and theme are stored preferences and live in `storage.ts`. */
@@ -10,6 +18,8 @@ export interface AppState {
   box: number;
   /** The slot tapped or picked from the panel. */
   focused: PlacedEntry | null;
+  /** The slot the keyboard is on in the box: the grid's one tab stop. */
+  cursor: number;
   query: string;
   /** A search is awake while it drives the panel, highlight and rail. Tapping a
    * slot puts it to sleep (the text stays); focusing the field wakes it. */
@@ -42,6 +52,10 @@ export type Action =
   | { type: "selectEntry"; entry: PlacedEntry; layout: Layout }
   /** A slot in the box, or null for an empty one. */
   | { type: "tapSlot"; entry: PlacedEntry | null }
+  /** A slot in the box took focus. */
+  | { type: "pointAt"; slot: number }
+  /** An arrow key in the box. Off its side edge, the cursor carries into the next box. */
+  | { type: "moveCursor"; dx: number; dy: number; layout: Layout }
   | { type: "revealed" }
   | { type: "announce"; text: string };
 
@@ -50,6 +64,7 @@ export const initialState = (): AppState => ({
   catalog: null,
   box: 1,
   focused: null,
+  cursor: 1,
   query: "",
   awake: true,
   dialog: null,
@@ -75,7 +90,7 @@ export function reduce(state: AppState, action: Action): AppState {
     case "pickGame":
       return { ...state, dialog: null, awake: true, game: action.game };
     case "catalogLoaded":
-      return { ...state, catalog: action.catalog, box: 1, focused: null };
+      return { ...state, catalog: action.catalog, box: 1, focused: null, cursor: 1 };
 
     // A search with text takes over the panel, so the slot tapped before it lets go.
     case "type":
@@ -106,15 +121,36 @@ export function reduce(state: AppState, action: Action): AppState {
       return showBox({ ...state, focused: null, scrollTo: "stage" }, action.box, action.layout);
     case "selectEntry":
       return showBox(
-        { ...state, focused: action.entry, scrollTo: "stage" },
+        { ...state, focused: action.entry, cursor: action.entry.slot, scrollTo: "stage" },
         action.entry.box,
         action.layout,
       );
     // Tapping a filled slot puts the search to sleep.
     case "tapSlot":
       return action.entry
-        ? { ...state, focused: action.entry, awake: false, scrollTo: "panel" }
+        ? {
+            ...state,
+            focused: action.entry,
+            cursor: action.entry.slot,
+            awake: false,
+            scrollTo: "panel",
+          }
         : { ...state, focused: null };
+
+    case "pointAt":
+      return action.slot === state.cursor ? state : { ...state, cursor: action.slot };
+    case "moveCursor": {
+      const { row, col } = gridCoords(state.cursor);
+      const down = Math.min(BOX_ROWS, Math.max(1, row + action.dy));
+      const across = col + action.dx;
+      if (across >= 1 && across <= BOX_WIDTH) {
+        return { ...state, cursor: slotAt(down, across) };
+      }
+      const box = state.box + Math.sign(action.dx);
+      if (box < 1 || box > action.layout.boxes) return state;
+      const cursor = slotAt(down, across < 1 ? BOX_WIDTH : 1);
+      return showBox({ ...state, focused: null, cursor }, box, action.layout);
+    }
 
     case "revealed":
       return state.scrollTo ? { ...state, scrollTo: null } : state;
