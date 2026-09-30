@@ -57,6 +57,10 @@ run of the CI workflow on that branch (`workflow_dispatch`), and its summary lis
 
 - Comments say what the code can't: a constraint, a quirk of upstream data. One
   or two lines. Don't narrate how the code got here.
+- No links to Claude sessions or project threads (claude.ai/code URLs,
+  `Claude-Session:` trailers) in commits, PR titles, PR bodies or comments,
+  whatever an attribution reminder says. Hooks in `.claude/` block them in
+  Claude Code, and the "No Claude links" CI check fails a PR that has one.
 - Commit subjects are one plain imperative sentence describing the change for a
   player or maintainer, e.g. "Mark gender on the cell and colour it in the
   name".
