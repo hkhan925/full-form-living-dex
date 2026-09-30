@@ -99,8 +99,9 @@ function offline(): Plugin[] {
 
 export default defineConfig({
   plugins: [react(), offline()],
-  // jsdom so component behaviour (not just pure helpers) can be tested.
-  test: { environment: "jsdom" },
+  // jsdom so component behaviour (not just pure helpers) can be tested. e2e/ is
+  // Playwright's.
+  test: { environment: "jsdom", include: ["src/**/*.test.{ts,tsx}"] },
   server: {
     port: 5173,
     // The app imports ../data directly.
