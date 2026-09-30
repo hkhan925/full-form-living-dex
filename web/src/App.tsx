@@ -156,6 +156,12 @@ export default function App() {
     setScrollTo("stage");
   };
 
+  // A search with text takes over the panel, so the slot tapped before it lets go.
+  const wake = (text: string) => {
+    setAwake(true);
+    if (text.trim()) setFocused(null);
+  };
+
   useBoxNavigation({ stage, paused: showSettings || showGames || !layout, step: stepBox });
 
   return (
@@ -183,10 +189,10 @@ export default function App() {
             <input
               value={query}
               onChange={(e) => {
-                setAwake(true);
+                wake(e.target.value);
                 setQuery(e.target.value);
               }}
-              onFocus={() => setAwake(true)}
+              onFocus={() => wake(query)}
               // Escape puts the search to sleep and hands the arrow keys back.
               onKeyDown={(e) => {
                 if (e.key !== "Escape" || !query) return;

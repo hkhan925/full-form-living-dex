@@ -315,6 +315,26 @@ describe("a search that goes dormant", () => {
     expect(lit()).toBe(10);
   });
 
+  it("lets go of a tapped slot when a search finds nothing", async () => {
+    await ready();
+    clickCell(document.querySelectorAll(".cell")[8]);
+    expect(document.querySelector(".cell--focused")).toBeTruthy();
+
+    search("xyz");
+    await waitFor(() => expect(document.querySelector(".cell--focused")).toBeNull());
+    expect(boxHeading()).toBe("Box 1");
+  });
+
+  it("lets go of a tapped slot when a search wakes", async () => {
+    await ready();
+    search("xyz");
+    clickCell(document.querySelectorAll(".cell")[8]);
+    expect(document.querySelector(".cell--focused")).toBeTruthy();
+
+    searchField().focus();
+    await waitFor(() => expect(document.querySelector(".cell--focused")).toBeNull());
+  });
+
   it("wakes on an edit, and a new query may still move you", async () => {
     await ready();
     search("furfrou");
