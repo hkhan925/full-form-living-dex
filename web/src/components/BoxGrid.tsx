@@ -1,5 +1,12 @@
 import { GENDER_SYMBOL, genderOf, spokenName } from "../format";
-import { boxContents, gridCoords, type Layout, type PlacedEntry, sectionOf } from "../layout";
+import {
+  boxContents,
+  boxLabel,
+  gridCoords,
+  type Layout,
+  type PlacedEntry,
+  sectionOf,
+} from "../layout";
 import { Sprite } from "./Sprite";
 
 interface Props {
@@ -29,7 +36,7 @@ export function BoxGrid({ layout, box, hit, focused, onFocus, onNavigate }: Prop
       <header className="box__head">
         <h2 className="box__number">Box {box}</h2>
         <div className="box__where">
-          <span className="box__dex">{section?.label}</span>
+          <span className="box__dex">{boxLabel(layout, box)}</span>
           <span className="box__count">{section ? `${contents.size} / 30 filled` : "empty"}</span>
         </div>
         <div className="box__nav">

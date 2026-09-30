@@ -1,5 +1,5 @@
 import type { Catalog, GameId } from "./catalog";
-import { type Layout, type PlacedEntry, sectionOf } from "./layout";
+import { boxLabel, type Layout, type PlacedEntry } from "./layout";
 
 /** What the player is looking at, and how the parts of the screen agree on it.
  * Settings and theme are stored preferences and live in `storage.ts`. */
@@ -60,7 +60,7 @@ export const initialState = (): AppState => ({
 /** Moves to a box and says so, if it is not already on screen. */
 function showBox(state: AppState, box: number, layout: Layout): AppState {
   if (box === state.box) return state;
-  const spoken = [`Box ${box}`, sectionOf(layout, box)?.label].filter(Boolean).join(", ");
+  const spoken = [`Box ${box}`, boxLabel(layout, box)].filter(Boolean).join(", ");
   return { ...state, box, spoken };
 }
 
