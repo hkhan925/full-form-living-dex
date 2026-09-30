@@ -38,7 +38,6 @@
   --accent-deep: #8a6526;
   --accent-wash: #241d12;
   --on-accent: #12151a;
-  --ok: #56c08a;
 
   /* Bright enough to read at 9px in the corner of a cell, and far enough
      apart that the pair is still a pair to someone who confuses the two. */
@@ -102,7 +101,6 @@
   --accent-deep: #dcae7d;
   --accent-wash: #fbeddd;
   --on-accent: #fffdf8;
-  --ok: #3f7d5c;
 
   /* Darkened rather than reused: the dark theme's values are pastels chosen
      against near-black and would wash out entirely on warm paper. */
@@ -397,6 +395,7 @@ svg {
   display: flex;
   flex-direction: column;
   min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .panel__body {
@@ -473,36 +472,6 @@ svg {
 
 .panel__note {
   margin: 0;
-}
-
-.panel__foot {
-  flex: none;
-  border-top: 1px solid var(--line);
-  padding: 14px 22px;
-  padding-bottom: max(14px, env(safe-area-inset-bottom));
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.verdict {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 12.5px;
-}
-
-.verdict svg {
-  width: 14px;
-  height: 14px;
-}
-
-.verdict--ok {
-  color: var(--ok);
-}
-
-.verdict--warn {
-  color: var(--accent);
 }
 
 /* --- the box ------------------------------------------------------------ */
@@ -1317,11 +1286,6 @@ button.evo__face:focus-visible {
 
   .panel__empty {
     padding: 18px 14px;
-  }
-
-  .panel__foot {
-    padding-left: 14px;
-    padding-right: 14px;
   }
 }
 

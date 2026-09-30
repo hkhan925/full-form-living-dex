@@ -5,7 +5,7 @@ import { BoxRail } from "./components/BoxRail";
 import { GameSheet } from "./components/GameSheet";
 import { GameTitle } from "./components/GameTitle";
 import { Inspector } from "./components/Inspector";
-import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./components/icons";
+import { GearIcon, GridIcon, SearchIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
@@ -259,20 +259,6 @@ export default function App() {
             ) : (
               <Overview layout={layout} gameName={game.name} onSelectBox={selectBox} />
             )}
-
-            <footer className="panel__foot">
-              <div
-                className={`verdict ${game.verified ? "verdict--ok" : "verdict--warn"}`}
-                title={
-                  game.verified
-                    ? "Checked slot by slot against a completed dex"
-                    : "Not yet checked against a completed dex"
-                }
-              >
-                {game.verified ? <CheckIcon /> : <WarningIcon />}
-                {game.verified ? "Verified" : "Unverified"}
-              </div>
-            </footer>
           </aside>
         </main>
       )}

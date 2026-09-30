@@ -22,17 +22,3 @@ export const GridIcon = () => (
     <rect x="14" y="14" width="6" height="6" rx="1" />
   </svg>
 );
-
-export const CheckIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M4.5 12.5 10 18 20 6.5" />
-  </svg>
-);
-
-export const WarningIcon = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 9v5" />
-    <circle cx="12" cy="17.4" r=".9" fill="currentColor" />
-    <path d="M10.3 3.9 2.6 17.5a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-  </svg>
-);
