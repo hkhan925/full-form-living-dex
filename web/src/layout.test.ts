@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameId } from "./catalog";
 import {
+  boxLabel,
   boxOf,
   computeLayout,
   defaultSettings,
@@ -280,5 +281,28 @@ describe("box arithmetic", () => {
   it("draws a slot 6 to a row", () => {
     expect(gridCoords(7)).toEqual({ row: 2, col: 1 });
     expect(gridCoords(30)).toEqual({ row: 5, col: 6 });
+  });
+});
+
+describe("box labels", () => {
+  const labels = (l: Layout, boxes: number[]) => boxes.map((b) => boxLabel(l, b));
+
+  it("name the dex and the numbers each box holds", () => {
+    expect(labels(layout("legends-za"), [1, 10, 11])).toEqual([
+      "Lumiose 001–027",
+      // Eternal Flower Floette sits after Mewtwo but is #039; it doesn't widen the box.
+      "Lumiose 205–232",
+      "Hyperspace 001–022",
+    ]);
+    expect(labels(layout("home"), [46])).toEqual(["National 1012–1025"]);
+  });
+
+  it("follow the settings", () => {
+    const za = layout("legends-za", { gender_differences: false });
+    expect(labels(za, [1, 10])).toEqual(["Lumiose 001–028", "Lumiose 232"]);
+  });
+
+  it("leave a box past the end unnamed", () => {
+    expect(boxLabel(layout("legends-za"), 99)).toBeUndefined();
   });
 });

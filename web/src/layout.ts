@@ -146,14 +146,35 @@ export function boxContents(layout: Layout, box: number) {
 export const sectionOf = (layout: Layout, box: number) =>
   layout.sections.find((s) => s.entries > 0 && box >= s.start_box && box <= s.end_box);
 
+/**
+ * The box's dex and the numbers it holds, "Paldea 031–058", to name the box
+ * in the game. Unnumbered and appendix entries (kept after the sequence) don't
+ * widen it.
+ */
+export function boxLabel(layout: Layout, box: number): string | undefined {
+  const section = sectionOf(layout, box);
+  if (!section) return undefined;
+  const numbers = layout.entries
+    .filter((e) => e.box === box && e.dex_no != null && !e.appendix)
+    .map((e) => e.dex_no as number);
+  if (!numbers.length) return section.label;
+  const lo = Math.min(...numbers);
+  const hi = Math.max(...numbers);
+  const pad = (n: number) => String(n).padStart(3, "0");
+  return `${section.label} ${pad(lo)}${hi === lo ? "" : `–${pad(hi)}`}`;
+}
+
 /** Every slot the same species holds in the same dex. */
 export const runOf = (layout: Layout, entry: PlacedEntry) =>
   layout.entries.filter((e) => e.dex === entry.dex && e.species === entry.species);
 
 /** 6 wide, as the games and HOME on Switch draw a box. */
-const BOX_WIDTH = 6;
+export const BOX_WIDTH = 6;
+export const BOX_ROWS = BOX_SIZE / BOX_WIDTH;
 
 export const gridCoords = (slot: number) => ({
   row: Math.floor((slot - 1) / BOX_WIDTH) + 1,
   col: ((slot - 1) % BOX_WIDTH) + 1,
 });
+
+export const slotAt = (row: number, col: number) => (row - 1) * BOX_WIDTH + col;

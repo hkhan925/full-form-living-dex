@@ -8,7 +8,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 |---|---|
 | `catalog.ts` | Catalogue types, `GAMES` (names, generation, version colours), lazy loading. |
 | `layout.ts` | Settings, `includes`, `computeLayout`, box and grid arithmetic. The only place positions are computed. |
-| `search.ts` | Name and dex-number search, grouped by species and dex. |
+| `search.ts` | Name and dex-number search, grouped by species and dex; typo tolerance, and the other games a search that finds nothing lands in. |
 | `evolution.ts` | Loads the game's `data/evolutions/<game>.json` on first use; lines and stages. |
 | `options.ts` | What each setting would change in a game, for the settings panel. |
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
@@ -18,6 +18,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `App.tsx` | Composition. Components in `components/`. |
 | `offline.ts` | Registers the service worker, in production only, once the first box has its sprites. |
 | `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
+| `useShortcuts.ts` | `/`, `G` and `S` from anywhere, and up/down through the panel's buttons. The box's own arrow keys are the `moveCursor` action. |
 | `useModal.ts` | Focus, inert background and Escape for the game sheet and settings dialogs. |
 | `reveal.ts` | On a phone, scrolls the box or panel back on screen when the other changes it. |
 | `main.tsx` | Entry point. |

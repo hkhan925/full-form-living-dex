@@ -109,10 +109,11 @@ export function useBoxNavigation({ stage, paused, step }: Options) {
 }
 
 /** Whether the focused element needs the arrow keys. An empty search field
- * (focused on load) does not, so the box gets them. */
+ * (focused on load) does not, so the box gets them. The box's own slots move
+ * between slots instead. */
 function claimsArrowKeys(el: Element | null): boolean {
   if (!(el instanceof HTMLElement)) return false;
-  if (el.isContentEditable) return true;
+  if (el.isContentEditable || el.closest(".box__grid")) return true;
   if (el instanceof HTMLInputElement) return el.value.length > 0;
   return el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement;
 }
