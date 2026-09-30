@@ -19,6 +19,7 @@ export default function App() {
     layout,
     options,
     found,
+    elsewhere,
     hit,
     runBoxes,
     settings,
@@ -116,8 +117,10 @@ export default function App() {
               <ResultPanel
                 result={found}
                 gameName={game.name}
+                elsewhere={elsewhere}
                 onSelectBox={actions.selectBox}
                 onSelectEntry={actions.selectEntry}
+                onSearchIn={actions.searchIn}
               />
             ) : focused ? (
               <Inspector layout={layout} entry={focused} onSelectEntry={actions.selectEntry} />

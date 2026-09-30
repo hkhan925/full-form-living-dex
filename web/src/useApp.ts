@@ -6,9 +6,9 @@ import { startOffline } from "./offline";
 import { optionsFor } from "./options";
 import { preloadBoxes } from "./preload";
 import { reveal } from "./reveal";
-import { search } from "./search";
+import { type Elsewhere, search, searchElsewhere } from "./search";
 import { initialState, reduce } from "./state";
-import { useSettings, useTheme } from "./storage";
+import { storedSettings, useSettings, useTheme } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
 
 /** The app's state, what follows from it, and the effects that keep the page
@@ -53,21 +53,43 @@ export function useApp() {
   );
   const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
 
+  // A search that finds nothing here looks in the other games, loading their
+  // catalogues the first time it does.
+  const missing = results?.groups.length === 0;
+  const [elsewhereFor, setElsewhereFor] = useState<{ key: string; list: Elsewhere[] } | null>(null);
+  const elsewhereKey = `${gameId}:${query}`;
+  useEffect(() => {
+    if (!missing) return;
+    let live = true;
+    const others = GAMES.filter((g) => g.id !== gameId);
+    Promise.all(others.map((g) => loadCatalog(g.id))).then((catalogs) => {
+      if (live) {
+        const list = searchElsewhere(query, catalogs, storedSettings);
+        setElsewhereFor({ key: `${gameId}:${query}`, list });
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [missing, gameId, query]);
+  const elsewhere = missing && elsewhereFor?.key === elsewhereKey ? elsewhereFor.list : null;
+
   // Announced once typing pauses, not per keystroke.
   useEffect(() => {
     if (!results) return;
     const timer = setTimeout(
-      () => dispatch({ type: "announce", text: spokenResult(results, game.name) }),
+      () => dispatch({ type: "announce", text: spokenResult(results, game.name, elsewhere) }),
       700,
     );
     return () => clearTimeout(timer);
-  }, [results, game.name]);
+  }, [results, game.name, elsewhere]);
 
+  // Waits for the layout: after a switch of game the box is not drawn until it loads.
   useEffect(() => {
-    if (!scrollTo) return;
+    if (!scrollTo || !layout) return;
     reveal(scrollTo === "stage" ? stage : panel);
     dispatch({ type: "revealed" });
-  }, [scrollTo, stage, panel]);
+  }, [scrollTo, layout, stage, panel]);
 
   const found = awake ? results : null;
   const hitEntries = useMemo(() => found?.groups.flatMap((g) => g.entries) ?? [], [found]);
@@ -100,6 +122,7 @@ export function useApp() {
       toggleSettings: () => dispatch({ type: "toggleSettings" }),
       closeDialog: () => dispatch({ type: "closeDialog" }),
       pickGame: (game: GameId) => dispatch({ type: "pickGame", game }),
+      searchIn: (game: GameId) => dispatch({ type: "searchIn", game }),
       type: (query: string) => dispatch({ type: "type", query }),
       wakeSearch: () => dispatch({ type: "wakeSearch" }),
       sleepSearch: () => dispatch({ type: "sleepSearch" }),
@@ -124,6 +147,7 @@ export function useApp() {
     layout,
     options,
     found,
+    elsewhere,
     hit,
     runBoxes,
     settings,

@@ -71,3 +71,21 @@ test("settings open and close", async ({ page }, info) => {
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
 });
+
+test("a search this game lacks offers the games that have it", async ({ page }, info) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("sprigatito");
+  const home = page.locator(".panel .forms__row", { hasText: "Pokémon HOME" });
+  await expect(home).toContainText("Box 42");
+  await snap(page, info, "6-elsewhere");
+
+  await home.click();
+  await expect(page.getByRole("button", { name: "Game: Pokémon HOME" })).toBeVisible();
+  await expect(boxHeading(page)).toHaveText("Box 42");
+  await expect(page.locator(".cell--lit")).not.toHaveCount(0);
+  await snap(page, info, "7-elsewhere-picked");
+});
+
+test("a typo still finds the Pokémon", async ({ page }) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("charzard");
+  await expect(page.locator(".answer .eyebrow").first()).toContainText("Charizard");
+});

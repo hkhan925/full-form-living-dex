@@ -85,6 +85,18 @@ describe("picking a game", () => {
   });
 });
 
+describe("switching to a game where a search found it", () => {
+  it("keeps the search and scrolls back to the box", () => {
+    const state = run({ type: "type", query: "sprigatito" }, { type: "searchIn", game: "home" });
+    expect(state).toMatchObject({
+      game: "home",
+      query: "sprigatito",
+      awake: true,
+      scrollTo: "stage",
+    });
+  });
+});
+
 describe("the panel", () => {
   it("goes to a form and scrolls back to the box", () => {
     const state = run({ type: "selectEntry", entry, layout });
