@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { GAMES, type GameId, loadCatalog } from "./catalog";
 import { progress } from "./caught";
 import { spokenResult } from "./components/ResultPanel";
@@ -8,10 +8,11 @@ import { startOffline } from "./offline";
 import { optionsFor } from "./options";
 import { preloadBoxes } from "./preload";
 import { reveal } from "./reveal";
-import { search } from "./search";
+import { type Elsewhere, search, searchElsewhere } from "./search";
 import { initialState, reduce } from "./state";
-import { useCaught, useSettings, useTheme, useTracking } from "./storage";
+import { storedSettings, useCaught, useSettings, useTheme, useTracking } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
+import { useShortcuts } from "./useShortcuts";
 
 /** The app's state, what follows from it, and the effects that keep the page
  * in step with it. The rules for how the state changes are in `state.ts`. */
@@ -26,6 +27,7 @@ export function useApp() {
   // switch replaces it.
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
   const [panel, setPanel] = useState<HTMLElement | null>(null);
+  const searchField = useRef<HTMLInputElement>(null);
 
   const game = GAMES.find((g) => g.id === gameId)!;
   const loading = catalog?.game !== gameId;
@@ -61,21 +63,43 @@ export function useApp() {
   );
   const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
 
+  // A search that finds nothing here looks in the other games, loading their
+  // catalogues the first time it does.
+  const missing = results?.groups.length === 0;
+  const [elsewhereFor, setElsewhereFor] = useState<{ key: string; list: Elsewhere[] } | null>(null);
+  const elsewhereKey = `${gameId}:${query}`;
+  useEffect(() => {
+    if (!missing) return;
+    let live = true;
+    const others = GAMES.filter((g) => g.id !== gameId);
+    Promise.all(others.map((g) => loadCatalog(g.id))).then((catalogs) => {
+      if (live) {
+        const list = searchElsewhere(query, catalogs, storedSettings);
+        setElsewhereFor({ key: `${gameId}:${query}`, list });
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [missing, gameId, query]);
+  const elsewhere = missing && elsewhereFor?.key === elsewhereKey ? elsewhereFor.list : null;
+
   // Announced once typing pauses, not per keystroke.
   useEffect(() => {
     if (!results) return;
     const timer = setTimeout(
-      () => dispatch({ type: "announce", text: spokenResult(results, game.name) }),
+      () => dispatch({ type: "announce", text: spokenResult(results, game.name, elsewhere) }),
       700,
     );
     return () => clearTimeout(timer);
-  }, [results, game.name]);
+  }, [results, game.name, elsewhere]);
 
+  // Waits for the layout: after a switch of game the box is not drawn until it loads.
   useEffect(() => {
-    if (!scrollTo) return;
+    if (!scrollTo || !layout) return;
     reveal(scrollTo === "stage" ? stage : panel);
     dispatch({ type: "revealed" });
-  }, [scrollTo, stage, panel]);
+  }, [scrollTo, layout, stage, panel]);
 
   const found = awake ? results : null;
   const hitEntries = useMemo(() => found?.groups.flatMap((g) => g.entries) ?? [], [found]);
@@ -108,11 +132,15 @@ export function useApp() {
       toggleSettings: () => dispatch({ type: "toggleSettings" }),
       closeDialog: () => dispatch({ type: "closeDialog" }),
       pickGame: (game: GameId) => dispatch({ type: "pickGame", game }),
+      searchIn: (game: GameId) => dispatch({ type: "searchIn", game }),
       type: (query: string) => dispatch({ type: "type", query }),
       wakeSearch: () => dispatch({ type: "wakeSearch" }),
       sleepSearch: () => dispatch({ type: "sleepSearch" }),
       clearSearch: () => dispatch({ type: "clearSearch" }),
       tapSlot: (entry: PlacedEntry | null) => dispatch({ type: "tapSlot", entry }),
+      pointAt: (slot: number) => dispatch({ type: "pointAt", slot }),
+      moveCursor: (dx: number, dy: number) =>
+        layout && dispatch({ type: "moveCursor", dx, dy, layout }),
       goToBox: (box: number) => layout && dispatch({ type: "goToBox", box, layout }),
       stepBox: (delta: number) => layout && dispatch({ type: "stepBox", delta, layout }),
       selectBox: (box: number) => layout && dispatch({ type: "selectBox", box, layout }),
@@ -130,6 +158,12 @@ export function useApp() {
   };
 
   useBoxNavigation({ stage, paused: dialog !== null || !layout, step: actions.stepBox });
+  useShortcuts({
+    search: searchField,
+    paused: dialog !== null,
+    openGames: actions.openGames,
+    toggleSettings: actions.toggleSettings,
+  });
 
   return {
     state,
@@ -139,6 +173,7 @@ export function useApp() {
     layout,
     options,
     found,
+    elsewhere,
     hit,
     runBoxes,
     settings,
@@ -151,6 +186,8 @@ export function useApp() {
     theme,
     setTheme,
     setStage,
+    panel,
     setPanel,
+    searchField,
   };
 }

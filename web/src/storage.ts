@@ -46,13 +46,19 @@ const SETTINGS_KEY = "livingdex.settings.v1";
 
 type AllSettings = Partial<Record<GameId, Settings>>;
 
+/** A game's stored settings, merged over the defaults so a setting added later
+ * has a value for someone who saved before it existed. */
+export const storedSettings = (game: GameId): Settings => ({
+  ...defaultSettings(),
+  ...read<AllSettings>(SETTINGS_KEY)?.[game],
+});
+
 /** Settings are per game, stored as one map keyed by game. */
 export function useSettings(game: GameId) {
   const [all, setAll] = useState<AllSettings>(() => read<AllSettings>(SETTINGS_KEY) ?? {});
   const stored = all[game];
-  // Merged over the defaults so a setting added later has a value for someone
-  // who saved before it existed. Memoised: a new object every render would
-  // recompute the layout and re-fire the jump to a search's first hit.
+  // Merged over the defaults, as storedSettings. Memoised: a new object every
+  // render would recompute the layout and re-fire the jump to a search's first hit.
   const settings = useMemo(() => ({ ...defaultSettings(), ...stored }), [stored]);
 
   const update = (next: Settings) => {

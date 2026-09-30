@@ -158,9 +158,12 @@ describe("paging with the wheel and the arrow keys", () => {
     await ready();
 
     pickGame("Sword / Shield");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Galar /),
+      {
+        timeout: 5000,
+      },
+    );
 
     fireEvent.wheel(stage(), { deltaY: 120 });
     await waitFor(() => expect(boxHeading()).toBe("Box 2"));
@@ -190,9 +193,12 @@ describe("paging with the wheel and the arrow keys", () => {
 
     pickGame("Ruby / Sapphire");
     expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Hoenn"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Hoenn /),
+      {
+        timeout: 5000,
+      },
+    );
     expect(screen.getByRole("button", { name: "Game: Ruby / Sapphire" })).toBeTruthy();
   });
 
@@ -204,6 +210,81 @@ describe("paging with the wheel and the arrow keys", () => {
     fireEvent.keyDown(window, { key: "ArrowRight" });
     swipe(document.querySelector(".box")!, -120, 0);
     expect(boxHeading()).toBe("Box 1");
+  });
+});
+
+describe("the keyboard", () => {
+  const cell = (slot: number) => document.querySelector<HTMLElement>(`[data-slot="${slot}"]`)!;
+
+  it("walks the box with the arrow keys, one tab stop, and opens a slot on Enter", async () => {
+    await ready();
+    expect(document.querySelectorAll('.cell[tabindex="0"]')).toHaveLength(1);
+
+    cell(1).focus();
+    fireEvent.keyDown(cell(1), { key: "ArrowDown" });
+    expect(document.activeElement).toBe(cell(7));
+    fireEvent.keyDown(cell(7), { key: "ArrowRight" });
+    expect(document.activeElement).toBe(cell(8));
+    // The box's own arrows, not a page.
+    expect(boxHeading()).toBe("Box 1");
+
+    fireEvent.click(cell(8)); // what Enter does on a button
+    expect(document.querySelector(".cell--focused")).toBe(cell(8));
+  });
+
+  it("carries across the edge into the next box", async () => {
+    await ready();
+    cell(12).focus();
+    fireEvent.keyDown(cell(12), { key: "ArrowRight" });
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+    expect(document.activeElement).toBe(cell(7));
+  });
+
+  it("still pages with left and right when the box does not have focus", async () => {
+    await ready();
+    screen.getByLabelText("Settings").focus();
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    await waitFor(() => expect(boxHeading()).toBe("Box 2"));
+  });
+
+  it("steps from the search into its results and back", async () => {
+    await ready();
+    const field = screen.getByPlaceholderText("Search a Pokémon");
+    search("furfrou");
+    await waitFor(() => expect(boxHeading()).toBe("Box 7"));
+    field.focus();
+
+    fireEvent.keyDown(field, { key: "ArrowDown" });
+    const head = document.querySelector(".answer__head");
+    expect(document.activeElement).toBe(head);
+
+    fireEvent.keyDown(head!, { key: "ArrowDown" });
+    const row = document.querySelector(".forms__row");
+    expect(document.activeElement).toBe(row);
+
+    fireEvent.keyDown(row!, { key: "ArrowUp" });
+    fireEvent.keyDown(head!, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(field);
+  });
+
+  it("focuses the search on / and opens the game sheet and settings on G and S", async () => {
+    await ready();
+    const field = screen.getByPlaceholderText("Search a Pokémon");
+    cell(1).focus();
+    fireEvent.keyDown(window, { key: "/" });
+    expect(document.activeElement).toBe(field);
+
+    // Typing in the field is typing, not a shortcut.
+    fireEvent.keyDown(window, { key: "g" });
+    expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
+
+    cell(1).focus();
+    fireEvent.keyDown(window, { key: "g" });
+    expect(screen.getByRole("dialog", { name: "Game" })).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+
+    fireEvent.keyDown(window, { key: "s" });
+    await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
   });
 });
 
@@ -476,7 +557,7 @@ describe("a saved offset from before it was removed", () => {
       JSON.stringify({ "legends-za": { offset_boxes: 3 } }),
     );
     await ready();
-    expect(document.querySelector(".box__dex")!.textContent).toBe("Lumiose");
+    expect(document.querySelector(".box__dex")!.textContent).toBe("Lumiose 001–027");
     expect(document.querySelector(".gear")!.classList.contains("is-dirty")).toBe(false);
   });
 });
@@ -535,9 +616,12 @@ describe("searching for a name you cannot type", () => {
   it("finds one whose name carries a colon", async () => {
     await ready();
     pickGame("Sword / Shield");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Galar /),
+      {
+        timeout: 5000,
+      },
+    );
     search("type null");
     await waitFor(() => expect(found()).toBe("Type: Null"));
   });
@@ -545,11 +629,44 @@ describe("searching for a name you cannot type", () => {
   it("still finds an ordinary name, which is the path this could break", async () => {
     await ready();
     pickGame("Scarlet / Violet");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"), {
-      timeout: 5000,
-    });
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea /),
+      {
+        timeout: 5000,
+      },
+    );
     search("wo chien");
     await waitFor(() => expect(found()).toBe("Wo-Chien"));
+  });
+});
+
+describe("a search that finds nothing in this game", () => {
+  it("forgives a typo", async () => {
+    await ready();
+    search("charzard");
+    await waitFor(() =>
+      expect(document.querySelector(".answer .eyebrow")!.textContent).toMatch(/^Charizard · /),
+    );
+  });
+
+  it("offers the games that have it, and switches to one there", async () => {
+    await ready();
+    search("sprigatito");
+    await waitFor(() => expect(document.querySelector(".panel .forms")).not.toBeNull(), {
+      timeout: 5000,
+    });
+    const rows = [...document.querySelectorAll<HTMLElement>(".panel .forms__row")];
+    expect(rows.map((row) => row.textContent)).toEqual([
+      "Pokémon HOMEBox 42",
+      "Scarlet / VioletBox 1",
+    ]);
+
+    fireEvent.click(rows[0]);
+    await waitFor(() => expect(boxHeading()).toBe("Box 42"), { timeout: 5000 });
+    expect(screen.getByRole("button", { name: /^Game: / }).getAttribute("aria-label")).toBe(
+      "Game: Pokémon HOME",
+    );
+    expect(document.querySelector(".answer .eyebrow")!.textContent).toMatch(/^Sprigatito · /);
   });
 });
 
@@ -687,6 +804,18 @@ describe("telling a screen reader what changed", () => {
     });
   });
 
+  it("reads the games that have it when this one does not", async () => {
+    await ready();
+    search("sprigatito");
+    await waitFor(
+      () =>
+        expect(status()).toBe(
+          "No match for “sprigatito” in Legends Z-A. Pokémon HOME, box 42; Scarlet / Violet, box 1.",
+        ),
+      { timeout: 5000 },
+    );
+  });
+
   it("reads the box and its dex when paging", async () => {
     await ready();
     fireEvent.click(screen.getByLabelText("Next box"));
@@ -812,7 +941,9 @@ describe("tracking what is caught", () => {
     await ready();
     expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught");
     pickGame("Scarlet / Violet");
-    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"));
+    await waitFor(() =>
+      expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+    );
     expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
   });
 });

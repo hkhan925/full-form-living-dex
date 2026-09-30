@@ -89,11 +89,48 @@ test("tracking marks slots caught", async ({ page }, info) => {
   await page.getByLabel(/, slot 5$/).click();
   await page.getByRole("button", { name: "Caught", exact: true }).click();
   await expect(page.locator(".box__count")).toHaveText("2 / 30 caught");
-  await snap(page, info, "6-caught");
+  await snap(page, info, "10-caught");
 
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByText("Missing only").click();
   await page.keyboard.press("Escape");
   await expect(page.locator(".cell--got")).toHaveCount(2);
-  await snap(page, info, "7-missing");
+  await snap(page, info, "11-missing");
+});
+
+test("the keyboard walks the box and the results", async ({ page }, info) => {
+  await page.locator('[data-slot="6"]').focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(boxHeading(page)).toHaveText("Box 2");
+  await expect(page.locator('[data-slot="1"]')).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.locator('[data-slot="7"]')).toHaveClass(/cell--focused/);
+  await snap(page, info, "6-keyboard-box");
+
+  await page.keyboard.press("/");
+  await page.keyboard.type("furfrou");
+  await expect(boxHeading(page)).toHaveText("Box 7");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator(".forms__row").first()).toBeFocused();
+  await snap(page, info, "7-keyboard-results");
+});
+
+test("a search this game lacks offers the games that have it", async ({ page }, info) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("sprigatito");
+  const home = page.locator(".panel .forms__row", { hasText: "Pokémon HOME" });
+  await expect(home).toContainText("Box 42");
+  await snap(page, info, "8-elsewhere");
+
+  await home.click();
+  await expect(page.getByRole("button", { name: "Game: Pokémon HOME" })).toBeVisible();
+  await expect(boxHeading(page)).toHaveText("Box 42");
+  await expect(page.locator(".cell--lit")).not.toHaveCount(0);
+  await snap(page, info, "9-elsewhere-picked");
+});
+
+test("a typo still finds the Pokémon", async ({ page }) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("charzard");
+  await expect(page.locator(".answer .eyebrow").first()).toContainText("Charizard");
 });
