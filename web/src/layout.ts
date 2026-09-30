@@ -10,6 +10,7 @@ export interface Settings {
   outside_help: boolean;
   gifts: boolean;
   undexed: boolean;
+  undexed_legendaries: boolean;
   /** Missing species mean "all". */
   reduce: Record<string, ReduceLevel>;
 }
@@ -23,6 +24,7 @@ export const defaultSettings = (): Settings => ({
   outside_help: true,
   gifts: false,
   undexed: false,
+  undexed_legendaries: false,
   reduce: {},
 });
 
@@ -37,6 +39,7 @@ export function isDefault(s: Settings): boolean {
     s.outside_help === d.outside_help &&
     s.gifts === d.gifts &&
     s.undexed === d.undexed &&
+    s.undexed_legendaries === d.undexed_legendaries &&
     Object.values(s.reduce).every((level) => level === "all")
   );
 }
@@ -52,6 +55,7 @@ export function includes(entry: Entry, s: Settings): boolean {
   if (entry.outside && !s.outside_help) return false;
   if (entry.gift && !s.gifts) return false;
   if (entry.undexed && !s.undexed) return false;
+  if (entry.undexed_legendary && !s.undexed_legendaries) return false;
   if (entry.reducible) {
     const level = s.reduce[entry.reducible] ?? "all";
     if ((entry.reduce_rank ?? 0) > REDUCE_RANK[level]) return false;

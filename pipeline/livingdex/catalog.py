@@ -171,7 +171,7 @@ def entry_id(form, gender, dex=None):
     return form + (f":{gender.lower()}" if gender else "") + (f"@{dex}" if dex else "")
 
 
-def _entry(raw, dex_no, repeat, undexed=False, dex=None):
+def _entry(raw, dex_no, repeat, undexed=False, dex=None, undexed_legendary=False):
     """The published shape of an entry. Tags are written only when set."""
     out = {
         "id": entry_id(raw["form"], raw["gender"], dex if repeat else None),
@@ -190,6 +190,8 @@ def _entry(raw, dex_no, repeat, undexed=False, dex=None):
         out["repeat"] = True
     if undexed:
         out["undexed"] = True
+    if undexed_legendary:
+        out["undexed_legendary"] = True
     if "reducible" in raw:
         out["reducible"] = raw["reducible"]
         out["reduce_rank"] = raw["reduce_rank"]
@@ -244,7 +246,15 @@ def build_catalog(game):
                 sources[entry["sprite"]] = raw["_source"]
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)
-        entries = numbered + appendix
+        # Legendaries no dex places at all follow the game's last numbered slot.
+        late = []
+        if dex == GAMES[game][-1]:
+            for species in rules.undexed_legendaries(game):
+                for raw in expand_species(species, dex, game):
+                    entry = _entry(raw, None, False, undexed_legendary=True)
+                    sources[entry["sprite"]] = raw["_source"]
+                    late.append(entry)
+        entries = numbered + appendix + late
         section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}
         if _replaces_others(game, dex):
             section["national"] = True

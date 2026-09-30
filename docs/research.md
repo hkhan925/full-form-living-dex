@@ -185,10 +185,17 @@ games and Z-A haven't been checked this way yet.
 Scarlet/Violet's personal table also marks three evolutions present that no
 dex of the game numbers: Perrserker, Sneasler and Wyrdeer (`undexed` in
 `rules.json`). They go after the last of their family in each dex that has one,
-behind the **Unnumbered evolutions** setting. The table marks many legendaries
-the same way (Snacksworth's among them); with no family in a dex, they have no
-place yet and aren't in the catalogue. Ursaluna's Kitakami number belongs to
-its Bloodmoon form, so it keeps its slot.
+behind the **Unnumbered evolutions** setting. Ursaluna's Kitakami number
+belongs to its Bloodmoon form, so it keeps its slot.
+
+The table marks 66 legendaries and mythicals the same way. With no family in
+any dex, they go after the last numbered slot of Blueberry, in national order
+(`undexed_legendaries` in `rules.json`), behind the **Unnumbered legendaries**
+setting. Their forms follow the table too: Eternamax Eternatus and ??? Arceus
+aren't held. The game's static encounters give 26 of them (Snacksworth's
+legendaries, Kubfu and Meloetta; no raid or wild slot has one) and Kubfu
+evolves into both Urshifu with the scrolls, so those 27 and their form changes
+are the game's own. The Galarian birds and every other one need outside help.
 
 ## Sprites
 

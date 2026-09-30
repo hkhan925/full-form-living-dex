@@ -33,7 +33,7 @@ def test_dex_numbers_are_in_order_and_each_is_one_run(catalogs, game):
         numbered = [
             e["dex_no"]
             for e in section["entries"]
-            if not e.get("appendix") and not e.get("undexed")
+            if not any(e.get(tag) for tag in ("appendix", "undexed", "undexed_legendary"))
         ]
         assert numbered == sorted(numbered), section["dex"]
 
@@ -211,3 +211,18 @@ def test_unnumbered_evolutions_follow_their_family(catalogs):
     assert paldea[paldea.index("perrserker") - 1] == "persian"
     sneasler = [e for e in entries(catalogs["scarlet-violet"]) if e["species"] == "sneasler"]
     assert all(e["undexed"] and e["dex_no"] is None for e in sneasler)
+
+
+def test_unnumbered_legendaries_close_the_last_dex(catalogs):
+    """Present in Scarlet / Violet's personal table with no dex number and no family in a dex."""
+    sections = catalogs["scarlet-violet"]["sections"]
+    assert not any(e.get("undexed_legendary") for s in sections[:-1] for e in s["entries"])
+    last = sections[-1]["entries"]
+    late = [e for e in last if e.get("undexed_legendary")]
+    assert last[-len(late) :] == late
+    assert all(e["dex_no"] is None for e in late)
+    forms = {e["form"]: e for e in late}
+    # Held only in their base form: no Eternamax, no ??? Arceus.
+    assert "eternatus-eternamax" not in forms and "arceus-unknown" not in forms
+    assert not forms["kubfu"].get("outside") and forms["mew"]["outside"]
+    assert forms["articuno-galar"]["outside"] and not forms["articuno"].get("outside")

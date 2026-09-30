@@ -33,6 +33,8 @@ export interface Entry {
   gift?: true;
   /** No dex of the game numbers it; placed after its evolution family. */
   undexed?: true;
+  /** A legendary no dex places; kept after the game's last numbered slot. */
+  undexed_legendary?: true;
   /** The species already appeared in an earlier dex of this game. */
   repeat?: true;
   /** A large form set the player can dial down, and this entry's rank in it. */

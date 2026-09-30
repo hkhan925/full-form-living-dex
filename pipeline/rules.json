@@ -60,6 +60,7 @@
   },
   "game_exclusions": {
     "_comment": "Forms a game's save cannot hold, keyed by game. A form counts wherever it can be caught, bred or moved in through HOME; each game's own data flags which forms it holds (PKHeX personal tables, IsPresentInGame; https://github.com/kwsch/PKHeX by kwsch). See docs/research.md.",
+    "scarlet-violet": ["arceus-unknown", "eternatus-eternamax"],
     "legends-arceus": [
       "raichu-alola",
       "geodude-alola", "graveler-alola", "golem-alola",
@@ -189,7 +190,21 @@
       "vivillon-garden", "vivillon-elegant", "vivillon-meadow", "vivillon-modern",
       "vivillon-marine", "vivillon-archipelago", "vivillon-high-plains", "vivillon-sandstorm",
       "vivillon-river", "vivillon-monsoon", "vivillon-savanna", "vivillon-sun",
-      "vivillon-ocean", "vivillon-jungle", "vivillon-poke-ball"
+      "vivillon-ocean", "vivillon-jungle", "vivillon-poke-ball",
+      "articuno-galar", "zapdos-galar", "moltres-galar", "mewtwo", "mew", "regirock", "regice",
+      "registeel", "jirachi", "deoxys-normal", "deoxys-attack", "deoxys-defense", "deoxys-speed",
+      "uxie", "mesprit", "azelf", "dialga", "dialga-origin", "palkia", "palkia-origin",
+      "heatran", "regigigas", "giratina-altered", "giratina-origin", "cresselia", "phione",
+      "manaphy", "darkrai", "shaymin-land", "shaymin-sky", "arceus-normal", "arceus-bug",
+      "arceus-dark", "arceus-dragon", "arceus-electric", "arceus-fighting", "arceus-fire",
+      "arceus-flying", "arceus-ghost", "arceus-grass", "arceus-ground", "arceus-ice",
+      "arceus-poison", "arceus-psychic", "arceus-rock", "arceus-steel", "arceus-water",
+      "arceus-fairy", "tornadus-incarnate", "tornadus-therian", "thundurus-incarnate",
+      "thundurus-therian", "landorus-incarnate", "landorus-therian", "keldeo-ordinary",
+      "keldeo-resolute", "diancie", "hoopa", "hoopa-unbound", "volcanion", "cosmog", "cosmoem",
+      "magearna", "magearna-original", "zacian", "zamazenta", "eternatus", "zarude",
+      "zarude-dada", "regieleki", "regidrago", "calyrex", "calyrex-ice", "calyrex-shadow",
+      "enamorus-incarnate", "enamorus-therian"
     ],
     "sword-shield": [
       "shellos-west", "gastrodon-west",
@@ -197,8 +212,27 @@
     ]
   },
   "undexed": {
-    "_comment": "Species a game's save holds that no dex of the game numbers, placed after the last of their evolution family in each dex that has one. Keyed by game. From the present flags of each game's personal table, where the species has no dex number. Species with no family in any dex (legendaries) are not listed.",
+    "_comment": "Species a game's save holds that no dex of the game numbers, placed after the last of their evolution family in each dex that has one. Keyed by game. From the present flags of each game's personal table, where the species has no dex number. Species with no family in any dex are under undexed_legendaries.",
     "scarlet-violet": ["perrserker", "sneasler", "wyrdeer"]
+  },
+  "undexed_legendaries": {
+    "_comment": "Legendaries and mythicals a game's save holds that no dex of the game numbers and that have no family in any dex, keyed by game, in national order. They go after the last numbered slot of the game's last dex, behind their own setting. From the same present flags as undexed above.",
+    "scarlet-violet": [
+      "articuno", "zapdos", "moltres", "mewtwo", "mew",
+      "raikou", "entei", "suicune", "lugia", "ho-oh",
+      "regirock", "regice", "registeel", "latias", "latios",
+      "kyogre", "groudon", "rayquaza", "jirachi", "deoxys",
+      "uxie", "mesprit", "azelf", "dialga", "palkia",
+      "heatran", "regigigas", "giratina", "cresselia", "phione",
+      "manaphy", "darkrai", "shaymin", "arceus",
+      "cobalion", "terrakion", "virizion", "tornadus", "thundurus",
+      "reshiram", "zekrom", "landorus", "kyurem", "keldeo", "meloetta",
+      "diancie", "hoopa", "volcanion",
+      "cosmog", "cosmoem", "solgaleo", "lunala", "necrozma", "magearna",
+      "zacian", "zamazenta", "eternatus", "kubfu", "urshifu", "zarude",
+      "regieleki", "regidrago", "glastrier", "spectrier", "calyrex",
+      "enamorus"
+    ]
   },
   "no_gender_differences": {
     "_comment": "Games that draw a species' male and female alike. Gender differences in sprites began in Generation IV.",
