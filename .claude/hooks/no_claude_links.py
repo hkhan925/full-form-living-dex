@@ -19,7 +19,7 @@ FORBIDDEN = [
         re.compile(r"claude\.ai/code/(?:session|project)[^\s\"')\]]*", re.I),
         "Claude session or project link",
     ),
-    (re.compile(r"\bClaude-Session:[^\n]*", re.I), "Claude-Session trailer"),
+    (re.compile(r"^\s*Claude-Session:[^\n]*", re.I | re.M), "Claude-Session trailer"),
     (
         re.compile(r"\b(?:session|chan|cmsg|cse)_01[0-9A-Za-z]{20,}\b"),
         "Claude session or thread id",

@@ -26,6 +26,7 @@ GOOD = [
     '<!-- ccr-projects-attribution: {"github_login":"hkhan925"} -->\n_Requested by **Haseeb**_',
     "🤖 Generated with [Claude Code](https://claude.com/claude-code)",
     "Pokémon HOME session_count and the Claude Code docs",
+    "Keep the `Claude-" + "Session:` trailer out, it says",
 ]
 
 
