@@ -1,6 +1,6 @@
 # web/
 
-React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
+React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 
 ## Modules (`src/`)
 
@@ -39,6 +39,11 @@ React 18, Vite 6, TypeScript, Vitest with jsdom. pnpm only.
 `src/testCatalogs.ts` loads the committed catalogues synchronously. The verified
 Z-A landmarks, the settings totals and the box invariants are in
 `layout.test.ts`. `App.test.tsx` drives the real app in jsdom.
+
+`e2e/` is Playwright against the built app (`pnpm build && pnpm e2e`), at a phone
+and a desktop size in both themes. It checks the main paths still work and saves
+a screenshot of each to `screenshots/`, which CI attaches to every run. The
+screenshots are for looking at, not compared.
 
 ## Offline and deploy
 

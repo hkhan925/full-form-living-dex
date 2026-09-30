@@ -42,6 +42,7 @@ how to run it; this file covers what you need to change it safely.
 |---|---|
 | Web tests | `cd web && pnpm test` |
 | Web typecheck + build | `cd web && pnpm build` |
+| Browser tests + screenshots | `cd web && pnpm build && pnpm e2e` (into `web/screenshots/`) |
 | Web dev server | `cd web && pnpm dev` (or `podman-compose up -d --build`) |
 | Web lint + format check | `cd web && pnpm lint` (`pnpm format` fixes) |
 | Pipeline tests | `cd pipeline && pytest` (after `pip install -e ".[test]"`) |

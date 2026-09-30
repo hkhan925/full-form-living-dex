@@ -1,0 +1,73 @@
+import { expect, type Page, type TestInfo, test } from "@playwright/test";
+
+// Kept for looking at, not compared: CI uploads the folder as an artifact. What
+// the player sees, so the viewport, except on load where the whole page helps.
+async function snap(page: Page, info: TestInfo, name: string, fullPage = false) {
+  // Sprites load lazily; a screenshot with half the box blank shows nothing.
+  await page.waitForFunction(() =>
+    [...document.images].every((img) => img.complete && img.naturalWidth > 0),
+  );
+  // On a phone a tap scrolls the other half of the page into view, smoothly.
+  await page.waitForFunction(
+    () =>
+      new Promise((done) => {
+        const y = scrollY;
+        setTimeout(() => done(scrollY === y), 100);
+      }),
+  );
+  await page.screenshot({ path: `screenshots/${info.project.name}/${name}.png`, fullPage });
+}
+
+const boxHeading = (page: Page) => page.locator(".box__number");
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/");
+  await expect(boxHeading(page)).toHaveText("Box 1");
+});
+
+test("opens on the first box", async ({ page }, info) => {
+  await expect(page.locator(".overview")).toBeVisible();
+  // Nothing may push the page sideways at any width.
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+  await snap(page, info, "1-load", true);
+});
+
+test("search jumps to the match and lights it", async ({ page }, info) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("furfrou");
+  await expect(boxHeading(page)).toHaveText("Box 7");
+  await expect(page.locator(".cell--lit")).toHaveCount(10);
+  await snap(page, info, "2-search");
+});
+
+test("tapping a slot shows its details", async ({ page }, info) => {
+  const cell = page.locator(".cell:not(.cell--void)").first();
+  const label = (await cell.getAttribute("aria-label"))!;
+  await cell.click();
+  await expect(page.locator(".portrait__name")).toContainText(label.split(",")[0]);
+  await snap(page, info, "3-details");
+});
+
+test("the game sheet switches games", async ({ page }, info) => {
+  await page.getByRole("button", { name: /^Game: / }).click();
+  const sheet = page.getByRole("dialog", { name: "Game" });
+  await expect(sheet).toBeVisible();
+  await snap(page, info, "4-games");
+
+  await sheet.getByRole("button", { name: "Scarlet / Violet" }).click();
+  await expect(sheet).toBeHidden();
+  await expect(page.getByRole("button", { name: "Game: Scarlet / Violet" })).toBeVisible();
+  await expect(boxHeading(page)).toHaveText("Box 1");
+});
+
+test("settings open and close", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Settings" }).click();
+  const dialog = page.getByRole("dialog", { name: "Settings" });
+  await expect(dialog).toBeVisible();
+  await snap(page, info, "5-settings");
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});

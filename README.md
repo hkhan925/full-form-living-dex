@@ -108,7 +108,10 @@ open `http://<computer-ip>:5173`. On Windows you have to allow the port through
 the firewall first, and this route has no offline mode.
 
 **Test** the app with `pnpm test` in `web/`, and the pipeline with `pytest` in
-`pipeline/`. **Lint and format** with `pnpm format` (Biome) in `web/` and
+`pipeline/`. `pnpm build && pnpm e2e` in `web/` drives the built app in Chromium
+at a phone and a desktop size, in both themes, and saves screenshots to
+`web/screenshots/`. CI attaches them to every run as the `screenshots` artifact,
+so a change can be looked at without opening the preview. **Lint and format** with `pnpm format` (Biome) in `web/` and
 `ruff check . && ruff format .` in `pipeline/`; CI fails on anything they would
 change.
 
