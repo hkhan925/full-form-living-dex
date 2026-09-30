@@ -9,14 +9,7 @@ import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./compon
 import { Overview } from "./components/Overview";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
-import {
-  type BoxWidth,
-  computeLayout,
-  defaultSettings,
-  isDefault,
-  type PlacedEntry,
-  sectionOf,
-} from "./layout";
+import { computeLayout, defaultSettings, isDefault, type PlacedEntry, sectionOf } from "./layout";
 import { startOffline } from "./offline";
 import { optionsFor } from "./options";
 import { preloadBoxes } from "./preload";
@@ -29,7 +22,6 @@ export default function App() {
   const [gameId, setGameId] = useState<GameId>("legends-za");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [query, setQuery] = useState("");
-  const [width, setWidth] = useState<BoxWidth>(6);
   const [showSettings, setShowSettings] = useState(false);
   const [showGames, setShowGames] = useState(false);
   const [viewBox, setViewBox] = useState(1);
@@ -235,16 +227,10 @@ export default function App() {
 
       {layout && (
         <main className="main">
-          {/* Cells are square, so the box's aspect ratio is columns / rows. */}
-          <div
-            className="stage"
-            ref={setStage}
-            style={{ "--box-ratio": width / (30 / width) } as React.CSSProperties}
-          >
+          <div className="stage" ref={setStage}>
             <BoxGrid
               layout={layout}
               box={viewBox}
-              width={width}
               hit={hit}
               focused={focused}
               onFocus={(entry) => {
@@ -315,8 +301,6 @@ export default function App() {
           gameName={game.name}
           dirty={!isDefault(settings)}
           onReset={() => setSettings(defaultSettings())}
-          width={width}
-          onWidth={setWidth}
           theme={theme}
           onTheme={setTheme}
           onClose={() => setShowSettings(false)}

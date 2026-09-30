@@ -513,7 +513,8 @@ svg {
    rail takes the same width so the two stay aligned. */
 .box,
 .rail {
-  width: min(100%, 880px, calc((100dvh - 286px) * var(--box-ratio, 1.2)));
+  /* Cells are square, so the box's aspect ratio is 6 columns / 5 rows. */
+  width: min(100%, 880px, calc((100dvh - 286px) * 1.2));
 }
 
 .box {
@@ -584,6 +585,7 @@ svg {
 
 .box__grid {
   display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
 

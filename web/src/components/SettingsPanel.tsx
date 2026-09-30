@@ -1,5 +1,5 @@
 import { listNames } from "../format";
-import type { BoxWidth, Settings } from "../layout";
+import type { Settings } from "../layout";
 import type { Options } from "../options";
 import type { Theme } from "../storage";
 import { useModal } from "../useModal";
@@ -12,8 +12,6 @@ interface Props {
   dirty: boolean;
   onReset: () => void;
   onClose: () => void;
-  width: BoxWidth;
-  onWidth: (width: BoxWidth) => void;
   theme: Theme;
   onTheme: (theme: Theme) => void;
 }
@@ -27,8 +25,6 @@ export function SettingsPanel({
   dirty,
   onReset,
   onClose,
-  width,
-  onWidth,
   theme,
   onTheme,
 }: Props) {
@@ -224,16 +220,6 @@ export function SettingsPanel({
           })}
 
           <h3 className="eyebrow settings__group">Every game</h3>
-          {choice(
-            "Box width",
-            "5 for HOME on mobile",
-            [
-              { value: 6, text: "6" },
-              { value: 5, text: "5" },
-            ],
-            width,
-            onWidth,
-          )}
           {choice(
             "Theme",
             "",
