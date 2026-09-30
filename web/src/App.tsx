@@ -1,5 +1,3 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { type Catalog, GAMES, type GameId, loadCatalog } from "./catalog";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { GameSheet } from "./components/GameSheet";
@@ -7,154 +5,29 @@ import { GameTitle } from "./components/GameTitle";
 import { Inspector } from "./components/Inspector";
 import { GearIcon, GridIcon, SearchIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
-import { ResultPanel, spokenResult } from "./components/ResultPanel";
+import { ResultPanel } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
-import { computeLayout, defaultSettings, isDefault, type PlacedEntry, sectionOf } from "./layout";
-import { startOffline } from "./offline";
-import { optionsFor } from "./options";
-import { preloadBoxes } from "./preload";
-import { reveal } from "./reveal";
-import { search } from "./search";
-import { useSettings, useTheme } from "./storage";
-import { useBoxNavigation } from "./useBoxNavigation";
+import { defaultSettings, isDefault } from "./layout";
+import { useApp } from "./useApp";
 
 export default function App() {
-  const [gameId, setGameId] = useState<GameId>("legends-za");
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [query, setQuery] = useState("");
-  const [showSettings, setShowSettings] = useState(false);
-  const [showGames, setShowGames] = useState(false);
-  const [viewBox, setViewBox] = useState(1);
-  const [focused, setFocused] = useState<PlacedEntry | null>(null);
-  const [theme, setTheme] = useTheme();
-  const [settings, setSettings] = useSettings(gameId);
-  // A search is awake while it drives the panel, highlight and rail. Tapping a
-  // slot puts it to sleep (the text stays); focusing the field wakes it.
-  const [awake, setAwake] = useState(true);
-  // State rather than a ref, so the wheel binding follows the box when a game
-  // switch replaces it.
-  const [stage, setStage] = useState<HTMLDivElement | null>(null);
-  const [panel, setPanel] = useState<HTMLElement | null>(null);
-  // On a phone, whichever of the box or panel just changed off screen.
-  const [scrollTo, setScrollTo] = useState<"stage" | "panel" | null>(null);
-  // Read by screen readers through the live region.
-  const [spoken, setSpoken] = useState("");
-
-  const game = GAMES.find((g) => g.id === gameId)!;
-  const loading = catalog?.game !== gameId;
-
-  useEffect(() => {
-    let live = true;
-    loadCatalog(gameId).then((c) => {
-      if (!live) return;
-      setCatalog(c);
-      setViewBox(1);
-      setFocused(null);
-    });
-    return () => {
-      live = false;
-    };
-  }, [gameId]);
-
-  const layout = useMemo(
-    () => (catalog && !loading ? computeLayout(catalog, settings) : null),
-    [catalog, loading, settings],
-  );
-  const options = useMemo(
-    () =>
-      catalog && !loading
-        ? optionsFor(catalog, {
-            national_dex: settings.national_dex,
-            outside_help: settings.outside_help,
-            undexed: settings.undexed,
-          })
-        : null,
-    [catalog, loading, settings.national_dex, settings.outside_help, settings.undexed],
-  );
-  const results = useMemo(() => (layout ? search(layout, query) : null), [layout, query]);
-
-  // Announced once typing pauses, not per keystroke.
-  useEffect(() => {
-    if (!results) return;
-    const timer = setTimeout(() => setSpoken(spokenResult(results, game.name)), 700);
-    return () => clearTimeout(timer);
-  }, [results, game.name]);
-
-  useEffect(() => {
-    if (!scrollTo) return;
-    reveal(scrollTo === "stage" ? stage : panel);
-    setScrollTo(null);
-  }, [scrollTo, stage, panel]);
-  const boxes = layout?.boxes ?? 1;
-
-  const found = awake ? results : null;
-  const hitEntries = useMemo(() => found?.groups.flatMap((g) => g.entries) ?? [], [found]);
-  const hit = useMemo(
-    () => (hitEntries.length ? new Set(hitEntries.map((e) => e.position)) : null),
-    [hitEntries],
-  );
-  const runBoxes = useMemo(() => new Set(hitEntries.map((e) => e.box)), [hitEntries]);
-
-  // A new query jumps to its first hit. Waking or clearing a search does not.
-  useEffect(() => {
-    const first = results?.groups[0];
-    if (!first) return;
-    setViewBox(first.entries[0].box);
-    setFocused(null);
-  }, [results]);
-
-  // Settings can shrink the dex past the box on screen.
-  useEffect(() => {
-    setViewBox((b) => Math.min(b, boxes));
-  }, [boxes]);
-
-  // The boxes either side load ahead of paging. The first time this settles,
-  // the box on screen is drawn and the offline download can start.
-  useEffect(() => {
-    if (layout) preloadBoxes(layout, viewBox).then(startOffline);
-  }, [layout, viewBox]);
-
-  const showBox = useCallback(
-    (box: number) => {
-      if (box === viewBox || !layout) return;
-      setViewBox(box);
-      setSpoken([`Box ${box}`, sectionOf(layout, box)?.label].filter(Boolean).join(", "));
-    },
-    [viewBox, layout],
-  );
-
-  const goToBox = useCallback(
-    (box: number) => {
-      setFocused(null);
-      showBox(box);
-    },
-    [showBox],
-  );
-
-  const stepBox = useCallback(
-    (delta: number) => goToBox(Math.min(boxes, Math.max(1, viewBox + delta))),
-    [goToBox, boxes, viewBox],
-  );
-
-  // From the panel, so the box it changes may be scrolled away above it.
-  const selectBox = (box: number) => {
-    goToBox(box);
-    setScrollTo("stage");
-  };
-
-  const goToEntry = (entry: PlacedEntry) => {
-    showBox(entry.box);
-    setFocused(entry);
-    setScrollTo("stage");
-  };
-
-  // A search with text takes over the panel, so the slot tapped before it lets go.
-  const wake = (text: string) => {
-    setAwake(true);
-    if (text.trim()) setFocused(null);
-  };
-
-  useBoxNavigation({ stage, paused: showSettings || showGames || !layout, step: stepBox });
+  const {
+    state: { game: gameId, box, focused, query, dialog, spoken },
+    actions,
+    game,
+    loading,
+    layout,
+    options,
+    found,
+    hit,
+    runBoxes,
+    settings,
+    setSettings,
+    theme,
+    setTheme,
+    setStage,
+    setPanel,
+  } = useApp();
 
   return (
     <div className="app">
@@ -164,9 +37,9 @@ export default function App() {
         <button
           type="button"
           className="pick"
-          onClick={() => setShowGames(true)}
+          onClick={actions.openGames}
           aria-haspopup="dialog"
-          aria-expanded={showGames}
+          aria-expanded={dialog === "games"}
           aria-label={`Game: ${game.name}`}
         >
           <span className="pick__name">
@@ -180,15 +53,12 @@ export default function App() {
             <SearchIcon />
             <input
               value={query}
-              onChange={(e) => {
-                wake(e.target.value);
-                setQuery(e.target.value);
-              }}
-              onFocus={() => wake(query)}
+              onChange={(e) => actions.type(e.target.value)}
+              onFocus={actions.wakeSearch}
               // Escape puts the search to sleep and hands the arrow keys back.
               onKeyDown={(e) => {
                 if (e.key !== "Escape" || !query) return;
-                setAwake(false);
+                actions.sleepSearch();
                 e.currentTarget.blur();
               }}
               placeholder="Search a Pokémon"
@@ -200,10 +70,7 @@ export default function App() {
               <button
                 type="button"
                 className="find__clear"
-                onClick={() => {
-                  setQuery("");
-                  setAwake(true);
-                }}
+                onClick={actions.clearSearch}
                 aria-label="Clear search"
               >
                 &times;
@@ -214,8 +81,8 @@ export default function App() {
           <button
             type="button"
             className={`iconbtn gear${isDefault(settings) ? "" : " is-dirty"}`}
-            onClick={() => setShowSettings((v) => !v)}
-            aria-expanded={showSettings}
+            onClick={actions.toggleSettings}
+            aria-expanded={dialog === "settings"}
             aria-label="Settings"
           >
             <GearIcon />
@@ -230,20 +97,18 @@ export default function App() {
           <div className="stage" ref={setStage}>
             <BoxGrid
               layout={layout}
-              box={viewBox}
+              box={box}
               hit={hit}
               focused={focused}
-              onFocus={(entry) => {
-                // Tapping a filled slot puts the search to sleep.
-                if (entry) {
-                  setAwake(false);
-                  setScrollTo("panel");
-                }
-                setFocused(entry);
-              }}
-              onNavigate={goToBox}
+              onFocus={actions.tapSlot}
+              onNavigate={actions.goToBox}
             />
-            <BoxRail sections={layout.sections} box={viewBox} run={runBoxes} onNavigate={goToBox} />
+            <BoxRail
+              sections={layout.sections}
+              box={box}
+              run={runBoxes}
+              onNavigate={actions.goToBox}
+            />
           </div>
 
           <aside className="panel" ref={setPanel}>
@@ -251,13 +116,13 @@ export default function App() {
               <ResultPanel
                 result={found}
                 gameName={game.name}
-                onSelectBox={selectBox}
-                onSelectEntry={goToEntry}
+                onSelectBox={actions.selectBox}
+                onSelectEntry={actions.selectEntry}
               />
             ) : focused ? (
-              <Inspector layout={layout} entry={focused} onSelectEntry={goToEntry} />
+              <Inspector layout={layout} entry={focused} onSelectEntry={actions.selectEntry} />
             ) : (
-              <Overview layout={layout} gameName={game.name} onSelectBox={selectBox} />
+              <Overview layout={layout} gameName={game.name} onSelectBox={actions.selectBox} />
             )}
           </aside>
         </main>
@@ -267,19 +132,11 @@ export default function App() {
         {spoken}
       </p>
 
-      {showGames && (
-        <GameSheet
-          current={gameId}
-          onPick={(id) => {
-            setShowGames(false);
-            setAwake(true);
-            setGameId(id);
-          }}
-          onClose={() => setShowGames(false)}
-        />
+      {dialog === "games" && (
+        <GameSheet current={gameId} onPick={actions.pickGame} onClose={actions.closeDialog} />
       )}
 
-      {showSettings && options && (
+      {dialog === "settings" && options && (
         <SettingsPanel
           settings={settings}
           onChange={setSettings}
@@ -289,7 +146,7 @@ export default function App() {
           onReset={() => setSettings(defaultSettings())}
           theme={theme}
           onTheme={setTheme}
-          onClose={() => setShowSettings(false)}
+          onClose={actions.closeDialog}
         />
       )}
     </div>
