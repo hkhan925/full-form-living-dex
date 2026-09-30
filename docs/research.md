@@ -25,6 +25,7 @@ PokéAPI has every dex this project covers:
 | Kanto (FireRed/LeafGreen) | `kanto` | 151 |
 | Hoenn (Ruby/Sapphire) | `hoenn` | 202 |
 | National (Gen III) | `national`, cut at 386 | 386 |
+| National (HOME) | `national` | 1025 |
 
 PokéAPI's `national` dex runs to the newest species, so BDSP's is cut at
 Arceus and the Gen III games' at Deoxys (`DEX_END` in `catalog.py`). `extended-sinnoh` is Platinum's dex, not
@@ -130,6 +131,31 @@ outside the form number, so all 63 stay.
 There is one entry: **Z-A has 3 Vivillon patterns** (Meadow, Marine, Garden),
 not 20. Z-A's data marks all 20 as present, but a finished dex confirms only
 these 3 can be kept, so the flag is not the whole story for cosmetic sets.
+
+### Pokémon HOME
+
+HOME has no personal table of its own: it holds whatever a connected game can
+send it, from Bank (Generations I to VII) and every Switch game. So its
+catalogue is the whole National dex, 1025 species, with every form those games
+store, and it is the only dex, so there is no National setting to swap. What
+it can't hold comes from how PKHeX converts a Pokémon into and out of HOME's
+format (`PKH`) and what it refuses to trade (`TradeRestrictions.IsUntradable`):
+
+| Can't hold | Why |
+|---|---|
+| Arceus's and Silvally's 17 other types, and ??? Arceus | `PKH.ConvertFromPKM` sets their form to 0: HOME stores them as Normal |
+| Black and White Kyurem, Dusk Mane and Dawn Wings Necrozma, Ice and Shadow Rider Calyrex | Fused forms can't be traded or deposited; they are split first |
+| Eternamax Eternatus | Reverts to its normal form when caught, so no save holds it |
+| Spiky-eared Pichu, Cosplay Pikachu, Partner Pikachu and Eevee, ride-form Koraidon and Miraidon | Untradable, and already excluded everywhere |
+| Roaming Gimmighoul | Pokémon GO only |
+
+Two sets the global exclusions drop are kept for HOME (`game_inclusions` in
+`rules.json`): Pikachu's eight caps, event gifts in Sun/Moon and Sword/Shield
+that move up through Bank and HOME, and Eternal Flower Floette, which Legends
+Z-A can deposit. In HOME the Floette sits beside the other Floette rather than
+after the dex. Everything else (Furfrou's trims, Vivillon's 20 patterns,
+Alcremie's 63) is stored as-is. HOME evolves nothing, so its evolution lines
+show each edge's current method.
 
 ### Outside help
 

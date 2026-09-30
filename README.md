@@ -18,6 +18,7 @@ whole box so you can match it against the one on your screen.
 
 | Game | Dexes | Slots | Boxes | Checked against a finished dex |
 |---|---|---|---|---|
+| Pokémon HOME | National 1374 | 1374 | 46 | Not yet |
 | Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 | Yes, slot by slot |
 | Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 | Not yet |
 | Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 | Not yet |
@@ -34,7 +35,7 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
 ## Using it
 
 - **Pick a game** by tapping its name at the top. Games are grouped by
-  generation.
+  generation, with Pokémon HOME on its own at the top.
 - **Search** by name or dex number. A name finds the species in every dex it
   appears in. A number finds every species with that number, which may be
   unrelated species in different dexes. You don't need to type accents or

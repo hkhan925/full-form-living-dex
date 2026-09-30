@@ -42,6 +42,11 @@ def game_form_allowlist(dex, species):
     return _load()["game_forms"].get(dex, {}).get(species)
 
 
+def game_includes(game, name):
+    """True if this game holds a variety or form the global exclusions drop."""
+    return name in _load()["game_inclusions"].get(game, ())
+
+
 def game_excludes(game, form):
     """True if this game's save cannot hold the form at all."""
     return form in _load()["game_exclusions"].get(game, ())

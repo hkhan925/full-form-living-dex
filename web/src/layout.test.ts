@@ -10,6 +10,7 @@ import {
   type Settings,
   slotOf,
 } from "./layout";
+import { optionsFor } from "./options";
 import { search } from "./search";
 import { CATALOGS, GAME_IDS } from "./testCatalogs";
 
@@ -93,7 +94,16 @@ describe("settings", () => {
       ["lets-go", 194],
       ["firered-leafgreen", 151],
       ["ruby-sapphire", 202],
+      ["home", 1374],
     ]);
+  });
+
+  it("put HOME's whole National dex in one run, with nothing to swap", () => {
+    const home = layout("home");
+    expect(home.sections.map((s) => s.label)).toEqual(["National"]);
+    expect(new Set(home.entries.map((e) => e.species)).size).toBe(1025);
+    expect(home.entries.at(-1)).toMatchObject({ species: "pecharunt", box: 46 });
+    expect(optionsFor(CATALOGS.home, defaultSettings()).national.species).toBe(0);
   });
 
   it("collapse DLC repeats to one slot per species per game", () => {

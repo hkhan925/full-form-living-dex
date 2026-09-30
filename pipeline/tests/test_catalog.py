@@ -130,8 +130,32 @@ def test_regional_legendaries_are_not_alternate_forms(catalogs):
 def test_eternal_floette_is_an_appendix_of_lumiose_only(catalogs):
     lumiose = entries(catalogs["legends-za"], "lumiose-city")
     assert lumiose[-1]["form"] == "floette-eternal" and lumiose[-1]["appendix"]
-    others = [e for g in GAMES if g != "legends-za" for e in entries(catalogs[g])]
+    others = [e for g in GAMES if g not in ("legends-za", "home") for e in entries(catalogs[g])]
     assert not [e for e in others if e["form"] == "floette-eternal"]
+
+
+def test_home_holds_every_species_in_one_dex(catalogs):
+    """HOME's one dex is the National dex, so no setting swaps it out."""
+    (section,) = catalogs["home"]["sections"]
+    assert "national" not in section and not [e for e in section["entries"] if e.get("repeat")]
+    assert len({e["species"] for e in section["entries"]}) == 1025
+
+
+def test_home_keeps_what_its_boxes_hold(catalogs):
+    """Caps and Eternal Flower sit beside their species; HOME stores Arceus and
+    Silvally as Normal and refuses fused legendaries and Eternamax."""
+    home = entries(catalogs["home"])
+    forms = [e["form"] for e in home]
+    pikachu = [f for f in forms if f.startswith("pikachu")]
+    assert len(pikachu) == 10 and not [f for f in pikachu if f.endswith(("-starter", "-cosplay"))]
+    floette = [e for e in home if e["species"] == "floette"]
+    assert floette[-1]["form"] == "floette-eternal" and "appendix" not in floette[-1]
+    assert [f for f in forms if f.startswith(("arceus", "silvally"))] == [
+        "arceus-normal",
+        "silvally-normal",
+    ]
+    assert not {"kyurem-black", "necrozma-dusk", "calyrex-ice", "eternatus-eternamax"} & set(forms)
+    assert "pichu-spiky-eared" not in forms and "gimmighoul-roaming" not in forms
 
 
 def test_species_in_several_dexes_repeat_in_each(catalogs):

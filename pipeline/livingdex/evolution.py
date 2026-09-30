@@ -33,6 +33,8 @@ VERSION_GROUPS = {
     # Upstream marks Gen III methods on whichever of its games had them first.
     "firered-leafgreen": ("firered-leafgreen", "ruby-sapphire", "emerald"),
     "ruby-sapphire": ("ruby-sapphire", "emerald", "firered-leafgreen"),
+    # HOME evolves nothing, so it shows each edge's current method.
+    "home": (),
 }
 assert set(VERSION_GROUPS) == set(GAMES)
 

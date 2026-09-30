@@ -22,6 +22,7 @@ GAMES = {
     "lets-go": ["letsgo-kanto"],
     "firered-leafgreen": ["kanto", "national"],
     "ruby-sapphire": ["hoenn", "national"],
+    "home": ["national"],
 }
 
 # A game's National dex stops at its own last species; PokéAPI's runs to the newest.
@@ -32,8 +33,14 @@ DEX_END = {
 }
 
 # A dex that replaces the game's other dexes rather than following them, so it
-# repeats nothing. Which one a player sees is a setting.
+# repeats nothing. Which one a player sees is a setting. In a game with no other
+# dex (HOME) it is just the dex.
 NATIONAL_DEXES = {"national"}
+
+
+def _replaces_others(game, dex):
+    return dex in NATIONAL_DEXES and len(GAMES[game]) > 1
+
 
 DEX_LABELS = {
     "galar": "Galar",
@@ -63,10 +70,13 @@ def expand_species(species, dex, game):
     varieties = [v["pokemon"]["name"] for v in sp["varieties"]]
     default = next(v["pokemon"]["name"] for v in sp["varieties"] if v["is_default"])
 
-    kept = [v for v in varieties if rules.variety_allowed(v)]
+    included = lambda name: rules.game_includes(game, name)  # noqa: E731
+    kept = [v for v in varieties if rules.variety_allowed(v) or included(v)]
     # An appendix variety is kept only in the dex it is stored after.
     appendix = rules.appendix_varieties(dex)
-    kept = [v for v in kept if v not in rules.all_appendix_varieties() or v in appendix]
+    kept = [
+        v for v in kept if v not in rules.all_appendix_varieties() or v in appendix or included(v)
+    ]
     allow = rules.variety_allowlist(species)
     if allow is not None:
         kept = [v for v in kept if v in allow]
@@ -89,7 +99,8 @@ def expand_species(species, dex, game):
         pairs = []
         for form in forms:
             fj = get(f"pokemon-form/{form}")
-            if fj["is_battle_only"] or fj["is_mega"] or not rules.form_allowed(form):
+            allowed = rules.form_allowed(form) or included(form)
+            if fj["is_battle_only"] or fj["is_mega"] or not allowed:
                 continue
             if rules.game_excludes(game, form):
                 continue
@@ -227,14 +238,14 @@ def build_catalog(game):
                 for raw in expand_species(extra, dex, game)
             ]
             for name, dex_no, raw in batch:
-                repeat = name in seen and dex not in NATIONAL_DEXES
+                repeat = name in seen and not _replaces_others(game, dex)
                 entry = _entry(raw, dex_no, repeat, undexed=dex_no is None, dex=dex)
                 sources[entry["sprite"]] = raw["_source"]
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)
         entries = numbered + appendix
         section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}
-        if dex in NATIONAL_DEXES:
+        if _replaces_others(game, dex):
             section["national"] = True
         else:
             seen.update(e["species"] for e in entries)

@@ -56,6 +56,7 @@ export interface Catalog {
 }
 
 export type GameId =
+  | "home"
   | "legends-za"
   | "scarlet-violet"
   | "sword-shield"
@@ -68,8 +69,8 @@ export type GameId =
 export interface Game {
   id: GameId;
   name: string;
-  /** Roman numeral; the game sheet groups by it. */
-  generation: string;
+  /** Roman numeral; the game sheet groups by it. HOME has none and sits on its own. */
+  generation?: string;
   verified: boolean;
   /** One colour token per version, in the order `name` lists them. */
   versions: string[];
@@ -77,6 +78,12 @@ export interface Game {
 
 /** Newest first, the order the game sheet shows them in. */
 export const GAMES: Game[] = [
+  {
+    id: "home",
+    name: "Pokémon HOME",
+    verified: false,
+    versions: ["home"],
+  },
   {
     id: "legends-za",
     name: "Legends Z-A",
