@@ -43,6 +43,8 @@
      apart that the pair is still a pair to someone who confuses the two. */
   --male: #6db3f2;
   --female: #f28cb8;
+  /* The mark on a caught slot and a finished box's tick. */
+  --caught: #5fd08f;
 
   /* Each version's colour, for its name. At least 4.5:1 on the panel, the
      game button and a tile tinted with either colour of its pair. */
@@ -106,6 +108,7 @@
      against near-black and would wash out entirely on warm paper. */
   --male: #1f6fb8;
   --female: #bf3f78;
+  --caught: #1f6b40;
 
   --ver-home: #0b5e57;
   --ver-za: #215a3a;
@@ -636,6 +639,39 @@ svg {
   pointer-events: none;
 }
 
+/* Bottom-right, clear of the slot number and gender mark along the top. */
+.cell__caught {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 14px;
+  height: 14px;
+  color: var(--caught);
+  pointer-events: none;
+}
+
+.cell__caught svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 3;
+}
+
+.cell--got .cell__sprite {
+  opacity: 0.25;
+  filter: grayscale(1);
+}
+
+/* A long press marks a slot, so it must not select, drag or call up a menu. */
+.box__grid .cell {
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+.cell__sprite {
+  -webkit-user-drag: none;
+}
+
 .gender--m {
   color: var(--male);
 }
@@ -690,6 +726,10 @@ svg {
 
 .rail__tick:hover .rail__bar {
   background: var(--tick-hover);
+}
+
+.rail__tick.is-done .rail__bar {
+  background: var(--caught);
 }
 
 .rail__tick.is-run .rail__bar {
@@ -882,6 +922,42 @@ svg {
   font-family: var(--mono);
   font-size: 11.5px;
   color: var(--soft);
+}
+
+.mark {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 16px;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.mark svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+  opacity: 0.4;
+}
+
+.mark:hover {
+  border-color: var(--cell-hover);
+  color: var(--text);
+}
+
+.mark.is-on {
+  border-color: var(--caught);
+  color: var(--text);
+}
+
+.mark.is-on svg {
+  color: var(--caught);
+  opacity: 1;
 }
 
 /* --- the evolution line -------------------------------------------------- */

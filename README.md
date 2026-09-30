@@ -50,6 +50,12 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
 - **Name your boxes** from the line beside each box number, the dex and the
   numbers it holds (`Lumiose 001–027`), which follows your settings. Entries kept
   after the numbered run, like Eternal Flower Floette, don't widen it.
+- **Track what you've caught** by turning on *Track caught* in settings (under
+  *Every game*). Then hold a slot, or tap it and press *Caught*, to mark it. The
+  box header, the ticks (green once a box is full), and the per-dex totals show
+  progress. *Missing only* greys out what you have. Marks are kept per game and
+  follow the form, not the slot, so changing a setting never loses or moves
+  them; a form a setting hides keeps its mark for when it comes back.
 
 ### Keyboard
 

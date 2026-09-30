@@ -25,6 +25,11 @@ export default function App() {
     runBoxes,
     settings,
     setSettings,
+    tracking,
+    setTracking,
+    caught,
+    tracked,
+    markCaught,
     theme,
     setTheme,
     setStage,
@@ -117,6 +122,9 @@ export default function App() {
               cursor={cursor}
               onFocus={actions.tapSlot}
               onNavigate={actions.goToBox}
+              caught={caught}
+              missing={tracking.missing}
+              onMark={markCaught}
               onPoint={actions.pointAt}
               onMove={actions.moveCursor}
             />
@@ -124,6 +132,7 @@ export default function App() {
               sections={layout.sections}
               box={box}
               run={runBoxes}
+              done={tracked?.done ?? null}
               onNavigate={actions.goToBox}
             />
           </div>
@@ -153,9 +162,20 @@ export default function App() {
                 onSearchIn={actions.searchIn}
               />
             ) : focused ? (
-              <Inspector layout={layout} entry={focused} onSelectEntry={actions.selectEntry} />
+              <Inspector
+                layout={layout}
+                entry={focused}
+                onSelectEntry={actions.selectEntry}
+                got={caught ? caught.has(focused.id) : null}
+                onMark={markCaught}
+              />
             ) : (
-              <Overview layout={layout} gameName={game.name} onSelectBox={actions.selectBox} />
+              <Overview
+                layout={layout}
+                gameName={game.name}
+                tracked={tracked}
+                onSelectBox={actions.selectBox}
+              />
             )}
           </aside>
         </main>
@@ -179,6 +199,8 @@ export default function App() {
           onReset={() => setSettings(defaultSettings())}
           theme={theme}
           onTheme={setTheme}
+          tracking={tracking}
+          onTracking={setTracking}
           onClose={actions.closeDialog}
         />
       )}

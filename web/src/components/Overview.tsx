@@ -1,13 +1,16 @@
+import type { Progress } from "../caught";
 import type { Layout } from "../layout";
 
 interface Props {
   layout: Layout;
   gameName: string;
+  /** Null while tracking is off. */
+  tracked: Progress | null;
   onSelectBox: (box: number) => void;
 }
 
 /** The game at a glance, until a slot is tapped: totals and where each dex starts. */
-export function Overview({ layout, gameName, onSelectBox }: Props) {
+export function Overview({ layout, gameName, tracked, onSelectBox }: Props) {
   const boxRange = (start: number, end: number) =>
     start === end ? `box ${start}` : `boxes ${start}–${end}`;
 
@@ -24,6 +27,12 @@ export function Overview({ layout, gameName, onSelectBox }: Props) {
             <span className="overview__number">{layout.boxes}</span>
             <span className="eyebrow">boxes</span>
           </div>
+          {tracked && (
+            <div className="overview__total">
+              <span className="overview__number">{tracked.total.toLocaleString()}</span>
+              <span className="eyebrow">caught</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -38,7 +47,8 @@ export function Overview({ layout, gameName, onSelectBox }: Props) {
               >
                 <span className="overview__label">{s.label}</span>
                 <span className="overview__where">
-                  {boxRange(s.start_box, s.end_box)} · {s.entries}
+                  {boxRange(s.start_box, s.end_box)} ·{" "}
+                  {tracked ? `${tracked.dexes.get(s.dex) ?? 0} / ${s.entries}` : s.entries}
                 </span>
               </button>
             </li>

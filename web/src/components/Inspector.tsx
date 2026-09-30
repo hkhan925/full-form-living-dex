@@ -5,16 +5,20 @@ import { bulbapediaUrl, formLabel, plural } from "../format";
 import { type Layout, type PlacedEntry, runOf } from "../layout";
 import { EvolutionLine } from "./EvolutionLine";
 import { FormLabel } from "./FormLabel";
+import { CheckIcon } from "./icons";
 import { Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
   entry: PlacedEntry;
   onSelectEntry: (entry: PlacedEntry) => void;
+  /** Whether this slot is caught, or null while tracking is off. */
+  got: boolean | null;
+  onMark: (entry: PlacedEntry) => void;
 }
 
 /** What is in the tapped slot: name, dex number, evolution line, the run. */
-export function Inspector({ layout, entry, onSelectEntry }: Props) {
+export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) {
   // Retried on each new selection until it loads; see loadEvolutions.
   const [loaded, setLoaded] = useState<{ game: GameId; data: Evolutions } | null>(null);
   const evolutions = loaded?.game === layout.game ? loaded.data : null;
@@ -60,6 +64,17 @@ export function Inspector({ layout, entry, onSelectEntry }: Props) {
             {dex}
             {entry.dex_no !== null && ` #${entry.dex_no}`}
           </p>
+          {got !== null && (
+            <button
+              type="button"
+              className={`mark${got ? " is-on" : ""}`}
+              onClick={() => onMark(entry)}
+              aria-pressed={got}
+            >
+              <CheckIcon />
+              Caught
+            </button>
+          )}
         </div>
       </div>
 

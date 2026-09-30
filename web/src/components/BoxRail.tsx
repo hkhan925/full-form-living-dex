@@ -7,11 +7,13 @@ interface Props {
   box: number;
   /** Boxes a search run touches, so a span reads before you page into it. */
   run: Set<number>;
+  /** Boxes whose every slot is caught, while tracking is on. */
+  done: Set<number> | null;
   onNavigate: (box: number) => void;
 }
 
 /** Every box in the game as one strip, banded by dex and weighted by size. */
-export function BoxRail({ sections, box, run, onNavigate }: Props) {
+export function BoxRail({ sections, box, run, done, onNavigate }: Props) {
   const filled = sections.filter((s) => s.entries > 0);
   const pressed = useRef(false);
 
@@ -67,9 +69,12 @@ export function BoxRail({ sections, box, run, onNavigate }: Props) {
                   type="button"
                   key={n}
                   data-box={n}
-                  className={`rail__tick${n === box ? " is-here" : run.has(n) ? " is-run" : ""}`}
+                  className={
+                    `rail__tick${n === box ? " is-here" : run.has(n) ? " is-run" : ""}` +
+                    (done?.has(n) ? " is-done" : "")
+                  }
                   onClick={() => onNavigate(n)}
-                  aria-label={`Box ${n}`}
+                  aria-label={`Box ${n}${done?.has(n) ? ", caught" : ""}`}
                   aria-current={n === box ? "true" : undefined}
                   title={`Box ${n}`}
                 >
