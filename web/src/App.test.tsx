@@ -535,10 +535,9 @@ describe("the tapped slot", () => {
     clickCell(screen.getByLabelText(/, slot 3$/));
 
     await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
-    expect(document.querySelector(".portrait__dex")!.textContent).toBe("Lumiose #3");
+    // Forms counted even inside one box, as the search list counts them.
+    expect(document.querySelector(".portrait__dex")!.textContent).toBe("Lumiose #3 · 2 forms");
     expect(document.querySelector(".portrait__slot")!.textContent).toBe("Slot 3");
-    // Counted even inside one box, as the search list counts them.
-    expect(document.querySelector(".run")!.textContent).toBe("2 forms");
   });
 
   it("gives no count for a species with one form", async () => {

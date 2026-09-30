@@ -747,6 +747,22 @@ svg {
   background: var(--rule);
 }
 
+.rail__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rail__count {
+  display: none;
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--soft);
+  white-space: nowrap;
+}
+
 .rail__label {
   font-family: var(--mono);
   font-size: 11px;
@@ -857,44 +873,48 @@ svg {
 
 /* --- the inspector ------------------------------------------------------ */
 
+/* Sprite beside the name, so the card stays short enough to sit under the box
+   on a phone without pushing the evolution line far down. */
 .portrait {
   background: var(--surface);
   border: 1px solid var(--edge);
   border-radius: 10px;
-  padding: 20px;
+  padding: 16px 14px 14px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   position: relative;
 }
 
 .portrait__slot {
   position: absolute;
-  top: 8px;
-  left: 11px;
+  top: 6px;
+  left: 10px;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--accent);
 }
 
 .portrait__sprite {
-  width: 128px;
-  height: 128px;
+  flex: none;
+  width: 96px;
+  height: 96px;
   object-fit: contain;
 }
 
 .portrait__ident {
-  text-align: center;
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .portrait__name {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .portrait__link {
@@ -924,25 +944,46 @@ svg {
   color: var(--soft);
 }
 
-.mark {
-  align-self: center;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  margin-top: 6px;
-  padding: 0 16px;
+.run {
+  color: var(--muted);
+}
+
+.how {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how__tag {
+  padding: 1px 8px;
   border: 1px solid var(--edge);
-  border-radius: 22px;
-  font-size: 13.5px;
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+/* Top-right, out of the reading order's way: a tick you toggle, not a label. */
+.mark {
+  align-self: flex-start;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -8px -6px 0 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
   color: var(--muted);
 }
 
 .mark svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   stroke-width: 2.5;
-  opacity: 0.4;
+  opacity: 0.35;
 }
 
 .mark:hover {
@@ -952,11 +993,10 @@ svg {
 
 .mark.is-on {
   border-color: var(--caught);
-  color: var(--text);
+  color: var(--caught);
 }
 
 .mark.is-on svg {
-  color: var(--caught);
   opacity: 1;
 }
 
@@ -1057,10 +1097,6 @@ button.evo__face:focus-visible {
   font-size: 12px;
   line-height: 1.45;
   color: var(--soft);
-}
-
-.run {
-  margin: 0;
 }
 
 /* --- game sheet --------------------------------------------------------- */
@@ -1352,7 +1388,7 @@ button.evo__face:focus-visible {
     justify-content: flex-start;
     align-items: stretch;
     overflow: visible;
-    padding: 16px 14px;
+    padding: 4px 14px 16px;
   }
 
   .panel {
@@ -1364,6 +1400,20 @@ button.evo__face:focus-visible {
   .panel__body {
     overflow: visible;
     padding: 18px 14px;
+  }
+
+  /* The rail leads, as the game at a glance and the way between boxes, so the
+     box sits right above the details it opens and the overview can go. */
+  .rail {
+    order: -1;
+  }
+
+  .rail__count {
+    display: inline;
+  }
+
+  .panel--idle {
+    display: none;
   }
 
   .panel__empty {

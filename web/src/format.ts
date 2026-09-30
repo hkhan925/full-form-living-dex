@@ -1,4 +1,4 @@
-import type { Entry, Gender } from "./catalog";
+import type { Entry, Gender, How } from "./catalog";
 import type { PlacedEntry } from "./layout";
 
 /** The headline answer, split so the box can be set larger than the slots. */
@@ -68,4 +68,20 @@ export function listNames(names: string[], more = 0): string {
   const all = more > 0 ? [...names, plural(more, "other")] : names;
   if (all.length <= 1) return all[0] ?? "";
   return `${all.slice(0, -1).join(", ")} and ${all[all.length - 1]}`;
+}
+
+const HOW_LABEL: Record<How, string> = {
+  wild: "Wild",
+  raid: "Raid",
+  gift: "Gift",
+  trade: "Trade",
+  evolve: "Evolve",
+  breed: "Breed",
+  change: "Form change",
+};
+
+/** How to get the entry in its game, as labels: "Wild", "Evolve", "Another game". */
+export function howLabels(entry: Pick<Entry, "how" | "outside">): string[] {
+  if (entry.outside) return ["Another game"];
+  return (entry.how ?? []).map((h) => HOW_LABEL[h]);
 }

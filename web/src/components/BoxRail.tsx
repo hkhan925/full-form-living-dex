@@ -9,11 +9,13 @@ interface Props {
   run: Set<number>;
   /** Boxes whose every slot is caught, while tracking is on. */
   done: Set<number> | null;
+  /** Caught slots in each dex, while tracking is on. */
+  caught: Map<string, number> | null;
   onNavigate: (box: number) => void;
 }
 
 /** Every box in the game as one strip, banded by dex and weighted by size. */
-export function BoxRail({ sections, box, run, done, onNavigate }: Props) {
+export function BoxRail({ sections, box, run, done, caught, onNavigate }: Props) {
   const filled = sections.filter((s) => s.entries > 0);
   const pressed = useRef(false);
 
@@ -83,7 +85,13 @@ export function BoxRail({ sections, box, run, done, onNavigate }: Props) {
               ))}
             </div>
             <div className="rail__underline" />
-            <div className="rail__label">{section.label}</div>
+            <div className="rail__meta">
+              <span className="rail__label">{section.label}</span>
+              {/* The game at a glance on a phone, where the overview panel is hidden. */}
+              <span className="rail__count">
+                {caught ? `${caught.get(section.dex) ?? 0} / ${section.entries}` : section.entries}
+              </span>
+            </div>
           </div>
         );
       })}

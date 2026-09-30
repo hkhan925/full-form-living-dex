@@ -43,15 +43,18 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   once a name is four letters long (`charzard` finds Charizard). When the game
   doesn't have what you searched for, the panel lists the games that do and the
   box it's in there; tap one to switch to that game at that box.
-- **Tap a slot** to see what goes there, its evolution line (tap a step to jump
-  to its slot) and a link to Bulbapedia.
+- **Tap a slot** to see what goes there, how the game gives it (Wild, Raid, Gift,
+  Trade, Evolve, Breed, Form change, or Another game), its evolution line (tap a
+  step to jump to its slot) and a link to Bulbapedia.
 - **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The
   strip under the box has one tick per box, grouped by dex; tap one to jump there.
+  On a phone the strip sits above the box with each dex's slot count, as the game
+  at a glance.
 - **Name your boxes** from the line beside each box number, the dex and the
   numbers it holds (`Lumiose 001–027`), which follows your settings. Entries kept
   after the numbered run, like Eternal Flower Floette, don't widen it.
 - **Track what you've caught** by turning on *Track caught* in settings (under
-  *Every game*). Then hold a slot, or tap it and press *Caught*, to mark it. The
+  *Every game*). Then hold a slot, or tap it and press the tick beside its name, to mark it. The
   box header, the ticks (green once a box is full), and the per-dex totals show
   progress. *Missing only* greys out what you have. Marks are kept per game and
   follow the form, not the slot, so changing a setting never loses or moves
