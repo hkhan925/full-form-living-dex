@@ -111,7 +111,7 @@ the firewall first, and this route has no offline mode.
 `pipeline/`. `pnpm build && pnpm e2e` in `web/` drives the built app in Chromium
 at a phone and a desktop size, in both themes, and saves screenshots to
 `web/screenshots/`. CI attaches them to every run as the `screenshots` artifact,
-so a change can be looked at without opening the preview. **Lint and format** with `pnpm format` (Biome) in `web/` and
+so a change can be looked at without publishing a preview. **Lint and format** with `pnpm format` (Biome) in `web/` and
 `ruff check . && ruff format .` in `pipeline/`; CI fails on anything they would
 change.
 
@@ -127,9 +127,12 @@ PokéAPI responses are committed in `pipeline/pokeapi-cache.json`, so a build is
 offline unless it needs something new. A test fails if the committed data is not
 what `livingdex build` produces.
 
-**Deploy.** CI runs both test suites, builds the app and publishes it to
-Cloudflare Pages. A push to `main` updates the live site. A pull request gets a
-preview address, printed in the "Upload to Cloudflare Pages" step.
+**Deploy.** CI runs both test suites and builds the app on every pull request
+and push to `main`. A push to `main` also publishes the live site. Pull requests
+don't upload anything; to try a branch before merging it, open **Actions → CI →
+Run workflow**, pick the branch and run it. That run tests and builds the branch
+too, then publishes it at its own preview address, listed on the run's summary
+page.
 
 <details>
 <summary>One-time Cloudflare setup</summary>

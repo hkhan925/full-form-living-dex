@@ -1,5 +1,6 @@
-# Tests both halves, builds the web app, and publishes it to Cloudflare Pages:
-# main is the live site, a pull request gets a preview at its own address.
+# Tests both halves and builds the web app. A push to main also publishes it to
+# Cloudflare Pages as the live site. Running the workflow by hand on any other
+# branch publishes that branch as a preview; pull requests never upload.
 # Without the Cloudflare secrets everything runs except the upload.
 
 name: CI
@@ -10,9 +11,10 @@ on:
   pull_request:
   workflow_dispatch:
 
-# A newer push to the same branch supersedes one still running.
+# A newer push to the same branch supersedes one still running. The event is in
+# the key so a preview started by hand doesn't cancel the pull request's checks.
 concurrency:
-  group: ci-${{ github.head_ref || github.ref_name }}
+  group: ci-${{ github.event_name }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -32,13 +34,13 @@ jobs:
       - run: pytest
 
   web:
-    needs: pipeline
     runs-on: ubuntu-latest
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       # Also the subdomain: <project>.pages.dev.
       PROJECT: full-form-living-dex
+      DEPLOY: ${{ github.event_name != 'pull_request' }}
     defaults:
       run:
         working-directory: web
@@ -71,7 +73,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Create the Pages project if this is the first deploy
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.DEPLOY == 'true' && env.CLOUDFLARE_API_TOKEN != ''
         # Listed on its own line so a failed listing (a bad token) stops here
         # instead of reading as "no such project".
         run: |
@@ -80,7 +82,13 @@ jobs:
             || npx --yes wrangler@4 pages project create "$PROJECT" --production-branch=main
 
       - name: Upload to Cloudflare Pages
-        if: env.CLOUDFLARE_API_TOKEN != ''
+        if: env.DEPLOY == 'true' && env.CLOUDFLARE_API_TOKEN != ''
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
-        run: npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$BRANCH"
+        # The addresses go in the run's summary so nobody has to open the log.
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 pages deploy dist --project-name="$PROJECT" --branch="$BRANCH" \
+            | tee deploy.log
+          grep -oE 'https://[^ ]+\.pages\.dev' deploy.log | sort -u | sed 's/^/- /' \
+            >> "$GITHUB_STEP_SUMMARY" || true
