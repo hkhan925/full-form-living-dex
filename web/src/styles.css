@@ -213,6 +213,7 @@ svg {
   height: 60px;
   border-bottom: 1px solid var(--line);
   padding-top: env(safe-area-inset-top);
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the plain height is the fallback without env() */
   height: calc(60px + env(safe-area-inset-top));
 }
 

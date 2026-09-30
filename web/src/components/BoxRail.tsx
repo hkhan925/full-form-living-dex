@@ -64,9 +64,10 @@ export function BoxRail({ sections, box, run, onNavigate }: Props) {
             <div className="rail__ticks">
               {boxes.map((n) => (
                 <button
+                  type="button"
                   key={n}
                   data-box={n}
-                  className={"rail__tick" + (n === box ? " is-here" : run.has(n) ? " is-run" : "")}
+                  className={`rail__tick${n === box ? " is-here" : run.has(n) ? " is-run" : ""}`}
                   onClick={() => onNavigate(n)}
                   aria-label={`Box ${n}`}
                   aria-current={n === box ? "true" : undefined}

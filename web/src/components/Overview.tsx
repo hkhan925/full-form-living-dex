@@ -31,7 +31,11 @@ export function Overview({ layout, gameName, onSelectBox }: Props) {
         <ol className="overview__dexes">
           {layout.sections.map((s) => (
             <li key={s.dex}>
-              <button className="overview__dex" onClick={() => onSelectBox(s.start_box)}>
+              <button
+                type="button"
+                className="overview__dex"
+                onClick={() => onSelectBox(s.start_box)}
+              >
                 <span className="overview__label">{s.label}</span>
                 <span className="overview__where">
                   {boxRange(s.start_box, s.end_box)} · {s.entries}

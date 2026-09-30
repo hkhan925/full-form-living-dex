@@ -38,12 +38,13 @@ export function EvolutionLine({ layout, steps, current, onSelect }: Props) {
               <span className="evo__name">{node.name}</span>
             </>
           );
-          const className = "evo__face" + (here ? " is-here" : "");
+          const className = `evo__face${here ? " is-here" : ""}`;
 
           return (
             <li className="evo__stage" key={i}>
               {entry ? (
                 <button
+                  type="button"
                   className={className}
                   onClick={() => onSelect(entry)}
                   title={`Box ${entry.box} · slot ${entry.slot}`}

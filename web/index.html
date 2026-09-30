@@ -17,15 +17,15 @@
     <!-- Settle the theme before first paint, or the page flashes the wrong
          palette while the bundle loads. web/src/storage.ts keeps it in step. -->
     <script>
-      (function () {
+      (() => {
+        let stored = null;
         try {
-          var stored = localStorage.getItem("livingdex.theme.v1");
-        } catch (e) {}
+          stored = localStorage.getItem("livingdex.theme.v1");
+        } catch {}
         document.documentElement.dataset.theme =
           stored === "light" || stored === "dark"
             ? stored
-            : window.matchMedia &&
-                window.matchMedia("(prefers-color-scheme: light)").matches
+            : window.matchMedia?.("(prefers-color-scheme: light)").matches
               ? "light"
               : "dark";
       })();

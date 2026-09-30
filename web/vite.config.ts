@@ -63,7 +63,7 @@ function offline(): Plugin[] {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
           const path = join(dir, entry.name);
           if (entry.isDirectory()) walk(path);
-          else files.push("/" + relative(outDir, path).split(sep).join("/"));
+          else files.push(`/${relative(outDir, path).split(sep).join("/")}`);
         }
       };
       walk(outDir);

@@ -31,7 +31,7 @@ function Answer({
 
   return (
     <article className="answer">
-      <button className="answer__head" onClick={() => onSelectBox(first.box)}>
+      <button type="button" className="answer__head" onClick={() => onSelectBox(first.box)}>
         <span className="eyebrow">
           {group.displaySpecies} · {group.dexLabel}
           {group.dexNo !== null && ` #${group.dexNo}`}
@@ -53,7 +53,7 @@ function Answer({
                       <span>Box {entry.box}</span>
                     </div>
                   )}
-                  <button className="forms__row" onClick={() => onSelectEntry(entry)}>
+                  <button type="button" className="forms__row" onClick={() => onSelectEntry(entry)}>
                     {/* Lazy: this list can run past the panel. */}
                     <Sprite entry={entry} className="forms__sprite" alt="" lazy />
                     <FormLabel

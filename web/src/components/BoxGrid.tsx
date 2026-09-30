@@ -41,10 +41,16 @@ export function BoxGrid({ layout, box, width, hit, focused, onFocus, onNavigate 
           <span className="box__count">{section ? `${contents.size} / 30 filled` : "empty"}</span>
         </div>
         <div className="box__nav">
-          <button onClick={() => onNavigate(box - 1)} disabled={box <= 1} aria-label="Previous box">
+          <button
+            type="button"
+            onClick={() => onNavigate(box - 1)}
+            disabled={box <= 1}
+            aria-label="Previous box"
+          >
             &lsaquo;
           </button>
           <button
+            type="button"
             onClick={() => onNavigate(box + 1)}
             disabled={box >= layout.boxes}
             aria-label="Next box"
@@ -67,6 +73,7 @@ export function BoxGrid({ layout, box, width, hit, focused, onFocus, onNavigate 
           const gender = entry ? genderOf(entry) : null;
           return (
             <button
+              type="button"
               key={slot}
               className={
                 "cell" +

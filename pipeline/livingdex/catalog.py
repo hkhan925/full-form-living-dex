@@ -131,12 +131,12 @@ def expand_species(species, dex, game):
     # The original form is named for its region only beside a regional one.
     labels = [form_label(species, e["form"]) for e in entries]
     origin = origin_region(species) if any(map(is_regional, labels)) else None
-    for e, label in zip(entries, labels):
+    for e, label in zip(entries, labels, strict=True):
         e["origin"] = origin if label is None else None
 
     reducible = rules.reducible_set(species)
     reduced = set((reducible or {}).get("reduced", ()))
-    for i, (e, label) in enumerate(zip(entries, labels)):
+    for i, (e, label) in enumerate(zip(entries, labels, strict=True)):
         # Catchable once per save, so the other forms cannot carry your own OT.
         # A regional variant is caught on its own (Galarian Articuno).
         e["legendary_alt"] = legendary and i > 0 and not is_regional(label)
