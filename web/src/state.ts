@@ -25,6 +25,8 @@ export interface AppState {
    * slot puts it to sleep (the text stays); focusing the field wakes it. */
   awake: boolean;
   dialog: "games" | "settings" | null;
+  /** One box at a time, or every box drawn small. */
+  view: "box" | "dex";
   /** On a phone, whichever of the box or panel just changed off screen. */
   scrollTo: "stage" | "panel" | null;
   /** Read by screen readers through the live region. */
@@ -35,6 +37,7 @@ export type Action =
   | { type: "openGames" }
   | { type: "toggleSettings" }
   | { type: "closeDialog" }
+  | { type: "toggleDex" }
   | { type: "pickGame"; game: GameId }
   /** From the panel, when a search found nothing here but found it in that game. */
   | { type: "searchIn"; game: GameId }
@@ -70,6 +73,7 @@ export const initialState = (): AppState => ({
   query: "",
   awake: true,
   dialog: null,
+  view: "box",
   scrollTo: null,
   spoken: "",
 });
@@ -89,6 +93,8 @@ export function reduce(state: AppState, action: Action): AppState {
       return { ...state, dialog: state.dialog === "settings" ? null : "settings" };
     case "closeDialog":
       return { ...state, dialog: null };
+    case "toggleDex":
+      return { ...state, view: state.view === "dex" ? "box" : "dex" };
     case "pickGame":
       return { ...state, dialog: null, awake: true, game: action.game };
     // The query stays, so the new game's search jumps to it.
@@ -117,16 +123,26 @@ export function reduce(state: AppState, action: Action): AppState {
     case "fitBoxes":
       return state.box > action.boxes ? { ...state, box: action.boxes } : state;
     case "goToBox":
-      return showBox({ ...state, focused: null }, action.box, action.layout);
+      return showBox({ ...state, focused: null, view: "box" }, action.box, action.layout);
     case "stepBox": {
       const box = Math.min(action.layout.boxes, Math.max(1, state.box + action.delta));
       return showBox({ ...state, focused: null }, box, action.layout);
     }
     case "selectBox":
-      return showBox({ ...state, focused: null, scrollTo: "stage" }, action.box, action.layout);
+      return showBox(
+        { ...state, focused: null, view: "box", scrollTo: "stage" },
+        action.box,
+        action.layout,
+      );
     case "selectEntry":
       return showBox(
-        { ...state, focused: action.entry, cursor: action.entry.slot, scrollTo: "stage" },
+        {
+          ...state,
+          focused: action.entry,
+          cursor: action.entry.slot,
+          view: "box",
+          scrollTo: "stage",
+        },
         action.entry.box,
         action.layout,
       );

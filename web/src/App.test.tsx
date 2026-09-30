@@ -582,6 +582,48 @@ describe("before a slot is tapped", () => {
   });
 });
 
+describe("the whole dex", () => {
+  const toggle = () => screen.getByRole("button", { name: "Whole dex" });
+
+  it("draws every box and opens on the one you were on", async () => {
+    await ready();
+    fireEvent.click(screen.getByRole("button", { name: "Next box" }));
+    fireEvent.click(toggle());
+
+    expect(toggle().getAttribute("aria-pressed")).toBe("true");
+    expect(document.querySelectorAll(".mini")).toHaveLength(16);
+    expect(document.querySelectorAll(".mini__slot:not(.is-void)")).toHaveLength(462);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Box 2, / }));
+    expect(document.querySelector(".box__number")).toBeNull();
+  });
+
+  it("goes to the slot you tap, showing it", async () => {
+    await ready();
+    fireEvent.click(toggle());
+    const slot = document.querySelector('[data-box="3"] [data-slot="7"]')!;
+    fireEvent.click(slot);
+
+    await waitFor(() => expect(boxHeading()).toBe("Box 3"));
+    expect(document.querySelector('[data-slot="7"]')!.className).toContain("cell--focused");
+    expect(toggle().getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("goes to a box picked from the keyboard", async () => {
+    await ready();
+    (document.activeElement as HTMLElement).blur();
+    fireEvent.keyDown(window, { key: "z" });
+    fireEvent.click(screen.getByRole("button", { name: /^Box 12, Hyperspace/ }));
+    await waitFor(() => expect(boxHeading()).toBe("Box 12"));
+  });
+
+  it("lights a search's matches across every box", async () => {
+    await ready();
+    search("furfrou");
+    fireEvent.click(toggle());
+    expect(document.querySelectorAll(".mini__slot.is-lit")).toHaveLength(10);
+  });
+});
+
 describe("theme", () => {
   async function open() {
     await ready();

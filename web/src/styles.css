@@ -340,6 +340,11 @@ svg {
   color: var(--text);
 }
 
+.iconbtn.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .gear.is-dirty::after {
   content: "";
   position: absolute;
@@ -772,6 +777,133 @@ svg {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* --- the whole dex ------------------------------------------------------ */
+
+/* Taller than the screen, so it starts at the top rather than centring. */
+.stage--dex {
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.dex {
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.dex__head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.dex__label {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.dex__count {
+  color: var(--soft);
+}
+
+.dex__boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.mini {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: left;
+}
+
+.mini:hover {
+  border-color: var(--cell-hover);
+}
+
+.mini.is-here {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.mini__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--faint);
+}
+
+.mini__number {
+  color: var(--soft);
+}
+
+.mini.is-here .mini__number {
+  color: var(--accent);
+}
+
+.mini.is-done .mini__number {
+  color: var(--caught);
+}
+
+.mini__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.mini__slot {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--surface);
+}
+
+.mini__slot.is-void {
+  background: var(--void-bg);
+}
+
+.mini__slot:not(.is-void):hover {
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.mini__slot.is-lit {
+  background: var(--accent-wash);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.mini__slot.is-dim {
+  opacity: 0.3;
+}
+
+.mini__sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+/* What is left to catch stands out; what is caught recedes. */
+.mini__slot.is-got .mini__sprite {
+  opacity: 0.25;
+  filter: grayscale(1);
 }
 
 /* --- search answers ----------------------------------------------------- */
@@ -1490,6 +1622,11 @@ button.evo__face:focus-visible {
 
   .box__grid {
     gap: 5px;
+  }
+
+  .dex__boxes {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
   }
 
   .rail {

@@ -1,9 +1,10 @@
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
+import { DexView } from "./components/DexView";
 import { GameSheet } from "./components/GameSheet";
 import { GameTitle } from "./components/GameTitle";
 import { Inspector } from "./components/Inspector";
-import { GearIcon, GridIcon, SearchIcon } from "./components/icons";
+import { DexIcon, GearIcon, GridIcon, SearchIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
 import { ResultPanel } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
@@ -13,7 +14,7 @@ import { stepThrough } from "./useShortcuts";
 
 export default function App() {
   const {
-    state: { game: gameId, box, focused, cursor, query, dialog, spoken },
+    state: { game: gameId, box, focused, cursor, query, dialog, view, spoken },
     actions,
     game,
     loading,
@@ -97,6 +98,18 @@ export default function App() {
 
           <button
             type="button"
+            className={`iconbtn${view === "dex" ? " is-active" : ""}`}
+            onClick={actions.toggleDex}
+            aria-pressed={view === "dex"}
+            aria-label="Whole dex"
+            aria-keyshortcuts="Z"
+            title="Whole dex (Z)"
+          >
+            <DexIcon />
+          </button>
+
+          <button
+            type="button"
             className={`iconbtn gear${isDefault(settings) ? "" : " is-dirty"}`}
             onClick={actions.toggleSettings}
             aria-expanded={dialog === "settings"}
@@ -113,29 +126,43 @@ export default function App() {
 
       {layout && (
         <main className="main">
-          <div className="stage" ref={setStage}>
-            <BoxGrid
-              layout={layout}
-              box={box}
-              hit={hit}
-              focused={focused}
-              cursor={cursor}
-              onFocus={actions.tapSlot}
-              onNavigate={actions.goToBox}
-              caught={caught}
-              missing={tracking.missing}
-              onMark={markCaught}
-              onPoint={actions.pointAt}
-              onMove={actions.moveCursor}
-            />
-            <BoxRail
-              sections={layout.sections}
-              box={box}
-              run={runBoxes}
-              done={tracked?.done ?? null}
-              caught={tracked?.dexes ?? null}
-              onNavigate={actions.goToBox}
-            />
+          <div className={`stage${view === "dex" ? " stage--dex" : ""}`} ref={setStage}>
+            {view === "dex" ? (
+              <DexView
+                layout={layout}
+                box={box}
+                hit={hit}
+                caught={caught}
+                tracked={tracked}
+                onSelectEntry={actions.selectEntry}
+                onSelectBox={actions.selectBox}
+              />
+            ) : (
+              <>
+                <BoxGrid
+                  layout={layout}
+                  box={box}
+                  hit={hit}
+                  focused={focused}
+                  cursor={cursor}
+                  onFocus={actions.tapSlot}
+                  onNavigate={actions.goToBox}
+                  caught={caught}
+                  missing={tracking.missing}
+                  onMark={markCaught}
+                  onPoint={actions.pointAt}
+                  onMove={actions.moveCursor}
+                />
+                <BoxRail
+                  sections={layout.sections}
+                  box={box}
+                  run={runBoxes}
+                  done={tracked?.done ?? null}
+                  caught={tracked?.dexes ?? null}
+                  onNavigate={actions.goToBox}
+                />
+              </>
+            )}
           </div>
 
           <aside

@@ -18,7 +18,7 @@ import { useShortcuts } from "./useShortcuts";
  * in step with it. The rules for how the state changes are in `state.ts`. */
 export function useApp() {
   const [state, dispatch] = useReducer(reduce, undefined, initialState);
-  const { game: gameId, catalog, box, query, awake, dialog, scrollTo } = state;
+  const { game: gameId, catalog, box, query, awake, dialog, view, scrollTo } = state;
   const [theme, setTheme] = useTheme();
   const [settings, setSettings] = useSettings(gameId);
   const [tracking, setTracking] = useTracking();
@@ -141,6 +141,7 @@ export function useApp() {
       openGames: () => dispatch({ type: "openGames" }),
       toggleSettings: () => dispatch({ type: "toggleSettings" }),
       closeDialog: () => dispatch({ type: "closeDialog" }),
+      toggleDex: () => dispatch({ type: "toggleDex" }),
       pickGame: (game: GameId) => dispatch({ type: "pickGame", game }),
       searchIn: (game: GameId) => dispatch({ type: "searchIn", game }),
       type: (query: string) => dispatch({ type: "type", query }),
@@ -167,12 +168,17 @@ export function useApp() {
     dispatch({ type: "announce", text });
   };
 
-  useBoxNavigation({ stage, paused: dialog !== null || !layout, step: actions.stepBox });
+  useBoxNavigation({
+    stage,
+    paused: dialog !== null || !layout || view === "dex",
+    step: actions.stepBox,
+  });
   useShortcuts({
     search: searchField,
     paused: dialog !== null,
     openGames: actions.openGames,
     toggleSettings: actions.toggleSettings,
+    toggleDex: actions.toggleDex,
   });
 
   return {

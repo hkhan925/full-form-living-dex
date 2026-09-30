@@ -138,3 +138,25 @@ describe("the arrow keys in the box", () => {
     expect(run({ type: "selectEntry", entry, layout }).cursor).toBe(entry.slot);
   });
 });
+
+describe("the whole dex", () => {
+  it("opens and closes on the same toggle", () => {
+    expect(run({ type: "toggleDex" }).view).toBe("dex");
+    expect(run({ type: "toggleDex" }, { type: "toggleDex" }).view).toBe("box");
+  });
+
+  it("gives way to the box view at the slot picked from it", () => {
+    const state = run({ type: "toggleDex" }, { type: "selectEntry", entry, layout });
+    expect(state).toMatchObject({ view: "box", box: entry.box, focused: entry });
+  });
+
+  it("gives way to the box view at a box picked from it", () => {
+    const state = run({ type: "toggleDex" }, { type: "selectBox", box: 3, layout });
+    expect(state).toMatchObject({ view: "box", box: 3, focused: null });
+  });
+
+  it("stays open while a search moves the box on screen", () => {
+    const state = run({ type: "toggleDex" }, { type: "showHit", box: 5 });
+    expect(state).toMatchObject({ view: "dex", box: 5 });
+  });
+});
