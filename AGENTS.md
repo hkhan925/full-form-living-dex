@@ -49,8 +49,9 @@ how to run it; this file covers what you need to change it safely.
 | Pipeline lint + format | `cd pipeline && ruff check . && ruff format .` |
 | Rebuild data | `livingdex build` |
 
-Run both suites and both linters before pushing. CI (`.github/workflows/ci.yml`) runs them, then
-deploys to Cloudflare Pages: `main` is live, and each PR gets a preview.
+Run both suites and both linters before pushing. CI (`.github/workflows/ci.yml`) runs them on
+every PR and deploys `main` to Cloudflare Pages. PRs don't deploy; a preview of a branch is a manual
+run of the CI workflow on that branch (`workflow_dispatch`), and its summary lists the address.
 
 ## Conventions
 
