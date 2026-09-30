@@ -72,17 +72,36 @@ test("settings open and close", async ({ page }, info) => {
   await expect(dialog).toBeHidden();
 });
 
+test("the keyboard walks the box and the results", async ({ page }, info) => {
+  await page.locator('[data-slot="6"]').focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(boxHeading(page)).toHaveText("Box 2");
+  await expect(page.locator('[data-slot="1"]')).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  await expect(page.locator('[data-slot="7"]')).toHaveClass(/cell--focused/);
+  await snap(page, info, "6-keyboard-box");
+
+  await page.keyboard.press("/");
+  await page.keyboard.type("furfrou");
+  await expect(boxHeading(page)).toHaveText("Box 7");
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect(page.locator(".forms__row").first()).toBeFocused();
+  await snap(page, info, "7-keyboard-results");
+});
+
 test("a search this game lacks offers the games that have it", async ({ page }, info) => {
   await page.getByPlaceholder("Search a Pokémon").fill("sprigatito");
   const home = page.locator(".panel .forms__row", { hasText: "Pokémon HOME" });
   await expect(home).toContainText("Box 42");
-  await snap(page, info, "6-elsewhere");
+  await snap(page, info, "8-elsewhere");
 
   await home.click();
   await expect(page.getByRole("button", { name: "Game: Pokémon HOME" })).toBeVisible();
   await expect(boxHeading(page)).toHaveText("Box 42");
   await expect(page.locator(".cell--lit")).not.toHaveCount(0);
-  await snap(page, info, "7-elsewhere-picked");
+  await snap(page, info, "9-elsewhere-picked");
 });
 
 test("a typo still finds the Pokémon", async ({ page }) => {
