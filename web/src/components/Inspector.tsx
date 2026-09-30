@@ -65,10 +65,7 @@ export function Inspector({ layout, entry, onSelectEntry }: Props) {
 
       <EvolutionLine layout={layout} steps={steps} current={entry} onSelect={onSelectEntry} />
 
-      {/* Within one box the grid already shows the run. */}
-      {run[0].box !== run[run.length - 1].box && (
-        <p className="eyebrow run">{plural(run.length, "form")}</p>
-      )}
+      {run.length > 1 && <p className="eyebrow run">{plural(run.length, "form")}</p>}
     </div>
   );
 }

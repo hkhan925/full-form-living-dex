@@ -456,7 +456,15 @@ describe("the tapped slot", () => {
     await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
     expect(document.querySelector(".portrait__dex")!.textContent).toBe("Lumiose #3");
     expect(document.querySelector(".portrait__slot")!.textContent).toBe("Slot 3");
-    // Meganium's two forms share box 1, which the grid already shows.
+    // Counted even inside one box, as the search list counts them.
+    expect(document.querySelector(".run")!.textContent).toBe("2 forms");
+  });
+
+  it("gives no count for a species with one form", async () => {
+    await ready();
+    clickCell(screen.getByLabelText(/, slot 1$/));
+
+    await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
     expect(document.querySelector(".run")).toBeNull();
   });
 });
