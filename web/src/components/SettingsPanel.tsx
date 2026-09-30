@@ -87,7 +87,8 @@ export function SettingsPanel({
   );
 
   const { legendary, gender, repeats, national, appendix, outside, undexed, reducible } = options;
-  const firstThree = (names: string[]) => listNames(names.slice(0, 3), Math.max(0, names.length - 3));
+  const firstThree = (names: string[]) =>
+    listNames(names.slice(0, 3), Math.max(0, names.length - 3));
 
   return (
     <div className="modal">
@@ -202,7 +203,6 @@ export function SettingsPanel({
               </div>
             );
           })}
-
 
           <h3 className="eyebrow settings__group">Every game</h3>
           {choice(

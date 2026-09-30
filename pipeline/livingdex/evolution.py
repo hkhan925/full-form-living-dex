@@ -47,10 +47,17 @@ TRIGGER_TEXT = {
     "tower-of-darkness": "Train in the Tower of Darkness",
     "tower-of-waters": "Train in the Tower of Waters",
 }
-TIME_OF_DAY = {"day": "during the day", "night": "at night",
-               "dusk": "at dusk", "full-moon": "under a full moon"}
-PHYSICAL_STATS = {1: "Attack above Defense", 0: "Attack equal to Defense",
-                  -1: "Attack below Defense"}
+TIME_OF_DAY = {
+    "day": "during the day",
+    "night": "at night",
+    "dusk": "at dusk",
+    "full-moon": "under a full moon",
+}
+PHYSICAL_STATS = {
+    1: "Attack above Defense",
+    0: "Attack equal to Defense",
+    -1: "Attack below Defense",
+}
 GENDER_TEXT = {1: "Female only", 2: "Male only"}
 
 
@@ -72,8 +79,10 @@ def describe(step):
     elif trigger == "use-item":
         head = f"Use {resource_name('item', _slug(step, 'item'))}"
     elif trigger in ("use-move", "strong-style-move", "agile-style-move"):
-        style = {"strong-style-move": " in Strong Style",
-                 "agile-style-move": " in Agile Style"}.get(trigger, "")
+        style = {
+            "strong-style-move": " in Strong Style",
+            "agile-style-move": " in Agile Style",
+        }.get(trigger, "")
         head = f"Use {resource_name('move', _slug(step, 'used_move'))}{style}"
         if step.get("min_move_count"):
             head += f" {step['min_move_count']} times"
@@ -109,8 +118,11 @@ def describe(step):
         parts.append(f"with a {titleise(_slug(step, 'party_type'))}-type in the party")
     if step.get("allowed_natures"):
         natures = sorted(titleise(n["name"]) for n in step["allowed_natures"])
-        parts.append(f"with a {natures[0]} nature" if len(natures) == 1
-                     else f"with any of these natures: {', '.join(natures)}")
+        parts.append(
+            f"with a {natures[0]} nature"
+            if len(natures) == 1
+            else f"with any of these natures: {', '.join(natures)}"
+        )
     if step.get("location"):
         parts.append(f"at {resource_name('location', _slug(step, 'location'))}")
     elif step.get("near_special_rock"):
@@ -147,10 +159,12 @@ def _conditions(rows):
         inherited = not matched
         if inherited:
             matched = [r for r in rows if r.get("is_default")]
-        out[game] = [_hisui_trade(r)
-                     if inherited and game == "legends-arceus" and _slug(r, "trigger") == "trade"
-                     else describe(r)
-                     for r in matched]
+        out[game] = [
+            _hisui_trade(r)
+            if inherited and game == "legends-arceus" and _slug(r, "trigger") == "trade"
+            else describe(r)
+            for r in matched
+        ]
     return out
 
 
@@ -171,8 +185,12 @@ def _edges(chain, forms=frozenset()):
         for child in node.get("evolves_to", []):
             src, dst = node["species"]["name"], child["species"]["name"]
             for step in child.get("evolution_details", []):
-                key = (src, form(src, _slug(step, "required_pokemon_form")),
-                       dst, form(dst, _slug(step, "evolved_pokemon_form")))
+                key = (
+                    src,
+                    form(src, _slug(step, "required_pokemon_form")),
+                    dst,
+                    form(dst, _slug(step, "evolved_pokemon_form")),
+                )
                 grouped.setdefault(key, []).append(step)
             walk(child)
 
@@ -207,7 +225,9 @@ def line_edges(edges, species, form):
             if src == here and (gate == shape or (gate is None and shape not in gates_out[src])):
                 found.add(i)
                 queue.append((dst, result))
-            if dst == here and (result == shape or (result is None and shape not in results_in[dst])):
+            if dst == here and (
+                result == shape or (result is None and shape not in results_in[dst])
+            ):
                 found.add(i)
                 queue.append((src, gate))
     return sorted(found)
@@ -216,8 +236,7 @@ def line_edges(edges, species, form):
 def _node(species, form):
     # The name travels with the edge: an evolution can leave the catalogue
     # (Applin is in one, Dipplin in none).
-    return {"species": species, "form": form,
-            "name": display_name(species, form or species, None)}
+    return {"species": species, "form": form, "name": display_name(species, form or species, None)}
 
 
 def build(forms):
@@ -231,10 +250,21 @@ def build(forms):
         if url not in index:
             edges = _edges(get(url)["chain"], forms)
             index[url] = len(chains)
-            chains.append((edges, {"edges": [
-                {"from": _node(src, gate), "to": _node(dst, result),
-                 "conditions": _conditions(rows)}
-                for (src, gate, dst, result), rows in edges]}))
+            chains.append(
+                (
+                    edges,
+                    {
+                        "edges": [
+                            {
+                                "from": _node(src, gate),
+                                "to": _node(dst, result),
+                                "conditions": _conditions(rows),
+                            }
+                            for (src, gate, dst, result), rows in edges
+                        ]
+                    },
+                )
+            )
         picked = line_edges(chains[index[url]][0], species, form)
         # No edges means no line: Eternal Flower Floette evolves neither way.
         if picked:

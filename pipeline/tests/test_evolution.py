@@ -23,8 +23,7 @@ def line(data, form):
     if entry is None:
         return []
     edges = data["chains"][entry["chain"]]["edges"]
-    return [(edges[i]["from"]["name"], edges[i]["to"]["name"])
-            for i in entry["edges"]]
+    return [(edges[i]["from"]["name"], edges[i]["to"]["name"]) for i in entry["edges"]]
 
 
 # The case this feature was asked for. Both Woopers are in one chain of three,
@@ -47,8 +46,7 @@ def test_every_burmy_cloak_can_become_mothim(data, cloak):
     """Burmy is shaped like Wooper upstream, an ungated step beside gated ones,
     but here every form takes the ungated step and keeps its cloak."""
     burmy = f"Burmy ({cloak.title()} Cloak)"
-    expected = [(burmy, f"Wormadam ({cloak.title()} Cloak)"),
-                (burmy, f"Mothim ({cloak.title()})")]
+    expected = [(burmy, f"Wormadam ({cloak.title()} Cloak)"), (burmy, f"Mothim ({cloak.title()})")]
     for form in (f"burmy-{cloak}", f"wormadam-{cloak}", f"mothim-{cloak}"):
         assert line(data, form) == expected, form
 
@@ -68,17 +66,19 @@ def test_eternal_flower_floette_has_no_line(data):
 
 def test_hisuian_and_kantonian_arcanine_do_not_share_a_line(data):
     assert line(data, "arcanine") == [("Growlithe", "Arcanine")]
-    assert line(data, "arcanine-hisui") == [
-        ("Growlithe (Hisuian)", "Arcanine (Hisuian)")]
+    assert line(data, "arcanine-hisui") == [("Growlithe (Hisuian)", "Arcanine (Hisuian)")]
 
 
 @pytest.mark.parametrize("game", GAMES)
 def test_every_edge_answers_every_game(data, game):
     """The fallback must never come up empty. Every edge carries a row marked
     default, so a game with no row of its own still has one to inherit."""
-    silent = [(e["from"]["name"], e["to"]["name"])
-              for chain in data["chains"] for e in chain["edges"]
-              if not e["conditions"][game]]
+    silent = [
+        (e["from"]["name"], e["to"]["name"])
+        for chain in data["chains"]
+        for e in chain["edges"]
+        if not e["conditions"][game]
+    ]
     assert silent == []
 
 
@@ -86,10 +86,13 @@ def test_legends_arceus_never_asks_for_a_trade(data):
     """There is no trading in Hisui. Upstream has no Hisui row for any of the 28
     trade evolutions, so without a rule of our own every one of them would tell
     a Legends Arceus player to do the one thing that game has no button for."""
-    traded = [(e["from"]["name"], e["to"]["name"], text)
-              for chain in data["chains"] for e in chain["edges"]
-              for text in e["conditions"]["legends-arceus"]
-              if text.startswith("Trade")]
+    traded = [
+        (e["from"]["name"], e["to"]["name"], text)
+        for chain in data["chains"]
+        for e in chain["edges"]
+        for text in e["conditions"]["legends-arceus"]
+        if text.startswith("Trade")
+    ]
     assert traded == []
 
 
@@ -176,10 +179,17 @@ def test_every_line_points_at_edges_that_exist(data):
 def test_every_catalogue_form_was_considered(data, catalogs, game):
     """A form missing from `lines` must have no evolution, not have been
     skipped: a skipped form's panel would silently show no line."""
-    in_a_chain = {name for chain in data["chains"] for e in chain["edges"]
-                  for name in (e["from"]["species"], e["to"]["species"])}
-    missed = {e["form"] for e in entries(catalogs[game])
-              if e["form"] not in data["lines"] and e["species"] in in_a_chain}
+    in_a_chain = {
+        name
+        for chain in data["chains"]
+        for e in chain["edges"]
+        for name in (e["from"]["species"], e["to"]["species"])
+    }
+    missed = {
+        e["form"]
+        for e in entries(catalogs[game])
+        if e["form"] not in data["lines"] and e["species"] in in_a_chain
+    }
     assert missed <= EVOLVES_NEITHER_WAY, sorted(missed - EVOLVES_NEITHER_WAY)
 
 
@@ -190,6 +200,10 @@ def test_every_catalogue_form_was_considered(data, catalogs, game):
 # and only White-Striped Basculin becomes Basculegion. Eternal Flower Floette is
 # the one that is not regional and the one that is most obviously right.
 EVOLVES_NEITHER_WAY = {
-    "basculin-blue-striped", "basculin-red-striped", "corsola", "farfetchd",
-    "floette-eternal", "qwilfish",
+    "basculin-blue-striped",
+    "basculin-red-striped",
+    "corsola",
+    "farfetchd",
+    "floette-eternal",
+    "qwilfish",
 }

@@ -1,13 +1,13 @@
-import { Sprite } from "./Sprite";
-import { genderOf, GENDER_SYMBOL, spokenName } from "../format";
+import { GENDER_SYMBOL, genderOf, spokenName } from "../format";
 import {
+  type BoxWidth,
   boxContents,
   gridCoords,
-  sectionOf,
-  type BoxWidth,
   type Layout,
   type PlacedEntry,
+  sectionOf,
 } from "../layout";
+import { Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
@@ -24,41 +24,24 @@ interface Props {
  * A whole PC box, so a slot can be matched against its neighbours on the game
  * screen. Cells are keyed by slot and reused as you page.
  */
-export function BoxGrid({
-  layout,
-  box,
-  width,
-  hit,
-  focused,
-  onFocus,
-  onNavigate,
-}: Props) {
+export function BoxGrid({ layout, box, width, hit, focused, onFocus, onNavigate }: Props) {
   const contents = boxContents(layout, box);
   const section = sectionOf(layout, box);
   const slots = Array.from({ length: 30 }, (_, i) => i + 1);
 
   // Dim the rest of a box that holds a match; a box without one stays as is.
-  const matchesHere =
-    hit != null && [...contents.values()].some((e) => hit.has(e.position));
+  const matchesHere = hit != null && [...contents.values()].some((e) => hit.has(e.position));
 
   return (
     <section className="box">
       <header className="box__head">
         <h2 className="box__number">Box {box}</h2>
         <div className="box__where">
-          <span className="box__dex">
-            {section?.label}
-          </span>
-          <span className="box__count">
-            {section ? `${contents.size} / 30 filled` : "empty"}
-          </span>
+          <span className="box__dex">{section?.label}</span>
+          <span className="box__count">{section ? `${contents.size} / 30 filled` : "empty"}</span>
         </div>
         <div className="box__nav">
-          <button
-            onClick={() => onNavigate(box - 1)}
-            disabled={box <= 1}
-            aria-label="Previous box"
-          >
+          <button onClick={() => onNavigate(box - 1)} disabled={box <= 1} aria-label="Previous box">
             &lsaquo;
           </button>
           <button
@@ -90,9 +73,7 @@ export function BoxGrid({
                 (entry ? "" : " cell--void") +
                 (lit ? " cell--lit" : "") +
                 (dim ? " cell--dim" : "") +
-                (entry && focused?.position === entry.position
-                  ? " cell--focused"
-                  : "")
+                (entry && focused?.position === entry.position ? " cell--focused" : "")
               }
               style={{ gridRow: row, gridColumn: col }}
               onClick={() => onFocus(entry ?? null)}
@@ -103,10 +84,7 @@ export function BoxGrid({
             >
               <span className="cell__slot">{slot}</span>
               {gender && (
-                <span
-                  className={`cell__gender gender--${gender.toLowerCase()}`}
-                  aria-hidden="true"
-                >
+                <span className={`cell__gender gender--${gender.toLowerCase()}`} aria-hidden="true">
                   {GENDER_SYMBOL[gender]}
                 </span>
               )}

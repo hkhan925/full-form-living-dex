@@ -14,8 +14,11 @@ def referenced(catalogs):
 
 
 def test_every_sprite_is_local_and_on_disk(catalogs):
-    missing = sorted(p for p in referenced(catalogs)
-                     if not p.startswith("/sprites/") or not (SPRITE_DIR / p[9:]).exists())
+    missing = sorted(
+        p
+        for p in referenced(catalogs)
+        if not p.startswith("/sprites/") or not (SPRITE_DIR / p[9:]).exists()
+    )
     assert not missing, missing[:5]
 
 
@@ -38,11 +41,14 @@ def sprite_of(catalogs, form, gender=None):
     raise LookupError(form)
 
 
-@pytest.mark.parametrize("male,female", [
-    ("pyroar-male", "pyroar-female"),
-    ("frillish-male", "frillish-female"),
-    ("jellicent-male", "jellicent-female"),
-])
+@pytest.mark.parametrize(
+    "male,female",
+    [
+        ("pyroar-male", "pyroar-female"),
+        ("frillish-male", "frillish-female"),
+        ("jellicent-male", "jellicent-female"),
+    ],
+)
 def test_sexes_spelled_as_forms_get_their_own_picture(catalogs, male, female):
     assert sprite_of(catalogs, male) != sprite_of(catalogs, female)
 
@@ -51,16 +57,21 @@ def test_unfezant_female_gets_her_own_picture(catalogs):
     assert sprite_of(catalogs, "unfezant", "M") != sprite_of(catalogs, "unfezant", "F")
 
 
-@pytest.mark.parametrize("base,antique", [
-    ("sinistea-phony", "sinistea-antique"),
-    ("poltchageist-counterfeit", "poltchageist-artisan"),
-])
+@pytest.mark.parametrize(
+    "base,antique",
+    [
+        ("sinistea-phony", "sinistea-antique"),
+        ("poltchageist-counterfeit", "poltchageist-artisan"),
+    ],
+)
 def test_antique_tea_forms_share_the_base_picture(catalogs, base, antique):
     """They differ only on the underside; the form label says which."""
     assert sprite_of(catalogs, base) == sprite_of(catalogs, antique)
 
 
-@pytest.mark.parametrize("form", ["flabebe-yellow", "vivillon-marine", "unown-b", "alcremie-ruby-cream-strawberry-sweet"])
+@pytest.mark.parametrize(
+    "form", ["flabebe-yellow", "vivillon-marine", "unown-b", "alcremie-ruby-cream-strawberry-sweet"]
+)
 def test_cosmetic_forms_get_artwork_not_a_pixel_sprite(catalogs, form):
     assert "official-artwork" in sprite_of(catalogs, form)
 

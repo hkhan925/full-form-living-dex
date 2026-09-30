@@ -14,8 +14,16 @@ GENDER_SYMBOL = {"M": "♂", "F": "♀"}
 REGIONAL = ("Alolan", "Galarian", "Hisuian", "Paldean")
 
 # The last national dex number of each generation, and the region it came from.
-ORIGINS = [(151, "Kanto"), (251, "Johto"), (386, "Hoenn"), (493, "Sinnoh"),
-           (649, "Unova"), (721, "Kalos"), (809, "Alola"), (905, "Galar")]
+ORIGINS = [
+    (151, "Kanto"),
+    (251, "Johto"),
+    (386, "Hoenn"),
+    (493, "Sinnoh"),
+    (649, "Unova"),
+    (721, "Kalos"),
+    (809, "Alola"),
+    (905, "Galar"),
+]
 
 
 def english(items):
@@ -63,8 +71,11 @@ def is_regional(label):
 
 def origin_region(species):
     """The region a species was introduced in: "Kanto" for Meowth."""
-    default = next(v["pokemon"]["name"]
-                   for v in get(f"pokemon-species/{species}")["varieties"] if v["is_default"])
+    default = next(
+        v["pokemon"]["name"]
+        for v in get(f"pokemon-species/{species}")["varieties"]
+        if v["is_default"]
+    )
     # The cache keeps no id, but a default variety's sprite is named by its
     # national dex number.
     url = get(f"pokemon/{default}")["sprites"]["front_default"]

@@ -5,8 +5,14 @@ from livingdex.names import display_name, form_label
 
 def test_names_are_spelt_the_way_the_games_spell_them(catalogs):
     names = {e["display_name"] for e in entries(catalogs["legends-za"])}
-    assert {"Flabébé (Red Flower)", "Mr. Mime (Galarian)", "Farfetch’d (Kanto)",
-            "Porygon-Z", "Furfrou (Kabuki Trim)", "Pikachu (♀)"} <= names
+    assert {
+        "Flabébé (Red Flower)",
+        "Mr. Mime (Galarian)",
+        "Farfetch’d (Kanto)",
+        "Porygon-Z",
+        "Furfrou (Kabuki Trim)",
+        "Pikachu (♀)",
+    } <= names
 
 
 def test_nidoran_is_not_given_a_second_gender_symbol():
@@ -25,8 +31,13 @@ def test_a_form_is_labelled_by_what_makes_it_different():
 
 def test_an_original_form_is_named_for_its_region_beside_a_regional_one(catalogs):
     names = {e["display_name"] for e in entries(catalogs["scarlet-violet"])}
-    assert {"Meowth (Kanto)", "Wooper (Johto, ♂)", "Tauros (Kanto)", "Zorua (Unova)",
-            "Sneasel (Hisuian, ♀)"} <= names
+    assert {
+        "Meowth (Kanto)",
+        "Wooper (Johto, ♂)",
+        "Tauros (Kanto)",
+        "Zorua (Unova)",
+        "Sneasel (Hisuian, ♀)",
+    } <= names
     # No regional sibling, so nothing to tell apart.
     assert "Pikachu (♂)" in names
     # Legends Arceus has only Hisuian Growlithe.

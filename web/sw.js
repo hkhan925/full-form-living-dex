@@ -66,7 +66,5 @@ self.addEventListener("fetch", (event) => {
   // shell cache, and offline.ts reloads onto it once it takes over.
   const lookup = request.mode === "navigate" ? "/" : request;
   const cacheName = url.pathname.startsWith("/sprites/") ? SPRITE_CACHE : SHELL_CACHE;
-  event.respondWith(
-    caches.match(lookup, { cacheName }).then((hit) => hit ?? fetch(request)),
-  );
+  event.respondWith(caches.match(lookup, { cacheName }).then((hit) => hit ?? fetch(request)));
 });

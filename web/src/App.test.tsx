@@ -158,10 +158,9 @@ describe("paging with the wheel and the arrow keys", () => {
     await ready();
 
     pickGame("Sword / Shield");
-    await waitFor(
-      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
-      { timeout: 5000 },
-    );
+    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"), {
+      timeout: 5000,
+    });
 
     fireEvent.wheel(stage(), { deltaY: 120 });
     await waitFor(() => expect(boxHeading()).toBe("Box 2"));
@@ -174,10 +173,15 @@ describe("paging with the wheel and the arrow keys", () => {
     fireEvent.click(opener);
     const sheet = screen.getByRole("dialog", { name: "Game" });
     expect(Array.from(sheet.querySelectorAll(".sheet__era"), (h) => h.textContent)).toEqual([
-      "Gen IX", "Gen VIII", "Gen VII", "Gen III",
+      "Gen IX",
+      "Gen VIII",
+      "Gen VII",
+      "Gen III",
     ]);
     expect(sheet.querySelectorAll(".sheet__tile")).toHaveLength(8);
-    expect(screen.getByRole("button", { name: "Legends Z-A" }).getAttribute("aria-current")).toBe("true");
+    expect(screen.getByRole("button", { name: "Legends Z-A" }).getAttribute("aria-current")).toBe(
+      "true",
+    );
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
@@ -185,10 +189,9 @@ describe("paging with the wheel and the arrow keys", () => {
 
     pickGame("Ruby / Sapphire");
     expect(screen.queryByRole("dialog", { name: "Game" })).toBeNull();
-    await waitFor(
-      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Hoenn"),
-      { timeout: 5000 },
-    );
+    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Hoenn"), {
+      timeout: 5000,
+    });
     expect(screen.getByRole("button", { name: "Game: Ruby / Sapphire" })).toBeTruthy();
   });
 
@@ -251,8 +254,7 @@ describe("swiping between boxes", () => {
   });
 });
 
-const searchField = () =>
-  screen.getByPlaceholderText("Search a Pokémon") as HTMLInputElement;
+const searchField = () => screen.getByPlaceholderText("Search a Pokémon") as HTMLInputElement;
 
 /** What a real tap on a cell does to focus, which fireEvent.click does not. */
 const clickCell = (el: Element) => {
@@ -309,9 +311,7 @@ describe("a search that goes dormant", () => {
     await waitFor(() => expect(boxHeading()).toBe("Box 7"));
 
     fireEvent.click(document.querySelectorAll(".forms__row")[3]);
-    await waitFor(() =>
-      expect(document.querySelector(".cell--focused")).toBeTruthy(),
-    );
+    await waitFor(() => expect(document.querySelector(".cell--focused")).toBeTruthy());
     expect(lit()).toBe(10);
   });
 
@@ -385,8 +385,7 @@ describe("naming the cells for a screen reader", () => {
 });
 
 describe("reading more about what is in the slot", () => {
-  const nameLink = () =>
-    document.querySelector(".portrait__link") as HTMLAnchorElement;
+  const nameLink = () => document.querySelector(".portrait__link") as HTMLAnchorElement;
 
   it("makes the species name a link to its Bulbapedia page", async () => {
     await ready();
@@ -394,9 +393,7 @@ describe("reading more about what is in the slot", () => {
     await waitFor(() => expect(boxHeading()).toBe("Box 7"));
     clickCell(document.querySelector(".cell--lit")!);
 
-    expect(nameLink().href).toBe(
-      "https://bulbapedia.bulbagarden.net/wiki/Furfrou_(Pok%C3%A9mon)",
-    );
+    expect(nameLink().href).toBe("https://bulbapedia.bulbagarden.net/wiki/Furfrou_(Pok%C3%A9mon)");
     // Leaving the app would cost the box you are on, which is the answer.
     expect(nameLink().target).toBe("_blank");
     expect(nameLink().rel).toBe("noopener noreferrer");
@@ -414,9 +411,7 @@ describe("reading more about what is in the slot", () => {
     );
     // The form reads as itself rather than as the tail of a slug: the flower
     // is what tells the five Flabébé apart on a screen.
-    expect(document.querySelector(".portrait__form")!.textContent).toBe(
-      "Red Flower",
-    );
+    expect(document.querySelector(".portrait__form")!.textContent).toBe("Red Flower");
   });
 });
 
@@ -496,8 +491,7 @@ describe("box width and theme", () => {
 });
 
 describe("searching for a name you cannot type", () => {
-  const found = () =>
-    document.querySelector(".answer .eyebrow")!.textContent!.split(" · ")[0];
+  const found = () => document.querySelector(".answer .eyebrow")!.textContent!.split(" · ")[0];
 
   it("finds a species whose name carries an accent", async () => {
     await ready();
@@ -522,10 +516,9 @@ describe("searching for a name you cannot type", () => {
   it("finds one whose name carries a colon", async () => {
     await ready();
     pickGame("Sword / Shield");
-    await waitFor(
-      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"),
-      { timeout: 5000 },
-    );
+    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Galar"), {
+      timeout: 5000,
+    });
     search("type null");
     await waitFor(() => expect(found()).toBe("Type: Null"));
   });
@@ -533,10 +526,9 @@ describe("searching for a name you cannot type", () => {
   it("still finds an ordinary name, which is the path this could break", async () => {
     await ready();
     pickGame("Scarlet / Violet");
-    await waitFor(
-      () => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"),
-      { timeout: 5000 },
-    );
+    await waitFor(() => expect(document.querySelector(".box__dex")!.textContent).toBe("Paldea"), {
+      timeout: 5000,
+    });
     search("wo chien");
     await waitFor(() => expect(found()).toBe("Wo-Chien"));
   });

@@ -77,10 +77,8 @@
   --lift: 0 24px 60px rgb(0 0 0 / 0.5);
 
   --radius: 8px;
-  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono",
-    monospace;
+  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
 }
 
 /* Warm paper rather than white: the sprites carry the colour, and a bright
@@ -154,7 +152,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 15px/1.5 var(--sans);
+  font: 15px / 1.5 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 

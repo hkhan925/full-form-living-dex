@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { type Catalog, GAMES, type GameId, loadCatalog } from "./catalog";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { GameSheet } from "./components/GameSheet";
 import { GameTitle } from "./components/GameTitle";
-import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./components/icons";
 import { Inspector } from "./components/Inspector";
+import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
-import { GAMES, loadCatalog, type Catalog, type GameId } from "./catalog";
 import {
+  type BoxWidth,
   computeLayout,
   defaultSettings,
   isDefault,
-  sectionOf,
-  type BoxWidth,
   type PlacedEntry,
+  sectionOf,
 } from "./layout";
 import { startOffline } from "./offline";
 import { optionsFor } from "./options";

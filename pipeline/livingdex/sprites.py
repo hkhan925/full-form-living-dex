@@ -62,15 +62,16 @@ def resolve(species, form, gender, variety_json, form_json):
     sprites = variety_json.get("sprites", {})
     candidates = []
     if gender == "F":
-        candidates += [_dig(sprites, "other", "home", "front_female"),
-                       sprites.get("front_female")]
+        candidates += [_dig(sprites, "other", "home", "front_female"), sprites.get("front_female")]
     pixel = form_json and _dig(form_json, "sprites", "front_default")
     if pixel:
         kind = "home" if form in NO_FORM_ARTWORK else "official-artwork"
         candidates.append(pixel.replace("/sprites/pokemon/", f"/sprites/pokemon/other/{kind}/"))
-    candidates += [_dig(sprites, "other", "official-artwork", "front_default"),
-                   _dig(sprites, "other", "home", "front_default"),
-                   sprites.get("front_default")]
+    candidates += [
+        _dig(sprites, "other", "official-artwork", "front_default"),
+        _dig(sprites, "other", "home", "front_default"),
+        sprites.get("front_default"),
+    ]
     return next((url for url in candidates if url), None)
 
 
@@ -96,7 +97,7 @@ def _download(url, attempts=4):
         except Exception:
             if attempt == attempts - 1:
                 raise
-            time.sleep(2 ** attempt + random.random())
+            time.sleep(2**attempt + random.random())
 
 
 def _open(url):
@@ -114,11 +115,13 @@ def _match_base(im, base):
 
     figure, box = im.crop(im.getbbox()), base.getbbox()
     scale = max(box[2] - box[0], box[3] - box[1]) / max(figure.size)
-    figure = figure.resize((round(figure.width * scale), round(figure.height * scale)),
-                           Image.LANCZOS)
+    figure = figure.resize(
+        (round(figure.width * scale), round(figure.height * scale)), Image.LANCZOS
+    )
     out = Image.new("RGBA", base.size)
-    out.alpha_composite(figure, ((box[0] + box[2] - figure.width) // 2,
-                                 (box[1] + box[3] - figure.height) // 2))
+    out.alpha_composite(
+        figure, ((box[0] + box[2] - figure.width) // 2, (box[1] + box[3] - figure.height) // 2)
+    )
     return out
 
 
@@ -130,7 +133,9 @@ def _fetch(url, dest):
     # species' own (669) has a margin, so the form would draw larger beside it.
     form_art = re.search(r"/official-artwork/(\d+)-[^/]+\.png$", url)
     if form_art:
-        im = _match_base(im, _open(url[:form_art.start()] + f"/official-artwork/{form_art[1]}.png"))
+        im = _match_base(
+            im, _open(url[: form_art.start()] + f"/official-artwork/{form_art[1]}.png")
+        )
     if im.width > MAX_PX:
         im.resize((MAX_PX, MAX_PX), Image.LANCZOS).save(dest, "WEBP", quality=82, method=6)
     else:
@@ -146,8 +151,9 @@ def sync(sources):
     """
     SPRITE_DIR.mkdir(parents=True, exist_ok=True)
     wanted = {path.removeprefix("/sprites/"): url for path, url in sources.items()}
-    todo = [(url, SPRITE_DIR / name) for name, url in wanted.items()
-            if not (SPRITE_DIR / name).exists()]
+    todo = [
+        (url, SPRITE_DIR / name) for name, url in wanted.items() if not (SPRITE_DIR / name).exists()
+    ]
 
     failed = []
     # Three workers: gentle on the hosts, which is the point of a local copy.

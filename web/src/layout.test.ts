@@ -6,9 +6,9 @@ import {
   defaultSettings,
   gridCoords,
   isDefault,
-  slotOf,
   type Layout,
   type Settings,
+  slotOf,
 } from "./layout";
 import { search } from "./search";
 import { CATALOGS, GAME_IDS } from "./testCatalogs";
@@ -44,12 +44,17 @@ describe("Legends Z-A, as verified", () => {
       Array.from({ length: 10 }, (_, i) => [7, 20 + i]),
     );
     expect([at(za, 191).species, at(za, 191).gender, at(za, 191).box, at(za, 191).slot]).toEqual([
-      "venusaur", "F", 7, 11,
+      "venusaur",
+      "F",
+      7,
+      11,
     ]);
     expect(at(za, 199).form).toBe("stunfisk-galar");
     expect(at(za, 210).species).toBe("inkay");
     expect([73, 74, 75].map((p) => [at(za, p).species, at(za, p).gender])).toEqual([
-      ["pichu", null], ["pikachu", "M"], ["pikachu", "F"],
+      ["pichu", null],
+      ["pikachu", "M"],
+      ["pikachu", "F"],
     ]);
   });
 
@@ -80,9 +85,14 @@ describe("Legends Z-A, as verified", () => {
 describe("settings", () => {
   it("default to these totals", () => {
     expect(GAME_IDS.map((g) => [g, layout(g).entries.length])).toEqual([
-      ["legends-za", 462], ["scarlet-violet", 1178], ["sword-shield", 1030], ["legends-arceus", 344],
-      ["brilliant-diamond-shining-pearl", 240], ["lets-go", 194],
-      ["firered-leafgreen", 151], ["ruby-sapphire", 202],
+      ["legends-za", 462],
+      ["scarlet-violet", 1178],
+      ["sword-shield", 1030],
+      ["legends-arceus", 344],
+      ["brilliant-diamond-shining-pearl", 240],
+      ["lets-go", 194],
+      ["firered-leafgreen", 151],
+      ["ruby-sapphire", 202],
     ]);
   });
 
@@ -97,11 +107,16 @@ describe("settings", () => {
     expect(national.entries.length).toBe(627);
     expect(new Set(national.entries.map((e) => e.species)).size).toBe(493);
     expect(national.entries[0]).toMatchObject({ species: "bulbasaur", box: 1, slot: 1 });
-    expect(layout("brilliant-diamond-shining-pearl").sections.map((s) => s.label)).toEqual(["Sinnoh"]);
+    expect(layout("brilliant-diamond-shining-pearl").sections.map((s) => s.label)).toEqual([
+      "Sinnoh",
+    ]);
   });
 
   it("stop the Generation III National dex at Deoxys, with no gender differences", () => {
-    for (const [game, regional] of [["firered-leafgreen", "Kanto"], ["ruby-sapphire", "Hoenn"]] as const) {
+    for (const [game, regional] of [
+      ["firered-leafgreen", "Kanto"],
+      ["ruby-sapphire", "Hoenn"],
+    ] as const) {
       const national = layout(game, { national_dex: true });
       expect(national.entries.length).toBe(413);
       expect(new Set(national.entries.map((e) => e.species)).size).toBe(386);
@@ -110,8 +125,11 @@ describe("settings", () => {
     }
     // The cartridge sets Deoxys's form: Normal in Ruby/Sapphire, Attack in FireRed, Defense in LeafGreen.
     expect(layout("ruby-sapphire").entries.at(-1)?.form).toBe("deoxys-normal");
-    expect(layout("firered-leafgreen", { national_dex: true, legendary_forms: "all" }).entries
-      .filter((e) => e.species === "deoxys").map((e) => e.form)).toEqual(["deoxys-attack", "deoxys-defense"]);
+    expect(
+      layout("firered-leafgreen", { national_dex: true, legendary_forms: "all" })
+        .entries.filter((e) => e.species === "deoxys")
+        .map((e) => e.form),
+    ).toEqual(["deoxys-attack", "deoxys-defense"]);
   });
 
   it("dial the large form sets down", () => {
@@ -131,10 +149,15 @@ describe("settings", () => {
     const sv = layout("scarlet-violet", { outside_help: false });
     expect(sv.entries.length).toBe(1133);
     expect(sv.entries.filter((e) => e.species === "growlithe").map((e) => e.form)).toEqual([
-      "growlithe", "growlithe-hisui", "growlithe", "growlithe-hisui",
+      "growlithe",
+      "growlithe-hisui",
+      "growlithe",
+      "growlithe-hisui",
     ]);
     expect(sv.entries.some((e) => e.form === "sneasel-hisui")).toBe(false);
-    expect(sv.entries.filter((e) => e.species === "vivillon").map((e) => e.form)).toEqual(["vivillon-fancy"]);
+    expect(sv.entries.filter((e) => e.species === "vivillon").map((e) => e.form)).toEqual([
+      "vivillon-fancy",
+    ]);
     expect(layout("sword-shield", { outside_help: false }).entries.length).toBe(1027);
   });
 
@@ -145,8 +168,11 @@ describe("settings", () => {
     expect(paldea[paldea.indexOf("perrserker") - 1]).toBe("persian");
     expect(paldea[paldea.indexOf("wyrdeer") - 1]).toBe("stantler");
     expect(sv.entries.length).toBe(1183);
-    expect(layout("scarlet-violet", { undexed: true, outside_help: false }).entries
-      .filter((e) => e.undexed).map((e) => e.species)).toEqual(["perrserker"]);
+    expect(
+      layout("scarlet-violet", { undexed: true, outside_help: false })
+        .entries.filter((e) => e.undexed)
+        .map((e) => e.species),
+    ).toEqual(["perrserker"]);
   });
 
   it("drop the female slots when gender differences are off", () => {
@@ -186,14 +212,18 @@ describe.each(GAME_IDS)("%s under every setting", (game) => {
       const numbered = run.filter((e) => !e.appendix && !e.undexed).map((e) => e.dex_no!);
       expect(numbered).toEqual([...numbered].sort((a, b) => a - b));
     }
-    for (const e of l.entries) expect([e.box, e.slot]).toEqual([boxOf(e.position), slotOf(e.position)]);
+    for (const e of l.entries)
+      expect([e.box, e.slot]).toEqual([boxOf(e.position), slotOf(e.position)]);
   });
 });
 
 describe("box arithmetic", () => {
   it("maps positions to boxes and slots", () => {
     expect([1, 30, 31, 219].map((p) => [boxOf(p), slotOf(p)])).toEqual([
-      [1, 1], [1, 30], [2, 1], [8, 9],
+      [1, 1],
+      [1, 30],
+      [2, 1],
+      [8, 9],
     ]);
   });
 

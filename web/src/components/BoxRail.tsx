@@ -58,10 +58,7 @@ export function BoxRail({ sections, box, run, onNavigate }: Props) {
     >
       {filled.map((section) => {
         const count = section.end_box - section.start_box + 1;
-        const boxes = Array.from(
-          { length: count },
-          (_, i) => section.start_box + i,
-        );
+        const boxes = Array.from({ length: count }, (_, i) => section.start_box + i);
         return (
           <div className="rail__band" style={{ flexGrow: count }} key={section.dex}>
             <div className="rail__ticks">
@@ -69,10 +66,7 @@ export function BoxRail({ sections, box, run, onNavigate }: Props) {
                 <button
                   key={n}
                   data-box={n}
-                  className={
-                    "rail__tick" +
-                    (n === box ? " is-here" : run.has(n) ? " is-run" : "")
-                  }
+                  className={"rail__tick" + (n === box ? " is-here" : run.has(n) ? " is-run" : "")}
                   onClick={() => onNavigate(n)}
                   aria-label={`Box ${n}`}
                   aria-current={n === box ? "true" : undefined}

@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
+import { type Evolutions, lineOf, loadEvolutions } from "../evolution";
+import { bulbapediaUrl, formLabel, plural, spanLabel } from "../format";
+import { type Layout, type PlacedEntry, runOf } from "../layout";
 import { EvolutionLine } from "./EvolutionLine";
 import { FormLabel } from "./FormLabel";
 import { Sprite } from "./Sprite";
-import { loadEvolutions, lineOf, type Evolutions } from "../evolution";
-import { bulbapediaUrl, formLabel, plural, spanLabel } from "../format";
-import { runOf, type Layout, type PlacedEntry } from "../layout";
 
 interface Props {
   layout: Layout;
