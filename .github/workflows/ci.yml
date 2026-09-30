@@ -27,6 +27,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[test]"
+      - run: ruff check .
+      - run: ruff format --check .
       - run: pytest
 
   web:
@@ -51,6 +53,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
 

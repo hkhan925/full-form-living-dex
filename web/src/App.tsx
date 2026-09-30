@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { type Catalog, GAMES, type GameId, loadCatalog } from "./catalog";
 import { BoxGrid } from "./components/BoxGrid";
 import { BoxRail } from "./components/BoxRail";
 import { GameSheet } from "./components/GameSheet";
 import { GameTitle } from "./components/GameTitle";
-import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./components/icons";
 import { Inspector } from "./components/Inspector";
+import { CheckIcon, GearIcon, GridIcon, SearchIcon, WarningIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
 import { ResultPanel, spokenResult } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
-import { GAMES, loadCatalog, type Catalog, type GameId } from "./catalog";
 import {
+  type BoxWidth,
   computeLayout,
   defaultSettings,
   isDefault,
-  sectionOf,
-  type BoxWidth,
   type PlacedEntry,
+  sectionOf,
 } from "./layout";
 import { startOffline } from "./offline";
 import { optionsFor } from "./options";
@@ -164,6 +164,7 @@ export default function App() {
         <span className="top__brand">Full Form</span>
 
         <button
+          type="button"
           className="pick"
           onClick={() => setShowGames(true)}
           aria-haspopup="dialog"
@@ -177,7 +178,7 @@ export default function App() {
         </button>
 
         <div className="top__tools">
-          <div className={"find" + (found ? " is-active" : "")}>
+          <div className={`find${found ? " is-active" : ""}`}>
             <SearchIcon />
             <input
               value={query}
@@ -194,10 +195,12 @@ export default function App() {
               }}
               placeholder="Search a Pokémon"
               aria-label="Search a Pokémon"
+              // biome-ignore lint/a11y/noAutofocus: searching is what the page is for
               autoFocus
             />
             {query && (
               <button
+                type="button"
                 className="find__clear"
                 onClick={() => {
                   setQuery("");
@@ -211,7 +214,8 @@ export default function App() {
           </div>
 
           <button
-            className={"iconbtn gear" + (isDefault(settings) ? "" : " is-dirty")}
+            type="button"
+            className={`iconbtn gear${isDefault(settings) ? "" : " is-dirty"}`}
             onClick={() => setShowSettings((v) => !v)}
             aria-expanded={showSettings}
             aria-label="Settings"
@@ -266,7 +270,7 @@ export default function App() {
 
             <footer className="panel__foot">
               <div
-                className={"verdict " + (game.verified ? "verdict--ok" : "verdict--warn")}
+                className={`verdict ${game.verified ? "verdict--ok" : "verdict--warn"}`}
                 title={
                   game.verified
                     ? "Checked slot by slot against a completed dex"

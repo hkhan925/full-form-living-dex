@@ -1,8 +1,8 @@
+import { formLabel, plural, spanParts } from "../format";
+import type { PlacedEntry } from "../layout";
+import type { Group, SearchResult } from "../search";
 import { FormLabel } from "./FormLabel";
 import { Sprite } from "./Sprite";
-import { formLabel, plural, spanParts } from "../format";
-import type { Group, SearchResult } from "../search";
-import type { PlacedEntry } from "../layout";
 
 interface Props {
   result: SearchResult;
@@ -31,7 +31,7 @@ function Answer({
 
   return (
     <article className="answer">
-      <button className="answer__head" onClick={() => onSelectBox(first.box)}>
+      <button type="button" className="answer__head" onClick={() => onSelectBox(first.box)}>
         <span className="eyebrow">
           {group.displaySpecies} · {group.dexLabel}
           {group.dexNo !== null && ` #${group.dexNo}`}
@@ -42,9 +42,7 @@ function Answer({
 
       {entries.length > 1 && (
         <>
-          <div className="eyebrow answer__formcount">
-            {plural(entries.length, "form")}
-          </div>
+          <div className="eyebrow answer__formcount">{plural(entries.length, "form")}</div>
           <ol className="forms">
             {entries.map((entry, i) => {
               const opensBox = i > 0 && entry.box !== entries[i - 1].box;
@@ -55,10 +53,7 @@ function Answer({
                       <span>Box {entry.box}</span>
                     </div>
                   )}
-                  <button
-                    className="forms__row"
-                    onClick={() => onSelectEntry(entry)}
-                  >
+                  <button type="button" className="forms__row" onClick={() => onSelectEntry(entry)}>
                     {/* Lazy: this list can run past the panel. */}
                     <Sprite entry={entry} className="forms__sprite" alt="" lazy />
                     <FormLabel
@@ -88,16 +83,9 @@ export function spokenResult(result: SearchResult, gameName: string): string {
 const noMatch = (result: SearchResult, gameName: string) =>
   `No match for “${result.query}” in ${gameName}.`;
 
-export function ResultPanel({
-  result,
-  gameName,
-  onSelectBox,
-  onSelectEntry,
-}: Props) {
+export function ResultPanel({ result, gameName, onSelectBox, onSelectEntry }: Props) {
   if (result.groups.length === 0) {
-    return (
-      <p className="panel__empty">{noMatch(result, gameName)}</p>
-    );
+    return <p className="panel__empty">{noMatch(result, gameName)}</p>;
   }
 
   return (

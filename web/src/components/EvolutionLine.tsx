@@ -1,6 +1,6 @@
-import { Sprite } from "./Sprite";
-import { entryFor, stagesOf, type EvoStep } from "../evolution";
+import { type EvoStep, entryFor, stagesOf } from "../evolution";
 import type { Layout, PlacedEntry } from "../layout";
+import { Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
@@ -33,20 +33,18 @@ export function EvolutionLine({ layout, steps, current, onSelect }: Props) {
               {entry ? (
                 <Sprite entry={entry} className="evo__sprite" alt="" />
               ) : (
-                <span
-                  className="evo__sprite evo__sprite--absent"
-                  aria-hidden="true"
-                />
+                <span className="evo__sprite evo__sprite--absent" aria-hidden="true" />
               )}
               <span className="evo__name">{node.name}</span>
             </>
           );
-          const className = "evo__face" + (here ? " is-here" : "");
+          const className = `evo__face${here ? " is-here" : ""}`;
 
           return (
             <li className="evo__stage" key={i}>
               {entry ? (
                 <button
+                  type="button"
                   className={className}
                   onClick={() => onSelect(entry)}
                   title={`Box ${entry.box} · slot ${entry.slot}`}

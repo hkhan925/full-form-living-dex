@@ -16,8 +16,12 @@ def build_all():
     for game in GAMES:
         catalogs[game], game_sources = build_catalog(game)
         sources.update(game_sources)
-    forms = {(e["species"], e["form"]) for c in catalogs.values()
-             for s in c["sections"] for e in s["entries"]}
+    forms = {
+        (e["species"], e["form"])
+        for c in catalogs.values()
+        for s in c["sections"]
+        for e in s["entries"]
+    }
     return catalogs, evolution.build(forms), sources
 
 

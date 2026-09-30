@@ -21,6 +21,7 @@ export function GameSheet({ current, onPick, onClose }: Props) {
 
   return (
     <div className="modal">
+      {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: Escape closes it through useModal */}
       <div className="scrim" onClick={onClose} />
       <div
         className="sheet"
@@ -32,7 +33,12 @@ export function GameSheet({ current, onPick, onClose }: Props) {
       >
         <header className="sheet__head">
           <h2 className="sheet__title">Game</h2>
-          <button className="settings__close" onClick={onClose} aria-label="Close games">
+          <button
+            type="button"
+            className="settings__close"
+            onClick={onClose}
+            aria-label="Close games"
+          >
             &times;
           </button>
         </header>
@@ -42,8 +48,9 @@ export function GameSheet({ current, onPick, onClose }: Props) {
             <div className="sheet__tiles">
               {games.map((g) => (
                 <button
+                  type="button"
                   key={g.id}
-                  className={"sheet__tile" + (g.id === current ? " is-active" : "")}
+                  className={`sheet__tile${g.id === current ? " is-active" : ""}`}
                   aria-current={g.id === current ? "true" : undefined}
                   // The coloured spans would otherwise split the spoken name.
                   aria-label={g.name}

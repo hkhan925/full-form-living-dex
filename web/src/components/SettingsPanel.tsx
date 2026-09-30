@@ -66,6 +66,7 @@ export function SettingsPanel({
     current: T,
     onPick: (value: T) => void,
   ) => (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own border and legend layout
     <div className="opt opt--levels" role="group" aria-label={label}>
       <span className="opt__text">
         <span className="opt__label">{label}</span>
@@ -74,8 +75,9 @@ export function SettingsPanel({
       <div className="levels">
         {values.map(({ value, text }) => (
           <button
+            type="button"
             key={value}
-            className={"levels__btn" + (current === value ? " is-active" : "")}
+            className={`levels__btn${current === value ? " is-active" : ""}`}
             onClick={() => onPick(value)}
             aria-pressed={current === value}
           >
@@ -87,10 +89,12 @@ export function SettingsPanel({
   );
 
   const { legendary, gender, repeats, national, appendix, outside, undexed, reducible } = options;
-  const firstThree = (names: string[]) => listNames(names.slice(0, 3), Math.max(0, names.length - 3));
+  const firstThree = (names: string[]) =>
+    listNames(names.slice(0, 3), Math.max(0, names.length - 3));
 
   return (
     <div className="modal">
+      {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: Escape closes it through useModal */}
       <div className="scrim" onClick={onClose} />
       <div
         className="settings"
@@ -105,11 +109,16 @@ export function SettingsPanel({
           <span className="settings__game">{gameName}</span>
           <div className="settings__actions">
             {dirty && (
-              <button className="settings__reset" onClick={onReset}>
+              <button type="button" className="settings__reset" onClick={onReset}>
                 Reset
               </button>
             )}
-            <button className="settings__close" onClick={onClose} aria-label="Close settings">
+            <button
+              type="button"
+              className="settings__close"
+              onClick={onClose}
+              aria-label="Close settings"
+            >
               &times;
             </button>
           </div>
@@ -190,8 +199,9 @@ export function SettingsPanel({
                 <div className="levels">
                   {levels.map(({ level, slots }) => (
                     <button
+                      type="button"
                       key={level}
-                      className={"levels__btn" + (current === level ? " is-active" : "")}
+                      className={`levels__btn${current === level ? " is-active" : ""}`}
                       onClick={() => set("reduce", { ...settings.reduce, [species]: level })}
                       aria-pressed={current === level}
                     >
@@ -202,7 +212,6 @@ export function SettingsPanel({
               </div>
             );
           })}
-
 
           <h3 className="eyebrow settings__group">Every game</h3>
           {choice(

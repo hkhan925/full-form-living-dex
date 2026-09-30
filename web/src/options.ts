@@ -1,5 +1,5 @@
 import type { Catalog, ReduceLevel } from "./catalog";
-import { sectionsOf, type Settings } from "./layout";
+import { type Settings, sectionsOf } from "./layout";
 
 /**
  * What each setting would change in one game, read from its catalogue, so the
@@ -75,17 +75,26 @@ export function optionsFor(
     repeats: { slots: repeats },
     national: {
       species: nationalSpecies.size,
-      replaces: national.length ? catalog.sections.filter((sec) => !sec.national).map((sec) => sec.label) : [],
+      replaces: national.length
+        ? catalog.sections.filter((sec) => !sec.national).map((sec) => sec.label)
+        : [],
     },
     appendix: { names: appendix },
     outside: { slots: outside.slots, species: [...outside.species] },
     undexed: { slots: undexed.slots, species: [...undexed.species] },
     reducible: Object.entries(catalog.reducible)
       // Nothing to dial down once only one form is left (Vivillon without outside help).
-      .filter(([species]) => sets.has(species) && sets.get(species)!.ranks.some((n, rank) => rank > 0 && n > 0))
+      .filter(
+        ([species]) =>
+          sets.has(species) && sets.get(species)!.ranks.some((n, rank) => rank > 0 && n > 0),
+      )
       .map(([species, levels]) => {
         const { label, ranks } = sets.get(species)!;
-        const slots = { one: ranks[0], reduced: ranks[0] + ranks[1], all: ranks[0] + ranks[1] + ranks[2] };
+        const slots = {
+          one: ranks[0],
+          reduced: ranks[0] + ranks[1],
+          all: ranks[0] + ranks[1] + ranks[2],
+        };
         return {
           species,
           label,

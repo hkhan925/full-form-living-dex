@@ -130,9 +130,7 @@ export const GAMES: Game[] = [
 ];
 
 // One lazily loaded chunk per game.
-const modules = import.meta.glob<{ default: Catalog }>(
-  "../../data/catalog/*.json",
-);
+const modules = import.meta.glob<{ default: Catalog }>("../../data/catalog/*.json");
 
 export async function loadCatalog(game: GameId): Promise<Catalog> {
   return (await modules[`../../data/catalog/${game}.json`]()).default;

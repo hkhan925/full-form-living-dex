@@ -25,21 +25,31 @@ GAMES = {
 }
 
 # A game's National dex stops at its own last species; PokéAPI's runs to the newest.
-DEX_END = {("brilliant-diamond-shining-pearl", "national"): 493,
-           ("firered-leafgreen", "national"): 386,
-           ("ruby-sapphire", "national"): 386}
+DEX_END = {
+    ("brilliant-diamond-shining-pearl", "national"): 493,
+    ("firered-leafgreen", "national"): 386,
+    ("ruby-sapphire", "national"): 386,
+}
 
 # A dex that replaces the game's other dexes rather than following them, so it
 # repeats nothing. Which one a player sees is a setting.
 NATIONAL_DEXES = {"national"}
 
 DEX_LABELS = {
-    "galar": "Galar", "isle-of-armor": "Isle of Armor",
-    "crown-tundra": "Crown Tundra", "paldea": "Paldea", "kitakami": "Kitakami",
-    "blueberry": "Blueberry", "lumiose-city": "Lumiose",
-    "hyperspace": "Hyperspace", "hisui": "Hisui",
-    "original-sinnoh": "Sinnoh", "national": "National", "letsgo-kanto": "Kanto",
-    "kanto": "Kanto", "hoenn": "Hoenn",
+    "galar": "Galar",
+    "isle-of-armor": "Isle of Armor",
+    "crown-tundra": "Crown Tundra",
+    "paldea": "Paldea",
+    "kitakami": "Kitakami",
+    "blueberry": "Blueberry",
+    "lumiose-city": "Lumiose",
+    "hyperspace": "Hyperspace",
+    "hisui": "Hisui",
+    "original-sinnoh": "Sinnoh",
+    "national": "National",
+    "letsgo-kanto": "Kanto",
+    "kanto": "Kanto",
+    "hoenn": "Hoenn",
 }
 
 
@@ -94,8 +104,12 @@ def expand_species(species, dex, game):
         # Gender is per variety: Raichu has a female sprite, Alolan Raichu not.
         # Therian Enamorus lists its default sprite as the female one; it has no male.
         female = vj["sprites"].get("front_female")
-        split = (female and female != vj["sprites"].get("front_default")
-                 and not gender_is_variety and rules.shows_gender(game))
+        split = (
+            female
+            and female != vj["sprites"].get("front_default")
+            and not gender_is_variety
+            and rules.shows_gender(game)
+        )
         genders = ["M", "F"] if split else [None]
         for form, fj in pairs:
             for gender in genders:
@@ -104,18 +118,25 @@ def expand_species(species, dex, game):
                 # (Koraidon's and Miraidon's ride builds).
                 if source is None:
                     continue
-                entries.append({"species": species, "variety": variety, "form": form,
-                                "gender": gender, "_source": source})
+                entries.append(
+                    {
+                        "species": species,
+                        "variety": variety,
+                        "form": form,
+                        "gender": gender,
+                        "_source": source,
+                    }
+                )
 
     # The original form is named for its region only beside a regional one.
     labels = [form_label(species, e["form"]) for e in entries]
     origin = origin_region(species) if any(map(is_regional, labels)) else None
-    for e, label in zip(entries, labels):
+    for e, label in zip(entries, labels, strict=True):
         e["origin"] = origin if label is None else None
 
     reducible = rules.reducible_set(species)
     reduced = set((reducible or {}).get("reduced", ()))
-    for i, (e, label) in enumerate(zip(entries, labels)):
+    for i, (e, label) in enumerate(zip(entries, labels, strict=True)):
         # Catchable once per save, so the other forms cannot carry your own OT.
         # A regional variant is caught on its own (Galarian Articuno).
         e["legendary_alt"] = legendary and i > 0 and not is_regional(label)
@@ -178,16 +199,25 @@ def build_catalog(game):
     for dex in GAMES[game]:
         numbered, appendix = [], []
         end = DEX_END.get((game, dex))
-        dex_entries = sorted((e for e in get(f"pokedex/{dex}")["pokemon_entries"]
-                              if end is None or e["entry_number"] <= end),
-                             key=lambda e: e["entry_number"])
+        dex_entries = sorted(
+            (
+                e
+                for e in get(f"pokedex/{dex}")["pokemon_entries"]
+                if end is None or e["entry_number"] <= end
+            ),
+            key=lambda e: e["entry_number"],
+        )
         after = _undexed_after(game, [e["pokemon_species"]["name"] for e in dex_entries])
         for slot in dex_entries:
             species = slot["pokemon_species"]["name"]
-            batch = [(species, slot["entry_number"], raw)
-                     for raw in expand_species(species, dex, game)]
-            batch += [(extra, None, raw) for extra in after.get(species, ())
-                      for raw in expand_species(extra, dex, game)]
+            batch = [
+                (species, slot["entry_number"], raw) for raw in expand_species(species, dex, game)
+            ]
+            batch += [
+                (extra, None, raw)
+                for extra in after.get(species, ())
+                for raw in expand_species(extra, dex, game)
+            ]
             for name, dex_no, raw in batch:
                 repeat = name in seen and dex not in NATIONAL_DEXES
                 entry = _entry(raw, dex_no, repeat, undexed=dex_no is None)
@@ -216,7 +246,10 @@ def dumps(catalog):
         national = ', "national": true' if s.get("national") else ""
         sections.append(
             f'    {{"dex": {line(s["dex"])}, "label": {line(s["label"])}{national}, "entries": [\n'
-            f"{entries}\n    ]}}")
-    return (f'{{\n  "game": {line(catalog["game"])},\n'
-            f'  "reducible": {line(catalog["reducible"])},\n'
-            f'  "sections": [\n' + ",\n".join(sections) + "\n  ]\n}\n")
+            f"{entries}\n    ]}}"
+        )
+    return (
+        f'{{\n  "game": {line(catalog["game"])},\n'
+        f'  "reducible": {line(catalog["reducible"])},\n'
+        f'  "sections": [\n' + ",\n".join(sections) + "\n  ]\n}\n"
+    )

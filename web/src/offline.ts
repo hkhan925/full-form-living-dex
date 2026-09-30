@@ -25,8 +25,7 @@ export function startOffline() {
     // is when the browser would otherwise look for an update.
     document.addEventListener("visibilitychange", () => {
       // Offline the check fails, which is fine: it runs again next time.
-      if (document.visibilityState === "visible")
-        registration.update().catch(() => {});
+      if (document.visibilityState === "visible") registration.update().catch(() => {});
     });
   });
 }

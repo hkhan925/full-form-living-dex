@@ -36,8 +36,7 @@ export function formLabel(displayName: string): string | null {
 export function labelParts(label: string): { text: string; gender: Gender | null }[] {
   return label.split(", ").map((text) => ({
     text,
-    gender:
-      text === "♂" || text === "Male" ? "M" : text === "♀" || text === "Female" ? "F" : null,
+    gender: text === "♂" || text === "Male" ? "M" : text === "♀" || text === "Female" ? "F" : null,
   }));
 }
 
@@ -69,8 +68,7 @@ export function bulbapediaUrl(speciesName: string): string {
 }
 
 /** 1 form, 63 forms. */
-export const plural = (n: number, one: string, many = `${one}s`) =>
-  `${n} ${n === 1 ? one : many}`;
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** "Zygarde, Genesect and Hoopa", or "... and 2 others". */
 export function listNames(names: string[], more = 0): string {

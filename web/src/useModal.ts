@@ -16,7 +16,7 @@ export function useModal(onClose: () => void) {
     const outside = Array.from(el.parentElement!.parentElement!.children).filter(
       (node) => node !== el.parentElement && !node.hasAttribute("inert"),
     );
-    outside.forEach((node) => node.setAttribute("inert", ""));
+    for (const node of outside) node.setAttribute("inert", "");
     el.focus();
 
     const onKey = (event: KeyboardEvent) => {
@@ -25,7 +25,7 @@ export function useModal(onClose: () => void) {
     document.addEventListener("keydown", onKey);
     return () => {
       document.removeEventListener("keydown", onKey);
-      outside.forEach((node) => node.removeAttribute("inert"));
+      for (const node of outside) node.removeAttribute("inert");
       opener?.focus();
     };
   }, []);

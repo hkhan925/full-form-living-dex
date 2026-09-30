@@ -1,21 +1,13 @@
 import { describe, expect, it } from "vitest";
-import {
-  entryFor,
-  lineOf,
-  stagesOf,
-  type EvoNode,
-  type Evolutions,
-} from "./evolution";
-import { computeLayout, defaultSettings } from "./layout";
-import { CATALOGS, GAME_IDS, entriesOf } from "./testCatalogs";
-import type { GameId } from "./catalog";
-
 import evolutionsJson from "../../data/evolutions.json";
+import type { GameId } from "./catalog";
+import { type Evolutions, type EvoNode, entryFor, lineOf, stagesOf } from "./evolution";
+import { computeLayout, defaultSettings } from "./layout";
+import { CATALOGS, entriesOf, GAME_IDS } from "./testCatalogs";
 
 const data = evolutionsJson as unknown as Evolutions;
 
-const layoutOf = (game: GameId) =>
-  computeLayout(CATALOGS[game], defaultSettings());
+const layoutOf = (game: GameId) => computeLayout(CATALOGS[game], defaultSettings());
 
 const names = (game: GameId, form: string) =>
   lineOf(data, form, game).map((s) => [s.from.name, s.to.name]);
@@ -27,9 +19,7 @@ describe("lineOf", () => {
 
   it("keeps the two Woopers apart", () => {
     expect(names("scarlet-violet", "wooper")).toEqual([["Wooper", "Quagsire"]]);
-    expect(names("scarlet-violet", "wooper-paldea")).toEqual([
-      ["Wooper (Paldean)", "Clodsire"],
-    ]);
+    expect(names("scarlet-violet", "wooper-paldea")).toEqual([["Wooper (Paldean)", "Clodsire"]]);
   });
 
   it("shows a whole line from anywhere in it", () => {
@@ -73,15 +63,11 @@ describe("stagesOf", () => {
   });
 
   it("reads the same from any point in the line", () => {
-    expect(staged("legends-za", "talonflame")).toEqual(
-      staged("legends-za", "fletchling"),
-    );
+    expect(staged("legends-za", "talonflame")).toEqual(staged("legends-za", "fletchling"));
     // Fletchling's line has no form gate anywhere in it, so it was never going
     // to catch the walk stopping short. Pichu's does.
     for (const form of ["pichu", "pikachu", "raichu", "raichu-alola"]) {
-      expect(staged("legends-za", form), form).toEqual(
-        staged("legends-za", "pichu"),
-      );
+      expect(staged("legends-za", form), form).toEqual(staged("legends-za", "pichu"));
     }
   });
 
@@ -122,9 +108,7 @@ describe("stagesOf", () => {
         expect(stages[0].stage, `${form} in ${game}`).toBe(1);
         expect(stages.filter((s) => s.stage === 1)).toHaveLength(1);
         const seen = [...new Set(stages.map((s) => s.stage))];
-        expect(seen, `${form} in ${game}`).toEqual(
-          seen.map((_, i) => i + 1),
-        );
+        expect(seen, `${form} in ${game}`).toEqual(seen.map((_, i) => i + 1));
       }
     }
   });

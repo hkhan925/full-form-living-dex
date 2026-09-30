@@ -42,8 +42,7 @@ def save():
     global _dirty
     if _dirty:
         store = {path: prune(path, value) for path, value in _load().items()}
-        CACHE.write_text(json.dumps(store, separators=(",", ":"), sort_keys=True),
-                         "utf-8")
+        CACHE.write_text(json.dumps(store, separators=(",", ":"), sort_keys=True), "utf-8")
         _dirty = False
 
 
@@ -51,6 +50,7 @@ def save():
 # A raw response is mostly move lists, stats and per-generation sprite sets. Each
 # pruner keeps only what the pipeline reads, in PokéAPI's own shape, so a pruned
 # response and a fresh one read the same way. Pruning is idempotent.
+
 
 def _dig(d, *keys):
     for k in keys:
@@ -73,10 +73,15 @@ def _name_only(v):
 
 
 def _pokedex(v):
-    return {"pokemon_entries": [
-        {"entry_number": e["entry_number"],
-         "pokemon_species": {"name": e["pokemon_species"]["name"]}}
-        for e in v["pokemon_entries"]]}
+    return {
+        "pokemon_entries": [
+            {
+                "entry_number": e["entry_number"],
+                "pokemon_species": {"name": e["pokemon_species"]["name"]},
+            }
+            for e in v["pokemon_entries"]
+        ]
+    }
 
 
 def _species(v):
@@ -85,9 +90,10 @@ def _species(v):
         "is_legendary": v.get("is_legendary", False),
         "is_mythical": v.get("is_mythical", False),
         "evolution_chain": {"url": _dig(v, "evolution_chain", "url")},
-        "varieties": [{"is_default": x["is_default"],
-                       "pokemon": {"name": x["pokemon"]["name"]}}
-                      for x in v["varieties"]],
+        "varieties": [
+            {"is_default": x["is_default"], "pokemon": {"name": x["pokemon"]["name"]}}
+            for x in v["varieties"]
+        ],
     }
 
 
@@ -100,10 +106,12 @@ def _pokemon(v):
             "front_female": s.get("front_female"),
             "other": {
                 "official-artwork": {
-                    "front_default": _dig(s, "other", "official-artwork", "front_default")},
+                    "front_default": _dig(s, "other", "official-artwork", "front_default")
+                },
                 "home": {
                     "front_default": _dig(s, "other", "home", "front_default"),
-                    "front_female": _dig(s, "other", "home", "front_female")},
+                    "front_female": _dig(s, "other", "home", "front_female"),
+                },
             },
         },
     }
@@ -124,9 +132,13 @@ def _chain_node(node):
     return {
         "species": {"name": node["species"]["name"]},
         "evolution_details": [
-            {k: _name_only(x) for k, x in step.items()
-             if x is not None and x != "" and x is not False and x != []}
-            for step in node.get("evolution_details", [])],
+            {
+                k: _name_only(x)
+                for k, x in step.items()
+                if x is not None and x != "" and x is not False and x != []
+            }
+            for step in node.get("evolution_details", [])
+        ],
         "evolves_to": [_chain_node(c) for c in node.get("evolves_to", [])],
     }
 

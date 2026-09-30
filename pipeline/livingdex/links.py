@@ -33,8 +33,9 @@ def _species_names():
 
 
 def _ask(titles):
-    query = urllib.parse.urlencode({"action": "query", "format": "json",
-                                    "redirects": "1", "titles": "|".join(titles)})
+    query = urllib.parse.urlencode(
+        {"action": "query", "format": "json", "redirects": "1", "titles": "|".join(titles)}
+    )
     req = urllib.request.Request(f"{API}?{query}", headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode("utf-8"))["query"]
@@ -45,7 +46,7 @@ def check():
     names = _species_names()
     problems = []
     for i in range(0, len(names), BATCH):
-        answer = _ask([title(n) for n in names[i:i + BATCH]])
+        answer = _ask([title(n) for n in names[i : i + BATCH]])
         for r in answer.get("normalized", []) + answer.get("redirects", []):
             problems.append(f"not the filed title: {r['from']} -> {r['to']}")
         for pid, page in answer["pages"].items():

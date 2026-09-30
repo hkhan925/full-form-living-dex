@@ -13,9 +13,7 @@ export function FormLabel({ label, className }: Props) {
         <span key={i}>
           {i > 0 && (part.gender ? " " : ", ")}
           {part.gender ? (
-            <span className={`gender gender--${part.gender.toLowerCase()}`}>
-              {part.text}
-            </span>
+            <span className={`gender gender--${part.gender.toLowerCase()}`}>{part.text}</span>
           ) : (
             part.text
           )}

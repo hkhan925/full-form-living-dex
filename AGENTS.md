@@ -43,10 +43,12 @@ how to run it; this file covers what you need to change it safely.
 | Web tests | `cd web && pnpm test` |
 | Web typecheck + build | `cd web && pnpm build` |
 | Web dev server | `cd web && pnpm dev` (or `podman-compose up -d --build`) |
+| Web lint + format check | `cd web && pnpm lint` (`pnpm format` fixes) |
 | Pipeline tests | `cd pipeline && pytest` (after `pip install -e ".[test]"`) |
+| Pipeline lint + format | `cd pipeline && ruff check . && ruff format .` |
 | Rebuild data | `livingdex build` |
 
-Run both suites before pushing. CI (`.github/workflows/ci.yml`) runs them, then
+Run both suites and both linters before pushing. CI (`.github/workflows/ci.yml`) runs them, then
 deploys to Cloudflare Pages: `main` is live, and each PR gets a preview.
 
 ## Conventions

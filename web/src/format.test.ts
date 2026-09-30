@@ -10,8 +10,8 @@ import {
   spanParts,
   spokenName,
 } from "./format";
-import { CATALOGS, GAME_IDS, entriesOf } from "./testCatalogs";
 import type { PlacedEntry } from "./layout";
+import { CATALOGS, entriesOf, GAME_IDS } from "./testCatalogs";
 
 /** Only the fields the span helpers read. */
 const at = (box: number, slot: number): PlacedEntry =>
@@ -22,9 +22,7 @@ describe("spanLabel", () => {
     // Alcremie's Berry Sweet starts at box 8 slot 23 and ends at box 9 slot 1.
     // Formatting it from one box number produced "Box 8 · 23–1", which reads as
     // a backwards range rather than a crossing.
-    expect(spanLabel(at(8, 23), at(9, 1))).toBe(
-      "Box 8 · slot 23 → Box 9 · slot 1",
-    );
+    expect(spanLabel(at(8, 23), at(9, 1))).toBe("Box 8 · slot 23 → Box 9 · slot 1");
   });
 
   it("names the box once when the run stays inside it", () => {
@@ -36,9 +34,7 @@ describe("spanLabel", () => {
   });
 
   it("handles a run spanning more than two boxes", () => {
-    expect(spanLabel(at(8, 14), at(10, 16))).toBe(
-      "Box 8 · slot 14 → Box 10 · slot 16",
-    );
+    expect(spanLabel(at(8, 14), at(10, 16))).toBe("Box 8 · slot 14 → Box 10 · slot 16");
   });
 });
 
@@ -67,9 +63,7 @@ describe("spanParts", () => {
 
 describe("formLabel", () => {
   it("pulls the distinguishing part out of a form name", () => {
-    expect(formLabel("Alcremie (Ruby Cream Strawberry Sweet)")).toBe(
-      "Ruby Cream Strawberry Sweet",
-    );
+    expect(formLabel("Alcremie (Ruby Cream Strawberry Sweet)")).toBe("Ruby Cream Strawberry Sweet");
     expect(formLabel("Squawkabilly (Green Plumage)")).toBe("Green Plumage");
   });
 
@@ -128,8 +122,7 @@ describe("spokenName", () => {
   });
 });
 
-const entry = (form: string, gender: Entry["gender"]) =>
-  ({ form, gender }) as Entry;
+const entry = (form: string, gender: Entry["gender"]) => ({ form, gender }) as Entry;
 
 describe("genderOf", () => {
   it("reads the flag where there is one", () => {
@@ -194,18 +187,12 @@ describe("the Bulbapedia URL of a species", () => {
   });
 
   it("straightens the apostrophe, which is the one Bulbapedia files under", () => {
-    expect(bulbapediaUrl("Farfetch’d")).toBe(
-      `${wiki}/Farfetch'd_(Pok%C3%A9mon)`,
-    );
+    expect(bulbapediaUrl("Farfetch’d")).toBe(`${wiki}/Farfetch'd_(Pok%C3%A9mon)`);
   });
 
   it("escapes what a URL cannot carry literally", () => {
-    expect(bulbapediaUrl("Nidoran♀")).toBe(
-      `${wiki}/Nidoran%E2%99%80_(Pok%C3%A9mon)`,
-    );
-    expect(bulbapediaUrl("Flabébé")).toBe(
-      `${wiki}/Flab%C3%A9b%C3%A9_(Pok%C3%A9mon)`,
-    );
+    expect(bulbapediaUrl("Nidoran♀")).toBe(`${wiki}/Nidoran%E2%99%80_(Pok%C3%A9mon)`);
+    expect(bulbapediaUrl("Flabébé")).toBe(`${wiki}/Flab%C3%A9b%C3%A9_(Pok%C3%A9mon)`);
     expect(bulbapediaUrl("Type: Null")).toBe(`${wiki}/Type%3A_Null_(Pok%C3%A9mon)`);
   });
 });

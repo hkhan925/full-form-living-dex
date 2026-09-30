@@ -1,11 +1,10 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
-import { defineConfig, type Plugin } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import { defineConfig, type Plugin } from "vitest/config";
 
-const hashOf = (data: Buffer) =>
-  createHash("sha256").update(data).digest("hex").slice(0, 8);
+const hashOf = (data: Buffer) => createHash("sha256").update(data).digest("hex").slice(0, 8);
 
 /**
  * The service worker, plus the sprite URLs it depends on.
@@ -64,7 +63,7 @@ function offline(): Plugin[] {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {
           const path = join(dir, entry.name);
           if (entry.isDirectory()) walk(path);
-          else files.push("/" + relative(outDir, path).split(sep).join("/"));
+          else files.push(`/${relative(outDir, path).split(sep).join("/")}`);
         }
       };
       walk(outDir);
@@ -107,9 +106,6 @@ export default defineConfig({
     // The app imports ../data directly.
     fs: { allow: [".."] },
     // Bind mounts through a WSL2 VM drop file events; compose sets this.
-    watch:
-      process.env.VITE_POLL === "1"
-        ? { usePolling: true, interval: 300 }
-        : undefined,
+    watch: process.env.VITE_POLL === "1" ? { usePolling: true, interval: 300 } : undefined,
   },
 });

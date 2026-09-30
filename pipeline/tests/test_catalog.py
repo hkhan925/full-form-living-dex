@@ -29,8 +29,11 @@ def test_committed_evolutions_are_what_the_pipeline_builds(fresh, evolutions):
 @pytest.mark.parametrize("game", GAMES)
 def test_dex_numbers_are_in_order_and_each_is_one_run(catalogs, game):
     for section in catalogs[game]["sections"]:
-        numbered = [e["dex_no"] for e in section["entries"]
-                    if not e.get("appendix") and not e.get("undexed")]
+        numbered = [
+            e["dex_no"]
+            for e in section["entries"]
+            if not e.get("appendix") and not e.get("undexed")
+        ]
         assert numbered == sorted(numbered), section["dex"]
 
 
@@ -52,7 +55,10 @@ def test_spiky_eared_pichu_is_excluded_at_the_form_level(catalogs):
 def test_gender_is_per_variety(catalogs):
     """Raichu has a female sprite; Alolan Raichu does not."""
     assert [(e["form"], e["gender"]) for e in za(catalogs, "raichu")] == [
-        ("raichu", "M"), ("raichu", "F"), ("raichu-alola", None)]
+        ("raichu", "M"),
+        ("raichu", "F"),
+        ("raichu-alola", None),
+    ]
 
 
 def test_genders_that_are_varieties_are_not_doubled(catalogs):
@@ -65,14 +71,19 @@ def test_battle_only_forms_and_megas_are_excluded(catalogs):
 
 
 def test_roaming_gimmighoul_is_excluded(catalogs):
-    assert [e["form"] for e in entries(catalogs["scarlet-violet"])
-            if e["species"] == "gimmighoul"] == ["gimmighoul-chest"]
+    assert [
+        e["form"] for e in entries(catalogs["scarlet-violet"]) if e["species"] == "gimmighoul"
+    ] == ["gimmighoul-chest"]
 
 
 def test_vivillon_is_restricted_per_game(catalogs):
     assert len(za(catalogs, "vivillon")) == 3
-    assert len([e for e in entries(catalogs["scarlet-violet"], "paldea")
-                if e["species"] == "vivillon"]) == 20
+    assert (
+        len(
+            [e for e in entries(catalogs["scarlet-violet"], "paldea") if e["species"] == "vivillon"]
+        )
+        == 20
+    )
 
 
 def test_legendary_forms_are_tagged_not_dropped(catalogs):
@@ -82,8 +93,11 @@ def test_legendary_forms_are_tagged_not_dropped(catalogs):
 
 
 def test_regional_legendaries_are_not_alternate_forms(catalogs):
-    birds = [e for e in entries(catalogs["sword-shield"], "crown-tundra")
-             if e["species"] in ("articuno", "zapdos", "moltres")]
+    birds = [
+        e
+        for e in entries(catalogs["sword-shield"], "crown-tundra")
+        if e["species"] in ("articuno", "zapdos", "moltres")
+    ]
     assert len(birds) == 6 and not [e for e in birds if e.get("legendary_alt")]
 
 
@@ -114,7 +128,9 @@ def forms_in(catalogs, game):
 def test_a_form_is_kept_only_where_the_save_can_hold_it(catalogs):
     """Legends Arceus holds only the Hisuian Growlithe; Sword/Shield predates it;
     Scarlet/Violet takes it by HOME transfer and breeding."""
-    la, swsh, sv = (forms_in(catalogs, g) for g in ("legends-arceus", "sword-shield", "scarlet-violet"))
+    la, swsh, sv = (
+        forms_in(catalogs, g) for g in ("legends-arceus", "sword-shield", "scarlet-violet")
+    )
     assert "raichu-alola" not in la and "vulpix-alola" in la
     assert ("growlithe" in la, "growlithe-hisui" in la) == (False, True)
     assert ("growlithe" in swsh, "growlithe-hisui" in swsh) == (True, False)
@@ -129,8 +145,11 @@ def test_forms_needing_outside_help_are_tagged_not_dropped(catalogs):
 
 
 def test_vivillons_one_slot_is_the_pattern_the_game_has(catalogs):
-    kept = [e["form"] for e in entries(catalogs["scarlet-violet"], "paldea")
-            if e["species"] == "vivillon" and e["reduce_rank"] == 0]
+    kept = [
+        e["form"]
+        for e in entries(catalogs["scarlet-violet"], "paldea")
+        if e["species"] == "vivillon" and e["reduce_rank"] == 0
+    ]
     assert kept == ["vivillon-fancy"]
 
 
