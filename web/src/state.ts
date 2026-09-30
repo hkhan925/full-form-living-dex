@@ -36,6 +36,8 @@ export type Action =
   | { type: "toggleSettings" }
   | { type: "closeDialog" }
   | { type: "pickGame"; game: GameId }
+  /** From the panel, when a search found nothing here but found it in that game. */
+  | { type: "searchIn"; game: GameId }
   | { type: "catalogLoaded"; catalog: Catalog }
   | { type: "type"; query: string }
   | { type: "wakeSearch" }
@@ -89,6 +91,9 @@ export function reduce(state: AppState, action: Action): AppState {
       return { ...state, dialog: null };
     case "pickGame":
       return { ...state, dialog: null, awake: true, game: action.game };
+    // The query stays, so the new game's search jumps to it.
+    case "searchIn":
+      return { ...state, awake: true, game: action.game, scrollTo: "stage" };
     case "catalogLoaded":
       return { ...state, catalog: action.catalog, box: 1, focused: null, cursor: 1 };
 

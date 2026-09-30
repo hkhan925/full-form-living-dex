@@ -39,7 +39,10 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
 - **Search** by name or dex number. A name finds the species in every dex it
   appears in. A number finds every species with that number, which may be
   unrelated species in different dexes. You don't need to type accents or
-  punctuation: `flabebe` and `farfetchd` both work.
+  punctuation: `flabebe` and `farfetchd` both work. A small typo is forgiven
+  once a name is four letters long (`charzard` finds Charizard). When the game
+  doesn't have what you searched for, the panel lists the games that do and the
+  box it's in there; tap one to switch to that game at that box.
 - **Tap a slot** to see what goes there, its evolution line (tap a step to jump
   to its slot) and a link to Bulbapedia.
 - **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The

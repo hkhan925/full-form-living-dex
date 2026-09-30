@@ -640,6 +640,36 @@ describe("searching for a name you cannot type", () => {
   });
 });
 
+describe("a search that finds nothing in this game", () => {
+  it("forgives a typo", async () => {
+    await ready();
+    search("charzard");
+    await waitFor(() =>
+      expect(document.querySelector(".answer .eyebrow")!.textContent).toMatch(/^Charizard · /),
+    );
+  });
+
+  it("offers the games that have it, and switches to one there", async () => {
+    await ready();
+    search("sprigatito");
+    await waitFor(() => expect(document.querySelector(".panel .forms")).not.toBeNull(), {
+      timeout: 5000,
+    });
+    const rows = [...document.querySelectorAll<HTMLElement>(".panel .forms__row")];
+    expect(rows.map((row) => row.textContent)).toEqual([
+      "Pokémon HOMEBox 42",
+      "Scarlet / VioletBox 1",
+    ]);
+
+    fireEvent.click(rows[0]);
+    await waitFor(() => expect(boxHeading()).toBe("Box 42"), { timeout: 5000 });
+    expect(screen.getByRole("button", { name: /^Game: / }).getAttribute("aria-label")).toBe(
+      "Game: Pokémon HOME",
+    );
+    expect(document.querySelector(".answer .eyebrow")!.textContent).toMatch(/^Sprigatito · /);
+  });
+});
+
 describe("the evolution line in the panel", () => {
   const stages = () =>
     [...document.querySelectorAll(".evo__stage")].map((li) =>
@@ -772,6 +802,18 @@ describe("telling a screen reader what changed", () => {
     await waitFor(() => expect(status()).toBe("No match for “zzz” in Legends Z-A."), {
       timeout: 2000,
     });
+  });
+
+  it("reads the games that have it when this one does not", async () => {
+    await ready();
+    search("sprigatito");
+    await waitFor(
+      () =>
+        expect(status()).toBe(
+          "No match for “sprigatito” in Legends Z-A. Pokémon HOME, box 42; Scarlet / Violet, box 1.",
+        ),
+      { timeout: 5000 },
+    );
   });
 
   it("reads the box and its dex when paging", async () => {
