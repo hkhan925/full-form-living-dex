@@ -143,6 +143,35 @@
       "wooper-paldea",
       "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed",
       "deoxys-attack", "deoxys-defense", "deoxys-speed"
+    ],
+    "home": [
+      "arceus-bug", "arceus-dark", "arceus-dragon", "arceus-electric", "arceus-fighting",
+      "arceus-fire", "arceus-flying", "arceus-ghost", "arceus-grass", "arceus-ground",
+      "arceus-ice", "arceus-poison", "arceus-psychic", "arceus-rock", "arceus-steel",
+      "arceus-water", "arceus-fairy", "arceus-unknown",
+      "silvally-bug", "silvally-dark", "silvally-dragon", "silvally-electric", "silvally-fighting",
+      "silvally-fire", "silvally-flying", "silvally-ghost", "silvally-grass", "silvally-ground",
+      "silvally-ice", "silvally-poison", "silvally-psychic", "silvally-rock", "silvally-steel",
+      "silvally-water", "silvally-fairy",
+      "kyurem-black", "kyurem-white",
+      "necrozma-dusk", "necrozma-dawn",
+      "calyrex-ice", "calyrex-shadow",
+      "eternatus-eternamax"
+    ]
+  },
+  "game_inclusions": {
+    "_comment": "Varieties and forms a game holds that the exclusions above drop everywhere else, keyed by game. HOME stores Pikachu's eight caps (event gifts moved up from Sun/Moon and Sword/Shield) and Eternal Flower Floette from Legends Z-A, beside its dex number. See docs/research.md.",
+    "home": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap", "pikachu-world-cap",
+      "floette-eternal"
+    ]
+  },
+  "gifts": {
+    "_comment": "Forms a game holds that only ever came from an event distribution, keyed by game. They stay in the catalogue behind the Event gifts setting.",
+    "home": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap", "pikachu-world-cap"
     ]
   },
   "outside_help": {

@@ -47,6 +47,7 @@
 
   /* Each version's colour, for its name. At least 4.5:1 on the panel, the
      game button and a tile tinted with either colour of its pair. */
+  --ver-home: #4fd1c5;
   --ver-za: #5fd08f;
   --ver-scarlet: #f6937b;
   --ver-violet: #bc9ef5;
@@ -108,6 +109,7 @@
   --male: #1f6fb8;
   --female: #bf3f78;
 
+  --ver-home: #0b5e57;
   --ver-za: #215a3a;
   --ver-scarlet: #8f2e18;
   --ver-violet: #603b9c;

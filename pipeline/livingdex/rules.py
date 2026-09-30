@@ -42,6 +42,11 @@ def game_form_allowlist(dex, species):
     return _load()["game_forms"].get(dex, {}).get(species)
 
 
+def game_includes(game, name):
+    """True if this game holds a variety or form the global exclusions drop."""
+    return name in _load()["game_inclusions"].get(game, ())
+
+
 def game_excludes(game, form):
     """True if this game's save cannot hold the form at all."""
     return form in _load()["game_exclusions"].get(game, ())
@@ -72,6 +77,11 @@ def shared_evolutions(species):
 def needs_outside_help(game, form):
     """True if the game holds the form but can't get it on its own."""
     return form in _load()["outside_help"].get(game, ())
+
+
+def is_gift(game, form):
+    """True if the form only ever came from an event distribution."""
+    return form in _load()["gifts"].get(game, ())
 
 
 def undexed_species(game):

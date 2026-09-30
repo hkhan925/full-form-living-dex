@@ -88,7 +88,8 @@ export function SettingsPanel({
     </div>
   );
 
-  const { legendary, gender, repeats, national, appendix, outside, undexed, reducible } = options;
+  const { legendary, gender, repeats, national, appendix, outside, gifts, undexed, reducible } =
+    options;
   const firstThree = (names: string[]) =>
     listNames(names.slice(0, 3), Math.max(0, names.length - 3));
 
@@ -177,6 +178,15 @@ export function SettingsPanel({
               "Requires another game",
               firstThree(outside.species),
               `+${outside.slots}`,
+            )}
+
+          {gifts.slots > 0 &&
+            toggle(
+              settings.gifts,
+              (on) => set("gifts", on),
+              "Event gifts",
+              listNames(gifts.species),
+              `+${gifts.slots}`,
             )}
 
           {undexed.slots > 0 &&
