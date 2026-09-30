@@ -226,3 +226,36 @@ def test_unnumbered_legendaries_close_the_last_dex(catalogs):
     assert "eternatus-eternamax" not in forms and "arceus-unknown" not in forms
     assert not forms["kubfu"].get("outside") and forms["mew"]["outside"]
     assert forms["articuno-galar"]["outside"] and not forms["articuno"].get("outside")
+
+
+def _how(catalog):
+    return {e["form"]: e.get("how") for e in entries(catalog)}
+
+
+def test_how_to_get_follows_the_encounter_tables(catalogs):
+    """Checked by hand against PKHeX's tables: a gift, a wild catch, an in-game trade."""
+    sv, swsh = _how(catalogs["scarlet-violet"]), _how(catalogs["sword-shield"])
+    assert sv["growlithe-hisui"] == ["gift"]
+    assert sv["qwilfish-hisui"][0] == "wild"
+    assert "trade" in swsh["ponyta"]
+    lets_go = _how(catalogs["lets-go"])
+    assert lets_go["raichu-alola"] == lets_go["exeggutor-alola"] == ["trade"]
+    assert _how(catalogs["firered-leafgreen"])["bulbasaur"] == ["gift"]
+
+
+def test_forms_the_game_cannot_give_have_no_method(catalogs):
+    """The app says Another game for these; HOME gives nothing itself."""
+    for game in ("scarlet-violet", "sword-shield"):
+        assert all("how" not in e for e in entries(catalogs[game]) if e.get("outside"))
+    assert all("how" not in e for e in entries(catalogs["home"]))
+
+
+def test_how_falls_back_to_evolving_breeding_and_form_changes(catalogs):
+    za, bdsp = _how(catalogs["legends-za"]), _how(catalogs["brilliant-diamond-shining-pearl"])
+    # The Marine pattern comes only from the gift Spewpa.
+    assert za["vivillon-marine"] == ["evolve"]
+    assert za["furfrou-heart"] == ["change"]
+    assert _how(catalogs["firered-leafgreen"])["pichu"] == ["breed"]
+    assert bdsp["rotom-wash"] == ["change"]
+    # Mythicals that need another game's save data are left unsaid.
+    assert bdsp["darkrai"] is None

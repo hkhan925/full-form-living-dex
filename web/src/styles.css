@@ -897,8 +897,8 @@ svg {
 
 .portrait__sprite {
   flex: none;
-  width: 96px;
-  height: 96px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
 }
 
@@ -912,6 +912,8 @@ svg {
 
 .portrait__name {
   margin: 0;
+  /* Clear of the caught tick in the corner. */
+  padding-right: 38px;
   font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
@@ -946,6 +948,7 @@ svg {
 
 .run {
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .how {
@@ -967,13 +970,13 @@ svg {
 
 /* Top-right, out of the reading order's way: a tick you toggle, not a label. */
 .mark {
-  align-self: flex-start;
-  flex: none;
+  position: absolute;
+  top: 8px;
+  right: 8px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: -8px -6px 0 0;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--edge);
   border-radius: 50%;
   color: var(--muted);
@@ -1511,7 +1514,8 @@ button.evo__face:focus-visible {
     min-height: 44px;
   }
 
-  .settings__close {
+  .settings__close,
+  .mark {
     width: 44px;
     height: 44px;
   }

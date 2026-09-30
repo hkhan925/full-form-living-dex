@@ -540,6 +540,15 @@ describe("the tapped slot", () => {
     expect(document.querySelector(".portrait__slot")!.textContent).toBe("Slot 3");
   });
 
+  it("says how the game gives it", async () => {
+    await ready();
+    clickCell(screen.getByLabelText(/, slot 1$/));
+
+    await waitFor(() => expect(document.querySelector(".portrait")).toBeTruthy());
+    const how = screen.getByRole("list", { name: "How to get" });
+    expect([...how.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["Wild", "Gift"]);
+  });
+
   it("gives no count for a species with one form", async () => {
     await ready();
     clickCell(screen.getByLabelText(/, slot 1$/));

@@ -234,6 +234,14 @@
       "enamorus"
     ]
   },
+  "form_changes": {
+    "_comment": "Species whose forms the player switches between in a game that holds them: an item, a move tutor, a groomer or an in-game fusion. A form the game gives no other way counts as a form change only when the game gives a sibling form (obtain.py).",
+    "species": [
+      "burmy", "calyrex", "deoxys", "dialga", "furfrou", "giratina", "hoopa", "keldeo",
+      "kyurem", "landorus", "necrozma", "ogerpon", "oricorio", "palkia", "rotom", "shaymin",
+      "silvally", "arceus", "thundurus", "tornadus", "enamorus", "zygarde"
+    ]
+  },
   "no_gender_differences": {
     "_comment": "Games that draw a species' male and female alike. Gender differences in sprites began in Generation IV.",
     "games": ["firered-leafgreen", "ruby-sapphire"]

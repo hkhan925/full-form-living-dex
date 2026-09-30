@@ -8,6 +8,7 @@ ROOT = PIPELINE.parent
 # Inputs.
 RULES = PIPELINE / "rules.json"
 CACHE = PIPELINE / "pokeapi-cache.json"
+ENCOUNTERS = PIPELINE / "encounters.json"
 
 # Outputs, all committed.
 CATALOG_DIR = ROOT / "data" / "catalog"

@@ -92,3 +92,8 @@ def undexed_species(game):
 def undexed_legendaries(game):
     """Legendaries the game holds that no dex numbers and no family places."""
     return _load()["undexed_legendaries"].get(game, ())
+
+
+def changes_form(species):
+    """True if the Pokémon switches between its forms in any game that holds it."""
+    return species in _load()["form_changes"]["species"]
