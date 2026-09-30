@@ -14,6 +14,8 @@ export interface Options {
   appendix: { names: string[] };
   /** Slots that need outside help, and whose they are. */
   outside: { slots: number; species: string[] };
+  /** Slots only ever given at an event, and whose they are. */
+  gifts: { slots: number; species: string[] };
   /** Slots of species no dex numbers, and whose they are. */
   undexed: { slots: number; species: string[] };
   reducible: {
@@ -41,6 +43,7 @@ export function optionsFor(
   const appendix: string[] = [];
   const outside = { slots: 0, species: new Set<string>() };
   const undexed = { slots: 0, species: new Set<string>() };
+  const gifts = { slots: 0, species: new Set<string>() };
   const sets = new Map<string, { label: string; ranks: number[] }>();
 
   const national = catalog.sections.filter((sec) => sec.national);
@@ -57,6 +60,10 @@ export function optionsFor(
     if (e.outside && (!e.undexed || settings.undexed)) {
       outside.slots += 1;
       outside.species.add(e.species_name);
+    }
+    if (e.gift) {
+      gifts.slots += 1;
+      gifts.species.add(e.species_name);
     }
     if (e.undexed && (!e.outside || settings.outside_help)) {
       undexed.slots += 1;
@@ -81,6 +88,7 @@ export function optionsFor(
     },
     appendix: { names: appendix },
     outside: { slots: outside.slots, species: [...outside.species] },
+    gifts: { slots: gifts.slots, species: [...gifts.species] },
     undexed: { slots: undexed.slots, species: [...undexed.species] },
     reducible: Object.entries(catalog.reducible)
       // Nothing to dial down once only one form is left (Vivillon without outside help).

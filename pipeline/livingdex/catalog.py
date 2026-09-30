@@ -153,6 +153,7 @@ def expand_species(species, dex, game):
         e["legendary_alt"] = legendary and i > 0 and not is_regional(label)
         e["appendix"] = e["variety"] in appendix
         e["outside"] = rules.needs_outside_help(game, e["form"])
+        e["gift"] = rules.is_gift(game, e["form"])
     # The one form a set keeps at its lowest level is one the game can get itself.
     first = next((i for i, e in enumerate(entries) if not e["outside"]), 0)
     if reducible:
@@ -182,7 +183,7 @@ def _entry(raw, dex_no, repeat, undexed=False, dex=None):
         "sprite": sprites.local_path(raw["_source"]),
         "dex_no": dex_no,
     }
-    for tag in ("legendary_alt", "appendix", "outside"):
+    for tag in ("legendary_alt", "appendix", "outside", "gift"):
         if raw[tag]:
             out[tag] = True
     if repeat:

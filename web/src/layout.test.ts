@@ -94,7 +94,7 @@ describe("settings", () => {
       ["lets-go", 194],
       ["firered-leafgreen", 151],
       ["ruby-sapphire", 202],
-      ["home", 1374],
+      ["home", 1366],
     ]);
   });
 
@@ -103,6 +103,14 @@ describe("settings", () => {
     expect(home.sections.map((s) => s.label)).toEqual(["National"]);
     expect(new Set(home.entries.map((e) => e.species)).size).toBe(1025);
     expect(home.entries.at(-1)).toMatchObject({ species: "pecharunt", box: 46 });
+    // Pikachu's caps were only ever event gifts, so they wait for the setting.
+    const pikachu = (s: Partial<Settings>) =>
+      layout("home", s).entries.filter((e) => e.species === "pikachu").length;
+    expect([pikachu({}), pikachu({ gifts: true })]).toEqual([2, 10]);
+    expect(optionsFor(CATALOGS.home, defaultSettings()).gifts).toEqual({
+      slots: 8,
+      species: ["Pikachu"],
+    });
     expect(optionsFor(CATALOGS.home, defaultSettings()).national.species).toBe(0);
   });
 
@@ -208,6 +216,7 @@ const VARIANTS: Partial<Settings>[] = [
   { appendix: true, legendary_forms: "all" },
   { outside_help: false },
   { undexed: true },
+  { gifts: true },
 ];
 
 describe.each(GAME_IDS)("%s under every setting", (game) => {

@@ -142,11 +142,13 @@ def test_home_holds_every_species_in_one_dex(catalogs):
 
 
 def test_home_keeps_what_its_boxes_hold(catalogs):
-    """Caps and Eternal Flower sit beside their species; HOME stores Arceus and
+    """Caps (tagged as gifts) and Eternal Flower sit beside their species; HOME stores Arceus and
     Silvally as Normal and refuses fused legendaries and Eternamax."""
     home = entries(catalogs["home"])
     forms = [e["form"] for e in home]
     pikachu = [f for f in forms if f.startswith("pikachu")]
+    caps = [e for e in home if e["form"].endswith("-cap")]
+    assert len(caps) == 8 and all(e.get("gift") for e in caps)
     assert len(pikachu) == 10 and not [f for f in pikachu if f.endswith(("-starter", "-cosplay"))]
     floette = [e for e in home if e["species"] == "floette"]
     assert floette[-1]["form"] == "floette-eternal" and "appendix" not in floette[-1]

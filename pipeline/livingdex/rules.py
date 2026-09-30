@@ -79,6 +79,11 @@ def needs_outside_help(game, form):
     return form in _load()["outside_help"].get(game, ())
 
 
+def is_gift(game, form):
+    """True if the form only ever came from an event distribution."""
+    return form in _load()["gifts"].get(game, ())
+
+
 def undexed_species(game):
     """Species the game holds that none of its dexes number."""
     return _load()["undexed"].get(game, ())

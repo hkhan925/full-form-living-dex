@@ -152,7 +152,9 @@ format (`PKH`) and what it refuses to trade (`TradeRestrictions.IsUntradable`):
 Two sets the global exclusions drop are kept for HOME (`game_inclusions` in
 `rules.json`): Pikachu's eight caps, event gifts in Sun/Moon and Sword/Shield
 that move up through Bank and HOME, and Eternal Flower Floette, which Legends
-Z-A can deposit. In HOME the Floette sits beside the other Floette rather than
+Z-A can deposit. The caps were only ever event gifts, so they are tagged
+(`gifts` in `rules.json`) and wait behind the **Event gifts** setting; Floette
+is part of Z-A's story, so it takes a slot by default. In HOME the Floette sits beside the other Floette rather than
 after the dex. Everything else (Furfrou's trims, Vivillon's 20 patterns,
 Alcremie's 63) is stored as-is. HOME evolves nothing, so its evolution lines
 show each edge's current method.

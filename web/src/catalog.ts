@@ -29,6 +29,8 @@ export interface Entry {
   appendix?: true;
   /** Held by the game, but only with outside help: HOME, an event, or breeding from one. */
   outside?: true;
+  /** Only ever given at an event (Pikachu's caps in HOME). */
+  gift?: true;
   /** No dex of the game numbers it; placed after its evolution family. */
   undexed?: true;
   /** The species already appeared in an earlier dex of this game. */

@@ -18,7 +18,7 @@ whole box so you can match it against the one on your screen.
 
 | Game | Dexes | Slots | Boxes | Checked against a finished dex |
 |---|---|---|---|---|
-| Pokémon HOME | National 1374 | 1374 | 46 | Not yet |
+| Pokémon HOME | National 1366 | 1366 | 46 | Not yet |
 | Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 | Yes, slot by slot |
 | Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 | Not yet |
 | Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 | Not yet |

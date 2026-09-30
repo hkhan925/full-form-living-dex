@@ -167,6 +167,13 @@
       "floette-eternal"
     ]
   },
+  "gifts": {
+    "_comment": "Forms a game holds that only ever came from an event distribution, keyed by game. They stay in the catalogue behind the Event gifts setting.",
+    "home": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap", "pikachu-world-cap"
+    ]
+  },
   "outside_help": {
     "_comment": "Forms a game's save holds but can't get without outside help: moved in through HOME, from an event, or bred from one that was. Keyed by game. Checked against each game's encounter, gift, trade and evolution tables (PKHeX Encounters*, evos_*) in September 2026; a version exclusive or an in-game trade counts as in the game. Forms that change in the game (Rotom, Silvally, Arceus) never need help. See docs/research.md.",
     "scarlet-violet": [
