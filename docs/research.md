@@ -252,6 +252,12 @@ The antique Sinistea/Polteageist and Poltchageist/Sinistcha forms share the base
 picture on purpose. They differ only on the underside, and upstream's
 `854-antique.png` is pixel-identical to `854.png`.
 
+Every picture has a shiny counterpart in the sprites repo, in a `shiny/` folder
+beside its kind under the same name (`other/official-artwork/shiny/669-yellow.png`,
+`other/home/shiny/female/3.png`); all 1,430 were present when checked on
+2026-09-30. The four Bulbagarden overrides have no reachable shiny artwork, so
+their shiny slots take the shiny female HOME render.
+
 ## Names
 
 Display names come from PokéAPI's English name lists, not from slugs: a slug
@@ -328,5 +334,8 @@ These landmarks are pinned in `web/src/layout.test.ts`.
   the Sword/Shield and Scarlet/Violet totals change.
 - **Untested by Z-A:** Minior's 7 colours, Alcremie's 63 forms and the
   Gigantamax exclusion.
+- **Shiny locks.** Some forms can never be legitimately shiny, and which ones
+  depends on every encounter and event that ever gave the form. That list is not
+  recorded yet, so shiny mode draws every slot shiny.
 - **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 36 here. If
   that exceeds the in-game PC, the dex only fits in HOME.

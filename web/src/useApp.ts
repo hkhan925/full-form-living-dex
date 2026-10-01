@@ -4,13 +4,13 @@ import { progress } from "./caught";
 import { spokenResult } from "./components/ResultPanel";
 import { spokenName } from "./format";
 import { computeLayout, type PlacedEntry } from "./layout";
-import { startOffline } from "./offline";
+import { offlineShiny, startOffline } from "./offline";
 import { optionsFor } from "./options";
 import { preloadBoxes } from "./preload";
 import { reveal } from "./reveal";
 import { type Elsewhere, search, searchElsewhere } from "./search";
 import { initialState, reduce } from "./state";
-import { storedSettings, useCaught, useSettings, useTheme, useTracking } from "./storage";
+import { storedSettings, useCaught, useSettings, useShiny, useTheme, useTracking } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
 import { useShortcuts } from "./useShortcuts";
 
@@ -22,7 +22,8 @@ export function useApp() {
   const [theme, setTheme] = useTheme();
   const [settings, setSettings] = useSettings(gameId);
   const [tracking, setTracking] = useTracking();
-  const [caught, toggleCaught] = useCaught(gameId);
+  const [shiny, setShiny] = useShiny();
+  const [caught, toggleCaught] = useCaught(gameId, shiny);
   // State rather than a ref, so the wheel binding follows the box when a game
   // switch replaces it.
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
@@ -132,8 +133,9 @@ export function useApp() {
   // The boxes either side load ahead of paging. The first time this settles,
   // the box on screen is drawn and the offline download can start.
   useEffect(() => {
-    if (layout) preloadBoxes(layout, box).then(startOffline);
-  }, [layout, box]);
+    if (layout) preloadBoxes(layout, box, shiny).then(startOffline);
+  }, [layout, box, shiny]);
+  useEffect(() => offlineShiny(shiny), [shiny]);
 
   // Actions that need the layout are no-ops before it exists.
   const actions = useMemo(
@@ -190,6 +192,8 @@ export function useApp() {
     setSettings,
     tracking,
     setTracking,
+    shiny,
+    setShiny,
     caught: tracking.on ? caught : null,
     tracked,
     markCaught,

@@ -104,6 +104,22 @@ test("tracking marks slots caught", async ({ page }, info) => {
   await snap(page, info, "11-missing");
 });
 
+test("shiny swaps the artwork, fetching it only then", async ({ page }, info) => {
+  const shiny: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/sprites/shiny/")) shiny.push(request.url());
+  });
+  await page.reload();
+  await expect(boxHeading(page)).toHaveText("Box 1");
+  expect(shiny).toEqual([]);
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByText("Shiny", { exact: true }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".cell__sprite").first()).toHaveAttribute("src", /^\/sprites\/shiny\//);
+  await snap(page, info, "12-shiny");
+});
+
 test("the keyboard walks the box and the results", async ({ page }, info) => {
   await page.locator('[data-slot="6"]').focus();
   await page.keyboard.press("ArrowRight");

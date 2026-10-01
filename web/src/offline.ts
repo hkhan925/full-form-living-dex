@@ -29,3 +29,15 @@ export function startOffline() {
     });
   });
 }
+
+/**
+ * Asks the worker to cache the shiny sprites, or to drop them, so a player who
+ * never turns shiny on never downloads them. Waits for the worker to be running,
+ * and is asked again on every load, which fills in shiny sprites a deploy added.
+ */
+export function offlineShiny(on: boolean) {
+  if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.ready.then((registration) =>
+    registration.active?.postMessage({ shiny: on }),
+  );
+}

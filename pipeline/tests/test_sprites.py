@@ -6,11 +6,11 @@ from conftest import entries
 
 from livingdex.catalog import GAMES
 from livingdex.paths import SPRITE_DIR
-from livingdex.sprites import OVERRIDES
+from livingdex.sprites import OVERRIDES, SHINY_OVERRIDES
 
 
 def referenced(catalogs):
-    return {e["sprite"] for c in catalogs.values() for e in entries(c)}
+    return {e[k] for c in catalogs.values() for e in entries(c) for k in ("sprite", "shiny")}
 
 
 def test_every_sprite_is_local_and_on_disk(catalogs):
@@ -24,8 +24,19 @@ def test_every_sprite_is_local_and_on_disk(catalogs):
 
 def test_no_sprite_file_is_orphaned(catalogs):
     names = {p.removeprefix("/sprites/") for p in referenced(catalogs)}
-    orphans = sorted(p.name for p in SPRITE_DIR.glob("*.webp") if p.name not in names)
+    on_disk = {p.relative_to(SPRITE_DIR).as_posix() for p in SPRITE_DIR.rglob("*.webp")}
+    orphans = sorted(on_disk - names)
     assert not orphans, orphans[:5]
+
+
+def test_every_entry_has_its_own_shiny_copy(catalogs):
+    for c in catalogs.values():
+        for e in entries(c):
+            assert e["shiny"] == "/sprites/shiny/" + e["sprite"].removeprefix("/sprites/")
+
+
+def test_every_override_has_a_shiny_stand_in():
+    assert set(SHINY_OVERRIDES) == set(OVERRIDES.values())
 
 
 def test_every_override_matches_an_entry(catalogs):

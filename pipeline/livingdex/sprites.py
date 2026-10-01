@@ -8,7 +8,8 @@ artwork, female HOME render, artwork, HOME render, pixel sprite.
 
 The app never hotlinks. `sync` downloads what is missing into
 web/public/sprites, downscaled to 160px WebP (about 2x the largest size the UI
-draws), and deletes files nothing references.
+draws), and deletes files nothing references. Shiny copies go in
+web/public/sprites/shiny under the same names.
 """
 
 import concurrent.futures
@@ -34,6 +35,17 @@ OVERRIDES = {
     ("jellicent", "jellicent-female", None): "0593Jellicent-Female.png",
     ("unfezant", "unfezant", "F"): "0521Unfezant-Female.png",
 }
+
+# Bulbapedia has no shiny counterpart we can reach from a build, and PokéAPI has
+# a shiny HOME render of each of these females.
+SHINY_OVERRIDES = {
+    "0668Pyroar-Female.png": "other/home/shiny/female/668.png",
+    "0592Frillish-Female.png": "other/home/shiny/female/592.png",
+    "0593Jellicent-Female.png": "other/home/shiny/female/593.png",
+    "0521Unfezant-Female.png": "other/home/shiny/female/521.png",
+}
+
+POKEAPI = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"
 
 # Sub-forms whose artwork is missing from the sprites repo, so they fall back to
 # the HOME render under the same name.
@@ -75,6 +87,17 @@ def resolve(species, form, gender, variety_json, form_json):
     return next((url for url in candidates if url), None)
 
 
+def shiny(url):
+    """The shiny counterpart of a URL `resolve` returned. The sprites repo keeps
+    each kind's shiny set in a `shiny/` folder beside it, under the same name."""
+    if url.startswith(BULBAPEDIA):
+        return POKEAPI + SHINY_OVERRIDES[url.removeprefix(BULBAPEDIA)]
+    for kind in ("/other/official-artwork/", "/other/home/", "/sprites/pokemon/"):
+        if kind in url:
+            return url.replace(kind, kind + "shiny/", 1)
+    raise ValueError(url)
+
+
 def local_path(url):
     """The path the app serves an upstream URL's copy from."""
     if url.startswith(BULBAPEDIA):
@@ -82,6 +105,11 @@ def local_path(url):
     else:
         stem = url.split("/sprites/pokemon/", 1)[1].replace("/", "-")
     return "/sprites/" + stem.rsplit(".", 1)[0] + ".webp"
+
+
+def shiny_path(url):
+    """Where the shiny copy of a normal URL's picture is served from."""
+    return "/sprites/shiny/" + local_path(url).removeprefix("/sprites/")
 
 
 def _download(url, attempts=4):
@@ -131,11 +159,10 @@ def _fetch(url, dest):
     im = _open(url)
     # A cosmetic form's artwork (669-yellow) is cropped to the edges, while the
     # species' own (669) has a margin, so the form would draw larger beside it.
-    form_art = re.search(r"/official-artwork/(\d+)-[^/]+\.png$", url)
+    form_art = re.search(r"/official-artwork/(shiny/)?(\d+)-[^/]+\.png$", url)
     if form_art:
-        im = _match_base(
-            im, _open(url[: form_art.start()] + f"/official-artwork/{form_art[1]}.png")
-        )
+        base = f"/official-artwork/{form_art[1] or ''}{form_art[2]}.png"
+        im = _match_base(im, _open(url[: form_art.start()] + base))
     if im.width > MAX_PX:
         im.resize((MAX_PX, MAX_PX), Image.LANCZOS).save(dest, "WEBP", quality=82, method=6)
     else:
@@ -149,7 +176,7 @@ def sync(sources):
     `sources` maps each local path to its upstream URL. Returns (fetched,
     removed) counts; raises if any download fails, before anything is removed.
     """
-    SPRITE_DIR.mkdir(parents=True, exist_ok=True)
+    (SPRITE_DIR / "shiny").mkdir(parents=True, exist_ok=True)
     wanted = {path.removeprefix("/sprites/"): url for path, url in sources.items()}
     todo = [
         (url, SPRITE_DIR / name) for name, url in wanted.items() if not (SPRITE_DIR / name).exists()
@@ -167,7 +194,9 @@ def sync(sources):
     if failed:
         raise RuntimeError("sprite downloads failed:\n  " + "\n  ".join(failed))
 
-    orphans = [p for p in SPRITE_DIR.glob("*.webp") if p.name not in wanted]
+    orphans = [
+        p for p in SPRITE_DIR.rglob("*.webp") if p.relative_to(SPRITE_DIR).as_posix() not in wanted
+    ]
     for p in orphans:
         p.unlink()
     return len(todo), len(orphans)

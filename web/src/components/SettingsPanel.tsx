@@ -16,6 +16,8 @@ interface Props {
   onTheme: (theme: Theme) => void;
   tracking: Tracking;
   onTracking: (next: Tracking) => void;
+  shiny: boolean;
+  onShiny: (on: boolean) => void;
 }
 
 /** Per game, offering only the settings that change something in it. */
@@ -31,6 +33,8 @@ export function SettingsPanel({
   onTheme,
   tracking,
   onTracking,
+  shiny,
+  onShiny,
 }: Props) {
   const dialog = useModal(onClose);
 
@@ -253,6 +257,7 @@ export function SettingsPanel({
             theme,
             onTheme,
           )}
+          {toggle(shiny, onShiny, "Shiny", "", "")}
           {toggle(
             tracking.on,
             (on) => onTracking({ ...tracking, on }),

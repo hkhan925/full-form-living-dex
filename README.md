@@ -59,6 +59,11 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   progress. *Missing only* greys out what you have. Marks are kept per game and
   follow the form, not the slot, so changing a setting never loses or moves
   them; a form a setting hides keeps its mark for when it comes back.
+- **Go shiny** with *Shiny* in settings (under *Every game*). Every slot shows its
+  shiny artwork and the boxes stay the same. Caught marks made while it's on are
+  a separate shiny tally, so a shiny dex and a regular one don't mix. The female
+  Pyroar, Frillish, Jellicent and Unfezant show their shiny HOME render, as no
+  shiny artwork of them can be fetched.
 
 ### Keyboard
 
@@ -95,7 +100,8 @@ setting that changes nothing in the current game isn't shown.
 
 Open the link in Safari, then **Share → Add to Home Screen**. It runs full
 screen and, once opened, works offline: the first visit caches everything,
-about 9 MB. New versions download in the background, only what changed, and
+about 9 MB. Shiny sprites are downloaded only once *Shiny* is on, about as much
+again, and dropped when it's turned off. New versions download in the background, only what changed, and
 load the next time you open the app. The home-screen app stores its settings
 separately from Safari.
 

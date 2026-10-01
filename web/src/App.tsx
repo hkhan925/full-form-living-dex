@@ -7,6 +7,7 @@ import { GearIcon, GridIcon, SearchIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
 import { ResultPanel } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
+import { Shiny } from "./components/Sprite";
 import { defaultSettings, isDefault } from "./layout";
 import { useApp } from "./useApp";
 import { stepThrough } from "./useShortcuts";
@@ -27,6 +28,8 @@ export default function App() {
     setSettings,
     tracking,
     setTracking,
+    shiny,
+    setShiny,
     caught,
     tracked,
     markCaught,
@@ -38,7 +41,7 @@ export default function App() {
     searchField,
   } = useApp();
 
-  return (
+  const page = (
     <div className="app">
       <header className="top">
         <span className="top__brand">Full Form</span>
@@ -202,9 +205,12 @@ export default function App() {
           onTheme={setTheme}
           tracking={tracking}
           onTracking={setTracking}
+          shiny={shiny}
+          onShiny={setShiny}
           onClose={actions.closeDialog}
         />
       )}
     </div>
   );
+  return <Shiny.Provider value={shiny}>{page}</Shiny.Provider>;
 }

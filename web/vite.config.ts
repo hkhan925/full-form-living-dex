@@ -15,7 +15,7 @@ const hashOf = (data: Buffer) => createHash("sha256").update(data).digest("hex")
  * sprites without it; the build adds it as they are imported.
  *
  * dist/sw.js is web/sw.js prefixed with what to cache: SHELL (every other
- * built file) and SPRITES. It is written after the build has written
+ * built file), SPRITES and SHINY (the sprites under /sprites/shiny/). It is written after the build has written
  * everything, public/ included, so the lists are what is actually on disk.
  */
 function offline(): Plugin[] {
@@ -36,8 +36,9 @@ function offline(): Plugin[] {
     },
     buildStart() {
       const dir = join(publicDir, "sprites");
-      for (const name of readdirSync(dir)) {
-        const path = `/sprites/${name}`;
+      for (const name of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+        if (!name.endsWith(".webp")) continue;
+        const path = `/sprites/${name.split(sep).join("/")}`;
         versioned.set(path, `${path}?v=${hashOf(readFileSync(join(dir, name)))}`);
       }
     },
@@ -69,7 +70,9 @@ function offline(): Plugin[] {
       walk(outDir);
       files.sort();
 
-      const sprites = files.filter((f) => f.startsWith("/sprites/")).map((f) => versioned.get(f)!);
+      const all = files.filter((f) => f.startsWith("/sprites/")).map((f) => versioned.get(f)!);
+      const shiny = all.filter((url) => url.startsWith("/sprites/shiny/"));
+      const sprites = all.filter((url) => !url.startsWith("/sprites/shiny/"));
       // _headers is Cloudflare's config, never served; sw.js is this.
       const shell = files.filter(
         (f) => !f.startsWith("/sprites/") && !f.startsWith("/_") && f !== "/sw.js",
@@ -77,7 +80,7 @@ function offline(): Plugin[] {
       const hash = createHash("sha256");
       for (const f of shell) hash.update(f).update(readFileSync(join(outDir, f)));
       // The sprite list too, though a changed sprite also changes a catalogue.
-      hash.update(sprites.join("\n"));
+      hash.update(all.join("\n"));
       const version = hash.digest("hex").slice(0, 12);
 
       // Cloudflare Pages answers /index.html with a redirect to /, and Safari
@@ -88,7 +91,8 @@ function offline(): Plugin[] {
         join(outDir, "sw.js"),
         `const VERSION = ${JSON.stringify(version)};\n` +
           `const SHELL = ${JSON.stringify(urls)};\n` +
-          `const SPRITES = ${JSON.stringify(sprites)};\n\n` +
+          `const SPRITES = ${JSON.stringify(sprites)};\n` +
+          `const SHINY = ${JSON.stringify(shiny)};\n\n` +
           readFileSync(join(root, "sw.js"), "utf8"),
       );
     },

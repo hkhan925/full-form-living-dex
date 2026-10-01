@@ -181,6 +181,7 @@ def _entry(raw, dex_no, repeat, undexed=False, dex=None, undexed_legendary=False
         "species_name": species_name(raw["species"]),
         "display_name": display_name(raw["species"], raw["form"], raw["gender"], raw["origin"]),
         "sprite": sprites.local_path(raw["_source"]),
+        "shiny": sprites.shiny_path(raw["_source"]),
         "dex_no": dex_no,
     }
     for tag in ("legendary_alt", "appendix", "outside", "gift"):
@@ -216,7 +217,8 @@ def _undexed_after(game, slots):
 
 
 def build_catalog(game):
-    """(catalogue, {local sprite path: upstream URL}) for one game."""
+    """(catalogue, {local sprite path: upstream URL}) for one game, shiny copies
+    included."""
     sections, sources, seen = [], {}, set()
     for dex in GAMES[game]:
         numbered, appendix = [], []
@@ -244,6 +246,7 @@ def build_catalog(game):
                 repeat = name in seen and not _replaces_others(game, dex)
                 entry = _entry(raw, dex_no, repeat, undexed=dex_no is None, dex=dex)
                 sources[entry["sprite"]] = raw["_source"]
+                sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)
         # Legendaries no dex places at all follow the game's last numbered slot.
@@ -253,6 +256,7 @@ def build_catalog(game):
                 for raw in expand_species(species, dex, game):
                     entry = _entry(raw, None, False, undexed_legendary=True)
                     sources[entry["sprite"]] = raw["_source"]
+                    sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                     late.append(entry)
         entries = numbered + appendix + late
         section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}

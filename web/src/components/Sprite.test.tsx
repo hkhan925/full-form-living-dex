@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Entry } from "../catalog";
-import { Sprite } from "./Sprite";
+import { Shiny, Sprite } from "./Sprite";
 
 const entry = (overrides: Partial<Entry> = {}): Entry => ({
   id: "watchog",
@@ -11,6 +11,7 @@ const entry = (overrides: Partial<Entry> = {}): Entry => ({
   species_name: "Watchog",
   display_name: "Watchog",
   sprite: "/sprites/other-official-artwork-505.webp",
+  shiny: "/sprites/shiny/other-official-artwork-505.webp",
   dex_no: 31,
   ...overrides,
 });
@@ -37,5 +38,14 @@ describe("Sprite", () => {
     cleanup();
     render(<Sprite entry={entry()} lazy />);
     expect(img().getAttribute("loading")).toBe("lazy");
+  });
+
+  it("shows the shiny artwork while shiny is on", () => {
+    render(
+      <Shiny.Provider value={true}>
+        <Sprite entry={entry()} />
+      </Shiny.Provider>,
+    );
+    expect(img().getAttribute("src")).toBe("/sprites/shiny/other-official-artwork-505.webp");
   });
 });

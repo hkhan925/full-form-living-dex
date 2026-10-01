@@ -1,4 +1,8 @@
+import { createContext, useContext } from "react";
 import type { Entry } from "../catalog";
+
+/** Whether sprites show their shiny artwork. */
+export const Shiny = createContext(false);
 
 interface Props {
   entry: Entry;
@@ -10,10 +14,11 @@ interface Props {
 }
 
 export function Sprite({ entry, className, alt, lazy }: Props) {
+  const shiny = useContext(Shiny);
   return (
     <img
       className={className}
-      src={entry.sprite}
+      src={shiny ? entry.shiny : entry.sprite}
       alt={alt ?? entry.display_name}
       loading={lazy ? "lazy" : "eager"}
     />
