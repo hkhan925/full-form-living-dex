@@ -13,6 +13,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `options.ts` | What each setting would change in a game, for the settings panel. |
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
 | `storage.ts` | Theme, per-game settings, and caught tracking in localStorage. |
+| `export.ts` | The layout on screen as a CSV download or a printed checklist. |
 | `caught.ts` | Caught counts per box, per dex and in all, for the layout on screen. |
 | `state.ts` | The app's state and the named actions that change it, as a reducer: how game, box, tapped slot, search and dialogs interact. |
 | `useApp.ts` | Holds that state, derives the layout and search from it, and runs the effects that follow it (loading, announcing, preloading, scrolling). |

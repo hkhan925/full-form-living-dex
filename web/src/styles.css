@@ -1520,3 +1520,72 @@ button.evo__face:focus-visible {
     height: 44px;
   }
 }
+
+/* --- print (the checklist in Settings) ------------------------------------ */
+
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  /* Paper is white whatever the theme; browsers drop backgrounds anyway. */
+  :root,
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #000000;
+    --line: #cccccc;
+    --muted: #555555;
+  }
+
+  body > :not(.print-sheet) {
+    display: none;
+  }
+
+  .print-sheet {
+    display: block;
+    font-size: 10pt;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  .print-sheet h1 {
+    font-size: 14pt;
+    margin: 0 0 8pt;
+  }
+
+  .print-sheet__box {
+    width: 100%;
+    margin-bottom: 10pt;
+    border-collapse: collapse;
+    table-layout: fixed;
+    break-inside: avoid;
+  }
+
+  .print-sheet__box caption {
+    padding: 4pt 0;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .print-sheet__box td {
+    padding: 1pt 6pt 1pt 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .print-sheet__box td:nth-child(3) {
+    width: 35%;
+  }
+
+  .print-sheet__box td:first-child,
+  .print-sheet__box td:nth-child(2) {
+    width: 3em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .print-sheet__box td:last-child {
+    width: 1.5em;
+    text-align: right;
+  }
+}
