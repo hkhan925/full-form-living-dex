@@ -1,13 +1,5 @@
 import type { Catalog, GameId } from "./catalog";
-import {
-  BOX_ROWS,
-  BOX_WIDTH,
-  boxLabel,
-  gridCoords,
-  type Layout,
-  type PlacedEntry,
-  slotAt,
-} from "./layout";
+import { BOX_WIDTH, boxLabel, gridCoords, type Layout, type PlacedEntry, slotAt } from "./layout";
 
 /** What the player is looking at, and how the parts of the screen agree on it.
  * Settings and theme are stored preferences and live in `storage.ts`. */
@@ -145,15 +137,19 @@ export function reduce(state: AppState, action: Action): AppState {
     case "pointAt":
       return action.slot === state.cursor ? state : { ...state, cursor: action.slot };
     case "moveCursor": {
+      const size = action.layout.box_size;
       const { row, col } = gridCoords(state.cursor);
-      const down = Math.min(BOX_ROWS, Math.max(1, row + action.dy));
+      let down = Math.min(Math.ceil(size / BOX_WIDTH), Math.max(1, row + action.dy));
+      // A 20-slot box ends on a short row, which only its first columns reach.
+      if (slotAt(down, col) > size) down = row;
+      const width = Math.min(BOX_WIDTH, size - (down - 1) * BOX_WIDTH);
       const across = col + action.dx;
-      if (across >= 1 && across <= BOX_WIDTH) {
+      if (across >= 1 && across <= width) {
         return { ...state, cursor: slotAt(down, across) };
       }
       const box = state.box + Math.sign(action.dx);
       if (box < 1 || box > action.layout.boxes) return state;
-      const cursor = slotAt(down, across < 1 ? BOX_WIDTH : 1);
+      const cursor = slotAt(down, across < 1 ? width : 1);
       return showBox({ ...state, focused: null, cursor }, box, action.layout);
     }
 

@@ -20,16 +20,40 @@ GAMES = {
     "legends-arceus": ["hisui"],
     "brilliant-diamond-shining-pearl": ["original-sinnoh", "national"],
     "lets-go": ["letsgo-kanto"],
+    "ultra-sun-ultra-moon": ["updated-alola", "national"],
+    "sun-moon": ["original-alola", "national"],
+    "omega-ruby-alpha-sapphire": ["updated-hoenn", "national"],
+    "x-y": ["kalos-central", "kalos-coastal", "kalos-mountain", "national"],
+    "black-2-white-2": ["updated-unova", "national"],
+    "black-white": ["original-unova", "national"],
+    "heartgold-soulsilver": ["updated-johto", "national"],
+    "platinum": ["extended-sinnoh", "national"],
+    "diamond-pearl": ["original-sinnoh", "national"],
+    "emerald": ["hoenn", "national"],
     "firered-leafgreen": ["kanto", "national"],
     "ruby-sapphire": ["hoenn", "national"],
+    "gold-silver-crystal": ["original-johto", "national"],
+    # Kanto is the whole of Gen I's National dex.
+    "red-blue-yellow": ["kanto"],
     "home": ["national"],
 }
 
 # A game's National dex stops at its own last species; PokéAPI's runs to the newest.
 DEX_END = {
     ("brilliant-diamond-shining-pearl", "national"): 493,
+    ("ultra-sun-ultra-moon", "national"): 807,
+    ("sun-moon", "national"): 802,
+    ("omega-ruby-alpha-sapphire", "national"): 721,
+    ("x-y", "national"): 721,
+    ("black-2-white-2", "national"): 649,
+    ("black-white", "national"): 649,
+    ("heartgold-soulsilver", "national"): 493,
+    ("platinum", "national"): 493,
+    ("diamond-pearl", "national"): 493,
+    ("emerald", "national"): 386,
     ("firered-leafgreen", "national"): 386,
     ("ruby-sapphire", "national"): 386,
+    ("gold-silver-crystal", "national"): 251,
 }
 
 # A dex that replaces the game's other dexes rather than following them, so it
@@ -57,6 +81,17 @@ DEX_LABELS = {
     "letsgo-kanto": "Kanto",
     "kanto": "Kanto",
     "hoenn": "Hoenn",
+    "original-johto": "Johto",
+    "updated-johto": "Johto",
+    "extended-sinnoh": "Sinnoh",
+    "original-unova": "Unova",
+    "updated-unova": "Unova",
+    "kalos-central": "Central Kalos",
+    "kalos-coastal": "Coastal Kalos",
+    "kalos-mountain": "Mountain Kalos",
+    "updated-hoenn": "Hoenn",
+    "original-alola": "Alola",
+    "updated-alola": "Alola",
 }
 
 

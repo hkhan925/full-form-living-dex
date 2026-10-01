@@ -25,6 +25,17 @@ PokéAPI has every dex this project covers:
 | Kanto (FireRed/LeafGreen) | `kanto` | 151 |
 | Hoenn (Ruby/Sapphire) | `hoenn` | 202 |
 | National (Gen III) | `national`, cut at 386 | 386 |
+| Kanto (Red/Blue/Yellow) | `kanto` | 151 |
+| Johto (Gold/Silver/Crystal) | `original-johto` | 251 |
+| Sinnoh (Diamond/Pearl) | `original-sinnoh` | 151 |
+| Sinnoh (Platinum) | `extended-sinnoh` | 210 |
+| Johto (HeartGold/SoulSilver) | `updated-johto` | 256 |
+| Unova (Black/White) | `original-unova` | 156, from Victini at 0 |
+| Unova (Black 2/White 2) | `updated-unova` | 301 |
+| Central, Coastal, Mountain Kalos (X/Y) | `kalos-central`, `kalos-coastal`, `kalos-mountain` | 457 |
+| Hoenn (Omega Ruby/Alpha Sapphire) | `updated-hoenn` | 211 |
+| Alola (Sun/Moon, Ultra Sun/Ultra Moon) | `original-alola`, `updated-alola` | 302, 403 |
+| National (Gen II to VII) | `national`, cut at 251, 386, 493, 649, 721, 802, 807 | |
 | National (HOME) | `national` | 1025 |
 
 PokéAPI's `national` dex runs to the newest species, so BDSP's is cut at
@@ -96,6 +107,12 @@ in `rules.json` `game_exclusions`:
 | Let's Go Pikachu/Eevee | Every Galarian, Hisuian and Paldean form of a Kanto species | 18 |
 | FireRed/LeafGreen | Every Alolan, Galarian, Hisuian and Paldean form; Normal and Speed Deoxys | 46 |
 | Ruby/Sapphire | Every Alolan, Galarian, Hisuian and Paldean form; Attack, Defense and Speed Deoxys | 47 |
+| Emerald | The same regional forms; Normal, Attack and Defense Deoxys | 47 |
+| Red/Blue/Yellow, Gold/Silver/Crystal | The same regional forms; in Gen II, Unown's ! and ? | 44, 46 |
+| Diamond/Pearl, Platinum, HeartGold/SoulSilver | The same regional forms; Origin Dialga and Palkia; Fairy and ??? Arceus; Sandy and Trash Mothim; in Diamond/Pearl also Rotom's appliances, Origin Giratina and Sky Shaymin | |
+| Black/White, Black 2/White 2 | As Platinum; in Black/White also the Therian forms, Black and White Kyurem and Resolute Keldeo | |
+| X/Y, Omega Ruby/Alpha Sapphire | The same regional forms; Origin Dialga and Palkia; ??? Arceus; Sandy and Trash Mothim; 10% Zygarde; in X/Y also Hoopa Unbound | |
+| Sun/Moon, Ultra Sun/Ultra Moon | Every Galarian, Hisuian and Paldean form; Origin Dialga and Palkia; ??? Arceus; Original Color Magearna; in Sun/Moon also Sandy and Trash Mothim, Dusk Lycanroc, Dusk Mane and Dawn Wings Necrozma | |
 | Scarlet/Violet | Nothing | 0 |
 | Legends Z-A | Nothing | 0 |
 
@@ -121,6 +138,39 @@ of the cartridge it is in: Normal in Ruby/Sapphire, Attack in FireRed, Defense
 in LeafGreen, so one save holds one of them; FR/LG lists Attack with Defense as
 its alternate form. Sprites began showing gender differences in Gen IV, so these
 games have no female entries (`no_gender_differences` in `rules.json`).
+
+The other mainline games, Generations I to VII, follow the same pattern: the
+regional dex by default, National behind the setting, cut at each game's own
+last species. Yellow and Crystal hold nothing their pair doesn't, so they share
+its catalogue; Emerald and Platinum have their own (Emerald's Deoxys is Speed;
+Platinum adds a dex and Rotom's, Giratina's and Shaymin's forms). Regional forms
+are named as groups in `rules.json` `form_groups`, so a game older than a region
+excludes `@alola` and so on. Generations I and II have no forms but Gen II's 26
+Unown, no gender differences, and boxes of 20, which `GAMES` in
+`web/src/catalog.ts` records as `box_size`.
+
+Gen IV to VII personal tables (`PersonalInfo4`, `5BW`, `5B2W2`, `6XY`, `6AO`,
+`7`) have no present flag, but each species' form count says which forms the
+game knows. Those counts decide the exclusions above: Diamond/Pearl's Rotom,
+Giratina and Shaymin have one form; Black/White's Therians, Kyurem and Keldeo
+have one; X/Y's Zygarde and Hoopa have one; Sun/Moon's Lycanroc has two and
+Necrozma one; Mothim has three only in Ultra Sun/Ultra Moon. Unown's 28 letters
+are not counted in Gen IV's table, but the letter has been part of every Unown
+since Gen III. A few forms the tables count can't be held: ??? Arceus (Gen IV
+has no plate for it), Eternal Flower Floette (Gen VI and VII never gave it) and
+Original Color Magearna (released only in Sword/Shield's era). Battle forms,
+Megas and Primals are dropped as everywhere.
+
+Three games hold forms found nowhere else. HeartGold/SoulSilver's table gives
+Pichu two forms: Spiky-eared Pichu, which came only through the 2009 event
+Pichu, so it waits behind **Event gifts**. Omega Ruby/Alpha Sapphire's gives
+Pikachu seven: its Cosplay Pikachu and her five costumes. A save gets one Cosplay
+Pikachu, so it takes one slot. Sun/Moon's gives Pikachu its six caps and Ultra
+Sun/Ultra Moon's seven, all event gifts, as are Fancy and Poké Ball Vivillon
+in Gen VI and VII.
+
+None of these games has encounter tables in `encounters.json` yet, so their
+slots have no how-to-get tags and no outside-help check has been run.
 
 Legends Arceus keeps Alolan Vulpix/Ninetales and both Sneasels; it holds both
 forms of each. The flags show a few things that are not exclusions: female
@@ -286,6 +336,8 @@ it apart.
 - **An edge has a row per era**, not in chronological order. A game's own
   version groups win; otherwise the row marked `is_default`. All 529 edges have
   a default row.
+- **Each older game falls back to its generation's other rows** (Platinum to
+  Diamond/Pearl, Ultra Sun/Ultra Moon to Sun/Moon and so on), like Gen III.
 - **BDSP has no rows of its own** upstream. It takes Diamond/Pearl's, so
   Leafeon, Glaceon, Magnezone and Probopass evolve by location there.
 - **Gen III methods are split across its games** upstream (Feebas's Beauty
@@ -329,4 +381,8 @@ These landmarks are pinned in `web/src/layout.test.ts`.
 - **Untested by Z-A:** Minior's 7 colours, Alcremie's 63 forms and the
   Gigantamax exclusion.
 - **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 36 here. If
-  that exceeds the in-game PC, the dex only fits in HOME.
+  that exceeds the in-game PC, the dex only fits in HOME. The National dex
+  outgrows the PC in Diamond/Pearl, Platinum and HeartGold/SoulSilver (21 boxes
+  of 18), Black/White and Black 2/White 2 (27 of 24) and Sun/Moon and Ultra
+  Sun/Ultra Moon (34 and 35 of 32). Gold/Silver/Crystal's fills all 14.
+- **Generations I to VII are unverified** too, and have no how-to-get tags.

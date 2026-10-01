@@ -58,6 +58,36 @@
       ]
     }
   },
+  "form_groups": {
+    "_comment": "Regional forms by the game that introduced them, so an exclusion can name a whole set as \"@<group>\". A game older than a group can hold none of it.",
+    "alola": [
+      "rattata-alola", "raticate-alola", "raichu-alola",
+      "sandshrew-alola", "sandslash-alola", "vulpix-alola", "ninetales-alola",
+      "diglett-alola", "dugtrio-alola", "meowth-alola", "persian-alola",
+      "geodude-alola", "graveler-alola", "golem-alola", "grimer-alola", "muk-alola",
+      "exeggutor-alola", "marowak-alola"
+    ],
+    "galar": [
+      "meowth-galar", "ponyta-galar", "rapidash-galar",
+      "slowpoke-galar", "slowbro-galar", "slowking-galar", "farfetchd-galar",
+      "weezing-galar", "mr-mime-galar", "corsola-galar",
+      "zigzagoon-galar", "linoone-galar", "darumaka-galar", "darmanitan-galar-standard",
+      "yamask-galar", "stunfisk-galar",
+      "articuno-galar", "zapdos-galar", "moltres-galar"
+    ],
+    "hisui": [
+      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
+      "typhlosion-hisui", "samurott-hisui", "decidueye-hisui",
+      "qwilfish-hisui", "sneasel-hisui", "lilligant-hisui",
+      "sliggoo-hisui", "goodra-hisui", "avalugg-hisui",
+      "zorua-hisui", "zoroark-hisui", "braviary-hisui",
+      "basculin-white-striped"
+    ],
+    "paldea": [
+      "wooper-paldea",
+      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed"
+    ]
+  },
   "game_exclusions": {
     "_comment": "Forms a game's save cannot hold, keyed by game. A form counts wherever it can be caught, bred or moved in through HOME; each game's own data flags which forms it holds (PKHeX personal tables, IsPresentInGame; https://github.com/kwsch/PKHeX by kwsch). See docs/research.md.",
     "scarlet-violet": ["arceus-unknown", "eternatus-eternamax"],
@@ -75,76 +105,74 @@
       "zorua", "zoroark", "braviary",
       "basculin-red-striped", "basculin-blue-striped"
     ],
-    "sword-shield": [
-      "growlithe-hisui", "arcanine-hisui",
-      "voltorb-hisui", "electrode-hisui",
-      "typhlosion-hisui", "samurott-hisui", "decidueye-hisui",
-      "qwilfish-hisui", "sneasel-hisui", "lilligant-hisui",
-      "sliggoo-hisui", "goodra-hisui", "avalugg-hisui",
-      "zorua-hisui", "zoroark-hisui", "braviary-hisui",
-      "basculin-white-striped",
-      "wooper-paldea",
-      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed"
-    ],
+    "sword-shield": ["@hisui", "@paldea"],
     "brilliant-diamond-shining-pearl": [
-      "rattata-alola", "raticate-alola", "raichu-alola",
-      "sandshrew-alola", "sandslash-alola", "vulpix-alola", "ninetales-alola",
-      "diglett-alola", "dugtrio-alola", "meowth-alola", "persian-alola",
-      "geodude-alola", "graveler-alola", "golem-alola", "grimer-alola", "muk-alola",
-      "exeggutor-alola", "marowak-alola",
-      "meowth-galar", "ponyta-galar", "rapidash-galar",
-      "slowpoke-galar", "slowbro-galar", "slowking-galar", "farfetchd-galar",
-      "weezing-galar", "mr-mime-galar", "corsola-galar",
-      "zigzagoon-galar", "linoone-galar",
-      "articuno-galar", "zapdos-galar", "moltres-galar",
-      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
-      "typhlosion-hisui", "qwilfish-hisui", "sneasel-hisui",
-      "wooper-paldea",
-      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed",
+      "@alola", "@galar", "@hisui", "@paldea",
       "dialga-origin", "palkia-origin", "arceus-unknown"
     ],
-    "lets-go": [
-      "meowth-galar", "ponyta-galar", "rapidash-galar",
-      "slowpoke-galar", "slowbro-galar", "farfetchd-galar",
-      "weezing-galar", "mr-mime-galar",
-      "articuno-galar", "zapdos-galar", "moltres-galar",
-      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
-      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed"
+    "lets-go": ["@galar", "@hisui", "@paldea"],
+    "ultra-sun-ultra-moon": [
+      "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "magearna-original"
     ],
-    "firered-leafgreen": [
-      "rattata-alola", "raticate-alola", "raichu-alola",
-      "sandshrew-alola", "sandslash-alola", "vulpix-alola", "ninetales-alola",
-      "diglett-alola", "dugtrio-alola", "meowth-alola", "persian-alola",
-      "geodude-alola", "graveler-alola", "golem-alola", "grimer-alola", "muk-alola",
-      "exeggutor-alola", "marowak-alola",
-      "meowth-galar", "ponyta-galar", "rapidash-galar",
-      "slowpoke-galar", "slowbro-galar", "slowking-galar", "farfetchd-galar",
-      "weezing-galar", "mr-mime-galar", "corsola-galar",
-      "zigzagoon-galar", "linoone-galar",
-      "articuno-galar", "zapdos-galar", "moltres-galar",
-      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
-      "typhlosion-hisui", "qwilfish-hisui", "sneasel-hisui",
-      "wooper-paldea",
-      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed",
-      "deoxys-normal", "deoxys-speed"
+    "sun-moon": [
+      "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "magearna-original",
+      "mothim-sandy", "mothim-trash", "lycanroc-dusk", "necrozma-dusk", "necrozma-dawn"
     ],
+    "omega-ruby-alpha-sapphire": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown",
+      "mothim-sandy", "mothim-trash", "zygarde-10"
+    ],
+    "x-y": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown",
+      "mothim-sandy", "mothim-trash", "zygarde-10", "hoopa-unbound"
+    ],
+    "black-2-white-2": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "arceus-fairy",
+      "mothim-sandy", "mothim-trash"
+    ],
+    "black-white": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "arceus-fairy",
+      "mothim-sandy", "mothim-trash",
+      "tornadus-therian", "thundurus-therian", "landorus-therian",
+      "kyurem-black", "kyurem-white", "keldeo-resolute"
+    ],
+    "heartgold-soulsilver": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "arceus-fairy",
+      "mothim-sandy", "mothim-trash"
+    ],
+    "platinum": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "arceus-fairy",
+      "mothim-sandy", "mothim-trash"
+    ],
+    "diamond-pearl": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "dialga-origin", "palkia-origin", "arceus-unknown", "arceus-fairy",
+      "mothim-sandy", "mothim-trash",
+      "rotom-heat", "rotom-wash", "rotom-frost", "rotom-fan", "rotom-mow",
+      "giratina-origin", "shaymin-sky"
+    ],
+    "emerald": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "deoxys-normal", "deoxys-attack", "deoxys-defense"
+    ],
+    "firered-leafgreen": ["@alola", "@galar", "@hisui", "@paldea", "deoxys-normal", "deoxys-speed"],
     "ruby-sapphire": [
-      "rattata-alola", "raticate-alola", "raichu-alola",
-      "sandshrew-alola", "sandslash-alola", "vulpix-alola", "ninetales-alola",
-      "diglett-alola", "dugtrio-alola", "meowth-alola", "persian-alola",
-      "geodude-alola", "graveler-alola", "golem-alola", "grimer-alola", "muk-alola",
-      "exeggutor-alola", "marowak-alola",
-      "meowth-galar", "ponyta-galar", "rapidash-galar",
-      "slowpoke-galar", "slowbro-galar", "slowking-galar", "farfetchd-galar",
-      "weezing-galar", "mr-mime-galar", "corsola-galar",
-      "zigzagoon-galar", "linoone-galar",
-      "articuno-galar", "zapdos-galar", "moltres-galar",
-      "growlithe-hisui", "arcanine-hisui", "voltorb-hisui", "electrode-hisui",
-      "typhlosion-hisui", "qwilfish-hisui", "sneasel-hisui",
-      "wooper-paldea",
-      "tauros-paldea-combat-breed", "tauros-paldea-blaze-breed", "tauros-paldea-aqua-breed",
+      "@alola", "@galar", "@hisui", "@paldea",
       "deoxys-attack", "deoxys-defense", "deoxys-speed"
     ],
+    "gold-silver-crystal": [
+      "@alola", "@galar", "@hisui", "@paldea",
+      "unown-exclamation", "unown-question"
+    ],
+    "red-blue-yellow": ["@alola", "@galar", "@hisui", "@paldea"],
     "home": [
       "arceus-bug", "arceus-dark", "arceus-dragon", "arceus-electric", "arceus-fighting",
       "arceus-fire", "arceus-flying", "arceus-ghost", "arceus-grass", "arceus-ground",
@@ -161,7 +189,17 @@
     ]
   },
   "game_inclusions": {
-    "_comment": "Varieties and forms a game holds that the exclusions above drop everywhere else, keyed by game. HOME stores Pikachu's eight caps (event gifts moved up from Sun/Moon and Sword/Shield) and Eternal Flower Floette from Legends Z-A, beside its dex number. See docs/research.md.",
+    "_comment": "Varieties and forms a game holds that the exclusions above drop everywhere else, keyed by game. HOME stores Pikachu's eight caps (event gifts moved up from Sun/Moon and Sword/Shield) and Eternal Flower Floette from Legends Z-A, beside its dex number. Sun/Moon and Ultra Sun/Ultra Moon hold the caps of their own events, HeartGold/SoulSilver Spiky-eared Pichu, and Omega Ruby/Alpha Sapphire its one Cosplay Pikachu. See docs/research.md.",
+    "sun-moon": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap"
+    ],
+    "ultra-sun-ultra-moon": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap"
+    ],
+    "omega-ruby-alpha-sapphire": ["pikachu-cosplay"],
+    "heartgold-soulsilver": ["pichu-spiky-eared"],
     "home": [
       "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
       "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap", "pikachu-world-cap",
@@ -170,6 +208,18 @@
   },
   "gifts": {
     "_comment": "Forms a game holds that only ever came from an event distribution, keyed by game. They stay in the catalogue behind the Event gifts setting.",
+    "sun-moon": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap", "vivillon-fancy", "vivillon-poke-ball"
+    ],
+    "ultra-sun-ultra-moon": [
+      "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
+      "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap",
+      "vivillon-fancy", "vivillon-poke-ball"
+    ],
+    "omega-ruby-alpha-sapphire": ["vivillon-fancy", "vivillon-poke-ball"],
+    "x-y": ["vivillon-fancy", "vivillon-poke-ball"],
+    "heartgold-soulsilver": ["pichu-spiky-eared"],
     "home": [
       "pikachu-original-cap", "pikachu-hoenn-cap", "pikachu-sinnoh-cap", "pikachu-unova-cap",
       "pikachu-kalos-cap", "pikachu-alola-cap", "pikachu-partner-cap", "pikachu-world-cap"
@@ -244,7 +294,9 @@
   },
   "no_gender_differences": {
     "_comment": "Games that draw a species' male and female alike. Gender differences in sprites began in Generation IV.",
-    "games": ["firered-leafgreen", "ruby-sapphire"]
+    "games": [
+      "emerald", "firered-leafgreen", "ruby-sapphire", "gold-silver-crystal", "red-blue-yellow"
+    ]
   },
   "reducible_sets": {
     "_comment": "Sets large enough that collecting all of them is a real decision, so the player can dial them down. Everything else is all-or-nothing on purpose: Furfrou's 10 and Minior's 7 are small enough to just collect. Rank 0 is kept at every level, rank 1 survives 'reduced', rank 2 needs 'all'.",

@@ -1,4 +1,11 @@
-import type { Catalog, CatalogSection, Entry, GameId, ReduceLevel } from "./catalog";
+import {
+  boxSizeOf,
+  type Catalog,
+  type CatalogSection,
+  type Entry,
+  type GameId,
+  type ReduceLevel,
+} from "./catalog";
 
 /** A player's choices for one game. Stored per game, so keep the shape stable. */
 export interface Settings {
@@ -71,8 +78,8 @@ export function sectionsOf(catalog: Catalog, s: Pick<Settings, "national_dex">):
 
 export const BOX_SIZE = 30;
 
-export const boxOf = (position: number) => Math.floor((position - 1) / BOX_SIZE) + 1;
-export const slotOf = (position: number) => ((position - 1) % BOX_SIZE) + 1;
+export const boxOf = (position: number, size = BOX_SIZE) => Math.floor((position - 1) / size) + 1;
+export const slotOf = (position: number, size = BOX_SIZE) => ((position - 1) % size) + 1;
 
 export interface PlacedEntry extends Entry {
   dex: string;
@@ -99,6 +106,8 @@ export interface Layout {
   entries: PlacedEntry[];
   /** The last box anything reaches. */
   boxes: number;
+  /** Slots in one box: 30, or 20 in Generations I and II. */
+  box_size: number;
 }
 
 /**
@@ -107,6 +116,9 @@ export interface Layout {
 export function computeLayout(catalog: Catalog, s: Settings): Layout {
   const entries: PlacedEntry[] = [];
   const sections: Section[] = [];
+  const size = boxSizeOf(catalog.game);
+  const box = (position: number) => boxOf(position, size);
+  const slot = (position: number) => slotOf(position, size);
   let cursor = 0;
 
   for (const { dex, label, entries: candidates } of sectionsOf(catalog, s)) {
@@ -114,7 +126,7 @@ export function computeLayout(catalog: Catalog, s: Settings): Layout {
     for (const entry of candidates) {
       if (!includes(entry, s)) continue;
       cursor += 1;
-      entries.push({ ...entry, dex, position: cursor, box: boxOf(cursor), slot: slotOf(cursor) });
+      entries.push({ ...entry, dex, position: cursor, box: box(cursor), slot: slot(cursor) });
     }
     const count = cursor - start + 1;
     sections.push({
@@ -122,17 +134,23 @@ export function computeLayout(catalog: Catalog, s: Settings): Layout {
       label,
       entries: count,
       start_position: start,
-      start_box: boxOf(start),
-      start_slot: slotOf(start),
+      start_box: box(start),
+      start_slot: slot(start),
       end_position: cursor,
-      end_box: count ? boxOf(cursor) : boxOf(start),
-      end_slot: count ? slotOf(cursor) : 0,
+      end_box: count ? box(cursor) : box(start),
+      end_slot: count ? slot(cursor) : 0,
     });
-    cursor = Math.ceil(cursor / BOX_SIZE) * BOX_SIZE;
+    cursor = Math.ceil(cursor / size) * size;
   }
 
   const last = sections[sections.length - 1];
-  return { game: catalog.game, sections, entries, boxes: Math.max(1, last?.end_box ?? 1) };
+  return {
+    game: catalog.game,
+    sections,
+    entries,
+    boxes: Math.max(1, last?.end_box ?? 1),
+    box_size: size,
+  };
 }
 
 /** Every entry in one box, keyed by slot. */
@@ -170,7 +188,6 @@ export const runOf = (layout: Layout, entry: PlacedEntry) =>
 
 /** 6 wide, as the games and HOME on Switch draw a box. */
 export const BOX_WIDTH = 6;
-export const BOX_ROWS = BOX_SIZE / BOX_WIDTH;
 
 export const gridCoords = (slot: number) => ({
   row: Math.floor((slot - 1) / BOX_WIDTH) + 1,

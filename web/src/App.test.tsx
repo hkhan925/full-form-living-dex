@@ -179,9 +179,14 @@ describe("paging with the wheel and the arrow keys", () => {
       "Gen IX",
       "Gen VIII",
       "Gen VII",
+      "Gen VI",
+      "Gen V",
+      "Gen IV",
       "Gen III",
+      "Gen II",
+      "Gen I",
     ]);
-    expect(sheet.querySelectorAll(".sheet__tile")).toHaveLength(9);
+    expect(sheet.querySelectorAll(".sheet__tile")).toHaveLength(21);
     expect(sheet.querySelector(".sheet__gen")!.getAttribute("aria-label")).toBe("Pokémon HOME");
     expect(screen.getByRole("button", { name: "Legends Z-A" }).getAttribute("aria-current")).toBe(
       "true",

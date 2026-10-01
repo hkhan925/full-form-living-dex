@@ -17,6 +17,12 @@ def _load():
     global _rules
     if _rules is None:
         _rules = _strip_comments(json.loads(RULES.read_text("utf-8")))
+        # An exclusion "@alola" stands for every form in that group.
+        groups = _rules["form_groups"]
+        for game, forms in _rules["game_exclusions"].items():
+            _rules["game_exclusions"][game] = [
+                f for name in forms for f in (groups[name[1:]] if name[0] == "@" else [name])
+            ]
     return _rules
 
 
