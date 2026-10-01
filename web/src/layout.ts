@@ -148,20 +148,25 @@ export const sectionOf = (layout: Layout, box: number) =>
 
 /**
  * The box's dex and the numbers it holds, "Paldea 031–058", to name the box
- * in the game. Unnumbered and appendix entries (kept after the sequence) don't
- * widen it.
+ * in the game.
  */
 export function boxLabel(layout: Layout, box: number): string | undefined {
   const section = sectionOf(layout, box);
   if (!section) return undefined;
+  return [section.label, dexRange(layout, box)].filter(Boolean).join(" ");
+}
+
+/** The numbers a box holds, "031–058". Unnumbered and appendix entries (kept
+ * after the sequence) don't widen it. */
+export function dexRange(layout: Layout, box: number): string | undefined {
   const numbers = layout.entries
     .filter((e) => e.box === box && e.dex_no != null && !e.appendix)
     .map((e) => e.dex_no as number);
-  if (!numbers.length) return section.label;
+  if (!numbers.length) return undefined;
   const lo = Math.min(...numbers);
   const hi = Math.max(...numbers);
   const pad = (n: number) => String(n).padStart(3, "0");
-  return `${section.label} ${pad(lo)}${hi === lo ? "" : `–${pad(hi)}`}`;
+  return `${pad(lo)}${hi === lo ? "" : `–${pad(hi)}`}`;
 }
 
 /** Every slot the same species holds in the same dex. */

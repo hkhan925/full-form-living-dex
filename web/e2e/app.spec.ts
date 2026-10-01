@@ -4,8 +4,14 @@ import { expect, type Page, type TestInfo, test } from "@playwright/test";
 // the player sees, so the viewport, except on load where the whole page helps.
 async function snap(page: Page, info: TestInfo, name: string, fullPage = false) {
   // Sprites load lazily; a screenshot with half the box blank shows nothing.
+  // The whole dex holds more than the screen, so only the ones on it count.
   await page.waitForFunction(() =>
-    [...document.images].every((img) => img.complete && img.naturalWidth > 0),
+    [...document.images]
+      .filter((img) => {
+        const { top, bottom } = img.getBoundingClientRect();
+        return img.loading !== "lazy" || (bottom > 0 && top < innerHeight);
+      })
+      .every((img) => img.complete && img.naturalWidth > 0),
   );
   // On a phone a tap scrolls the other half of the page into view, smoothly.
   await page.waitForFunction(
@@ -165,4 +171,20 @@ test("a search this game lacks offers the games that have it", async ({ page }, 
 test("a typo still finds the Pokémon", async ({ page }) => {
   await page.getByPlaceholder("Search a Pokémon").fill("charzard");
   await expect(page.locator(".answer .eyebrow").first()).toContainText("Charizard");
+});
+
+test("the whole dex opens on the box you were on and goes to a slot", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Next box" }).click();
+  await page.getByRole("button", { name: "Whole dex" }).click();
+  await expect(page.locator(".mini")).toHaveCount(16);
+  await expect(page.getByRole("button", { name: /^Box 2, / })).toBeFocused();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+  await snap(page, info, "12-whole-dex");
+
+  await page.locator('[data-box="12"] [data-slot="4"]').click();
+  await expect(boxHeading(page)).toHaveText("Box 12");
+  await expect(page.locator('[data-slot="4"]')).toHaveClass(/cell--focused/);
 });

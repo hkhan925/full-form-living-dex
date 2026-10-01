@@ -6,13 +6,14 @@ interface Options {
   paused: boolean;
   openGames: () => void;
   toggleSettings: () => void;
+  toggleDex: () => void;
 }
 
-/** `/` focuses the search, `G` opens the game sheet and `S` the settings, from
- * anywhere that isn't taking text. */
-export function useShortcuts({ search, paused, openGames, toggleSettings }: Options) {
-  const latest = useRef({ openGames, toggleSettings });
-  latest.current = { openGames, toggleSettings };
+/** `/` focuses the search, `G` opens the game sheet, `S` the settings and `Z`
+ * the whole dex, from anywhere that isn't taking text. */
+export function useShortcuts({ search, paused, openGames, toggleSettings, toggleDex }: Options) {
+  const latest = useRef({ openGames, toggleSettings, toggleDex });
+  latest.current = { openGames, toggleSettings, toggleDex };
 
   useEffect(() => {
     if (paused) return;
@@ -27,6 +28,7 @@ export function useShortcuts({ search, paused, openGames, toggleSettings }: Opti
         search.current?.select();
       } else if (key === "g") latest.current.openGames();
       else if (key === "s") latest.current.toggleSettings();
+      else if (key === "z") latest.current.toggleDex();
       else return;
       event.preventDefault();
     };
