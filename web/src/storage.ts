@@ -91,14 +91,33 @@ export function useTracking() {
   return [tracking, update] as const;
 }
 
+const SHINY_KEY = "livingdex.shiny.v1";
+
+/** Shiny artwork, for every game. Off by default. */
+export function useShiny() {
+  const [shiny, setShiny] = useState(() => read<boolean>(SHINY_KEY) === true);
+  const update = (next: boolean) => {
+    setShiny(next);
+    write(SHINY_KEY, next);
+  };
+  return [shiny, update] as const;
+}
+
 const CAUGHT_KEY = "livingdex.caught.v1";
+const SHINY_CAUGHT_KEY = "livingdex.caught-shiny.v1";
 
 type AllCaught = Partial<Record<GameId, string[]>>;
 
-/** Entry ids marked caught, per game. Ids outlive settings, so a form a setting
- * hides keeps its mark. */
-export function useCaught(game: GameId) {
-  const [all, setAll] = useState<AllCaught>(() => read<AllCaught>(CAUGHT_KEY) ?? {});
+/** Entry ids marked caught, per game, with shiny progress kept apart. Ids
+ * outlive settings, so a form a setting hides keeps its mark. */
+export function useCaught(game: GameId, shiny: boolean) {
+  const normal = useCaughtIn(CAUGHT_KEY, game);
+  const shinies = useCaughtIn(SHINY_CAUGHT_KEY, game);
+  return shiny ? shinies : normal;
+}
+
+function useCaughtIn(key: string, game: GameId) {
+  const [all, setAll] = useState<AllCaught>(() => read<AllCaught>(key) ?? {});
   const stored = all[game];
   const caught = useMemo(() => new Set(stored ?? []), [stored]);
 
@@ -108,7 +127,7 @@ export function useCaught(game: GameId) {
       if (ids.has(id)) ids.delete(id);
       else ids.add(id);
       const next = { ...prev, [game]: [...ids] };
-      write(CAUGHT_KEY, next);
+      write(key, next);
       return next;
     });
   return [caught, toggle] as const;

@@ -997,3 +997,49 @@ describe("tracking what is caught", () => {
     expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
   });
 });
+
+describe("shiny", () => {
+  const cell = (slot: number) => screen.getByLabelText(new RegExp(`, slot ${slot}(, caught)?$`));
+  const sprite = (slot: number) => cell(slot).querySelector("img")!.getAttribute("src");
+
+  function setShiny() {
+    fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
+    fireEvent.click(screen.getByLabelText(/Shiny/));
+    fireEvent.click(screen.getByLabelText("Close settings"));
+  }
+
+  it("draws every slot with its shiny artwork, in the same place", async () => {
+    await ready();
+    const name = cell(1).getAttribute("aria-label");
+    expect(sprite(1)).not.toMatch(/^\/sprites\/shiny\//);
+
+    setShiny();
+    expect(sprite(1)).toMatch(/^\/sprites\/shiny\//);
+    expect(cell(1).getAttribute("aria-label")).toBe(name);
+
+    cleanup();
+    await ready();
+    expect(sprite(1)).toMatch(/^\/sprites\/shiny\//);
+  });
+
+  it("keeps shiny marks apart from the others", async () => {
+    await ready();
+    fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
+    fireEvent.click(screen.getByLabelText(/Track caught/));
+    fireEvent.click(screen.getByLabelText("Close settings"));
+    clickCell(cell(1));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught");
+
+    setShiny();
+    expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
+    clickCell(cell(2));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    expect(cell(2).getAttribute("aria-label")).toMatch(/, caught$/);
+    expect(cell(1).getAttribute("aria-label")).not.toMatch(/, caught$/);
+
+    setShiny();
+    expect(cell(1).getAttribute("aria-label")).toMatch(/, caught$/);
+    expect(cell(2).getAttribute("aria-label")).not.toMatch(/, caught$/);
+  });
+});

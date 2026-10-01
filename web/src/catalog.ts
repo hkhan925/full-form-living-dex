@@ -24,6 +24,8 @@ export interface Entry {
   display_name: string;
   /** Under web/public, e.g. "/sprites/other-official-artwork-722.webp". */
   sprite: string;
+  /** The same picture shiny, under /sprites/shiny/. Fetched only while shown. */
+  shiny: string;
   /** Null for a species no dex of the game numbers (`undexed`). */
   dex_no: number | null;
   /** A legendary's second and later forms. */

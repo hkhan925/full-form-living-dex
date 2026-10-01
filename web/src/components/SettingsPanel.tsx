@@ -17,6 +17,8 @@ interface Props {
   onTheme: (theme: Theme) => void;
   tracking: Tracking;
   onTracking: (next: Tracking) => void;
+  shiny: boolean;
+  onShiny: (on: boolean) => void;
   layout: Layout;
   /** Null unless caught tracking is on. */
   caught: ReadonlySet<string> | null;
@@ -35,6 +37,8 @@ export function SettingsPanel({
   onTheme,
   tracking,
   onTracking,
+  shiny,
+  onShiny,
   layout,
   caught,
 }: Props) {
@@ -259,6 +263,7 @@ export function SettingsPanel({
             theme,
             onTheme,
           )}
+          {toggle(shiny, onShiny, "Shiny", "", "")}
           {toggle(
             tracking.on,
             (on) => onTracking({ ...tracking, on }),
