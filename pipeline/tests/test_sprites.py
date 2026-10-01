@@ -29,10 +29,13 @@ def test_no_sprite_file_is_orphaned(catalogs):
     assert not orphans, orphans[:5]
 
 
-def test_every_entry_has_its_own_shiny_copy(catalogs):
+def test_every_entry_has_its_own_shiny_copy_unless_it_is_never_shiny(catalogs):
     for c in catalogs.values():
         for e in entries(c):
-            assert e["shiny"] == "/sprites/shiny/" + e["sprite"].removeprefix("/sprites/")
+            if e.get("never_shiny"):
+                assert e["shiny"] == e["sprite"]
+            else:
+                assert e["shiny"] == "/sprites/shiny/" + e["sprite"].removeprefix("/sprites/")
 
 
 def test_every_override_has_a_shiny_stand_in():

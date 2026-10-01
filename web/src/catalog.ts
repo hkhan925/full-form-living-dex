@@ -24,7 +24,8 @@ export interface Entry {
   display_name: string;
   /** Under web/public, e.g. "/sprites/other-official-artwork-722.webp". */
   sprite: string;
-  /** The same picture shiny, under /sprites/shiny/. Fetched only while shown. */
+  /** The same picture shiny, under /sprites/shiny/. Fetched only while shown. The
+   * usual picture for a form that is `never_shiny`. */
   shiny: string;
   /** Null for a species no dex of the game numbers (`undexed`). */
   dex_no: number | null;
@@ -36,6 +37,8 @@ export interface Entry {
   outside?: true;
   /** How the game itself gives this form, where its encounter tables say. */
   how?: How[];
+  /** No legal shiny exists for what this game's save can hold. */
+  never_shiny?: true;
   /** Only ever given at an event (Pikachu's caps in HOME). */
   gift?: true;
   /** No dex of the game numbers it; placed after its evolution family. */

@@ -1,8 +1,8 @@
-"""Accessors for rules.json: facts about what each game contains."""
+"""Accessors for rules.json and never_shiny.json: facts about what each game contains."""
 
 import json
 
-from .paths import RULES
+from .paths import NEVER_SHINY, RULES
 
 _rules = None
 
@@ -103,3 +103,17 @@ def undexed_legendaries(game):
 def changes_form(species):
     """True if the Pokémon switches between its forms in any game that holds it."""
     return species in _load()["form_changes"]["species"]
+
+
+_never_shiny = None
+
+
+def never_shiny(game, form):
+    """No legal shiny of the form exists for the game's save (never_shiny.json)."""
+    global _never_shiny
+    if _never_shiny is None:
+        _never_shiny = {
+            g: set(f)
+            for g, f in _strip_comments(json.loads(NEVER_SHINY.read_text("utf-8"))).items()
+        }
+    return form in _never_shiny[game]

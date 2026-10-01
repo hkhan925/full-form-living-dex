@@ -1027,6 +1027,20 @@ describe("shiny", () => {
     expect(sprite(1)).toMatch(/^\/sprites\/shiny\//);
   });
 
+  it("says so where a form is never shiny, and shows it as it is", async () => {
+    await ready();
+    setShiny();
+    search("magearna");
+    await waitFor(() => expect(document.querySelector(".cell--lit")).toBeTruthy());
+    const lit = document.querySelector(".cell--lit")!;
+    expect(lit.querySelector("img")!.getAttribute("src")).not.toMatch(/^\/sprites\/shiny\//);
+    clickCell(lit);
+    expect(document.querySelector(".portrait__dex")!.textContent).toMatch(/· Never shiny$/);
+
+    setShiny();
+    expect(document.querySelector(".portrait__dex")!.textContent).not.toMatch(/Never shiny/);
+  });
+
   it("keeps shiny marks apart from the others", async () => {
     await ready();
     fireEvent.click(screen.getByLabelText("Settings", { selector: "button" }));
