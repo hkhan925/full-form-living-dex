@@ -74,8 +74,20 @@ export type GameId =
   | "legends-arceus"
   | "brilliant-diamond-shining-pearl"
   | "lets-go"
+  | "ultra-sun-ultra-moon"
+  | "sun-moon"
+  | "omega-ruby-alpha-sapphire"
+  | "x-y"
+  | "black-2-white-2"
+  | "black-white"
+  | "heartgold-soulsilver"
+  | "platinum"
+  | "diamond-pearl"
+  | "emerald"
   | "firered-leafgreen"
-  | "ruby-sapphire";
+  | "ruby-sapphire"
+  | "gold-silver-crystal"
+  | "red-blue-yellow";
 
 export interface Game {
   id: GameId;
@@ -84,6 +96,8 @@ export interface Game {
   generation?: string;
   /** One colour token per version, in the order `name` lists them. */
   versions: string[];
+  /** Slots in one PC box, where it isn't 30. */
+  box_size?: number;
 }
 
 /** Newest first, the order the game sheet shows them in. */
@@ -130,6 +144,66 @@ export const GAMES: Game[] = [
     versions: ["pikachu", "eevee"],
   },
   {
+    id: "ultra-sun-ultra-moon",
+    name: "Ultra Sun / Ultra Moon",
+    generation: "VII",
+    versions: ["ultra-sun", "ultra-moon"],
+  },
+  {
+    id: "sun-moon",
+    name: "Sun / Moon",
+    generation: "VII",
+    versions: ["sun", "moon"],
+  },
+  {
+    id: "omega-ruby-alpha-sapphire",
+    name: "Omega Ruby / Alpha Sapphire",
+    generation: "VI",
+    versions: ["omega-ruby", "alpha-sapphire"],
+  },
+  {
+    id: "x-y",
+    name: "X / Y",
+    generation: "VI",
+    versions: ["x", "y"],
+  },
+  {
+    id: "black-2-white-2",
+    name: "Black 2 / White 2",
+    generation: "V",
+    versions: ["black-2", "white-2"],
+  },
+  {
+    id: "black-white",
+    name: "Black / White",
+    generation: "V",
+    versions: ["black", "white"],
+  },
+  {
+    id: "heartgold-soulsilver",
+    name: "HeartGold / SoulSilver",
+    generation: "IV",
+    versions: ["heartgold", "soulsilver"],
+  },
+  {
+    id: "platinum",
+    name: "Platinum",
+    generation: "IV",
+    versions: ["platinum"],
+  },
+  {
+    id: "diamond-pearl",
+    name: "Diamond / Pearl",
+    generation: "IV",
+    versions: ["diamond", "pearl"],
+  },
+  {
+    id: "emerald",
+    name: "Emerald",
+    generation: "III",
+    versions: ["emerald"],
+  },
+  {
     id: "firered-leafgreen",
     name: "FireRed / LeafGreen",
     generation: "III",
@@ -141,7 +215,23 @@ export const GAMES: Game[] = [
     generation: "III",
     versions: ["ruby", "sapphire"],
   },
+  {
+    id: "gold-silver-crystal",
+    name: "Gold / Silver / Crystal",
+    generation: "II",
+    versions: ["gold", "silver", "crystal"],
+    box_size: 20,
+  },
+  {
+    id: "red-blue-yellow",
+    name: "Red / Blue / Yellow",
+    generation: "I",
+    versions: ["red", "blue", "yellow"],
+    box_size: 20,
+  },
 ];
+
+export const boxSizeOf = (game: GameId) => GAMES.find((g) => g.id === game)?.box_size ?? 30;
 
 // One lazily loaded chunk per game.
 const modules = import.meta.glob<{ default: Catalog }>("../../data/catalog/*.json");

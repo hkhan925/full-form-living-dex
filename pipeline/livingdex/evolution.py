@@ -30,9 +30,21 @@ VERSION_GROUPS = {
     # Upstream has no BDSP rows; the remake keeps Diamond/Pearl's methods.
     "brilliant-diamond-shining-pearl": ("brilliant-diamond-and-shining-pearl", "diamond-pearl"),
     "lets-go": ("lets-go-pikachu-lets-go-eevee",),
-    # Upstream marks Gen III methods on whichever of its games had them first.
+    "ultra-sun-ultra-moon": ("ultra-sun-ultra-moon", "sun-moon"),
+    "sun-moon": ("sun-moon", "ultra-sun-ultra-moon"),
+    "omega-ruby-alpha-sapphire": ("omega-ruby-alpha-sapphire", "x-y"),
+    "x-y": ("x-y", "omega-ruby-alpha-sapphire"),
+    "black-2-white-2": ("black-2-white-2", "black-white"),
+    "black-white": ("black-white", "black-2-white-2"),
+    "heartgold-soulsilver": ("heartgold-soulsilver", "platinum", "diamond-pearl"),
+    "platinum": ("platinum", "diamond-pearl", "heartgold-soulsilver"),
+    "diamond-pearl": ("diamond-pearl", "platinum", "heartgold-soulsilver"),
+    # Upstream marks older methods on whichever game of a generation had them first.
+    "emerald": ("emerald", "ruby-sapphire", "firered-leafgreen"),
     "firered-leafgreen": ("firered-leafgreen", "ruby-sapphire", "emerald"),
     "ruby-sapphire": ("ruby-sapphire", "emerald", "firered-leafgreen"),
+    "gold-silver-crystal": ("gold-silver", "crystal"),
+    "red-blue-yellow": ("red-blue", "yellow"),
     # HOME evolves nothing, so it shows each edge's current method.
     "home": (),
 }

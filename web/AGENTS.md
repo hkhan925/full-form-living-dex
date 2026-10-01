@@ -6,7 +6,7 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 
 | | |
 |---|---|
-| `catalog.ts` | Catalogue types, `GAMES` (names, generation, version colours), lazy loading. |
+| `catalog.ts` | Catalogue types, `GAMES` (names, generation, version colours, box size), lazy loading. |
 | `layout.ts` | Settings, `includes`, `computeLayout`, box and grid arithmetic. The only place positions are computed. |
 | `search.ts` | Name and dex-number search, grouped by species and dex; typo tolerance, and the other games a search that finds nothing lands in. |
 | `evolution.ts` | Loads the game's `data/evolutions/<game>.json` on first use; lines and stages. |

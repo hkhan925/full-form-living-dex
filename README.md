@@ -25,12 +25,27 @@ whole box so you can match it against the one on your screen.
 | Legends Arceus | Hisui 344 | 344 | 12 |
 | Brilliant Diamond / Shining Pearl | Sinnoh 240, or National 627 | 240 | 8 |
 | Let's Go Pikachu / Eevee | Kanto 194 | 194 | 7 |
+| Ultra Sun / Ultra Moon | Alola 496, or National 1026 | 496 | 17 |
+| Sun / Moon | Alola 363, or National 1018 | 363 | 13 |
+| Omega Ruby / Alpha Sapphire | Hoenn 253, or National 910 | 253 | 9 |
+| X / Y | Central Kalos 226 · Coastal Kalos 169 · Mountain Kalos 184, or National 909 | 579 | 21 |
+| Black 2 / White 2 | Unova 334, or National 791 | 334 | 12 |
+| Black / White | Unova 166, or National 791 | 166 | 6 |
+| HeartGold / SoulSilver | Johto 331, or National 625 | 331 | 12 |
+| Platinum | Sinnoh 313, or National 625 | 313 | 11 |
+| Diamond / Pearl | Sinnoh 238, or National 620 | 238 | 8 |
+| Emerald | Hoenn 202, or National 413 | 202 | 7 |
 | FireRed / LeafGreen | Kanto 151, or National 413 | 151 | 6 |
 | Ruby / Sapphire | Hoenn 202, or National 413 | 202 | 7 |
+| Gold / Silver / Crystal | Johto 276, or National 276 | 276 | 14 |
+| Red / Blue / Yellow | Kanto 151 | 151 | 8 |
 
 Counts use the default settings. Brilliant Diamond / Shining Pearl shows the Sinnoh dex until the
 **National dex** setting swaps in all 493 species (21 boxes). FireRed / LeafGreen and
-Ruby / Sapphire work the same way, with all 386 species (14 boxes).
+Ruby / Sapphire work the same way, with all 386 species (14 boxes), and so does every
+older game: its regional dex by default, and every species up to its own last one
+behind the setting. Gold / Silver / Crystal and Red / Blue / Yellow count boxes of
+20, as their PCs do.
 
 ## Using it
 

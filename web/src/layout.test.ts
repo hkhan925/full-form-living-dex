@@ -93,8 +93,20 @@ describe("settings", () => {
       ["legends-arceus", 344],
       ["brilliant-diamond-shining-pearl", 240],
       ["lets-go", 194],
+      ["ultra-sun-ultra-moon", 496],
+      ["sun-moon", 363],
+      ["omega-ruby-alpha-sapphire", 253],
+      ["x-y", 579],
+      ["black-2-white-2", 334],
+      ["black-white", 166],
+      ["heartgold-soulsilver", 331],
+      ["platinum", 313],
+      ["diamond-pearl", 238],
+      ["emerald", 202],
       ["firered-leafgreen", 151],
       ["ruby-sapphire", 202],
+      ["gold-silver-crystal", 276],
+      ["red-blue-yellow", 151],
       ["home", 1366],
     ]);
   });
@@ -149,6 +161,78 @@ describe("settings", () => {
         .entries.filter((e) => e.species === "deoxys")
         .map((e) => e.form),
     ).toEqual(["deoxys-attack", "deoxys-defense"]);
+  });
+
+  it("stop each older National dex at its own last species", () => {
+    const last = {
+      "ultra-sun-ultra-moon": [807, "zeraora"],
+      "sun-moon": [802, "marshadow"],
+      "omega-ruby-alpha-sapphire": [721, "volcanion"],
+      "x-y": [721, "volcanion"],
+      "black-2-white-2": [649, "genesect"],
+      "black-white": [649, "genesect"],
+      "heartgold-soulsilver": [493, "arceus"],
+      platinum: [493, "arceus"],
+      "diamond-pearl": [493, "arceus"],
+      emerald: [386, "deoxys"],
+      "gold-silver-crystal": [251, "celebi"],
+    } as const;
+    for (const [game, [species, final]] of Object.entries(last)) {
+      const national = layout(game as GameId, { national_dex: true });
+      expect(national.sections.map((s) => s.label)).toEqual(["National"]);
+      expect(new Set(national.entries.map((e) => e.species)).size).toBe(species);
+      expect(national.entries.at(-1)?.species).toBe(final);
+    }
+    expect(layout("x-y").sections.map((s) => s.label)).toEqual([
+      "Central Kalos",
+      "Coastal Kalos",
+      "Mountain Kalos",
+    ]);
+  });
+
+  it("give Generations I and II 20-slot boxes and no gender differences", () => {
+    for (const game of ["red-blue-yellow", "gold-silver-crystal"] as const) {
+      const l = layout(game);
+      expect(l.box_size).toBe(20);
+      expect(l.entries.some((e) => e.gender)).toBe(false);
+    }
+    expect(layout("red-blue-yellow").entries.at(-1)).toMatchObject({
+      species: "mew",
+      box: 8,
+      slot: 11,
+    });
+    // Unown's ! and ? came in Generation III; the National dex fills 14 boxes of the 14.
+    const gsc = layout("gold-silver-crystal", { national_dex: true });
+    expect(count(gsc, "unown")).toBe(26);
+    expect(gsc.boxes).toBe(14);
+    expect(layout("legends-za").box_size).toBe(30);
+  });
+
+  it("hold the forms each older game has, and only those", () => {
+    const forms = (game: GameId, species: string, s: Partial<Settings> = {}) =>
+      layout(game, { national_dex: true, legendary_forms: "all", gifts: true, ...s })
+        .entries.filter((e) => e.species === species)
+        .map((e) => e.form);
+    expect(forms("emerald", "deoxys")).toEqual(["deoxys-speed"]);
+    expect(forms("diamond-pearl", "rotom")).toEqual(["rotom"]);
+    expect(forms("platinum", "rotom")).toHaveLength(6);
+    expect(forms("diamond-pearl", "arceus")).toHaveLength(17);
+    expect(forms("x-y", "arceus")).toContain("arceus-fairy");
+    expect(forms("black-white", "kyurem")).toEqual(["kyurem"]);
+    expect(forms("black-2-white-2", "kyurem")).toEqual(["kyurem", "kyurem-black", "kyurem-white"]);
+    expect(forms("x-y", "hoopa")).toEqual(["hoopa"]);
+    expect(forms("sun-moon", "lycanroc")).toEqual(["lycanroc-midday", "lycanroc-midnight"]);
+    expect(forms("ultra-sun-ultra-moon", "necrozma")).toEqual([
+      "necrozma",
+      "necrozma-dusk",
+      "necrozma-dawn",
+    ]);
+    expect(forms("omega-ruby-alpha-sapphire", "pikachu")).toContain("pikachu-cosplay");
+    expect(forms("x-y", "pikachu")).not.toContain("pikachu-cosplay");
+    // Spiky-eared Pichu came only through an event, so it waits for the setting.
+    expect(forms("heartgold-soulsilver", "pichu")).toEqual(["pichu", "pichu-spiky-eared"]);
+    expect(forms("heartgold-soulsilver", "pichu", { gifts: false })).toEqual(["pichu"]);
+    expect(forms("black-white", "pichu")).toEqual(["pichu"]);
   });
 
   it("dial the large form sets down", () => {
@@ -263,7 +347,10 @@ describe.each(GAME_IDS)("%s under every setting", (game) => {
       expect(numbered).toEqual([...numbered].sort((a, b) => a - b));
     }
     for (const e of l.entries)
-      expect([e.box, e.slot]).toEqual([boxOf(e.position), slotOf(e.position)]);
+      expect([e.box, e.slot]).toEqual([
+        boxOf(e.position, l.box_size),
+        slotOf(e.position, l.box_size),
+      ]);
     expect(new Set(l.entries.map((e) => e.id)).size).toBe(l.entries.length);
   });
 });

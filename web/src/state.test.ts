@@ -133,6 +133,15 @@ describe("the arrow keys in the box", () => {
     expect(move(run({ type: "pointAt", slot: 13 }), -1, 0)).toMatchObject({ box: 1, cursor: 13 });
   });
 
+  it("keep to the short last row of a 20-slot box", () => {
+    const gen1 = computeLayout(CATALOGS["red-blue-yellow"], defaultSettings());
+    const step = (state: AppState, dx: number, dy: number) =>
+      reduce(state, { type: "moveCursor", dx, dy, layout: gen1 });
+    expect(step(run({ type: "pointAt", slot: 14 }), 0, 1).cursor).toBe(20);
+    expect(step(run({ type: "pointAt", slot: 15 }), 0, 1).cursor).toBe(15);
+    expect(step(run({ type: "pointAt", slot: 20 }), 1, 0)).toMatchObject({ box: 2, cursor: 19 });
+  });
+
   it("start from the slot tapped or picked", () => {
     expect(run({ type: "tapSlot", entry }).cursor).toBe(entry.slot);
     expect(run({ type: "selectEntry", entry, layout }).cursor).toBe(entry.slot);

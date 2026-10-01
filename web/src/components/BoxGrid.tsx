@@ -77,7 +77,7 @@ export function BoxGrid({
 
   const contents = boxContents(layout, box);
   const section = sectionOf(layout, box);
-  const slots = Array.from({ length: 30 }, (_, i) => i + 1);
+  const slots = Array.from({ length: layout.box_size }, (_, i) => i + 1);
 
   // Dim the rest of a box that holds a match; a box without one stays as is.
   const matchesHere = hit != null && [...contents.values()].some((e) => hit.has(e.position));
@@ -119,7 +119,7 @@ export function BoxGrid({
               ? "empty"
               : caughtHere != null
                 ? `${caughtHere} / ${contents.size} caught`
-                : `${contents.size} / 30 filled`}
+                : `${contents.size} / ${layout.box_size} filled`}
           </span>
         </div>
         <div className="box__nav">
