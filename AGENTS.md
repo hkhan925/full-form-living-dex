@@ -27,7 +27,7 @@ how to run it; this file covers what you need to change it safely.
   save can hold it, however it gets there (caught, bred, or moved in through
   HOME). An entry in `rules.json` `game_exclusions` comes from the game's own
   data (its personal table as [PKHeX](https://github.com/kwsch/PKHeX) reads it), and one in `game_forms` from a finished dex, never from PokéAPI or
-  guesswork.
+  guesswork. `pipeline/never_shiny.json` is PKHeX's encounter search too.
 - **Positions are computed in one place**, `computeLayout` in
   `web/src/layout.ts`. Catalogues hold no positions.
 - **The Legends Z-A landmarks are ground truth.** They were checked slot by slot

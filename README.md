@@ -82,7 +82,9 @@ behind the setting. Gold / Silver / Crystal and Red / Blue / Yellow count boxes 
   shiny artwork and the boxes stay the same. Caught marks made while it's on are
   a separate shiny tally, so a shiny dex and a regular one don't mix. The female
   Pyroar, Frillish, Jellicent and Unfezant show their shiny HOME render, as no
-  shiny artwork of them can be fetched.
+  shiny artwork of them can be fetched. A form that can't be shiny in that game
+  at all (Pecharunt, Pikachu's caps, Arceus before X / Y) keeps its usual
+  picture, and its details say *Never shiny*.
 - **Take the list elsewhere** with *Checklist* in settings: *CSV* downloads the
   game's slots under your settings (box, slot, dex, number, name, form, and
   caught when tracking) for a spreadsheet, and *Print* prints them box by box

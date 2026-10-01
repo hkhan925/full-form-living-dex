@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import type { GameId } from "../catalog";
 import { type Evolutions, lineOf, loadEvolutions } from "../evolution";
 import { bulbapediaUrl, formLabel, howLabels, plural } from "../format";
@@ -6,7 +6,7 @@ import { type Layout, type PlacedEntry, runOf } from "../layout";
 import { EvolutionLine } from "./EvolutionLine";
 import { FormLabel } from "./FormLabel";
 import { CheckIcon } from "./icons";
-import { Sprite } from "./Sprite";
+import { Shiny, Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
@@ -40,6 +40,7 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
   const steps = evolutions ? lineOf(evolutions, entry.form) : [];
 
   const how = howLabels(entry);
+  const shiny = useContext(Shiny);
 
   return (
     <div className="panel__body">
@@ -66,6 +67,7 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
             {dex}
             {entry.dex_no !== null && ` #${entry.dex_no}`}
             {run.length > 1 && <span className="run"> · {plural(run.length, "form")}</span>}
+            {shiny && entry.never_shiny && <span className="run"> · Never shiny</span>}
           </p>
           {how.length > 0 && (
             <ul className="how" aria-label="How to get">

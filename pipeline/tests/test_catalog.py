@@ -259,3 +259,30 @@ def test_how_falls_back_to_evolving_breeding_and_form_changes(catalogs):
     assert bdsp["rotom-wash"] == ["change"]
     # Mythicals that need another game's save data are left unsaid.
     assert bdsp["darkrai"] is None
+
+
+def never_shiny(catalogs, game):
+    return {e["form"] for e in entries(catalogs[game]) if e.get("never_shiny")}
+
+
+def test_never_shiny_forms_follow_what_the_save_can_hold(catalogs):
+    # Pecharunt has only ever been given shiny-locked; Koraidon had a shiny gift.
+    sv = never_shiny(catalogs, "scarlet-violet")
+    assert {"pecharunt", "ogerpon", "ursaluna-bloodmoon"} <= sv
+    assert not {"koraidon-apex-build", "ursaluna", "chi-yu"} & sv
+    # Pikachu's caps were only ever gifts, none of them shiny.
+    assert "pikachu-original-cap" in never_shiny(catalogs, "home")
+    assert "floette-eternal" in never_shiny(catalogs, "legends-za")
+    # Brilliant Diamond / Shining Pearl's mythicals can be shiny in the game itself.
+    assert not never_shiny(catalogs, "brilliant-diamond-shining-pearl")
+    # An older save holds less: Arceus was never shiny before Generation VI.
+    assert "arceus-fire" in never_shiny(catalogs, "platinum")
+    assert "arceus-fire" not in never_shiny(catalogs, "legends-arceus")
+
+
+def test_never_shiny_names_only_forms_a_catalogue_holds(catalogs):
+    from livingdex.paths import NEVER_SHINY
+
+    facts = json.loads(NEVER_SHINY.read_text("utf-8"))
+    for game in GAMES:
+        assert set(facts[game]) <= {e["form"] for e in entries(catalogs[game])}, game

@@ -189,6 +189,7 @@ def expand_species(species, dex, game):
         e["appendix"] = e["variety"] in appendix
         e["outside"] = rules.needs_outside_help(game, e["form"])
         e["gift"] = rules.is_gift(game, e["form"])
+        e["never_shiny"] = rules.never_shiny(game, e["form"])
     # The one form a set keeps at its lowest level is one the game can get itself.
     first = next((i for i, e in enumerate(entries) if not e["outside"]), 0)
     if reducible:
@@ -216,10 +217,11 @@ def _entry(raw, dex_no, repeat, undexed=False, dex=None, undexed_legendary=False
         "species_name": species_name(raw["species"]),
         "display_name": display_name(raw["species"], raw["form"], raw["gender"], raw["origin"]),
         "sprite": sprites.local_path(raw["_source"]),
-        "shiny": sprites.shiny_path(raw["_source"]),
+        # A form that is never shiny shows its usual picture in shiny mode.
+        "shiny": (sprites.local_path if raw["never_shiny"] else sprites.shiny_path)(raw["_source"]),
         "dex_no": dex_no,
     }
-    for tag in ("legendary_alt", "appendix", "outside", "gift"):
+    for tag in ("legendary_alt", "appendix", "outside", "gift", "never_shiny"):
         if raw[tag]:
             out[tag] = True
     if repeat:
@@ -281,7 +283,8 @@ def build_catalog(game):
                 repeat = name in seen and not _replaces_others(game, dex)
                 entry = _entry(raw, dex_no, repeat, undexed=dex_no is None, dex=dex)
                 sources[entry["sprite"]] = raw["_source"]
-                sources[entry["shiny"]] = sprites.shiny(raw["_source"])
+                if not raw["never_shiny"]:
+                    sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)
         # Legendaries no dex places at all follow the game's last numbered slot.
@@ -291,7 +294,8 @@ def build_catalog(game):
                 for raw in expand_species(species, dex, game):
                     entry = _entry(raw, None, False, undexed_legendary=True)
                     sources[entry["sprite"]] = raw["_source"]
-                    sources[entry["shiny"]] = sprites.shiny(raw["_source"])
+                    if not raw["never_shiny"]:
+                        sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                     late.append(entry)
         entries = numbered + appendix + late
         section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}

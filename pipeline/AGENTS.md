@@ -9,7 +9,8 @@ Builds everything the web app reads. Python 3.11+, one dependency (Pillow).
 1. `catalog.build_catalog(game)` for each game in `catalog.GAMES`. For each
    dex number in each dex, `expand_species` applies the form rules and returns
    the entries with their tags (`legendary_alt`, `appendix`, `repeat`,
-   `reducible`/`reduce_rank`). Appendix entries go to the end of their section.
+   `reducible`/`reduce_rank`, `never_shiny` from `never_shiny.json`). Appendix
+   entries go to the end of their section.
    Each entry gets an `id` (`entry_id`) that saved state can key on, so never
    change how one is built without a migration in `web/`.
 2. `evolution.build(forms)` resolves every catalogue form's evolution line and

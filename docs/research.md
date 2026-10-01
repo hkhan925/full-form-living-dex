@@ -308,6 +308,34 @@ beside its kind under the same name (`other/official-artwork/shiny/669-yellow.pn
 2026-09-30. The four Bulbagarden overrides have no reachable shiny artwork, so
 their shiny slots take the shiny female HOME render.
 
+### Never shiny
+
+Some forms have no legal shiny at all in what a game's save can hold
+(`never_shiny.json` in the pipeline, tagged `never_shiny` on the entry). In
+shiny mode they keep their usual picture and the details panel says Never shiny.
+The list is PKHeX's answer, not ours: for every species and form each game's
+personal table holds, its encounter search (commit 542111f, the same as
+`encounters.json`) lists every way a Pokémon of that form could have come to be
+in that game's format, through evolving, hatching, form changes, event gifts,
+GO, Pal Park, Poké Transporter, Bank or HOME. A form is never shiny when every
+one of those is shiny-locked. A shiny-locked form a species changes into freely
+(Arceus's plates) shares the shininess of the forms it
+changes from, as PKHeX's form-change table says. HOME holds what any game that
+sends to it holds, so its list is what no Gen 7 or Switch game can hold shiny.
+
+PKHeX fills some gifts no card was ever dumped of with stand-ins titled
+"Simulated", whose shiny setting is a placeholder. They are not counted, which
+only matters for Partner Cap Pikachu: no real Partner Cap card was shiny.
+
+What it found: an older save holds less, so Arceus is never shiny before
+Generation VI, while Brilliant Diamond / Shining Pearl give their mythicals
+unlocked. Scarlet / Violet's 33 include the Loyal Three, Ogerpon, Pecharunt,
+Terapagos, Bloodmoon Ursaluna and every Paradox legendary from raids, but not
+Koraidon, Miraidon or the Treasures of Ruin, which had shiny gifts. HOME's 41
+include Pikachu's caps, Victini, Hoopa, Magearna, Marshadow, Zarude and Eternal
+Floette. The check was run with a small program against PKHeX.Core; it is not
+in this repository.
+
 ## Names
 
 Display names come from PokéAPI's English name lists, not from slugs: a slug
@@ -386,9 +414,6 @@ These landmarks are pinned in `web/src/layout.test.ts`.
   the Sword/Shield and Scarlet/Violet totals change.
 - **Untested by Z-A:** Minior's 7 colours, Alcremie's 63 forms and the
   Gigantamax exclusion.
-- **Shiny locks.** Some forms can never be legitimately shiny, and which ones
-  depends on every encounter and event that ever gave the form. That list is not
-  recorded yet, so shiny mode draws every slot shiny.
 - **PC capacity.** Scarlet/Violet needs 41 boxes and Sword/Shield 36 here. If
   that exceeds the in-game PC, the dex only fits in HOME. The National dex
   outgrows the PC in Diamond/Pearl, Platinum and HeartGold/SoulSilver (21 boxes
