@@ -1,5 +1,6 @@
+import { checklist, downloadCsv, printChecklist } from "../export";
 import { listNames } from "../format";
-import type { Settings } from "../layout";
+import type { Layout, Settings } from "../layout";
 import type { Options } from "../options";
 import type { Theme, Tracking } from "../storage";
 import { useModal } from "../useModal";
@@ -18,6 +19,9 @@ interface Props {
   onTracking: (next: Tracking) => void;
   shiny: boolean;
   onShiny: (on: boolean) => void;
+  layout: Layout;
+  /** Null unless caught tracking is on. */
+  caught: ReadonlySet<string> | null;
 }
 
 /** Per game, offering only the settings that change something in it. */
@@ -35,6 +39,8 @@ export function SettingsPanel({
   onTracking,
   shiny,
   onShiny,
+  layout,
+  caught,
 }: Props) {
   const dialog = useModal(onClose);
 
@@ -273,6 +279,28 @@ export function SettingsPanel({
               "",
               "",
             )}
+          {/* biome-ignore lint/a11y/useSemanticElements: a fieldset would bring its own border and legend layout */}
+          <div className="opt opt--levels" role="group" aria-label="Checklist">
+            <span className="opt__text">
+              <span className="opt__label">Checklist</span>
+            </span>
+            <div className="levels">
+              <button
+                type="button"
+                className="levels__btn"
+                onClick={() => downloadCsv(`${layout.game}.csv`, checklist(layout, caught))}
+              >
+                CSV
+              </button>
+              <button
+                type="button"
+                className="levels__btn"
+                onClick={() => printChecklist(gameName, checklist(layout, caught))}
+              >
+                Print
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

@@ -50,6 +50,10 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   strip under the box has one tick per box, grouped by dex; tap one to jump there.
   On a phone the strip sits above the box with each dex's slot count, as the game
   at a glance.
+- **See the whole dex** with the button beside settings: every box drawn small,
+  grouped by dex, with search matches lit and, while tracking, what you have
+  caught greyed out so the gaps stand out. Tap a slot to go to it, or a box's
+  number to go to that box.
 - **Name your boxes** from the line beside each box number, the dex and the
   numbers it holds (`Lumiose 001–027`), which follows your settings. Entries kept
   after the numbered run, like Eternal Flower Floette, don't widen it.
@@ -64,6 +68,10 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
   a separate shiny tally, so a shiny dex and a regular one don't mix. The female
   Pyroar, Frillish, Jellicent and Unfezant show their shiny HOME render, as no
   shiny artwork of them can be fetched.
+- **Take the list elsewhere** with *Checklist* in settings: *CSV* downloads the
+  game's slots under your settings (box, slot, dex, number, name, form, and
+  caught when tracking) for a spreadsheet, and *Print* prints them box by box
+  with a square to tick.
 
 ### Keyboard
 
@@ -72,6 +80,7 @@ Ruby / Sapphire work the same way, with all 386 species (14 boxes).
 | `/` | Search |
 | `G` | Pick a game |
 | `S` | Settings |
+| `Z` | Whole dex, and back |
 | ← → | Page boxes, unless a slot or the search text has focus |
 | Arrows in the box | Move between slots; off the left or right edge into the next box |
 | ↓ ↑ from the search | Step through the results; ↑ from the first goes back |

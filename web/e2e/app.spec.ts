@@ -4,8 +4,14 @@ import { expect, type Page, type TestInfo, test } from "@playwright/test";
 // the player sees, so the viewport, except on load where the whole page helps.
 async function snap(page: Page, info: TestInfo, name: string, fullPage = false) {
   // Sprites load lazily; a screenshot with half the box blank shows nothing.
+  // The whole dex holds more than the screen, so only the ones on it count.
   await page.waitForFunction(() =>
-    [...document.images].every((img) => img.complete && img.naturalWidth > 0),
+    [...document.images]
+      .filter((img) => {
+        const { top, bottom } = img.getBoundingClientRect();
+        return img.loading !== "lazy" || (bottom > 0 && top < innerHeight);
+      })
+      .every((img) => img.complete && img.naturalWidth > 0),
   );
   // On a phone a tap scrolls the other half of the page into view, smoothly.
   await page.waitForFunction(
@@ -76,6 +82,32 @@ test("settings open and close", async ({ page }, info) => {
 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
+});
+
+test("settings export the checklist", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Settings" }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "CSV" }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe("legends-za.csv");
+  let csv = "";
+  const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
+  for await (const chunk of await download.createReadStream()) {
+    csv += decoder.decode(chunk, { stream: true });
+  }
+  const lines = csv.split("\r\n");
+  expect(lines[0]).toBe("\uFEFFbox,slot,dex,number,name,form");
+  expect(lines[1]).toMatch(/^1,1,Lumiose,1,Chikorita,$/);
+
+  // The print dialog can't be driven, so stand it in and look at the sheet.
+  await page.evaluate(() => {
+    window.print = () => {};
+  });
+  await page.getByRole("button", { name: "Print" }).click();
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".print-sheet__box")).toHaveCount(16);
+  await page.screenshot({ path: `screenshots/${info.project.name}/12-print.png` });
 });
 
 test("tracking marks slots caught", async ({ page }, info) => {
@@ -155,4 +187,20 @@ test("a search this game lacks offers the games that have it", async ({ page }, 
 test("a typo still finds the Pokémon", async ({ page }) => {
   await page.getByPlaceholder("Search a Pokémon").fill("charzard");
   await expect(page.locator(".answer .eyebrow").first()).toContainText("Charizard");
+});
+
+test("the whole dex opens on the box you were on and goes to a slot", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Next box" }).click();
+  await page.getByRole("button", { name: "Whole dex" }).click();
+  await expect(page.locator(".mini")).toHaveCount(16);
+  await expect(page.getByRole("button", { name: /^Box 2, / })).toBeFocused();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(0);
+  await snap(page, info, "12-whole-dex");
+
+  await page.locator('[data-box="12"] [data-slot="4"]').click();
+  await expect(boxHeading(page)).toHaveText("Box 12");
+  await expect(page.locator('[data-slot="4"]')).toHaveClass(/cell--focused/);
 });

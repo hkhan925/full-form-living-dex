@@ -28,3 +28,16 @@ export const CheckIcon = () => (
     <path d="M5 12.5l4.5 4.5L19 7.5" />
   </svg>
 );
+
+export const DexIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="4" width="4" height="4" rx="0.5" />
+    <rect x="10" y="4" width="4" height="4" rx="0.5" />
+    <rect x="17" y="4" width="4" height="4" rx="0.5" />
+    <rect x="3" y="10" width="4" height="4" rx="0.5" />
+    <rect x="10" y="10" width="4" height="4" rx="0.5" />
+    <rect x="17" y="10" width="4" height="4" rx="0.5" />
+    <rect x="3" y="16" width="4" height="4" rx="0.5" />
+    <rect x="10" y="16" width="4" height="4" rx="0.5" />
+  </svg>
+);

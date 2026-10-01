@@ -13,13 +13,14 @@ React 18, Vite 6, TypeScript, Vitest with jsdom, Playwright. pnpm only.
 | `options.ts` | What each setting would change in a game, for the settings panel. |
 | `format.ts` | Text: spans, form labels, gender, Bulbapedia URLs. |
 | `storage.ts` | Theme, shiny, per-game settings, and caught tracking in localStorage. |
+| `export.ts` | The layout on screen as a CSV download or a printed checklist. |
 | `caught.ts` | Caught counts per box, per dex and in all, for the layout on screen. |
 | `state.ts` | The app's state and the named actions that change it, as a reducer: how game, box, tapped slot, search and dialogs interact. |
 | `useApp.ts` | Holds that state, derives the layout and search from it, and runs the effects that follow it (loading, announcing, preloading, scrolling). |
 | `App.tsx` | Composition. Components in `components/`. |
 | `offline.ts` | Registers the service worker, in production only, once the first box has its sprites, and tells it whether to keep the shiny sprites. |
 | `preload.ts` | Loads and decodes the sprites of the boxes either side of the one on screen. |
-| `useShortcuts.ts` | `/`, `G` and `S` from anywhere, and up/down through the panel's buttons. The box's own arrow keys are the `moveCursor` action. |
+| `useShortcuts.ts` | `/`, `G`, `S` and `Z` from anywhere, and up/down through the panel's buttons. The box's own arrow keys are the `moveCursor` action. |
 | `useModal.ts` | Focus, inert background and Escape for the game sheet and settings dialogs. |
 | `reveal.ts` | On a phone, scrolls the box or panel back on screen when the other changes it. |
 | `main.tsx` | Entry point. |
