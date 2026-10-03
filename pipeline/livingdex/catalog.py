@@ -287,11 +287,14 @@ def build_catalog(game):
                     sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                 # Appendix entries go after the whole numbered sequence.
                 (appendix if raw["appendix"] else numbered).append(entry)
-        # Legendaries no dex places at all follow the game's last numbered slot.
+        # Legendaries no dex places at all follow the game's last numbered slot,
+        # only those the game gives itself (Snacksworth's, not Regidrago via HOME).
         late = []
         if dex == GAMES[game][-1]:
             for species in rules.undexed_legendaries(game):
                 for raw in expand_species(species, dex, game):
+                    if raw["outside"]:
+                        continue
                     entry = _entry(raw, None, False, undexed_legendary=True)
                     sources[entry["sprite"]] = raw["_source"]
                     if not raw["never_shiny"]:

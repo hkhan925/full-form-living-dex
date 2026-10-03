@@ -245,7 +245,9 @@ setting. Their forms follow the table too: Eternamax Eternatus and ??? Arceus
 aren't held. The game's static encounters give 26 of them (Snacksworth's
 legendaries, Kubfu and Meloetta; no raid or wild slot has one) and Kubfu
 evolves into both Urshifu with the scrolls, so those 27 and their form changes
-are the game's own. The Galarian birds and every other one need outside help.
+are the game's own, and the only ones the setting adds. The Galarian birds and
+every other one need outside help, so a player wouldn't box them in this dex;
+the catalogue leaves them out even with **Requires another game** on.
 
 ### How to get it
 
