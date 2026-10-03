@@ -14,7 +14,7 @@ describe("sexesOf", () => {
     for (const id of ["meowstic-male", "meowstic-female"]) {
       const sexes = sexesOf(layout, placed(layout, id));
       expect(sexes?.map((s) => [s.entry.id, s.note])).toEqual([
-        ["meowstic-male", "Mostly blue"],
+        ["meowstic-male", "Mostly dark blue"],
         ["meowstic-female", "Mostly white"],
       ]);
     }

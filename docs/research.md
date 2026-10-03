@@ -306,13 +306,13 @@ alone lacks a female one, and Megas are not stored.
 `pipeline/gender_differences.json` holds a short phrase for each sex of every
 species that looks different by sex, keyed by form (Hisuian Sneasel has its own
 difference from Johtonian Sneasel), or by the form name without `-male`/`-female`
-where the sexes are forms (Meowstic, Pyroar). Bulbapedia's list of gender
-differences could not be reached from the build environment, so each phrase was
-checked by laying the male and female HOME renders side by side with their
-differing pixels marked. A few differences don't show in the renders
-(Torchic's, Buizel's and Floatzel's back spots, Quagsire's back fins, Politoed's
-curl, Steelix's teeth); those phrases were written from memory and are not
-confirmed against any source.
+where the sexes are forms (Meowstic, Pyroar). Each phrase is Bulbapedia's
+description (its list of Pokémon with gender differences and the species pages),
+reached through a web search because the site itself is blocked from the build
+environment, then checked by laying the male and female HOME renders side by side
+with their differing pixels marked. Four differences are on the back and don't
+show in the front renders (Torchic's speck, Buizel's and Floatzel's spots,
+Quagsire's fin); those rest on Bulbapedia alone.
 
 The antique Sinistea/Polteageist and Poltchageist/Sinistcha forms share the base
 picture on purpose. They differ only on the underside, and upstream's
