@@ -1451,6 +1451,51 @@ button.evo__face:focus-visible {
   padding: 4px 0 8px;
 }
 
+.help {
+  margin: 0;
+  padding: 0 20px 6px;
+}
+
+.help__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.help__row:last-child {
+  border-bottom: 0;
+}
+
+.help__what {
+  flex: 0 0 46%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.help__what kbd {
+  min-width: 24px;
+  padding: 2px 6px;
+  border: 1px solid var(--edge);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: center;
+  color: var(--text);
+}
+
+.help__does {
+  margin: 0;
+  font-size: 13.5px;
+}
+
 .opt {
   display: flex;
   align-items: center;

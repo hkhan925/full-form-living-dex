@@ -142,6 +142,7 @@ export function useApp() {
     () => ({
       openGames: () => dispatch({ type: "openGames" }),
       toggleSettings: () => dispatch({ type: "toggleSettings" }),
+      toggleHelp: () => dispatch({ type: "toggleHelp" }),
       closeDialog: () => dispatch({ type: "closeDialog" }),
       toggleDex: () => dispatch({ type: "toggleDex" }),
       pickGame: (game: GameId) => dispatch({ type: "pickGame", game }),
@@ -180,6 +181,7 @@ export function useApp() {
     paused: dialog !== null,
     openGames: actions.openGames,
     toggleSettings: actions.toggleSettings,
+    toggleHelp: actions.toggleHelp,
     toggleDex: actions.toggleDex,
   });
 
