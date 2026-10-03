@@ -224,8 +224,10 @@ def test_unnumbered_legendaries_close_the_last_dex(catalogs):
     forms = {e["form"]: e for e in late}
     # Held only in their base form: no Eternamax, no ??? Arceus.
     assert "eternatus-eternamax" not in forms and "arceus-unknown" not in forms
-    assert not forms["kubfu"].get("outside") and forms["mew"]["outside"]
-    assert forms["articuno-galar"]["outside"] and not forms["articuno"].get("outside")
+    # Only those the game gives itself: Snacksworth's, Kubfu and Meloetta.
+    assert "kubfu" in forms and "meloetta-aria" in forms and "articuno" in forms
+    assert "mew" not in forms and "regidrago" not in forms and "articuno-galar" not in forms
+    assert not any(e.get("outside") for e in late)
 
 
 def _how(catalog):
