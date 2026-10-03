@@ -3,8 +3,9 @@ import { BoxRail } from "./components/BoxRail";
 import { DexView } from "./components/DexView";
 import { GameSheet } from "./components/GameSheet";
 import { GameTitle } from "./components/GameTitle";
+import { HelpPanel } from "./components/HelpPanel";
 import { Inspector } from "./components/Inspector";
-import { DexIcon, GearIcon, GridIcon, SearchIcon } from "./components/icons";
+import { DexIcon, GearIcon, GridIcon, InfoIcon, SearchIcon } from "./components/icons";
 import { Overview } from "./components/Overview";
 import { ResultPanel } from "./components/ResultPanel";
 import { SettingsPanel } from "./components/SettingsPanel";
@@ -122,6 +123,19 @@ export default function App() {
           >
             <GearIcon />
           </button>
+
+          <button
+            type="button"
+            className="iconbtn"
+            onClick={actions.toggleHelp}
+            aria-haspopup="dialog"
+            aria-expanded={dialog === "help"}
+            aria-label="Help"
+            aria-keyshortcuts="?"
+            title="Help (?)"
+          >
+            <InfoIcon />
+          </button>
         </div>
       </header>
 
@@ -219,6 +233,8 @@ export default function App() {
       {dialog === "games" && (
         <GameSheet current={gameId} onPick={actions.pickGame} onClose={actions.closeDialog} />
       )}
+
+      {dialog === "help" && <HelpPanel onClose={actions.closeDialog} />}
 
       {dialog === "settings" && options && layout && (
         <SettingsPanel

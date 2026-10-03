@@ -84,6 +84,16 @@ test("settings open and close", async ({ page }, info) => {
   await expect(dialog).toBeHidden();
 });
 
+test("help opens and closes", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Help" }).click();
+  const dialog = page.getByRole("dialog", { name: "Help" });
+  await expect(dialog).toBeVisible();
+  await snap(page, info, "13-help");
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
 test("settings export the checklist", async ({ page }, info) => {
   await page.getByRole("button", { name: "Settings" }).click();
   const [download] = await Promise.all([

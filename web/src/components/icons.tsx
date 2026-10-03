@@ -41,3 +41,10 @@ export const DexIcon = () => (
     <rect x="10" y="16" width="4" height="4" rx="0.5" />
   </svg>
 );
+
+export const InfoIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v6M12 7.5v.01" />
+  </svg>
+);

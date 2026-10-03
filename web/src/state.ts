@@ -16,7 +16,7 @@ export interface AppState {
   /** A search is awake while it drives the panel, highlight and rail. Tapping a
    * slot puts it to sleep (the text stays); focusing the field wakes it. */
   awake: boolean;
-  dialog: "games" | "settings" | null;
+  dialog: "games" | "settings" | "help" | null;
   /** One box at a time, or every box drawn small. */
   view: "box" | "dex";
   /** On a phone, whichever of the box or panel just changed off screen. */
@@ -28,6 +28,7 @@ export interface AppState {
 export type Action =
   | { type: "openGames" }
   | { type: "toggleSettings" }
+  | { type: "toggleHelp" }
   | { type: "closeDialog" }
   | { type: "toggleDex" }
   | { type: "pickGame"; game: GameId }
@@ -83,6 +84,8 @@ export function reduce(state: AppState, action: Action): AppState {
       return { ...state, dialog: "games" };
     case "toggleSettings":
       return { ...state, dialog: state.dialog === "settings" ? null : "settings" };
+    case "toggleHelp":
+      return { ...state, dialog: state.dialog === "help" ? null : "help" };
     case "closeDialog":
       return { ...state, dialog: null };
     case "toggleDex":

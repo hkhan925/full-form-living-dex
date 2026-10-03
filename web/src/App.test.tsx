@@ -291,6 +291,21 @@ describe("the keyboard", () => {
     fireEvent.keyDown(window, { key: "s" });
     await waitFor(() => expect(document.querySelector(".settings")).toBeTruthy());
   });
+
+  it("opens the help on ? and from its button", async () => {
+    await ready();
+    cell(1).focus();
+    fireEvent.keyDown(window, { key: "?" });
+    expect(screen.getByRole("dialog", { name: "Help" })).toBeTruthy();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Help" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Help" }));
+    const help = screen.getByRole("dialog", { name: "Help" });
+    expect(help.textContent).toContain("Whole dex");
+    fireEvent.click(screen.getByLabelText("Close help"));
+    expect(screen.queryByRole("dialog", { name: "Help" })).toBeNull();
+  });
 });
 
 /** One finger from the middle of the element, moved by dx, dy. */

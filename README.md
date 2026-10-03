@@ -49,6 +49,7 @@ behind the setting. Gold / Silver / Crystal and Red / Blue / Yellow count boxes 
 
 ## Using it
 
+- **See the keys and gestures** with the ⓘ button at the top, or `?`.
 - **Pick a game** by tapping its name at the top. Games are grouped by
   generation, with Pokémon HOME on its own at the top.
 - **Search** by name or dex number. A name finds the species in every dex it
@@ -98,6 +99,7 @@ behind the setting. Gold / Silver / Crystal and Red / Blue / Yellow count boxes 
 | `G` | Pick a game |
 | `S` | Settings |
 | `Z` | Whole dex, and back |
+| `?` | Help: these keys and the gestures |
 | ← → | Page boxes, unless a slot or the search text has focus |
 | Arrows in the box | Move between slots; off the left or right edge into the next box |
 | ↓ ↑ from the search | Step through the results; ↑ from the first goes back |
