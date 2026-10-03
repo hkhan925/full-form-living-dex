@@ -6,6 +6,7 @@ import { type Layout, type PlacedEntry, runOf } from "../layout";
 import { EvolutionLine } from "./EvolutionLine";
 import { FormLabel } from "./FormLabel";
 import { CheckIcon } from "./icons";
+import { SexLooks } from "./SexLooks";
 import { Shiny, Sprite } from "./Sprite";
 
 interface Props {
@@ -94,6 +95,7 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
       </div>
 
       <EvolutionLine layout={layout} steps={steps} current={entry} onSelect={onSelectEntry} />
+      <SexLooks layout={layout} current={entry} onSelect={onSelectEntry} />
     </div>
   );
 }

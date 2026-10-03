@@ -1,0 +1,415 @@
+{
+  "_comment": "What tells a species' two sexes apart, for the species that look different by sex: by form, or by the form name without -male/-female where the sexes are forms. Checked against the HOME renders the app shows; see docs/research.md.",
+  "abomasnow": {
+    "M": "Shorter chest fur",
+    "F": "Longer chest fur"
+  },
+  "aipom": {
+    "M": "Shorter tuft of hair",
+    "F": "Longer tuft of hair"
+  },
+  "alakazam": {
+    "M": "Longer moustache",
+    "F": "Shorter moustache"
+  },
+  "ambipom": {
+    "M": "Shorter hair",
+    "F": "Longer hair"
+  },
+  "basculegion": {
+    "M": "Red markings",
+    "F": "Pale blue markings"
+  },
+  "beautifly": {
+    "M": "Larger red spots",
+    "F": "Smaller red spots"
+  },
+  "bibarel": {
+    "M": "Larger curls on its cheeks",
+    "F": "Smaller curls on its cheeks"
+  },
+  "bidoof": {
+    "M": "More curls on its head",
+    "F": "Fewer curls on its head"
+  },
+  "blaziken": {
+    "M": "Larger head crest",
+    "F": "Smaller head crest"
+  },
+  "buizel": {
+    "M": "Two white spots on its back",
+    "F": "One white spot on its back"
+  },
+  "butterfree": {
+    "M": "White lower wings",
+    "F": "Black patches on lower wings"
+  },
+  "cacturne": {
+    "M": "Smaller diamond on its chest",
+    "F": "Larger diamond on its chest"
+  },
+  "camerupt": {
+    "M": "Smaller humps",
+    "F": "Larger humps"
+  },
+  "combee": {
+    "M": "No red mark",
+    "F": "Red mark on its lower face"
+  },
+  "combusken": {
+    "M": "Larger head crest",
+    "F": "Smaller head crest"
+  },
+  "croagunk": {
+    "M": "Larger cheek pouches",
+    "F": "Smaller cheek pouches"
+  },
+  "dodrio": {
+    "M": "Black necks",
+    "F": "Tan necks"
+  },
+  "doduo": {
+    "M": "Black necks",
+    "F": "Tan necks"
+  },
+  "donphan": {
+    "M": "Longer tusks",
+    "F": "Shorter tusks"
+  },
+  "dustox": {
+    "M": "Larger antennae",
+    "F": "Smaller antennae"
+  },
+  "eevee": {
+    "M": "Plain tail tip",
+    "F": "Notched tail tip"
+  },
+  "finneon": {
+    "M": "Smaller lower tail fin",
+    "F": "Larger lower tail fin"
+  },
+  "floatzel": {
+    "M": "Two white spots on its back",
+    "F": "One white spot on its back"
+  },
+  "frillish": {
+    "M": "Blue body",
+    "F": "Pink body"
+  },
+  "gabite": {
+    "M": "Notch in its back fin",
+    "F": "No notch in its back fin"
+  },
+  "garchomp": {
+    "M": "Notch in its back fin",
+    "F": "No notch in its back fin"
+  },
+  "gible": {
+    "M": "Notch in its back fin",
+    "F": "No notch in its back fin"
+  },
+  "girafarig": {
+    "M": "More brown on its body",
+    "F": "More yellow on its body"
+  },
+  "gligar": {
+    "M": "Larger stinger",
+    "F": "Smaller stinger"
+  },
+  "gloom": {
+    "M": "Smaller spots on its flower",
+    "F": "Larger spots on its flower"
+  },
+  "golbat": {
+    "M": "Larger fangs",
+    "F": "Smaller fangs"
+  },
+  "goldeen": {
+    "M": "Longer horn",
+    "F": "Shorter horn"
+  },
+  "gulpin": {
+    "M": "Longer feather",
+    "F": "Shorter feather"
+  },
+  "gyarados": {
+    "M": "Blue whiskers",
+    "F": "White whiskers"
+  },
+  "heracross": {
+    "M": "Forked horn",
+    "F": "Heart-shaped horn"
+  },
+  "hippopotas": {
+    "M": "Tan body",
+    "F": "Brown body"
+  },
+  "hippowdon": {
+    "M": "Tan body",
+    "F": "Grey body"
+  },
+  "houndoom": {
+    "M": "Longer horns",
+    "F": "Shorter horns"
+  },
+  "hypno": {
+    "M": "Shorter collar fur",
+    "F": "Longer collar fur"
+  },
+  "indeedee": {
+    "M": "Mostly dark purple",
+    "F": "Large white belly"
+  },
+  "jellicent": {
+    "M": "Blue body",
+    "F": "Pink body"
+  },
+  "kadabra": {
+    "M": "Longer moustache",
+    "F": "Shorter moustache"
+  },
+  "kricketot": {
+    "M": "Longer collar",
+    "F": "Shorter collar"
+  },
+  "kricketune": {
+    "M": "Longer moustache",
+    "F": "Shorter moustache"
+  },
+  "ledian": {
+    "M": "Longer antennae",
+    "F": "Shorter antennae"
+  },
+  "ledyba": {
+    "M": "Longer antennae",
+    "F": "Shorter antennae"
+  },
+  "ludicolo": {
+    "M": "Thicker stripes",
+    "F": "Thinner stripes"
+  },
+  "lumineon": {
+    "M": "Shorter lower fins",
+    "F": "Longer lower fins"
+  },
+  "luxio": {
+    "M": "Longer mane",
+    "F": "Shorter mane"
+  },
+  "luxray": {
+    "M": "Longer mane",
+    "F": "Shorter mane"
+  },
+  "magikarp": {
+    "M": "Yellow whiskers",
+    "F": "White whiskers"
+  },
+  "mamoswine": {
+    "M": "Longer tusks",
+    "F": "Shorter tusks"
+  },
+  "medicham": {
+    "M": "Larger bulb on its head",
+    "F": "Smaller bulb on its head"
+  },
+  "meditite": {
+    "M": "Larger ears",
+    "F": "Smaller ears"
+  },
+  "meganium": {
+    "M": "Longer antennae",
+    "F": "Shorter antennae"
+  },
+  "meowstic": {
+    "M": "Mostly blue",
+    "F": "Mostly white"
+  },
+  "milotic": {
+    "M": "Shorter red fins on its head",
+    "F": "Longer red fins on its head"
+  },
+  "murkrow": {
+    "M": "Larger hat",
+    "F": "Smaller hat"
+  },
+  "numel": {
+    "M": "Smaller hump",
+    "F": "Larger hump"
+  },
+  "nuzleaf": {
+    "M": "Larger leaf",
+    "F": "Smaller leaf"
+  },
+  "octillery": {
+    "M": "Larger suckers",
+    "F": "Smaller suckers"
+  },
+  "oinkologne": {
+    "M": "Grey body",
+    "F": "Brown body"
+  },
+  "pachirisu": {
+    "M": "Larger blue stripe on its head",
+    "F": "Smaller blue stripe on its head"
+  },
+  "pikachu": {
+    "M": "Flat tail tip",
+    "F": "Heart-shaped tail tip"
+  },
+  "piloswine": {
+    "M": "Longer tusks",
+    "F": "Shorter tusks"
+  },
+  "politoed": {
+    "M": "Larger curl on its head",
+    "F": "Smaller curl on its head"
+  },
+  "pyroar": {
+    "M": "Large mane",
+    "F": "Long flowing mane"
+  },
+  "quagsire": {
+    "M": "Larger fins on its back",
+    "F": "Smaller fins on its back"
+  },
+  "raichu": {
+    "M": "Pointed tail tip",
+    "F": "Tail tip without a point"
+  },
+  "raticate": {
+    "M": "Longer whiskers",
+    "F": "Shorter whiskers"
+  },
+  "rattata": {
+    "M": "Longer whiskers",
+    "F": "Shorter whiskers"
+  },
+  "relicanth": {
+    "M": "Jutting chin",
+    "F": "Smooth chin"
+  },
+  "rhydon": {
+    "M": "Larger horn",
+    "F": "Smaller horn"
+  },
+  "rhyhorn": {
+    "M": "Larger horn",
+    "F": "Smaller horn"
+  },
+  "rhyperior": {
+    "M": "Larger upper horn",
+    "F": "Smaller upper horn"
+  },
+  "roselia": {
+    "M": "Shorter leaf on its chest",
+    "F": "Longer leaf on its chest"
+  },
+  "roserade": {
+    "M": "Shorter cape",
+    "F": "Longer cape"
+  },
+  "scizor": {
+    "M": "Smaller abdomen",
+    "F": "Larger abdomen"
+  },
+  "scyther": {
+    "M": "Smaller abdomen",
+    "F": "Larger abdomen"
+  },
+  "seaking": {
+    "M": "Longer horn",
+    "F": "Shorter horn"
+  },
+  "shiftry": {
+    "M": "Larger leaves on its head",
+    "F": "Smaller leaves on its head"
+  },
+  "shinx": {
+    "M": "Taller tuft on its head",
+    "F": "Shorter tuft on its head"
+  },
+  "sneasel": {
+    "M": "Longer ear feather",
+    "F": "Shorter ear feather"
+  },
+  "sneasel-hisui": {
+    "M": "Longer head feather",
+    "F": "Shorter head feather"
+  },
+  "snover": {
+    "M": "Shorter white coat",
+    "F": "Longer white coat"
+  },
+  "staraptor": {
+    "M": "Larger white spot on its head",
+    "F": "Smaller white spot on its head"
+  },
+  "staravia": {
+    "M": "Larger white spot on its head",
+    "F": "Smaller white spot on its head"
+  },
+  "starly": {
+    "M": "Larger white spot on its head",
+    "F": "Smaller white spot on its head"
+  },
+  "steelix": {
+    "M": "More teeth on its lower jaw",
+    "F": "Fewer teeth on its lower jaw"
+  },
+  "sudowoodo": {
+    "M": "Larger branch on its head",
+    "F": "Smaller branch on its head"
+  },
+  "swalot": {
+    "M": "Longer whiskers",
+    "F": "Shorter whiskers"
+  },
+  "tangrowth": {
+    "M": "Shorter red tips on its arms",
+    "F": "Longer red tips on its arms"
+  },
+  "torchic": {
+    "M": "Black spot on its back",
+    "F": "No spot on its back"
+  },
+  "toxicroak": {
+    "M": "Larger throat sac",
+    "F": "Smaller throat sac"
+  },
+  "unfezant": {
+    "M": "Pink plume, green chest",
+    "F": "No plume, brown chest"
+  },
+  "ursaring": {
+    "M": "Longer shoulder fur",
+    "F": "Shorter shoulder fur"
+  },
+  "venusaur": {
+    "M": "No seed in its flower",
+    "F": "Seed in its flower"
+  },
+  "vileplume": {
+    "M": "Smaller spots on its petals",
+    "F": "Larger spots on its petals"
+  },
+  "weavile": {
+    "M": "Larger ear feathers",
+    "F": "Smaller ear feathers"
+  },
+  "wobbuffet": {
+    "M": "No lipstick",
+    "F": "Lipstick"
+  },
+  "wooper": {
+    "M": "Larger gills",
+    "F": "Smaller gills"
+  },
+  "xatu": {
+    "M": "More yellow stripes",
+    "F": "Fewer yellow stripes"
+  },
+  "zubat": {
+    "M": "Larger fangs",
+    "F": "Smaller fangs"
+  }
+}

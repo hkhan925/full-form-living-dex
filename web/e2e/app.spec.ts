@@ -62,6 +62,16 @@ test("tapping a slot shows its details", async ({ page }, info) => {
   await snap(page, info, "3-details");
 });
 
+test("a species that looks different by sex says how", async ({ page }, info) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("meganium");
+  await page.locator(".cell--lit").last().click();
+  const looks = page.getByRole("button", { name: "Female: Shorter antennae" });
+  await expect(looks).toBeVisible();
+  await expect(page.getByRole("button", { name: "Male: Longer antennae" })).toBeVisible();
+  await looks.scrollIntoViewIfNeeded();
+  await snap(page, info, "3-gender");
+});
+
 test("the game sheet switches games", async ({ page }, info) => {
   await page.getByRole("button", { name: /^Game: / }).click();
   const sheet = page.getByRole("dialog", { name: "Game" });

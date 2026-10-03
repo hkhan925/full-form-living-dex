@@ -296,7 +296,22 @@ Four entries are overridden with Sugimori artwork from the Bulbagarden Archives:
 Pyroar, Frillish and Jellicent (female forms that drew the male picture) and
 female Unfezant. Of the 93 gender-flagged female entries across the catalogues,
 Unfezant is the only one with artwork of its own. The rest have none anywhere,
-so they fall back to the HOME render or the male picture.
+so they take the female HOME render, and their male takes the HOME render too
+so the pair is drawn in one style and the difference is visible. Every variety
+that differs by sex has both HOME renders (checked 2026-10-03); Mega Venusaur
+alone lacks a female one, and Megas are not stored.
+
+### What tells the sexes apart
+
+`pipeline/gender_differences.json` holds a short phrase for each sex of every
+species that looks different by sex, keyed by form (Hisuian Sneasel has its own
+difference from Johtonian Sneasel), or by the form name without `-male`/`-female`
+where the sexes are forms (Meowstic, Pyroar). Bulbapedia's list of gender
+differences could not be reached from the build environment, so each phrase was
+checked by laying the male and female HOME renders side by side with their
+differing pixels marked. A few differences are on a side the renders don't
+show (Torchic's back spot, Buizel's and Floatzel's back spots, Quagsire's back
+fins); those follow the games' sprites as Bulbapedia describes them.
 
 The antique Sinistea/Polteageist and Poltchageist/Sinistcha forms share the base
 picture on purpose. They differ only on the underside, and upstream's

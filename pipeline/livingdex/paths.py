@@ -10,6 +10,7 @@ RULES = PIPELINE / "rules.json"
 CACHE = PIPELINE / "pokeapi-cache.json"
 ENCOUNTERS = PIPELINE / "encounters.json"
 NEVER_SHINY = PIPELINE / "never_shiny.json"
+GENDER_DIFFERENCES = PIPELINE / "gender_differences.json"
 
 # Outputs, all committed.
 CATALOG_DIR = ROOT / "data" / "catalog"
