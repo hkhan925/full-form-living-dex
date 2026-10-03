@@ -309,9 +309,10 @@ difference from Johtonian Sneasel), or by the form name without `-male`/`-female
 where the sexes are forms (Meowstic, Pyroar). Bulbapedia's list of gender
 differences could not be reached from the build environment, so each phrase was
 checked by laying the male and female HOME renders side by side with their
-differing pixels marked. A few differences are on a side the renders don't
-show (Torchic's back spot, Buizel's and Floatzel's back spots, Quagsire's back
-fins); those follow the games' sprites as Bulbapedia describes them.
+differing pixels marked. A few differences don't show in the renders
+(Torchic's, Buizel's and Floatzel's back spots, Quagsire's back fins, Politoed's
+curl, Steelix's teeth); those phrases were written from memory and are not
+confirmed against any source.
 
 The antique Sinistea/Polteageist and Poltchageist/Sinistcha forms share the base
 picture on purpose. They differ only on the underside, and upstream's
