@@ -302,7 +302,7 @@ describe("the keyboard", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Help" }));
     const help = screen.getByRole("dialog", { name: "Help" });
-    expect(help.textContent).toContain("Whole dex");
+    expect(help.textContent).toContain("Whole Pokédex View");
     fireEvent.click(screen.getByLabelText("Close help"));
     expect(screen.queryByRole("dialog", { name: "Help" })).toBeNull();
   });
