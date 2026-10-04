@@ -348,6 +348,13 @@ svg {
   color: var(--text);
 }
 
+/* iOS zooms the page into any focused field set under 16px. */
+@media (pointer: coarse) {
+  .find input {
+    font-size: 16px;
+  }
+}
+
 .find input::placeholder {
   color: var(--faint);
 }
