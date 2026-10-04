@@ -1240,6 +1240,11 @@ button.evo__face:focus-visible {
   font-size: 13px;
 }
 
+.sex__mark {
+  flex: none;
+  font-size: 13px;
+}
+
 .evo__stages {
   list-style: none;
   margin: 0;

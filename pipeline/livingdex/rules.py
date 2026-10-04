@@ -1,8 +1,9 @@
-"""Accessors for rules.json and never_shiny.json: facts about what each game contains."""
+"""Accessors for rules.json, never_shiny.json and gender_differences.json: facts
+about what each game contains."""
 
 import json
 
-from .paths import NEVER_SHINY, RULES
+from .paths import GENDER_DIFFERENCES, NEVER_SHINY, RULES
 
 _rules = None
 
@@ -117,3 +118,26 @@ def never_shiny(game, form):
             for g, f in _strip_comments(json.loads(NEVER_SHINY.read_text("utf-8"))).items()
         }
     return form in _never_shiny[game]
+
+
+_gender_differences = None
+
+
+def sex_of(form, gender):
+    """("M" or "F", the key gender_differences.json uses) for an entry that is one
+    of a species' two looks by sex, else None. Most are a flag on one form; for
+    Meowstic, Pyroar and the like each sex is a form of its own."""
+    if gender:
+        return gender, form
+    for suffix, sex in (("-male", "M"), ("-female", "F")):
+        if form.endswith(suffix):
+            return sex, form.removesuffix(suffix)
+    return None
+
+
+def gender_difference(key):
+    """{"M": what the male looks like, "F": the female} (gender_differences.json)."""
+    global _gender_differences
+    if _gender_differences is None:
+        _gender_differences = _strip_comments(json.loads(GENDER_DIFFERENCES.read_text("utf-8")))
+    return _gender_differences[key]

@@ -28,7 +28,7 @@ Builds everything the web app reads. Python 3.11+, one dependency (Pillow).
 | | |
 |---|---|
 | `pokeapi.py` | `get()` reads from `pokeapi-cache.json` and fetches only on a miss. Every response is pruned to the fields the pipeline reads. |
-| `rules.py` | Accessors for `rules.json`. |
+| `rules.py` | Accessors for `rules.json`, `never_shiny.json` and `gender_differences.json` (what tells each species' sexes apart, emitted as `sexes` on both entries). |
 | `catalog.py` | Games, dex labels, form expansion, catalogue format. |
 | `names.py` | Species names, form labels, display names. |
 | `sprites.py` | Picture choice per entry, Bulbapedia overrides, local copies. |

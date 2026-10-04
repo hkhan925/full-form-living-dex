@@ -47,6 +47,11 @@ export interface Entry {
   undexed_legendary?: true;
   /** The species already appeared in an earlier dex of this game. */
   repeat?: true;
+  /**
+   * For a species whose sexes look different, both looks, male first: the
+   * entry's id and what sets that look apart ("Longer antennae").
+   */
+  sexes?: { id: string; note: string }[];
   /** A large form set the player can dial down, and this entry's rank in it. */
   reducible?: string;
   reduce_rank?: number;

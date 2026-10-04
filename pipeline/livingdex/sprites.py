@@ -4,7 +4,8 @@ PokéAPI's records link artwork only for varieties (Galarian Slowbro). Cosmetic
 sub-forms (Furfrou's trims, Alcremie's creams) link just a small pixel sprite,
 though the sprites repo holds their artwork under the same file name. Female
 entries never have artwork. So each entry takes the best of: override, form
-artwork, female HOME render, artwork, HOME render, pixel sprite.
+artwork, female HOME render, artwork, HOME render, pixel sprite. A male whose
+female has no artwork takes the HOME render too, so the pair is drawn alike.
 
 The app never hotlinks. `sync` downloads what is missing into
 web/public/sprites, downscaled to 160px WebP (about 2x the largest size the UI
@@ -75,6 +76,8 @@ def resolve(species, form, gender, variety_json, form_json):
     candidates = []
     if gender == "F":
         candidates += [_dig(sprites, "other", "home", "front_female"), sprites.get("front_female")]
+    if gender == "M" and (species, form, "F") not in OVERRIDES:
+        candidates.append(_dig(sprites, "other", "home", "front_default"))
     pixel = form_json and _dig(form_json, "sprites", "front_default")
     if pixel:
         kind = "home" if form in NO_FORM_ARTWORK else "official-artwork"

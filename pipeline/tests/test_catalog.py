@@ -6,9 +6,10 @@ import json
 import pytest
 from conftest import entries
 
+from livingdex import rules
 from livingdex.catalog import GAMES, dumps
 from livingdex.cli import build_all
-from livingdex.paths import CATALOG_DIR
+from livingdex.paths import CATALOG_DIR, GENDER_DIFFERENCES
 
 
 @pytest.fixture(scope="module")
@@ -288,3 +289,30 @@ def test_never_shiny_names_only_forms_a_catalogue_holds(catalogs):
     facts = json.loads(NEVER_SHINY.read_text("utf-8"))
     for game in GAMES:
         assert set(facts[game]) <= {e["form"] for e in entries(catalogs[game])}, game
+
+
+def test_each_sex_of_a_pair_knows_both_looks(catalogs):
+    """Male first, each with what sets it apart, and both in the same section."""
+    for catalog in catalogs.values():
+        for section in catalog["sections"]:
+            by_id = {e["id"]: e for e in section["entries"]}
+            for e in section["entries"]:
+                if rules.sex_of(e["form"], e["gender"]) is None:
+                    assert "sexes" not in e, e["id"]
+                    continue
+                sexes = e["sexes"]
+                assert e["id"] in {s["id"] for s in sexes}
+                looks = [by_id[s["id"]] for s in sexes]
+                assert [rules.sex_of(x["form"], x["gender"])[0] for x in looks] == ["M", "F"]
+                assert all(s["note"] for s in sexes), e["id"]
+
+
+def test_every_gender_difference_is_used(catalogs):
+    used = {
+        rules.sex_of(e["form"], e["gender"])[1]
+        for c in catalogs.values()
+        for e in entries(c)
+        if rules.sex_of(e["form"], e["gender"])
+    }
+    written = json.loads(GENDER_DIFFERENCES.read_text("utf-8"))
+    assert used == set(written) - {"_comment"}

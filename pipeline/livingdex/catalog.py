@@ -236,6 +236,21 @@ def _entry(raw, dex_no, repeat, undexed=False, dex=None, undexed_legendary=False
     return out
 
 
+def _pair_sexes(entries):
+    """Give each of a species' two looks by sex both looks, male first, with what
+    tells them apart. A pair always sits together in one section."""
+    pairs = {}
+    for e in entries:
+        sex = rules.sex_of(e["form"], e["gender"])
+        if sex:
+            pairs.setdefault((sex[1], e.get("repeat", False)), {})[sex[0]] = e
+    for (key, _), pair in pairs.items():
+        notes = rules.gender_difference(key)
+        sexes = [{"id": pair[s]["id"], "note": notes[s]} for s in ("M", "F")]
+        for e in pair.values():
+            e["sexes"] = sexes
+
+
 def _family(species):
     return get(f"pokemon-species/{species}")["evolution_chain"]["url"]
 
@@ -301,6 +316,7 @@ def build_catalog(game):
                         sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                     late.append(entry)
         entries = numbered + appendix + late
+        _pair_sexes(entries)
         section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}
         if _replaces_others(game, dex):
             section["national"] = True

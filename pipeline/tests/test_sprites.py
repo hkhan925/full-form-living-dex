@@ -93,3 +93,15 @@ def test_cosmetic_forms_get_artwork_not_a_pixel_sprite(catalogs, form):
 def test_therian_enamorus_has_one_slot(catalogs):
     """She is female-only; PokéAPI lists her default sprite as a female one."""
     assert sprite_of(catalogs, "enamorus-therian")
+
+
+@pytest.mark.parametrize("species", ["meganium", "pikachu", "sneasel-hisui"])
+def test_a_pair_without_female_artwork_is_drawn_alike(catalogs, species):
+    """Both take a HOME render, since no female has official artwork."""
+    assert sprite_of(catalogs, species, "M").startswith("/sprites/other-home-")
+    assert sprite_of(catalogs, species, "F").startswith("/sprites/other-home-female-")
+
+
+def test_unfezant_male_keeps_his_artwork(catalogs):
+    """His female has artwork of her own, so the pair is already alike."""
+    assert sprite_of(catalogs, "unfezant", "M").startswith("/sprites/other-official-artwork-")
