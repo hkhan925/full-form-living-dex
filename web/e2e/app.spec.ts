@@ -54,6 +54,14 @@ test("search jumps to the match and lights it", async ({ page }, info) => {
   await snap(page, info, "2-search");
 });
 
+test("the search box is big enough that a phone won't zoom into it", async ({ page }, info) => {
+  test.skip(!info.project.name.startsWith("phone"));
+  const size = await page
+    .getByPlaceholder("Search a Pokémon")
+    .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(size).toBeGreaterThanOrEqual(16);
+});
+
 test("tapping a slot shows its details", async ({ page }, info) => {
   const cell = page.locator(".cell:not(.cell--void)").first();
   const label = (await cell.getAttribute("aria-label"))!;
