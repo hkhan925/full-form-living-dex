@@ -1247,6 +1247,14 @@ button.evo__face:focus-visible {
   font-size: 13px;
 }
 
+/* A back view, large enough to show a speck or a stamp. */
+.look__picture {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  object-fit: contain;
+}
+
 .sex__mark {
   flex: none;
   font-size: 13px;

@@ -6,6 +6,8 @@ though the sprites repo holds their artwork under the same file name. Female
 entries never have artwork. So each entry takes the best of: override, form
 artwork, female HOME render, artwork, HOME render, pixel sprite. A male whose
 female has no artwork takes the HOME render too, so the pair is drawn alike.
+A difference the front hides (Torchic's speck, Sinistea's stamp) is shown by
+the HOME back view from Bulbagarden Archives.
 
 The app never hotlinks. `sync` downloads what is missing into
 web/public/sprites, downscaled to 160px WebP (about 2x the largest size the UI
@@ -14,6 +16,7 @@ web/public/sprites/shiny under the same names.
 """
 
 import concurrent.futures
+import hashlib
 import io
 import random
 import re
@@ -24,6 +27,9 @@ from . import USER_AGENT
 from .paths import SPRITE_DIR
 
 BULBAPEDIA = "https://archives.bulbagarden.net/wiki/Special:FilePath/"
+# Bulbagarden Archives turns away scripts, but the Internet Archive serves its
+# files. The upload path is MediaWiki's: the MD5 of the file name.
+ARCHIVE = "https://web.archive.org/web/2025im_/https://archives.bulbagarden.net/media/upload/"
 
 # PokéAPI has no female artwork at any path, and Pyroar, Frillish and Jellicent
 # spell gender as a form, so the chain below lands on the male picture for them.
@@ -50,7 +56,8 @@ POKEAPI = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/poke
 
 # Sub-forms whose artwork is missing from the sprites repo, so they fall back to
 # the HOME render under the same name.
-NO_FORM_ARTWORK = {"arceus-unknown"}
+# Unown F's artwork upstream is a copy of Unown A's.
+NO_FORM_ARTWORK = {"arceus-unknown", "unown-f"}
 
 MAX_PX = 160
 
@@ -90,6 +97,14 @@ def resolve(species, form, gender, variety_json, form_json):
     return next((url for url in candidates if url), None)
 
 
+def archived(name, crop=None):
+    """The URL of a Bulbagarden Archives file, such as a HOME back view, with the
+    box to keep of it as a fragment."""
+    digest = hashlib.md5(name.encode()).hexdigest()
+    fragment = "#crop=" + ",".join(map(str, crop)) if crop else ""
+    return f"{ARCHIVE}{digest[0]}/{digest[:2]}/{name}{fragment}"
+
+
 def shiny(url):
     """The shiny counterpart of a URL `resolve` returned. The sprites repo keeps
     each kind's shiny set in a `shiny/` folder beside it, under the same name."""
@@ -105,6 +120,8 @@ def local_path(url):
     """The path the app serves an upstream URL's copy from."""
     if url.startswith(BULBAPEDIA):
         stem = "bulbapedia-" + url.removeprefix(BULBAPEDIA)
+    elif url.startswith(ARCHIVE):
+        stem = "bulbapedia-" + url.split("#", 1)[0].rsplit("/", 1)[1]
     else:
         stem = url.split("/sprites/pokemon/", 1)[1].replace("/", "-")
     return "/sprites/" + stem.rsplit(".", 1)[0] + ".webp"
@@ -159,15 +176,21 @@ def _match_base(im, base):
 def _fetch(url, dest):
     from PIL import Image
 
+    url, _, crop = url.partition("#crop=")
     im = _open(url)
+    if crop:
+        im = im.crop(tuple(int(n) for n in crop.split(",")))
+    elif url.startswith(ARCHIVE):
+        im = im.crop(im.getbbox())
     # A cosmetic form's artwork (669-yellow) is cropped to the edges, while the
     # species' own (669) has a margin, so the form would draw larger beside it.
     form_art = re.search(r"/official-artwork/(shiny/)?(\d+)-[^/]+\.png$", url)
     if form_art:
         base = f"/official-artwork/{form_art[1] or ''}{form_art[2]}.png"
         im = _match_base(im, _open(url[: form_art.start()] + base))
-    if im.width > MAX_PX:
-        im.resize((MAX_PX, MAX_PX), Image.LANCZOS).save(dest, "WEBP", quality=82, method=6)
+    if im.width > MAX_PX or im.height > MAX_PX:
+        im.thumbnail((MAX_PX, MAX_PX), Image.LANCZOS)
+        im.save(dest, "WEBP", quality=82, method=6)
     else:
         # Pixel art stays at native size, lossless.
         im.save(dest, "WEBP", lossless=True, method=6)

@@ -80,6 +80,25 @@ test("a species that looks different by sex says how", async ({ page }, info) =>
   await snap(page, info, "3-gender");
 });
 
+test("a difference the front hides is shown from behind", async ({ page }, info) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("torchic");
+  await page.locator(".cell--lit").first().click();
+  const male = page.getByRole("button", { name: "Male: Black speck on its back" });
+  await expect(male.locator(".look__picture")).toBeVisible();
+  await male.scrollIntoViewIfNeeded();
+  await snap(page, info, "3-back");
+});
+
+test("forms that look alike from the front say how they differ", async ({ page }, info) => {
+  await page.getByPlaceholder("Search a Pokémon").fill("pumpkaboo");
+  await page.locator(".cell--lit").first().click();
+  const small = page.getByRole("button", { name: "Small Size: 0.3 m tall" });
+  await expect(small).toBeVisible();
+  await expect(page.getByRole("button", { name: "Super Size: 0.8 m tall" })).toBeVisible();
+  await small.scrollIntoViewIfNeeded();
+  await snap(page, info, "3-forms");
+});
+
 test("the game sheet switches games", async ({ page }, info) => {
   await page.getByRole("button", { name: /^Game: / }).click();
   const sheet = page.getByRole("dialog", { name: "Game" });

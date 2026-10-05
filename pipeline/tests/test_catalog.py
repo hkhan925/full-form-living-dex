@@ -9,7 +9,7 @@ from conftest import entries
 from livingdex import rules
 from livingdex.catalog import GAMES, dumps
 from livingdex.cli import build_all
-from livingdex.paths import CATALOG_DIR, GENDER_DIFFERENCES
+from livingdex.paths import CATALOG_DIR, FORM_DIFFERENCES, GENDER_DIFFERENCES
 
 
 @pytest.fixture(scope="module")
@@ -316,3 +316,35 @@ def test_every_gender_difference_is_used(catalogs):
     }
     written = json.loads(GENDER_DIFFERENCES.read_text("utf-8"))
     assert used == set(written) - {"_comment"}
+
+
+def test_lookalike_forms_each_list_the_others(catalogs):
+    """In form_differences.json's order, all in the entry's own section."""
+    written = rules.form_differences()
+    for catalog in catalogs.values():
+        for section in catalog["sections"]:
+            by_id = {e["id"]: e for e in section["entries"]}
+            for e in section["entries"]:
+                if "forms" not in e:
+                    continue
+                listed = [by_id[f["id"]]["form"] for f in e["forms"]]
+                assert e["form"] in listed
+                assert listed == [form for form in written[e["species"]] if form in listed]
+
+
+def test_every_form_difference_is_used(catalogs):
+    used = {e["species"] for c in catalogs.values() for e in entries(c) if "forms" in e}
+    written = json.loads(FORM_DIFFERENCES.read_text("utf-8"))
+    assert used == set(written) - {"_comment"}
+
+
+def test_a_hidden_difference_is_pictured_from_behind(catalogs):
+    """Both sexes of Torchic, and both of Sinistea's forms, carry their back view."""
+    oras = entries(catalogs["omega-ruby-alpha-sapphire"])
+    torchic = next(e for e in oras if e["id"] == "torchic:m")
+    assert [s["picture"] for s in torchic["sexes"]] == [
+        "/sprites/bulbapedia-HOME0255_b.webp",
+        "/sprites/bulbapedia-HOME0255_f_b.webp",
+    ]
+    sinistea = next(e for e in entries(catalogs["sword-shield"]) if e["id"] == "sinistea-antique")
+    assert all(f["picture"] for f in sinistea["forms"])
