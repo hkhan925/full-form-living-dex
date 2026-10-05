@@ -6,11 +6,20 @@ from conftest import entries
 
 from livingdex.catalog import GAMES
 from livingdex.paths import SPRITE_DIR
-from livingdex.sprites import OVERRIDES, SHINY_OVERRIDES
+from livingdex.sprites import OVERRIDES, SHINY_OVERRIDES, archived, local_path
 
 
 def referenced(catalogs):
-    return {e[k] for c in catalogs.values() for e in entries(c) for k in ("sprite", "shiny")}
+    pictures = {
+        look["picture"]
+        for c in catalogs.values()
+        for e in entries(c)
+        for look in e.get("sexes", []) + e.get("forms", [])
+        if "picture" in look
+    }
+    return pictures | {
+        e[k] for c in catalogs.values() for e in entries(c) for k in ("sprite", "shiny")
+    }
 
 
 def test_every_sprite_is_local_and_on_disk(catalogs):
@@ -105,3 +114,14 @@ def test_a_pair_without_female_artwork_is_drawn_alike(catalogs, species):
 def test_unfezant_male_keeps_his_artwork(catalogs):
     """His female has artwork of her own, so the pair is already alike."""
     assert sprite_of(catalogs, "unfezant", "M").startswith("/sprites/other-official-artwork-")
+
+
+def test_unown_f_is_not_drawn_as_unown_a(catalogs):
+    """Upstream's Unown F artwork is a copy of Unown A's."""
+    assert sprite_of(catalogs, "unown-f") != sprite_of(catalogs, "unown-a")
+
+
+def test_an_archived_file_keeps_its_name_and_crop():
+    url = archived("HOME0854A_b.png", [1, 2, 3, 4])
+    assert url.endswith("/c/c9/HOME0854A_b.png#crop=1,2,3,4")
+    assert local_path(url) == "/sprites/bulbapedia-HOME0854A_b.webp"

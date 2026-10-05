@@ -312,13 +312,33 @@ where the sexes are forms (Meowstic, Pyroar). Each phrase is Bulbapedia's
 description (its list of Pokémon with gender differences and the species pages),
 reached through a web search because the site itself is blocked from the build
 environment, then checked by laying the male and female HOME renders side by side
-with their differing pixels marked. Four differences are on the back and don't
-show in the front renders (Torchic's speck, Buizel's and Floatzel's spots,
-Quagsire's fin); those rest on Bulbapedia alone.
+with their differing pixels marked.
 
-The antique Sinistea/Polteageist and Poltchageist/Sinistcha forms share the base
-picture on purpose. They differ only on the underside, and upstream's
-`854-antique.png` is pixel-identical to `854.png`.
+Five differences are on the back: Torchic's speck, Bidoof's tail tufts, Buizel's
+and Floatzel's spots, and Quagsire's fin. Bulbapedia's list shows these with the
+HOME back views, so the panel does too, cropped (`crop`, in the 512px original)
+where the difference is small. Bulbapedia and Bulbagarden Archives answer scripts
+with a Cloudflare challenge, so the pages were read, and the files are fetched,
+through the Internet Archive's copies (checked 2026-10-05).
+
+### Forms that look alike from the front
+
+`pipeline/form_differences.json` covers the forms whose front renders are the
+same picture, found by comparing every form's render with its species' first:
+
+- Sinistea/Polteageist (Phony, Antique) and Poltchageist/Sinistcha (Counterfeit
+  or Unremarkable, Artisan or Masterpiece). Bulbapedia: the rarer form has a
+  stamp of authenticity on the underside of its base. Upstream's
+  `854-antique.png` is pixel-identical to `854.png`, so the panel shows the HOME
+  back views, cropped to the base.
+- Pumpkaboo and Gourgeist. Bulbapedia: the sizes differ only in size. Each shows
+  its height from Bulbapedia's infobox and is drawn to scale beside the tallest.
+- Mothim. Bulbapedia: no visible difference; each form is the Burmy cloak it
+  evolved from, which is what the panel says.
+
+Every other species' forms already differ in the box sprite. Comparing them also
+showed upstream's `201-f.png` artwork is a copy of Unown A's, so Unown F uses its
+HOME render.
 
 Every picture has a shiny counterpart in the sprites repo, in a `shiny/` folder
 beside its kind under the same name (`other/official-artwork/shiny/669-yellow.png`,

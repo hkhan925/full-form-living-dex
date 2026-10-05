@@ -3,7 +3,7 @@ about what each game contains."""
 
 import json
 
-from .paths import GENDER_DIFFERENCES, NEVER_SHINY, RULES
+from .paths import FORM_DIFFERENCES, GENDER_DIFFERENCES, NEVER_SHINY, RULES
 
 _rules = None
 
@@ -136,8 +136,21 @@ def sex_of(form, gender):
 
 
 def gender_difference(key):
-    """{"M": what the male looks like, "F": the female} (gender_differences.json)."""
+    """{"M": what the male looks like, "F": the female, optionally "back": the
+    archive file of each one's back view} (gender_differences.json)."""
     global _gender_differences
     if _gender_differences is None:
         _gender_differences = _strip_comments(json.loads(GENDER_DIFFERENCES.read_text("utf-8")))
     return _gender_differences[key]
+
+
+_form_differences = None
+
+
+def form_differences():
+    """{species: {form: {"note", optional "back", "height"}}} for the species
+    whose forms look alike from the front (form_differences.json)."""
+    global _form_differences
+    if _form_differences is None:
+        _form_differences = _strip_comments(json.loads(FORM_DIFFERENCES.read_text("utf-8")))
+    return _form_differences

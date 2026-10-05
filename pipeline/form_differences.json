@@ -1,0 +1,138 @@
+{
+  "_comment": "What tells apart the forms of a species that look alike from the front, in the order the list shows them. Each is Bulbapedia's description (the species pages, read 2026-10-05). `back` names Bulbagarden Archives' HOME back view, which shows the base, and `crop` the part of it (in 512px) with the stamp; `height` (metres) draws the forms to scale; see docs/research.md.",
+  "gourgeist": {
+    "gourgeist-small": {
+      "note": "0.7 m tall",
+      "height": 0.7
+    },
+    "gourgeist-average": {
+      "note": "0.9 m tall",
+      "height": 0.9
+    },
+    "gourgeist-large": {
+      "note": "1.1 m tall",
+      "height": 1.1
+    },
+    "gourgeist-super": {
+      "note": "1.7 m tall",
+      "height": 1.7
+    }
+  },
+  "mothim": {
+    "mothim-plant": {
+      "note": "From Plant Cloak Burmy"
+    },
+    "mothim-sandy": {
+      "note": "From Sandy Cloak Burmy"
+    },
+    "mothim-trash": {
+      "note": "From Trash Cloak Burmy"
+    }
+  },
+  "poltchageist": {
+    "poltchageist-counterfeit": {
+      "note": "No stamp under its base",
+      "back": "HOME1012_b.png",
+      "crop": [
+        170,
+        240,
+        310,
+        380
+      ]
+    },
+    "poltchageist-artisan": {
+      "note": "Stamp under its base",
+      "back": "HOME1012A_b.png",
+      "crop": [
+        170,
+        240,
+        310,
+        380
+      ]
+    }
+  },
+  "polteageist": {
+    "polteageist-phony": {
+      "note": "No stamp under its base",
+      "back": "HOME0855_b.png",
+      "crop": [
+        50,
+        250,
+        250,
+        450
+      ]
+    },
+    "polteageist-antique": {
+      "note": "Stamp under its base",
+      "back": "HOME0855A_b.png",
+      "crop": [
+        50,
+        250,
+        250,
+        450
+      ]
+    }
+  },
+  "pumpkaboo": {
+    "pumpkaboo-small": {
+      "note": "0.3 m tall",
+      "height": 0.3
+    },
+    "pumpkaboo-average": {
+      "note": "0.4 m tall",
+      "height": 0.4
+    },
+    "pumpkaboo-large": {
+      "note": "0.5 m tall",
+      "height": 0.5
+    },
+    "pumpkaboo-super": {
+      "note": "0.8 m tall",
+      "height": 0.8
+    }
+  },
+  "sinistcha": {
+    "sinistcha-unremarkable": {
+      "note": "No stamp under its base",
+      "back": "HOME1013_b.png",
+      "crop": [
+        100,
+        250,
+        300,
+        450
+      ]
+    },
+    "sinistcha-masterpiece": {
+      "note": "Stamp under its base",
+      "back": "HOME1013M_b.png",
+      "crop": [
+        100,
+        250,
+        300,
+        450
+      ]
+    }
+  },
+  "sinistea": {
+    "sinistea-phony": {
+      "note": "No stamp under its base",
+      "back": "HOME0854_b.png",
+      "crop": [
+        110,
+        255,
+        290,
+        435
+      ]
+    },
+    "sinistea-antique": {
+      "note": "Stamp under its base",
+      "back": "HOME0854A_b.png",
+      "crop": [
+        110,
+        255,
+        290,
+        435
+      ]
+    }
+  }
+}

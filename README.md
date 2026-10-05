@@ -62,7 +62,9 @@ behind the setting. Gold / Silver / Crystal and Red / Blue / Yellow count boxes 
 - **Tap a slot** to see what goes there, how the game gives it (Wild, Raid, Gift,
   Trade, Evolve, Breed, Form change, or Another game), its evolution line (tap a
   step to jump to its slot), what tells the male and female apart for a species
-  that looks different by sex, and a link to Bulbapedia.
+  that looks different by sex, what tells apart forms that look alike from the
+  front (Sinistea's stamp, Pumpkaboo's sizes), with a back view where the front
+  can't show it, and a link to Bulbapedia.
 - **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The
   strip under the box has one tick per box, grouped by dex; tap one to jump there.
   On a phone the strip sits above the box with each dex's slot count, as the game

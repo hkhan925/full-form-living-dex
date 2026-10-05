@@ -1,5 +1,5 @@
 {
-  "_comment": "What tells a species' two sexes apart, for the species that look different by sex: by form, or by the form name without -male/-female where the sexes are forms. Each is Bulbapedia's description (List of Pokémon with gender differences and the species pages, read 2026-10-03), checked against the HOME renders the app shows; see docs/research.md.",
+  "_comment": "What tells a species' two sexes apart, for the species that look different by sex: by form, or by the form name without -male/-female where the sexes are forms. Each is Bulbapedia's description (List of Pokémon with gender differences and the species pages, read 2026-10-03), checked against the HOME renders the app shows; see docs/research.md. `back` names Bulbagarden Archives' HOME back views, which Bulbapedia's list shows for differences the front hides, and `crop` the part of them (in 512px) that shows it.",
   "abomasnow": {
     "M": "Shorter chest fur",
     "F": "Longer chest fur"
@@ -30,7 +30,11 @@
   },
   "bidoof": {
     "M": "Five tufts on its tail",
-    "F": "Three tufts on its tail"
+    "F": "Three tufts on its tail",
+    "back": {
+      "M": "HOME0399_b.png",
+      "F": "HOME0399_f_b.png"
+    }
   },
   "blaziken": {
     "M": "Longer mask and hair",
@@ -38,7 +42,11 @@
   },
   "buizel": {
     "M": "Two spots on its back",
-    "F": "One spot on its back"
+    "F": "One spot on its back",
+    "back": {
+      "M": "HOME0418_b.png",
+      "F": "HOME0418_f_b.png"
+    }
   },
   "butterfree": {
     "M": "White spots on lower wings",
@@ -90,7 +98,11 @@
   },
   "floatzel": {
     "M": "Two spots on its back",
-    "F": "One spot on its back"
+    "F": "One spot on its back",
+    "back": {
+      "M": "HOME0419_b.png",
+      "F": "HOME0419_f_b.png"
+    }
   },
   "frillish": {
     "M": "Blue body",
@@ -270,7 +282,11 @@
   },
   "quagsire": {
     "M": "Larger fin along its back",
-    "F": "Smaller fin along its back"
+    "F": "Smaller fin along its back",
+    "back": {
+      "M": "HOME0195_b.png",
+      "F": "HOME0195_f_b.png"
+    }
   },
   "raichu": {
     "M": "Pointed tail tip",
@@ -370,7 +386,17 @@
   },
   "torchic": {
     "M": "Black speck on its back",
-    "F": "No speck on its back"
+    "F": "No speck on its back",
+    "back": {
+      "M": "HOME0255_b.png",
+      "F": "HOME0255_f_b.png",
+      "crop": [
+        221,
+        385,
+        311,
+        475
+      ]
+    }
   },
   "toxicroak": {
     "M": "Larger throat sac",

@@ -51,10 +51,21 @@ export interface Entry {
    * For a species whose sexes look different, both looks, male first: the
    * entry's id and what sets that look apart ("Longer antennae").
    */
-  sexes?: { id: string; note: string }[];
+  sexes?: Look[];
+  /** For forms that look alike from the front (Sinistea's), every such form. */
+  forms?: Look[];
   /** A large form set the player can dial down, and this entry's rank in it. */
   reducible?: string;
   reduce_rank?: number;
+}
+
+export interface Look {
+  id: string;
+  note: string;
+  /** The HOME back view, cropped to the difference, where the front hides it. */
+  picture?: string;
+  /** Height beside the tallest of the forms, for forms that differ in size. */
+  scale?: number;
 }
 
 export interface CatalogSection {

@@ -236,7 +236,16 @@ def _entry(raw, dex_no, repeat, undexed=False, dex=None, undexed_legendary=False
     return out
 
 
-def _pair_sexes(entries):
+def _look(entry, note, back, crop, sources):
+    look = {"id": entry["id"], "note": note}
+    if back:
+        url = sprites.archived(back, crop)
+        look["picture"] = sprites.local_path(url)
+        sources[look["picture"]] = url
+    return look
+
+
+def _pair_sexes(entries, sources):
     """Give each of a species' two looks by sex both looks, male first, with what
     tells them apart. A pair always sits together in one section."""
     pairs = {}
@@ -246,9 +255,31 @@ def _pair_sexes(entries):
             pairs.setdefault((sex[1], e.get("repeat", False)), {})[sex[0]] = e
     for (key, _), pair in pairs.items():
         notes = rules.gender_difference(key)
-        sexes = [{"id": pair[s]["id"], "note": notes[s]} for s in ("M", "F")]
+        back = notes.get("back", {})
+        sexes = [_look(pair[s], notes[s], back.get(s), back.get("crop"), sources) for s in "MF"]
         for e in pair.values():
             e["sexes"] = sexes
+
+
+def _list_forms(entries, sources):
+    """Give each form of a species whose forms look alike from the front every
+    such form, in form_differences.json's order, with what tells them apart."""
+    by_form = {(e["form"], e.get("repeat", False)): e for e in entries}
+    for forms in rules.form_differences().values():
+        tallest = max(f.get("height", 0) for f in forms.values())
+        for repeat in (False, True):
+            present = [(by_form.get((form, repeat)), f) for form, f in forms.items()]
+            present = [(e, f) for e, f in present if e]
+            if len(present) < 2:
+                continue
+            looks = []
+            for e, f in present:
+                look = _look(e, f["note"], f.get("back"), f.get("crop"), sources)
+                if "height" in f:
+                    look["scale"] = round(f["height"] / tallest, 3)
+                looks.append(look)
+            for e, _ in present:
+                e["forms"] = looks
 
 
 def _family(species):
@@ -316,7 +347,8 @@ def build_catalog(game):
                         sources[entry["shiny"]] = sprites.shiny(raw["_source"])
                     late.append(entry)
         entries = numbered + appendix + late
-        _pair_sexes(entries)
+        _pair_sexes(entries, sources)
+        _list_forms(entries, sources)
         section = {"dex": dex, "label": DEX_LABELS[dex], "entries": entries}
         if _replaces_others(game, dex):
             section["national"] = True
