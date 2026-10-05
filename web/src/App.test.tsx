@@ -549,6 +549,27 @@ describe("a form label", () => {
   });
 });
 
+describe("an unnumbered evolution", () => {
+  it("is named for its region and claims no dex", async () => {
+    localStorage.setItem(
+      "livingdex.settings.v1",
+      JSON.stringify({ "scarlet-violet": { undexed: true } }),
+    );
+    await ready();
+    pickGame("Scarlet / Violet");
+    await waitFor(() =>
+      expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+    );
+    search("perrserker");
+    await waitFor(() => expect(document.querySelector(".cell--lit")).not.toBeNull());
+    expect(document.querySelector(".answer__head .eyebrow")!.textContent).toBe("Perrserker");
+    clickCell(document.querySelector(".cell--lit")!);
+
+    expect(document.querySelector(".portrait__form")!.textContent).toBe("Galarian");
+    expect(document.querySelector(".portrait__dex")).toBeNull();
+  });
+});
+
 describe("the tapped slot", () => {
   it("names the dex number under the name and the slot in the corner", async () => {
     await ready();

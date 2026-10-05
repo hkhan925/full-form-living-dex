@@ -178,7 +178,9 @@ def expand_species(species, dex, game):
     labels = [form_label(species, e["form"]) for e in entries]
     origin = origin_region(species) if any(map(is_regional, labels)) else None
     for e, label in zip(entries, labels, strict=True):
-        e["origin"] = origin if label is None else None
+        e["origin"] = rules.regional_evolution(game, e["form"]) or (
+            origin if label is None else None
+        )
 
     reducible = rules.reducible_set(species)
     reduced = set((reducible or {}).get("reduced", ()))

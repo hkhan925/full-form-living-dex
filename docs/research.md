@@ -238,6 +238,14 @@ dex of the game numbers: Perrserker, Sneasler and Wyrdeer (`undexed` in
 behind the **Unnumbered evolutions** setting. Ursaluna's Kitakami number
 belongs to its Bloodmoon form, so it keeps its slot.
 
+Outside their own region's game, the evolutions a region added to older
+species carry its name as a form label, the way their regional pre-evolutions
+do: Perrserker (Galarian), Sneasler and Ursaluna (Hisuian), Clodsire (Paldean)
+(`regional_evolutions` in `rules.json`). The lists are Bulbapedia's: the six
+Galarian and three Hisuian/Paldean regional-form evolutions on its Regional
+form page, and the Hisuian newcomers that evolve from older species (Wyrdeer,
+Kleavor, Ursaluna, Basculegion) on its Legends: Arceus page.
+
 The table marks 66 legendaries and mythicals the same way. With no family in
 any dex, they go after the last numbered slot of Blueberry, in national order
 (`undexed_legendaries` in `rules.json`), behind the **Unnumbered legendaries**

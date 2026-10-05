@@ -40,8 +40,8 @@ function Answer({
     <article className="answer">
       <button type="button" className="answer__head" onClick={() => onSelectBox(first.box)}>
         <span className="eyebrow">
-          {group.displaySpecies} · {group.dexLabel}
-          {group.dexNo !== null && ` #${group.dexNo}`}
+          {group.displaySpecies}
+          {group.dexNo !== null && ` · ${group.dexLabel} #${group.dexNo}`}
         </span>
         <span className="answer__lead">{lead}</span>
         <span className="answer__detail">{detail}</span>

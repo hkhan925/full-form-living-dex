@@ -43,3 +43,21 @@ def test_an_original_form_is_named_for_its_region_beside_a_regional_one(catalogs
     # Legends Arceus has only Hisuian Growlithe.
     arceus = {e["display_name"] for e in entries(catalogs["legends-arceus"])}
     assert not any(n.startswith("Growlithe (Kanto") for n in arceus)
+
+
+def test_a_regional_evolution_is_named_for_its_region_away_from_home(catalogs):
+    names = {e["display_name"] for e in entries(catalogs["scarlet-violet"])}
+    assert {
+        "Perrserker (Galarian)",
+        "Sneasler (Hisuian)",
+        "Wyrdeer (Hisuian)",
+        "Ursaluna (Hisuian)",
+        "Ursaluna (Bloodmoon)",
+        "Basculegion (Hisuian, Female)",
+        "Clodsire",
+    } <= names
+    # At home it is just itself.
+    arceus = {e["display_name"] for e in entries(catalogs["legends-arceus"])}
+    assert {"Sneasler", "Ursaluna"} <= arceus
+    sword = {e["display_name"] for e in entries(catalogs["sword-shield"])}
+    assert "Perrserker" in sword

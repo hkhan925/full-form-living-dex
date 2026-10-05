@@ -86,10 +86,11 @@ def origin_region(species):
 def display_name(species, form, gender, origin=None):
     """'Squawkabilly (Blue Plumage)', 'Raichu (♀)', 'Nidoran♀'.
 
-    `origin` labels a base form that has regional siblings: 'Meowth (Kanto)'.
+    `origin` labels a base form that has regional siblings, 'Meowth (Kanto)', or
+    a regional evolution away from home, 'Basculegion (Hisuian, Male)'.
     """
     base = species_name(species)
-    parts = [p for p in [form_label(species, form) or origin] if p]
+    parts = [p for p in [origin, form_label(species, form)] if p]
     # Nidoran's name already carries its gender.
     if gender and not base.endswith(tuple(GENDER_SYMBOL.values())):
         parts.append(GENDER_SYMBOL[gender])
