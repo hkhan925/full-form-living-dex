@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import type { GameId } from "../catalog";
+import type { Catalog, GameId } from "../catalog";
 import { type Evolutions, lineOf, loadEvolutions } from "../evolution";
 import { bulbapediaUrl, formLabel, howLabels, plural } from "../format";
 import { type Layout, type PlacedEntry, runOf } from "../layout";
@@ -11,6 +11,7 @@ import { Shiny, Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
+  catalog: Catalog;
   entry: PlacedEntry;
   onSelectEntry: (entry: PlacedEntry) => void;
   /** Whether this slot is caught, or null while tracking is off. */
@@ -19,7 +20,7 @@ interface Props {
 }
 
 /** What is in the tapped slot: who it is, how to get it, and its evolution line. */
-export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) {
+export function Inspector({ layout, catalog, entry, onSelectEntry, got, onMark }: Props) {
   // Retried on each new selection until it loads; see loadEvolutions.
   const [loaded, setLoaded] = useState<{ game: GameId; data: Evolutions } | null>(null);
   const evolutions = loaded?.game === layout.game ? loaded.data : null;
@@ -109,7 +110,13 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
         )}
       </div>
 
-      <EvolutionLine layout={layout} steps={steps} current={entry} onSelect={onSelectEntry} />
+      <EvolutionLine
+        layout={layout}
+        catalog={catalog}
+        steps={steps}
+        current={entry}
+        onSelect={onSelectEntry}
+      />
       <SexLooks layout={layout} current={entry} onSelect={onSelectEntry} />
       <FormLooks layout={layout} current={entry} onSelect={onSelectEntry} />
     </div>

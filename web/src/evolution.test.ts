@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { GameId } from "./catalog";
-import { type Evolutions, type EvoNode, entryFor, lineOf, stagesOf } from "./evolution";
+import { type Evolutions, type EvoNode, entryFor, lineOf, pictureFor, stagesOf } from "./evolution";
 import { computeLayout, defaultSettings } from "./layout";
 import { CATALOGS, entriesOf, GAME_IDS } from "./testCatalogs";
 
@@ -150,6 +150,20 @@ describe("entryFor", () => {
   it("finds nothing for an evolution outside this game", () => {
     const node: EvoNode = { species: "kubfu", form: null, name: "Kubfu" };
     expect(entryFor(layout, node)).toBeNull();
+  });
+});
+
+describe("pictureFor", () => {
+  it("pictures an evolution a setting leaves out of the boxes", () => {
+    // Sneasler is unnumbered in Paldea, so it has no slot until that setting is on.
+    const node: EvoNode = { species: "sneasler", form: null, name: "Sneasler" };
+    expect(entryFor(layoutOf("scarlet-violet"), node)).toBeNull();
+    expect(pictureFor(CATALOGS["scarlet-violet"], node)?.sprite).toMatch(/\.webp$/);
+  });
+
+  it("finds nothing for an evolution outside this game", () => {
+    const node: EvoNode = { species: "kubfu", form: null, name: "Kubfu" };
+    expect(pictureFor(CATALOGS["legends-za"], node)).toBeNull();
   });
 });
 

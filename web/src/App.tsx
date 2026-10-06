@@ -16,7 +16,7 @@ import { stepThrough } from "./useShortcuts";
 
 export default function App() {
   const {
-    state: { game: gameId, box, focused, cursor, query, dialog, view, spoken },
+    state: { game: gameId, catalog, box, focused, cursor, query, dialog, view, spoken },
     actions,
     game,
     loading,
@@ -141,7 +141,7 @@ export default function App() {
 
       {loading && <p className="loading">Loading {game.name}…</p>}
 
-      {layout && (
+      {layout && catalog && (
         <main className="main">
           <div className={`stage${view === "dex" ? " stage--dex" : ""}`} ref={setStage}>
             {view === "dex" ? (
@@ -209,6 +209,7 @@ export default function App() {
             ) : focused ? (
               <Inspector
                 layout={layout}
+                catalog={catalog}
                 entry={focused}
                 onSelectEntry={actions.selectEntry}
                 got={caught ? caught.has(focused.id) : null}

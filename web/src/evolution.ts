@@ -1,4 +1,4 @@
-import type { GameId } from "./catalog";
+import type { Catalog, Entry, GameId } from "./catalog";
 import type { Layout, PlacedEntry } from "./layout";
 
 /** data/evolutions/<game>.json, written by `livingdex build`. */
@@ -101,4 +101,18 @@ export function entryFor(layout: Layout, node: EvoNode): PlacedEntry | null {
     layout.entries.find((e) => (node.form ? e.form === node.form : e.species === node.species)) ??
     null
   );
+}
+
+/**
+ * The catalogue's entry for a node whether or not a setting placed it, so a
+ * line can picture an evolution it does not link to (Sneasler in Paldea).
+ */
+export function pictureFor(catalog: Catalog, node: EvoNode): Entry | null {
+  for (const section of catalog.sections) {
+    const found = section.entries.find((e) =>
+      node.form ? e.form === node.form : e.species === node.species,
+    );
+    if (found) return found;
+  }
+  return null;
 }
