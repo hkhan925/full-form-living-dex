@@ -568,6 +568,26 @@ describe("an unnumbered evolution", () => {
     expect(document.querySelector(".portrait__form")!.textContent).toBe("Galarian");
     expect(document.querySelector(".portrait__dex")).toBeNull();
   });
+
+  it("keeps its picture in the evolution line while left out of the boxes", async () => {
+    await ready();
+    pickGame("Scarlet / Violet");
+    await waitFor(() =>
+      expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+    );
+    search("sneasel");
+    fireEvent.click(await screen.findByTitle(/— Sneasel \(Hisuian, ♂\)$/));
+
+    const sneasler = await waitFor(() => {
+      const face = [...document.querySelectorAll(".evo__face")].find((el) =>
+        /Sneasler/.test(el.textContent ?? ""),
+      );
+      expect(face).toBeDefined();
+      return face!;
+    });
+    expect(sneasler.tagName).toBe("SPAN");
+    expect(sneasler.querySelector("img.evo__sprite")).not.toBeNull();
+  });
 });
 
 describe("the tapped slot", () => {
