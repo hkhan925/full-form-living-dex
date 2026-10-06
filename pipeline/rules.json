@@ -261,6 +261,24 @@
       "zarude", "zarude-dada"
     ]
   },
+  "regional_evolutions": {
+    "_comment": "Species that came out of a region's own forms or were added there as new evolutions of older species: Perrserker from Galarian Meowth, Ursaluna from Ursaring in Hisui. Outside that region's game each is named for the region, as its regional pre-evolution is. Keyed by the regional adjective; `game` is the game set in that region. Lists from Bulbapedia's Regional form and Pokémon Legends: Arceus pages. Bloodmoon Ursaluna is a Kitakami form, so it is not listed.",
+    "Galarian": {
+      "game": "sword-shield",
+      "forms": ["perrserker", "sirfetchd", "mr-rime", "cursola", "obstagoon", "runerigus"]
+    },
+    "Hisuian": {
+      "game": "legends-arceus",
+      "forms": [
+        "wyrdeer", "kleavor", "ursaluna", "basculegion-male", "basculegion-female",
+        "sneasler", "overqwil"
+      ]
+    },
+    "Paldean": {
+      "game": "scarlet-violet",
+      "forms": ["clodsire"]
+    }
+  },
   "undexed": {
     "_comment": "Species a game's save holds that no dex of the game numbers, placed after the last of their evolution family in each dex that has one. Keyed by game. From the present flags of each game's personal table, where the species has no dex number. Species with no family in any dex are under undexed_legendaries.",
     "scarlet-violet": ["perrserker", "sneasler", "wyrdeer"]

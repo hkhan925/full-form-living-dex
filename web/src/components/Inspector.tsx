@@ -42,6 +42,9 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
 
   const how = howLabels(entry);
   const shiny = useContext(Shiny);
+  const numbered = entry.dex_no !== null;
+  const runs = run.length > 1;
+  const neverShiny = shiny && entry.never_shiny;
 
   return (
     <div className="panel__body">
@@ -64,12 +67,24 @@ export function Inspector({ layout, entry, onSelectEntry, got, onMark }: Props) 
             </a>
           </h2>
           {form && <FormLabel label={form} className="portrait__form" />}
-          <p className="portrait__dex">
-            {dex}
-            {entry.dex_no !== null && ` #${entry.dex_no}`}
-            {run.length > 1 && <span className="run"> · {plural(run.length, "form")}</span>}
-            {shiny && entry.never_shiny && <span className="run"> · Never shiny</span>}
-          </p>
+          {/* An unnumbered entry only borrows the section's boxes; that dex doesn't list it. */}
+          {(numbered || runs || neverShiny) && (
+            <p className="portrait__dex">
+              {numbered && `${dex} #${entry.dex_no}`}
+              {runs && (
+                <span className="run">
+                  {numbered && " · "}
+                  {plural(run.length, "form")}
+                </span>
+              )}
+              {neverShiny && (
+                <span className="run">
+                  {(numbered || runs) && " · "}
+                  Never shiny
+                </span>
+              )}
+            </p>
+          )}
           {how.length > 0 && (
             <ul className="how" aria-label="How to get">
               {how.map((label) => (

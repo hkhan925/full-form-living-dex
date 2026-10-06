@@ -96,6 +96,14 @@ def undexed_species(game):
     return _load()["undexed"].get(game, ())
 
 
+def regional_evolution(game, form):
+    """ "Galarian" for Perrserker outside Sword/Shield; None in its own region's game."""
+    for region, group in _load()["regional_evolutions"].items():
+        if form in group["forms"] and game != group["game"]:
+            return region
+    return None
+
+
 def undexed_legendaries(game):
     """Legendaries the game holds that no dex numbers and no family places."""
     return _load()["undexed_legendaries"].get(game, ())
