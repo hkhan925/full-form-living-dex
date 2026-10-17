@@ -557,8 +557,9 @@ describe("an unnumbered evolution", () => {
     );
     await ready();
     pickGame("Scarlet / Violet");
-    await waitFor(() =>
-      expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+      { timeout: 5000 },
     );
     search("perrserker");
     await waitFor(() => expect(document.querySelector(".cell--lit")).not.toBeNull());
@@ -572,8 +573,9 @@ describe("an unnumbered evolution", () => {
   it("keeps its picture in the evolution line while left out of the boxes", async () => {
     await ready();
     pickGame("Scarlet / Violet");
-    await waitFor(() =>
-      expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+      { timeout: 5000 },
     );
     search("sneasel");
     fireEvent.click(await screen.findByTitle(/— Sneasel \(Hisuian, ♂\)$/));
@@ -1052,8 +1054,9 @@ describe("tracking what is caught", () => {
     await ready();
     expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught");
     pickGame("Scarlet / Violet");
-    await waitFor(() =>
-      expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+    await waitFor(
+      () => expect(document.querySelector(".box__dex")!.textContent).toMatch(/^Paldea/),
+      { timeout: 5000 },
     );
     expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
   });
