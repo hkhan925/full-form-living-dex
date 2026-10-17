@@ -1,8 +1,9 @@
 # Full Form Living Dex
 
 A web app that tells a player which PC box and slot each Pokémon goes in for a
-living dex where every form has its own slot. The README covers what it does and
-how to run it; this file covers what you need to change it safely.
+living dex where every form has its own slot. The README covers what it does,
+CONTRIBUTING.md how to run, test and release it; this file covers what you need
+to change it safely.
 
 ## Shape
 
