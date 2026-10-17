@@ -1,232 +1,209 @@
-# Full Form Living Dex
+<p align="center">
+  <a href="https://full-form-living-dex.pages.dev">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
+      <img src="docs/images/logo-light.svg" alt="Full Form Living Dex" width="400">
+    </picture>
+  </a>
+</p>
 
-Shows which PC box and slot each Pokémon belongs in when your living dex keeps
-**every form** in its own slot.
+<p align="center">
+  <b>Find the Box and Slot for every Pokémon in a living Pokédex where every form gets a Slot of its own.</b>
+</p>
 
-A living dex stores one of every Pokémon in the PC, in dex order. The game shows
-you a dex number, but once forms take slots of their own (regional variants,
-gender differences, Furfrou's trims, Alcremie's 63 sweets) the number stops
-matching the box position. Squawkabilly is #113 in Paldea, yet its four plumages
-sit at positions 159–162, and the drift grows with every species after it. The
-Gen 8/9 DLC dexes never show their numbers at all, and a species in several dexes
-needs a copy in each.
+<p align="center">
+  <a href="https://github.com/hkhan925/full-form-living-dex/actions/workflows/ci.yml"><img src="https://github.com/hkhan925/full-form-living-dex/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/hkhan925/full-form-living-dex/releases/latest"><img src="https://img.shields.io/github/v/release/hkhan925/full-form-living-dex?sort=semver&label=release&color=f2a541" alt="Latest release"></a>
+  <a href="https://full-form-living-dex.pages.dev"><img src="https://img.shields.io/badge/open_the_app-pages.dev-4fd1c5" alt="Open the app"></a>
+  <img src="https://img.shields.io/badge/games-20_%2B_HOME-5fd08f" alt="20 games and Pokémon HOME">
+</p>
 
-Search for a Pokémon and the app answers with the box and slots, drawn inside the
-whole box so you can match it against the one on your screen.
+<p align="center">
+  <a href="https://full-form-living-dex.pages.dev"><b>Open the app</b></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#supported-games">Games</a> ·
+  <a href="#settings">Settings</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
 
-**Open it at <https://full-form-living-dex.pages.dev>.**
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
+    <img src="docs/images/hero-light.webp" alt="Scarlet / Violet, Box 6: Squawkabilly's four plumages fill Slots 9 to 12, with the green one's Details beside the Box" width="900">
+  </picture>
+</p>
 
-| Game | Dexes | Slots | Boxes |
-|---|---|---|---|
-| Pokémon HOME | National 1366 | 1366 | 46 |
-| Legends Z-A | Lumiose 298 · Hyperspace 163 | 461 | 16 |
-| Scarlet / Violet | Paldea 541 · Kitakami 264 · Blueberry 373 | 1178 | 41 |
-| Sword / Shield | Galar 541 · Isle of Armor 249 · Crown Tundra 240 | 1030 | 36 |
-| Legends Arceus | Hisui 344 | 344 | 12 |
-| Brilliant Diamond / Shining Pearl | Sinnoh 240, or National 627 | 240 | 8 |
-| Let's Go Pikachu / Eevee | Kanto 194 | 194 | 7 |
-| Ultra Sun / Ultra Moon | Alola 496, or National 1026 | 496 | 17 |
-| Sun / Moon | Alola 363, or National 1018 | 363 | 13 |
-| Omega Ruby / Alpha Sapphire | Hoenn 253, or National 910 | 253 | 9 |
-| X / Y | Central Kalos 226 · Coastal Kalos 169 · Mountain Kalos 184, or National 909 | 579 | 21 |
-| Black 2 / White 2 | Unova 334, or National 791 | 334 | 12 |
-| Black / White | Unova 166, or National 791 | 166 | 6 |
-| HeartGold / SoulSilver | Johto 331, or National 625 | 331 | 12 |
-| Platinum | Sinnoh 313, or National 625 | 313 | 11 |
-| Diamond / Pearl | Sinnoh 238, or National 620 | 238 | 8 |
-| Emerald | Hoenn 202, or National 413 | 202 | 7 |
-| FireRed / LeafGreen | Kanto 151, or National 413 | 151 | 6 |
-| Ruby / Sapphire | Hoenn 202, or National 413 | 202 | 7 |
-| Gold / Silver / Crystal | Johto 276, or National 276 | 276 | 14 |
-| Red / Blue / Yellow | Kanto 151 | 151 | 8 |
+## Why
 
-Counts use the default settings. Brilliant Diamond / Shining Pearl shows the Sinnoh dex until the
-**National dex** setting swaps in all 493 species (21 boxes). FireRed / LeafGreen and
-Ruby / Sapphire work the same way, with all 386 species (14 boxes), and so does every
-older game: its regional dex by default, and every species up to its own last one
-behind the setting. Gold / Silver / Crystal and Red / Blue / Yellow count boxes of
-20, as their PCs do.
+A living Pokédex keeps one of every Pokémon in your PC, in Pokédex order. That's
+easy to lay out while every species takes one Slot. Once every form gets its own
+Slot too (regional variants, male and female, Furfrou's trims, Alcremie's 63
+sweets), the Pokédex number stops telling you where anything goes.
 
-## Using it
+Squawkabilly is #113 in Paldea, but its four plumages sit at Slots 159 to 162, and
+the gap only grows from there. The DLC Pokédexes in Sword / Shield and Scarlet /
+Violet don't show their numbers at all, and a Pokémon that appears in more than
+one Pokédex needs a copy in each.
 
-- **See the keys and gestures** with the ⓘ button at the top, or `?`.
-- **Pick a game** by tapping its name at the top. Games are grouped by
-  generation, with Pokémon HOME on its own at the top.
-- **Search** by name or dex number. A name finds the species in every dex it
-  appears in. A number finds every species with that number, which may be
-  unrelated species in different dexes. You don't need to type accents or
-  punctuation: `flabebe` and `farfetchd` both work. A small typo is forgiven
-  once a name is four letters long (`charzard` finds Charizard). When the game
-  doesn't have what you searched for, the panel lists the games that do and the
-  box it's in there; tap one to switch to that game at that box.
-- **Tap a slot** to see what goes there, how the game gives it (Wild, Raid, Gift,
-  Trade, Evolve, Breed, Form change, or Another game), its evolution line (tap a
-  step to jump to its slot), what tells the male and female apart for a species
-  that looks different by sex, what tells apart forms that look alike from the
-  front (Sinistea's stamp, Pumpkaboo's sizes), with a back view where the front
-  can't show it, and a link to Bulbapedia.
-- **Page boxes** with ‹ ›, the arrow keys or the mouse wheel over the box. The
-  strip under the box has one tick per box, grouped by dex; tap one to jump there.
-  On a phone the strip sits above the box with each dex's slot count, as the game
-  at a glance.
-- **See the whole dex** with the button beside settings: every box drawn small,
-  grouped by dex, with search matches lit and, while tracking, what you have
-  caught greyed out so the gaps stand out. Tap a slot to go to it, or a box's
-  number to go to that box.
-- **Name your boxes** from the line beside each box number, the dex and the
-  numbers it holds (`Lumiose 001–027`), which follows your settings. Entries kept
-  after the numbered run, like Eternal Flower Floette, don't widen it.
-- **Track what you've caught** by turning on *Track caught* in settings (under
-  *Every game*). Then hold a slot, or tap it and press the tick beside its name, to mark it. The
-  box header, the ticks (green once a box is full), and the per-dex totals show
-  progress. *Missing only* greys out what you have. Marks are kept per game and
-  follow the form, not the slot, so changing a setting never loses or moves
-  them; a form a setting hides keeps its mark for when it comes back.
-- **Go shiny** with *Shiny* in settings (under *Every game*). Every slot shows its
-  shiny artwork and the boxes stay the same. Caught marks made while it's on are
-  a separate shiny tally, so a shiny dex and a regular one don't mix. The female
-  Pyroar, Frillish, Jellicent and Unfezant show their shiny HOME render, as no
-  shiny artwork of them can be fetched. A form that can't be shiny in that game
-  at all (Pecharunt, Pikachu's caps, Arceus before X / Y) keeps its usual
-  picture, and its details say *Never shiny*.
-- **Take the list elsewhere** with *Checklist* in settings: *CSV* downloads the
-  game's slots under your settings (box, slot, dex, number, name, form, and
-  caught when tracking) for a spreadsheet, and *Print* prints them box by box
-  with a square to tick.
+Search for a Pokémon and the app shows you its Box and Slot, drawn inside the
+whole Box so you can match it against the one on your screen.
 
-### Keyboard
+## Features
+
+<table>
+  <tr>
+    <td align="center" width="33%" valign="top"><img src="docs/images/phone-search.webp" alt="Searching Furfrou lights its ten trims in Box 7" width="240"></td>
+    <td align="center" width="33%" valign="top"><img src="docs/images/phone-details.webp" alt="Details for Diamond Trim Furfrou under the Box" width="240"></td>
+    <td align="center" width="33%" valign="top"><img src="docs/images/phone-whole.webp" alt="The Whole Pokédex View, every Box drawn small" width="240"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Search</b><br>By name or number, typos and all</td>
+    <td align="center"><b>Details</b><br>How to get it, its Evolution, what sets it apart</td>
+    <td align="center"><b>Whole Pokédex</b><br>Every Box at a glance</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/phone-games.webp" alt="The Game picker, grouped by generation" width="240"></td>
+    <td align="center"><img src="docs/images/phone-settings.webp" alt="Scarlet / Violet settings: what counts as a Slot" width="240"></td>
+    <td align="center"><img src="docs/images/phone-caught.webp" alt="Box 1 with twelve Slots marked Caught" width="240"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>20 Games and HOME</b><br>Red / Blue to Legends Z-A</td>
+    <td align="center"><b>Settings</b><br>You choose what counts as a Slot</td>
+    <td align="center"><b>Track Caught</b><br>Progress per Box and Pokédex</td>
+  </tr>
+</table>
+
+- **Every form, in order.** Regional variants, gender differences, cosmetic forms
+  and DLC Pokédexes each get their own Slot, 30 to a Box, with each Pokédex
+  starting on a fresh Box.
+- **Search that forgives.** Type a name or a Pokédex number. Accents and
+  punctuation are optional (`flabebe`, `farfetchd`) and small typos still match
+  (`charzard`). If the Game you're in doesn't have it, you'll see which Games do.
+- **Details that help you catch it.** Each Slot shows how the Game gives that
+  form (Wild, Raid, Gift, Trade, Evolve, Breed and so on), its Evolution line,
+  and what tells apart look-alikes such as male and female or Pumpkaboo's sizes.
+- **Your Pokédex, your rules.** Settings decide what counts as a Slot: every
+  legendary form, gender differences, repeats across Pokédexes, one Alcremie or
+  all 63. Boxes renumber as you go, and settings are kept per Game.
+- **Track Caught and go shiny.** Mark what you have, see the gaps, and keep a
+  separate shiny tally with shiny artwork throughout.
+- **Take it with you.** Download a CSV for a spreadsheet, or print a checklist
+  Box by Box.
+- **Works offline.** Add it to your home screen and it opens without a
+  connection.
+
+## Supported games
+
+| Game | Pokédexes | Slots | Boxes |
+|---|---|--:|--:|
+| Pokémon HOME | National | 1,366 | 46 |
+| Legends Z-A | Lumiose · Hyperspace | 461 | 16 |
+| Scarlet / Violet | Paldea · Kitakami · Blueberry | 1,178 | 41 |
+| Sword / Shield | Galar · Isle of Armor · Crown Tundra | 1,030 | 36 |
+| Legends Arceus | Hisui | 344 | 12 |
+| Brilliant Diamond / Shining Pearl | Sinnoh | 240 | 8 |
+| Let's Go Pikachu / Eevee | Kanto | 194 | 7 |
+| Ultra Sun / Ultra Moon | Alola | 496 | 17 |
+| Sun / Moon | Alola | 363 | 13 |
+| Omega Ruby / Alpha Sapphire | Hoenn | 253 | 9 |
+| X / Y | Central · Coastal · Mountain Kalos | 579 | 21 |
+| Black 2 / White 2 | Unova | 334 | 12 |
+| Black / White | Unova | 166 | 6 |
+| HeartGold / SoulSilver | Johto | 331 | 12 |
+| Platinum | Sinnoh | 313 | 11 |
+| Diamond / Pearl | Sinnoh | 238 | 8 |
+| Emerald | Hoenn | 202 | 7 |
+| FireRed / LeafGreen | Kanto | 151 | 6 |
+| Ruby / Sapphire | Hoenn | 202 | 7 |
+| Gold / Silver / Crystal | Johto | 276 | 14 |
+| Red / Blue / Yellow | Kanto | 151 | 8 |
+
+Counts use the default settings. Every Game from Gold / Silver / Crystal to
+Ultra Sun / Ultra Moon, and Brilliant Diamond / Shining Pearl, can swap its
+regional Pokédex for the National one with the **National dex** setting. Gold / Silver /
+Crystal and Red / Blue / Yellow use Boxes of 20, as their PCs do.
+
+## Getting started
+
+Open **<https://full-form-living-dex.pages.dev>**, pick your Game at the top, and
+search for a Pokémon. Press the ⓘ button (or `?`) any time for the keys and
+gestures.
+
+**On a phone,** open the link in Safari and choose **Share → Add to Home
+Screen**. It runs full screen and works offline after the first visit, which
+downloads about 9 MB. Shiny artwork is fetched only once you turn on **Shiny**.
+Updates download in the background and apply the next time you open it.
+
+## Settings
+
+The gear decides what counts as a Slot. Settings are kept per Game, and one that
+would change nothing in the current Game is hidden.
+
+| Setting | Default | What it does |
+|---|---|---|
+| Every legendary form | Off | Gives Ogerpon's masks, Urshifu's styles and other legendary forms a Slot each. Off, a legendary gets one Slot, since you can catch it once. |
+| Gender differences | On | A Slot for each sex that looks different. |
+| Repeat across dexes | On | A Pokémon in several Pokédexes gets a Slot in each. Off, one per Game. |
+| National dex | Off | Swaps a regional Pokédex for the National one, in Games that have both. |
+| Requires another game | On | Includes forms the Game can hold but can't get by itself, such as ones moved in through HOME. Scarlet / Violet and Sword / Shield. |
+| Event gifts | Off | Forms only ever given at an event, such as Pikachu's caps. |
+| Eternal Flower Floette | On | Legends Z-A, after the last numbered Slot. |
+| Unnumbered evolutions | Off | Pokémon no Scarlet / Violet Pokédex numbers, placed after their family: Perrserker after Persian, Sneasler after Weavile. |
+| Unnumbered legendaries | Off | Legendaries no Scarlet / Violet Pokédex numbers, after the last numbered Slot. |
+| Alcremie, Unown, Vivillon | Every form | Dial a big set down to fewer forms, or one. |
+
+Under **Every game** you'll also find **Theme**, **Shiny**, **Track caught** with
+**Missing only**, and the **Checklist** export. Caught marks follow the form, not
+the Slot, so changing a setting never loses them.
+
+<details>
+<summary><b>Keyboard and gestures</b></summary>
 
 | Key | Does |
 |---|---|
 | `/` | Search |
-| `G` | Pick a game |
+| `G` | Choose a Game |
 | `S` | Settings |
-| `Z` | Whole dex, and back |
-| `?` | Help: these keys and the gestures |
-| ← → | Page boxes, unless a slot or the search text has focus |
-| Arrows in the box | Move between slots; off the left or right edge into the next box |
-| ↓ ↑ from the search | Step through the results; ↑ from the first goes back |
-| Enter | Open the slot or result in focus |
-| Esc | Put a search to sleep, or close a dialog |
+| `Z` | Whole Pokédex View, and back |
+| `?` | Help |
+| ← → | Previous or next Box |
+| Arrows in a Box | Move between Slots, into the next Box off either edge |
+| ↓ ↑ from Search | Step through Search Results |
+| Enter | Open |
+| Esc | Close |
 
-Tab reaches the box once, on the slot you were last on.
-
-### Settings
-
-The gear decides what counts as a slot. Settings are kept per game, and a
-setting that changes nothing in the current game isn't shown.
-
-| Setting | Default | Effect |
-|---|---|---|
-| Every legendary form | off | A legendary gets one slot, since each can be caught once per save. On, Ogerpon's masks, Urshifu's styles and the rest get a slot each. |
-| Gender differences | on | A separate slot for each visibly different sex. |
-| Repeat across dexes | on | A species in several dexes gets a slot in each. Off, one per game. |
-| Eternal Flower Floette | on | Z-A only; placed after the last numbered slot. |
-| Requires another game | on | Forms the game holds but can't get by itself: moved in through HOME, from an event, or bred from one that was (Hisuian Sneasel in Scarlet / Violet). Off, only what the game gets on its own, so Hisuian Growlithe, a Kitakami gift, stays. Scarlet / Violet and Sword / Shield. |
-| Unnumbered evolutions | off | Species the game holds that no dex numbers, each after its evolution family: Perrserker after Persian, Sneasler after Weavile, Wyrdeer after Stantler. Scarlet / Violet only. |
-| Unnumbered legendaries | off | Legendaries the game holds that no dex numbers, placed after the last numbered slot: only the ones caught in the game, Snacksworth's legendaries, Kubfu and Meloetta. Scarlet / Violet only. |
-| Alcremie, Unown, Vivillon | every form | Dial a large set down to fewer forms, or one. |
-
-### On a phone
-
-Open the link in Safari, then **Share → Add to Home Screen**. It runs full
-screen and, once opened, works offline: the first visit caches everything,
-about 9 MB. Shiny sprites are downloaded only once *Shiny* is on, about as much
-again, and dropped when it's turned off. New versions download in the background, only what changed, and
-load the next time you open the app. The home-screen app stores its settings
-separately from Safari.
-
-## How positions are worked out
-
-Each game has a **catalogue**: every Pokémon form it could put in a box, in box
-order, tagged with what each setting acts on. The app applies your settings to
-the catalogue and numbers what's left:
-
-- 30 slots to a box; each dex starts on a fresh box.
-- A species in more than one dex gets a position in each.
-
-The catalogues are built from [PokéAPI](https://pokeapi.co) and then corrected
-against a finished Legends Z-A dex. Which forms each game can hold comes from
-the game's own data, read through [PKHeX](https://github.com/kwsch/PKHeX). PokéAPI's form data can't be used as it
-stands. Forms sit at two levels (varieties and forms) and both need filtering.
-Gender differences are recorded per variety. It can't say which forms a given
-game offers. The rules, and how each was established, are in
-[docs/research.md](docs/research.md).
-
-## Development
-
-```
-web/        the app: React, Vite, TypeScript
-data/       what the app reads, generated by the pipeline and committed
-pipeline/   Python that builds data/ and web/public/sprites/ from PokéAPI
-docs/       research record
-```
-
-**Run the app** with Podman or Docker, then open <http://localhost:5173>:
-
-```bash
-podman-compose up -d --build       # or: docker compose up -d --build
-```
-
-`web/src` and `data/` reload live. Rebuild the container after changing
-dependencies, `web/public/` or `web/index.html`. Without a container, in
-`web/`: `pnpm install && pnpm dev`. To reach it from a phone on the same Wi-Fi,
-open `http://<computer-ip>:5173`. On Windows you have to allow the port through
-the firewall first, and this route has no offline mode.
-
-**Test** the app with `pnpm test` in `web/`, and the pipeline with `pytest` in
-`pipeline/`. `pnpm build && pnpm e2e` in `web/` drives the built app in Chromium
-at a phone and a desktop size, in both themes, and saves screenshots to
-`web/screenshots/`. CI attaches them to every run as the `screenshots` artifact,
-so a change can be looked at without publishing a preview. **Lint and format** with `pnpm format` (Biome) in `web/` and
-`ruff check . && ruff format .` in `pipeline/`; CI fails on anything they would
-change.
-
-**Rebuild the data** after changing `pipeline/rules.json` or pipeline code:
-
-```bash
-pip install -e "pipeline[test]"
-livingdex build          # rewrites data/ and syncs web/public/sprites/
-livingdex check-links    # after adding a game: every Bulbapedia link resolves
-```
-
-PokéAPI responses are committed in `pipeline/pokeapi-cache.json`, so a build is
-offline unless it needs something new. A test fails if the committed data is not
-what `livingdex build` produces.
-
-**Deploy.** CI runs both test suites and builds the app on every pull request
-and push to `main`. A push to `main` also publishes the live site. Pull requests
-don't upload anything; to try a branch before merging it, open **Actions → CI →
-Run workflow**, pick the branch and run it. That run tests and builds the branch
-too, then publishes it at its own preview address, listed on the run's summary
-page.
-
-<details>
-<summary>One-time Cloudflare setup</summary>
-
-1. Create a Cloudflare account and copy its **Account ID** from the overview page.
-2. **My Profile → API Tokens → Create Custom Token** with one permission:
-   **Account → Cloudflare Pages → Edit**.
-3. Add both as repository secrets, `CLOUDFLARE_ACCOUNT_ID` and
-   `CLOUDFLARE_API_TOKEN`, under **Settings → Secrets and variables → Actions**.
-4. Run the **CI** workflow, or push to `main`. The first run creates the Pages
-   project.
-
-Without the secrets, CI still tests and builds and skips only the upload. Every
-response carries `X-Robots-Tag: noindex`, so the site is unlisted but not
-private. To restrict it, put Cloudflare Access in front with a long session. The
-app opens from its cache, so once an Access login lapses it stops updating
-without saying so.
+On a touch screen, swipe a Box to page, tap a Slot for its Details, and press and
+hold a Slot to mark it Caught while **Track caught** is on.
 
 </details>
 
+## How it works
+
+Each Game has a catalogue: every form it could put in a Box, in Box order, tagged
+with what each setting acts on. The app applies your settings and numbers what's
+left.
+
+The catalogues are built from [PokéAPI](https://pokeapi.co), then checked against
+real data. Which forms each Game can hold comes from the Game's own data, read
+through [PKHeX](https://github.com/kwsch/PKHeX), and the Legends Z-A layout was
+checked Slot by Slot against a finished living Pokédex. The rules and how each
+was established are in the [research record](docs/research.md).
+
+## Contributing
+
+The app is React, Vite and TypeScript in `web/`, built from data that a Python
+pipeline in `pipeline/` generates. [CONTRIBUTING.md](CONTRIBUTING.md) covers
+running it locally, the tests, rebuilding the data, and releases.
+
 ## Credits
 
-Pokémon data and most sprites come from [PokéAPI](https://pokeapi.co) and its
+Pokémon data and most artwork come from [PokéAPI](https://pokeapi.co) and its
 [sprites repository](https://github.com/PokeAPI/sprites). Per-game form
 availability was checked against the personal tables in
-[PKHeX](https://github.com/kwsch/PKHeX) by Kurt (kwsch) and its contributors. Four female artworks
-come from the [Bulbagarden Archives](https://archives.bulbagarden.net), and
-species links go to [Bulbapedia](https://bulbapedia.bulbagarden.net). Pokémon
-and its artwork are © Nintendo, Creatures Inc. and GAME FREAK inc. This is an
-unofficial fan project, not affiliated with or endorsed by them.
+[PKHeX](https://github.com/kwsch/PKHeX) by Kurt (kwsch) and its contributors
+(GPL-3.0); only the facts are used, not its code. A few artworks come from the
+[Bulbagarden Archives](https://archives.bulbagarden.net), and Pokémon links go to
+[Bulbapedia](https://bulbapedia.bulbagarden.net).
+
+Pokémon and its artwork are © Nintendo, Creatures Inc. and GAME FREAK inc. This
+is an unofficial fan project, not affiliated with or endorsed by them.

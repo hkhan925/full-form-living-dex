@@ -4,6 +4,25 @@ Why the pipeline's rules are what they are, and how each was established. The
 rules themselves live in [`pipeline/rules.json`](../pipeline/rules.json) and
 [`pipeline/livingdex/catalog.py`](../pipeline/livingdex/catalog.py).
 
+Start here before changing a rule: each one below names the case that settled
+it, so a change that breaks one of those cases is a change to the facts, not a
+tidy-up.
+
+**Contents**
+
+- [PokéAPI as the source](#pokéapi-as-the-source)
+- [The form tree has two levels](#the-form-tree-has-two-levels)
+- [Rules, and the case that established each](#rules-and-the-case-that-established-each)
+- [Per-game availability](#per-game-availability): [Pokémon HOME](#pokémon-home),
+  [Outside help](#outside-help), [How to get it](#how-to-get-it)
+- [Sprites](#sprites): [What tells the sexes apart](#what-tells-the-sexes-apart),
+  [Forms that look alike from the front](#forms-that-look-alike-from-the-front),
+  [Never shiny](#never-shiny)
+- [Names](#names)
+- [Evolution lines](#evolution-lines)
+- [Validation: Legends Z-A](#validation-legends-z-a)
+- [Open questions](#open-questions)
+
 ## PokéAPI as the source
 
 PokéAPI has every dex this project covers:
