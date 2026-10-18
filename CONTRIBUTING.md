@@ -120,8 +120,8 @@ Releases follow [semantic versioning](https://semver.org) and are listed in
 [CHANGELOG.md](CHANGELOG.md).
 
 1. Add a section for the new version at the top of `CHANGELOG.md` and set the
-   same version in `web/package.json`, `pipeline/pyproject.toml` and the release
-   badge at the top of `README.md`. Merge that to `main`.
+   same version in `web/package.json` and `pipeline/pyproject.toml`. Merge that
+   to `main`.
 2. Open **Actions → Release → Run workflow** and enter the version, such as
    `1.1.0`. It tags `main` as `v1.1.0` and publishes a GitHub release with that
    version's changelog section as its notes.
