@@ -1,9 +1,6 @@
 <p align="center">
   <a href="https://full-form-living-dex.pages.dev">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.svg">
-      <img src="docs/images/logo-light.svg" alt="Full Form Living Dex" width="400">
-    </picture>
+    <img src="docs/images/logo.svg" alt="Full Form Living Dex" width="400">
   </a>
 </p>
 
@@ -22,15 +19,11 @@
   <a href="https://full-form-living-dex.pages.dev"><b>Open the app</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#supported-games">Games</a> ·
-  <a href="#settings">Settings</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
-    <img src="docs/images/hero-light.webp" alt="Scarlet / Violet, Box 6: Squawkabilly's four plumages fill Slots 9 to 12, with the green one's Details beside the Box" width="900">
-  </picture>
+  <img src="docs/images/hero.webp" alt="Scarlet / Violet, Box 6: Squawkabilly's four plumages fill Slots 9 to 12, with the green one's Details beside the Box" width="900">
 </p>
 
 ## Why
@@ -94,34 +87,13 @@ whole Box so you can match it against the one on your screen.
 
 ## Supported games
 
-| Game | Pokédexes | Slots | Boxes |
-|---|---|--:|--:|
-| Pokémon HOME | National | 1,366 | 46 |
-| Legends Z-A | Lumiose · Hyperspace | 461 | 16 |
-| Scarlet / Violet | Paldea · Kitakami · Blueberry | 1,178 | 41 |
-| Sword / Shield | Galar · Isle of Armor · Crown Tundra | 1,030 | 36 |
-| Legends Arceus | Hisui | 344 | 12 |
-| Brilliant Diamond / Shining Pearl | Sinnoh | 240 | 8 |
-| Let's Go Pikachu / Eevee | Kanto | 194 | 7 |
-| Ultra Sun / Ultra Moon | Alola | 496 | 17 |
-| Sun / Moon | Alola | 363 | 13 |
-| Omega Ruby / Alpha Sapphire | Hoenn | 253 | 9 |
-| X / Y | Central · Coastal · Mountain Kalos | 579 | 21 |
-| Black 2 / White 2 | Unova | 334 | 12 |
-| Black / White | Unova | 166 | 6 |
-| HeartGold / SoulSilver | Johto | 331 | 12 |
-| Platinum | Sinnoh | 313 | 11 |
-| Diamond / Pearl | Sinnoh | 238 | 8 |
-| Emerald | Hoenn | 202 | 7 |
-| FireRed / LeafGreen | Kanto | 151 | 6 |
-| Ruby / Sapphire | Hoenn | 202 | 7 |
-| Gold / Silver / Crystal | Johto | 276 | 14 |
-| Red / Blue / Yellow | Kanto | 151 | 8 |
+Pokémon HOME, plus every main series Game from Red / Blue / Yellow to Legends Z-A:
 
-Counts use the default settings. Every Game from Gold / Silver / Crystal to
-Ultra Sun / Ultra Moon, and Brilliant Diamond / Shining Pearl, can swap its
-regional Pokédex for the National one with the **National dex** setting. Gold / Silver /
-Crystal and Red / Blue / Yellow use Boxes of 20, as their PCs do.
+- **Switch:** Legends Z-A, Scarlet / Violet, Legends Arceus, Brilliant Diamond / Shining Pearl, Sword / Shield, Let's Go Pikachu / Eevee
+- **3DS:** Ultra Sun / Ultra Moon, Sun / Moon, Omega Ruby / Alpha Sapphire, X / Y
+- **DS:** Black 2 / White 2, Black / White, HeartGold / SoulSilver, Platinum, Diamond / Pearl
+- **Game Boy Advance:** Emerald, FireRed / LeafGreen, Ruby / Sapphire
+- **Game Boy:** Gold / Silver / Crystal, Red / Blue / Yellow
 
 ## Getting started
 
@@ -133,49 +105,6 @@ gestures.
 Screen**. It runs full screen and works offline after the first visit, which
 downloads about 9 MB. Shiny artwork is fetched only once you turn on **Shiny**.
 Updates download in the background and apply the next time you open it.
-
-## Settings
-
-The gear decides what counts as a Slot. Settings are kept per Game, and one that
-would change nothing in the current Game is hidden.
-
-| Setting | Default | What it does |
-|---|---|---|
-| Every legendary form | Off | Gives Ogerpon's masks, Urshifu's styles and other legendary forms a Slot each. Off, a legendary gets one Slot, since you can catch it once. |
-| Gender differences | On | A Slot for each sex that looks different. |
-| Repeat across dexes | On | A Pokémon in several Pokédexes gets a Slot in each. Off, one per Game. |
-| National dex | Off | Swaps a regional Pokédex for the National one, in Games that have both. |
-| Requires another game | On | Includes forms the Game can hold but can't get by itself, such as ones moved in through HOME. Scarlet / Violet and Sword / Shield. |
-| Event gifts | Off | Forms only ever given at an event, such as Pikachu's caps. |
-| Eternal Flower Floette | On | Legends Z-A, after the last numbered Slot. |
-| Unnumbered evolutions | Off | Pokémon no Scarlet / Violet Pokédex numbers, placed after their family: Perrserker after Persian, Sneasler after Weavile. |
-| Unnumbered legendaries | Off | Legendaries no Scarlet / Violet Pokédex numbers, after the last numbered Slot. |
-| Alcremie, Unown, Vivillon | Every form | Dial a big set down to fewer forms, or one. |
-
-Under **Every game** you'll also find **Theme**, **Shiny**, **Track caught** with
-**Missing only**, and the **Checklist** export. Caught marks follow the form, not
-the Slot, so changing a setting never loses them.
-
-<details>
-<summary><b>Keyboard and gestures</b></summary>
-
-| Key | Does |
-|---|---|
-| `/` | Search |
-| `G` | Choose a Game |
-| `S` | Settings |
-| `Z` | Whole Pokédex View, and back |
-| `?` | Help |
-| ← → | Previous or next Box |
-| Arrows in a Box | Move between Slots, into the next Box off either edge |
-| ↓ ↑ from Search | Step through Search Results |
-| Enter | Open |
-| Esc | Close |
-
-On a touch screen, swipe a Box to page, tap a Slot for its Details, and press and
-hold a Slot to mark it Caught while **Track caught** is on.
-
-</details>
 
 ## How it works
 
