@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/hkhan925/full-form-living-dex/actions/workflows/ci.yml"><img src="https://github.com/hkhan925/full-form-living-dex/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/hkhan925/full-form-living-dex/releases/latest"><img src="https://img.shields.io/github/v/release/hkhan925/full-form-living-dex?sort=semver&label=release&color=f2a541" alt="Latest release"></a>
+  <a href="https://github.com/hkhan925/full-form-living-dex/releases/latest"><img src="https://img.shields.io/badge/release-v1.0.0-f2a541" alt="Release v1.0.0"></a>
   <a href="https://full-form-living-dex.pages.dev"><img src="https://img.shields.io/badge/open_the_app-pages.dev-4fd1c5" alt="Open the app"></a>
   <img src="https://img.shields.io/badge/games-20_%2B_HOME-5fd08f" alt="20 games and Pokémon HOME">
 </p>
