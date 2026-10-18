@@ -61,6 +61,7 @@ jobs:
 
       # Screenshots of the built app at phone and desktop size in both themes,
       # attached to the run for looking at. Not compared against anything.
+      # Each upload is ~23 MB against the account's 0.5 GB Actions storage, so keep them briefly.
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
       - uses: actions/upload-artifact@v4
@@ -71,6 +72,7 @@ jobs:
             web/screenshots/
             web/test-results/
           if-no-files-found: ignore
+          retention-days: 3
 
       - name: Create the Pages project if this is the first deploy
         if: env.DEPLOY == 'true' && env.CLOUDFLARE_API_TOKEN != ''
