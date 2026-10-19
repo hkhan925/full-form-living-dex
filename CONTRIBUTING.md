@@ -57,9 +57,9 @@ request and fails on anything the formatters would change.
 | Pipeline lint and format | `cd pipeline && ruff check . && ruff format .` |
 
 The browser tests drive the built app in Chromium at a phone and a desktop size,
-in both themes, and save screenshots to `web/screenshots/`. CI attaches them to
-every run as the `screenshots` artifact, so a change can be looked at without
-publishing anything.
+in both themes, and save screenshots to `web/screenshots/`. CI runs them on every
+pull request but keeps the screenshots only for a failed run or one started by hand
+(Actions → CI → Run workflow on the branch), as the `screenshots` artifact, for 3 days.
 
 ## Rebuild the data
 
