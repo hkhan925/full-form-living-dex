@@ -54,6 +54,10 @@ Run both suites and both linters before pushing. CI (`.github/workflows/ci.yml`)
 every PR and deploys `main` to Cloudflare Pages. PRs don't deploy; a preview of a branch is a manual
 run of the CI workflow on that branch (`workflow_dispatch`), and its summary lists the address.
 
+To look at a change, run the browser tests locally and open the PNGs in `web/screenshots/`; a
+cloud session has Chromium installed. CI attaches the `screenshots` artifact only to a manual run
+(which also publishes the preview) or a failed one, and keeps it 3 days.
+
 ## Conventions
 
 - Comments say what the code can't: a constraint, a quirk of upstream data. One

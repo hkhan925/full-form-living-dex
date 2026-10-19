@@ -50,8 +50,9 @@ Z-A landmarks, the settings totals and the box invariants are in
 
 `e2e/` is Playwright against the built app (`pnpm build && pnpm e2e`), at a phone
 and a desktop size in both themes. It checks the main paths still work and saves
-a screenshot of each to `screenshots/`, which CI attaches to every run. The
-screenshots are for looking at, not compared.
+a screenshot of each to `screenshots/`. The screenshots are for looking at, not
+compared. CI runs the tests on every PR but attaches the screenshots only to a run
+started by hand or one that failed.
 
 ## Offline and deploy
 
