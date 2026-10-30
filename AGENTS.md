@@ -9,7 +9,7 @@ to change it safely.
 
 - `pipeline/` (Python) builds the data from PokéAPI: `livingdex build` writes
   `data/catalog/<game>.json`, `data/evolutions/<game>.json` and
-  `web/public/sprites/`. See `pipeline/AGENTS.md`.
+  `web/sprites/`. See `pipeline/AGENTS.md`.
 - `data/` is generated and committed. Never edit it by hand. A pipeline test
   fails if it differs from a fresh build.
 - `web/` (React, Vite, TypeScript) imports `data/` directly and does everything
@@ -43,7 +43,7 @@ to change it safely.
 |---|---|
 | Web tests | `cd web && pnpm test` |
 | Web typecheck + build | `cd web && pnpm build` |
-| Browser tests + screenshots | `cd web && pnpm build && pnpm e2e` (into `web/screenshots/`) |
+| Browser tests + screenshots | `cd web && pnpm e2e` (into `web/screenshots/`) |
 | Web dev server | `cd web && pnpm dev` (or `podman-compose up -d --build`) |
 | Web lint + format check | `cd web && pnpm lint` (`pnpm format` fixes) |
 | Pipeline tests | `cd pipeline && pytest` (after `pip install -e ".[test]"`) |
@@ -51,12 +51,12 @@ to change it safely.
 | Rebuild data | `livingdex build` |
 
 Run both suites and both linters before pushing. CI (`.github/workflows/ci.yml`) runs them on
-every PR and deploys `main` to Cloudflare Pages. PRs don't deploy; a preview of a branch is a manual
-run of the CI workflow on that branch (`workflow_dispatch`), and its summary lists the address.
+every PR and push to `main`, and never publishes. The live app is on Maypop; `maypop publish` at the
+repository root, from a clean commit, builds and uploads it (settings in `maypop.toml`).
 
 To look at a change, run the browser tests locally and open the PNGs in `web/screenshots/`; a
 cloud session has Chromium installed. CI attaches the `screenshots` artifact only to a manual run
-(which also publishes the preview) or a failed one, and keeps it 3 days.
+or a failed one, and keeps it 3 days.
 
 ## Conventions
 

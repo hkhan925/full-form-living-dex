@@ -20,6 +20,7 @@ export default function App() {
     actions,
     game,
     loading,
+    loaded,
     layout,
     options,
     found,
@@ -114,7 +115,7 @@ export default function App() {
 
           <button
             type="button"
-            className={`iconbtn gear${isDefault(settings) ? "" : " is-dirty"}`}
+            className={`iconbtn gear${!loaded || isDefault(settings) ? "" : " is-dirty"}`}
             onClick={actions.toggleSettings}
             aria-expanded={dialog === "settings"}
             aria-label="Settings"

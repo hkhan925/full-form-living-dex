@@ -9,10 +9,10 @@ female has no artwork takes the HOME render too, so the pair is drawn alike.
 A difference the front hides (Torchic's speck, Sinistea's stamp) is shown by
 the HOME back view from Bulbagarden Archives.
 
-The app never hotlinks. `sync` downloads what is missing into
-web/public/sprites, downscaled to 160px WebP (about 2x the largest size the UI
-draws), and deletes files nothing references. Shiny copies go in
-web/public/sprites/shiny under the same names.
+The app never hotlinks. `sync` downloads what is missing into web/sprites,
+downscaled to 160px WebP (about 2x the largest size the UI draws), and deletes
+files nothing references. Shiny copies go in web/sprites/shiny under the same
+names.
 """
 
 import concurrent.futures
@@ -197,7 +197,7 @@ def _fetch(url, dest):
 
 
 def sync(sources):
-    """Make web/public/sprites hold exactly the files in `sources`.
+    """Make web/sprites hold exactly the files in `sources`.
 
     `sources` maps each local path to its upstream URL. Returns (fetched,
     removed) counts; raises if any download fails, before anything is removed.

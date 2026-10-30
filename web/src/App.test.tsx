@@ -2,9 +2,54 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "./App";
 
+// The Maypop host, with an in-memory KV store standing in for the synced one.
+const sdk = vi.hoisted(() => {
+  const store = new Map<string, unknown>();
+  const subscribers = new Set<{ prefix: string; cb: (entries: unknown[]) => void }>();
+  const entries = (prefix: string) =>
+    [...store]
+      .filter(([key]) => key.startsWith(prefix))
+      .sort(([a], [b]) => (a < b ? -1 : 1))
+      .map(([key, value]) => ({ key, value, author: "me", updatedAt: "" }));
+  const notify = () =>
+    queueMicrotask(() => {
+      for (const s of subscribers) s.cb(entries(s.prefix));
+    });
+  const maypop = {
+    ready: () => Promise.resolve(),
+    user: { id: "me" } as { id: string } | null,
+    mode: "read-write" as "read-write" | "read-only",
+    kv: {
+      get: async (key: string) => store.get(key),
+      set: async (key: string, value: unknown) => {
+        store.set(key, JSON.parse(JSON.stringify(value)));
+        notify();
+      },
+      delete: async (key: string) => {
+        store.delete(key);
+        notify();
+      },
+      list: async (opts?: { prefix?: string }) => entries(opts?.prefix ?? ""),
+      subscribe: (prefix: string, cb: (entries: unknown[]) => void) => {
+        const s = { prefix, cb };
+        subscribers.add(s);
+        queueMicrotask(() => subscribers.has(s) && cb(entries(prefix)));
+        return () => subscribers.delete(s);
+      },
+    },
+  };
+  return { store, maypop };
+});
+vi.mock("@basilica-digital/maypop-sdk", () => ({ maypop: sdk.maypop }));
+
 // Vitest only auto-registers testing-library's cleanup when globals are on.
 afterEach(cleanup);
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  sdk.store.clear();
+  sdk.maypop.user = { id: "me" };
+  sdk.maypop.mode = "read-write";
+});
 
 // Scoped to the box: the settings dialog carries a heading of its own.
 const boxHeading = () => document.querySelector(".box__number")!.textContent;
@@ -551,10 +596,7 @@ describe("a form label", () => {
 
 describe("an unnumbered evolution", () => {
   it("is named for its region and claims no dex", async () => {
-    localStorage.setItem(
-      "livingdex.settings.v1",
-      JSON.stringify({ "scarlet-violet": { undexed: true } }),
-    );
+    sdk.store.set("private/me/settings/scarlet-violet", { undexed: true });
     await ready();
     pickGame("Scarlet / Violet");
     await waitFor(
@@ -623,10 +665,7 @@ describe("the tapped slot", () => {
 
 describe("a saved offset from before it was removed", () => {
   it("is ignored, so the dex starts in box 1", async () => {
-    localStorage.setItem(
-      "livingdex.settings.v1",
-      JSON.stringify({ "legends-za": { offset_boxes: 3 } }),
-    );
+    sdk.store.set("private/me/settings/legends-za", { offset_boxes: 3 });
     await ready();
     expect(document.querySelector(".box__dex")!.textContent).toBe("Lumiose 001–027");
     expect(document.querySelector(".gear")!.classList.contains("is-dirty")).toBe(false);
@@ -1059,6 +1098,33 @@ describe("tracking what is caught", () => {
       { timeout: 5000 },
     );
     expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught");
+    // One value per game, not a key per entry: a device syncs at most 5,000 keys.
+    expect(sdk.store.get("private/me/caught/legends-za")).toHaveLength(1);
+  });
+
+  it("takes marks made on another device", async () => {
+    await track();
+    clickCell(cell(1));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    const marked = sdk.store.get("private/me/caught/legends-za");
+
+    await sdk.maypop.kv.set("private/me/caught/legends-za", []);
+    await waitFor(() =>
+      expect(document.querySelector(".box__count")!.textContent).toBe("0 / 30 caught"),
+    );
+    await sdk.maypop.kv.set("private/me/caught/legends-za", marked);
+    await waitFor(() =>
+      expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught"),
+    );
+  });
+
+  it("marks for the session without saving when the viewer can't write", async () => {
+    sdk.maypop.mode = "read-only";
+    await track();
+    clickCell(cell(1));
+    fireEvent.click(screen.getByRole("button", { name: "Caught" }));
+    expect(document.querySelector(".box__count")!.textContent).toBe("1 / 30 caught");
+    expect(sdk.store.size).toBe(0);
   });
 });
 
