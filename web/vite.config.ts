@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
+import { maypop } from "@basilica-digital/maypop-sdk/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vitest/config";
 
@@ -102,7 +103,13 @@ function offline(): Plugin[] {
 }
 
 export default defineConfig({
-  plugins: [react(), offline()],
+  // maypop() is the local Maypop host, dev server only; e2e gives it a fresh MAYPOP_DATA.
+  // Vitest would start it too, and lock the data directory against `pnpm dev`.
+  plugins: [
+    react(),
+    offline(),
+    ...(process.env.VITEST ? [] : [maypop({ dataDirectory: process.env.MAYPOP_DATA })]),
+  ],
   // jsdom so component behaviour (not just pure helpers) can be tested. e2e/ is
   // Playwright's.
   test: { environment: "jsdom", include: ["src/**/*.test.{ts,tsx}"] },

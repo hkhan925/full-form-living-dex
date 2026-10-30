@@ -1,31 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { maypop } from "@basilica-digital/maypop-sdk";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { GameId } from "./catalog";
 import { defaultSettings, type Settings } from "./layout";
-
-// localStorage can throw (private browsing, blocked site data); everything
-// here then falls back to defaults for the session.
-function read<T>(key: string): T | null {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw === null ? null : (JSON.parse(raw) as T);
-  } catch {
-    return null;
-  }
-}
-
-function write(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Not persisted; fine.
-  }
-}
 
 export type Theme = "dark" | "light";
 
 // index.html reads this key before first paint to avoid a flash; keep in step.
 const THEME_KEY = "livingdex.theme.v1";
 
+/** The theme stays on the device, in localStorage, so the page can paint in it
+ * before any script loads. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
     const set = document.documentElement.dataset.theme;
@@ -42,35 +26,6 @@ export function useTheme() {
   return [theme, setTheme] as const;
 }
 
-const SETTINGS_KEY = "livingdex.settings.v1";
-
-type AllSettings = Partial<Record<GameId, Settings>>;
-
-/** A game's stored settings, merged over the defaults so a setting added later
- * has a value for someone who saved before it existed. */
-export const storedSettings = (game: GameId): Settings => ({
-  ...defaultSettings(),
-  ...read<AllSettings>(SETTINGS_KEY)?.[game],
-});
-
-/** Settings are per game, stored as one map keyed by game. */
-export function useSettings(game: GameId) {
-  const [all, setAll] = useState<AllSettings>(() => read<AllSettings>(SETTINGS_KEY) ?? {});
-  const stored = all[game];
-  // Merged over the defaults, as storedSettings. Memoised: a new object every
-  // render would recompute the layout and re-fire the jump to a search's first hit.
-  const settings = useMemo(() => ({ ...defaultSettings(), ...stored }), [stored]);
-
-  const update = (next: Settings) => {
-    const nextAll = { ...all, [game]: next };
-    setAll(nextAll);
-    write(SETTINGS_KEY, nextAll);
-  };
-  return [settings, update] as const;
-}
-
-const TRACKING_KEY = "livingdex.tracking.v1";
-
 /** Caught tracking, for every game. Off by default, so the app stays a lookup. */
 export interface Tracking {
   on: boolean;
@@ -78,57 +33,163 @@ export interface Tracking {
   missing: boolean;
 }
 
-export function useTracking() {
-  const [tracking, setTracking] = useState<Tracking>(() => ({
-    on: false,
-    missing: false,
-    ...read<Partial<Tracking>>(TRACKING_KEY),
-  }));
-  const update = (next: Tracking) => {
-    setTracking(next);
-    write(TRACKING_KEY, next);
+/** Choices that hold for every game: shiny artwork and caught tracking. */
+interface Prefs {
+  shiny: boolean;
+  tracking: Tracking;
+}
+
+const defaultPrefs: Prefs = { shiny: false, tracking: { on: false, missing: false } };
+
+/**
+ * What is saved for the player, one KV value per name under their private
+ * prefix: `settings/<game>`, `caught/<game>`, `caught-shiny/<game>` and `prefs`.
+ * One value per game list, not per entry, as a device syncs at most 5,000 keys.
+ */
+interface Saves {
+  settings: Partial<Record<GameId, Partial<Settings>>>;
+  caught: Partial<Record<GameId, string[]>>;
+  "caught-shiny": Partial<Record<GameId, string[]>>;
+  prefs: Prefs;
+}
+
+type Known = Map<string, { json: string; value: unknown }>;
+
+// Keys sorted, as the server may hand back an object's keys in another order.
+const jsonOf = (value: unknown) =>
+  JSON.stringify(value, (_, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)))
+      : v,
+  );
+
+/** Merged over the defaults, so a field added later has a value for an older save. */
+const readPrefs = (stored: unknown): Prefs => {
+  const p = stored as Partial<Prefs> | null;
+  return {
+    shiny: p?.shiny === true,
+    tracking: { ...defaultPrefs.tracking, ...p?.tracking },
   };
-  return [tracking, update] as const;
+};
+
+/** Every change arrives as the whole prefix, so a value whose JSON is unchanged
+ * keeps its identity; otherwise the layout and the jump to a search's first hit
+ * would rerun on every mark. */
+function readSaves(prefix: string, entries: { key: string; value: unknown }[], known: Known) {
+  const saves: Saves = { settings: {}, caught: {}, "caught-shiny": {}, prefs: defaultPrefs };
+  for (const { key, value } of entries) {
+    const name = key.slice(prefix.length);
+    const json = jsonOf(value);
+    let kept = known.get(name);
+    if (kept?.json !== json) {
+      kept = { json, value: name === "prefs" ? readPrefs(value) : value };
+      known.set(name, kept);
+    }
+    const [kind, game] = name.split("/") as [string, GameId | undefined];
+    if (kind === "prefs") saves.prefs = kept.value as Prefs;
+    else if (game && (kind === "settings" || kind === "caught" || kind === "caught-shiny")) {
+      saves[kind][game] = kept.value as never;
+    }
+  }
+  return saves;
 }
 
-const SHINY_KEY = "livingdex.shiny.v1";
+/**
+ * The player's settings, shiny and tracking choices and caught marks, synced
+ * across their devices through Maypop. `loaded` is false, and the values the
+ * defaults, until this device's copy of the store first answers. A change shows at once and is
+ * saved in the background, unless this viewer can't write.
+ */
+export function useSaves(game: GameId) {
+  const [saves, setSaves] = useState<Saves | null>(null);
+  const latest = useRef<Saves | null>(null);
+  const known = useRef<Known>(new Map());
 
-/** Shiny artwork, for every game. Off by default. */
-export function useShiny() {
-  const [shiny, setShiny] = useState(() => read<boolean>(SHINY_KEY) === true);
-  const update = (next: boolean) => {
-    setShiny(next);
-    write(SHINY_KEY, next);
+  useEffect(() => {
+    let live = true;
+    let stop: (() => void) | undefined;
+    const show = (next: Saves) => {
+      latest.current = next;
+      setSaves(next);
+    };
+    maypop
+      .ready()
+      .then(() => {
+        if (!live) return;
+        const id = maypop.user?.id;
+        if (!id) return show(readSaves("", [], known.current));
+        const prefix = `private/${id}/`;
+        stop = maypop.kv.subscribe(prefix, (entries) =>
+          show(readSaves(prefix, entries, known.current)),
+        );
+      })
+      .catch(() => live && show(readSaves("", [], known.current)));
+    return () => {
+      live = false;
+      stop?.();
+    };
+  }, []);
+
+  const save = (name: string, value: unknown, next: Saves) => {
+    known.current.set(name, { json: jsonOf(value), value });
+    latest.current = next;
+    setSaves(next);
+    const id = maypop.user?.id;
+    if (maypop.mode !== "read-write" || !id) return;
+    // A refused write rolls back in the replica, and the subscription follows.
+    maypop.kv.set(`private/${id}/${name}`, value).catch(() => {});
   };
-  return [shiny, update] as const;
-}
 
-const CAUGHT_KEY = "livingdex.caught.v1";
-const SHINY_CAUGHT_KEY = "livingdex.caught-shiny.v1";
+  const prefs = saves?.prefs ?? defaultPrefs;
+  const stored = saves?.settings[game];
+  // Memoised: a new object every render would recompute the layout and re-fire
+  // the jump to a search's first hit.
+  const settings = useMemo(() => ({ ...defaultSettings(), ...stored }), [stored]);
+  const list = saves?.[prefs.shiny ? "caught-shiny" : "caught"][game];
+  const caught = useMemo(() => new Set(list ?? []), [list]);
 
-type AllCaught = Partial<Record<GameId, string[]>>;
+  const setSettings = (next: Settings) => {
+    const now = latest.current;
+    if (now)
+      save(`settings/${game}`, next, { ...now, settings: { ...now.settings, [game]: next } });
+  };
+  const setPrefs = (next: Prefs) => {
+    const now = latest.current;
+    if (now) save("prefs", next, { ...now, prefs: next });
+  };
+  const setTracking = (tracking: Tracking) =>
+    setPrefs({ ...(latest.current?.prefs ?? defaultPrefs), tracking });
+  const setShiny = (shiny: boolean) =>
+    setPrefs({ ...(latest.current?.prefs ?? defaultPrefs), shiny });
 
-/** Entry ids marked caught, per game, with shiny progress kept apart. Ids
- * outlive settings, so a form a setting hides keeps its mark. */
-export function useCaught(game: GameId, shiny: boolean) {
-  const normal = useCaughtIn(CAUGHT_KEY, game);
-  const shinies = useCaughtIn(SHINY_CAUGHT_KEY, game);
-  return shiny ? shinies : normal;
-}
+  /** Ids outlive settings, so a form a setting hides keeps its mark. */
+  const toggleCaught = (id: string) => {
+    const now = latest.current;
+    if (!now) return;
+    const kind = now.prefs.shiny ? "caught-shiny" : "caught";
+    const ids = new Set(now[kind][game]);
+    if (ids.has(id)) ids.delete(id);
+    else ids.add(id);
+    const next = [...ids];
+    save(`${kind}/${game}`, next, { ...now, [kind]: { ...now[kind], [game]: next } });
+  };
 
-function useCaughtIn(key: string, game: GameId) {
-  const [all, setAll] = useState<AllCaught>(() => read<AllCaught>(key) ?? {});
-  const stored = all[game];
-  const caught = useMemo(() => new Set(stored ?? []), [stored]);
+  /** Any game's settings, merged over the defaults, for searching the others. */
+  const settingsIn = useCallback(
+    (other: GameId): Settings => ({ ...defaultSettings(), ...latest.current?.settings[other] }),
+    [],
+  );
 
-  const toggle = (id: string) =>
-    setAll((prev) => {
-      const ids = new Set(prev[game] ?? []);
-      if (ids.has(id)) ids.delete(id);
-      else ids.add(id);
-      const next = { ...prev, [game]: [...ids] };
-      write(key, next);
-      return next;
-    });
-  return [caught, toggle] as const;
+  return {
+    loaded: saves !== null,
+    settings,
+    setSettings,
+    tracking: prefs.tracking,
+    setTracking,
+    shiny: prefs.shiny,
+    setShiny,
+    caught,
+    toggleCaught,
+    settingsIn,
+  };
 }

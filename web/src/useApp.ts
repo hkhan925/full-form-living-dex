@@ -10,7 +10,7 @@ import { preloadBoxes } from "./preload";
 import { reveal } from "./reveal";
 import { type Elsewhere, search, searchElsewhere } from "./search";
 import { initialState, reduce } from "./state";
-import { storedSettings, useCaught, useSettings, useShiny, useTheme, useTracking } from "./storage";
+import { useSaves, useTheme } from "./storage";
 import { useBoxNavigation } from "./useBoxNavigation";
 import { useShortcuts } from "./useShortcuts";
 
@@ -20,10 +20,18 @@ export function useApp() {
   const [state, dispatch] = useReducer(reduce, undefined, initialState);
   const { game: gameId, catalog, box, query, awake, dialog, view, scrollTo } = state;
   const [theme, setTheme] = useTheme();
-  const [settings, setSettings] = useSettings(gameId);
-  const [tracking, setTracking] = useTracking();
-  const [shiny, setShiny] = useShiny();
-  const [caught, toggleCaught] = useCaught(gameId, shiny);
+  const {
+    loaded,
+    settings,
+    setSettings,
+    tracking,
+    setTracking,
+    shiny,
+    setShiny,
+    caught,
+    toggleCaught,
+    settingsIn,
+  } = useSaves(gameId);
   // State rather than a ref, so the wheel binding follows the box when a game
   // switch replaces it.
   const [stage, setStage] = useState<HTMLDivElement | null>(null);
@@ -31,7 +39,8 @@ export function useApp() {
   const searchField = useRef<HTMLInputElement>(null);
 
   const game = GAMES.find((g) => g.id === gameId)!;
-  const loading = catalog?.game !== gameId;
+  // Nothing that depends on the saves is drawn before they first arrive.
+  const loading = catalog?.game !== gameId || !loaded;
 
   useEffect(() => {
     let live = true;
@@ -85,14 +94,14 @@ export function useApp() {
     const others = GAMES.filter((g) => g.id !== gameId);
     Promise.all(others.map((g) => loadCatalog(g.id))).then((catalogs) => {
       if (live) {
-        const list = searchElsewhere(query, catalogs, storedSettings);
+        const list = searchElsewhere(query, catalogs, settingsIn);
         setElsewhereFor({ key: `${gameId}:${query}`, list });
       }
     });
     return () => {
       live = false;
     };
-  }, [missing, gameId, query]);
+  }, [missing, gameId, query, settingsIn]);
   const elsewhere = missing && elsewhereFor?.key === elsewhereKey ? elsewhereFor.list : null;
 
   // Announced once typing pauses, not per keystroke.
@@ -135,7 +144,10 @@ export function useApp() {
   useEffect(() => {
     if (layout) preloadBoxes(layout, box, shiny).then(startOffline);
   }, [layout, box, shiny]);
-  useEffect(() => offlineShiny(shiny), [shiny]);
+  // Before the saves arrive shiny reads as off, which would drop the cached sprites.
+  useEffect(() => {
+    if (loaded) offlineShiny(shiny);
+  }, [loaded, shiny]);
 
   // Actions that need the layout are no-ops before it exists.
   const actions = useMemo(
@@ -190,6 +202,7 @@ export function useApp() {
     actions,
     game,
     loading,
+    loaded,
     layout,
     options,
     found,

@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@basilica-digital/maypop-sdk':
+        specifier: ^1.5.0
+        version: 1.5.0(react@18.3.1)(vite@6.4.3)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -145,6 +148,24 @@ packages:
   '@babel/types@7.29.8':
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
+
+  '@basilica-digital/maypop-sdk@1.5.0':
+    resolution: {integrity: sha512-jue1xBtb7GmxVQsjDxooh3EwNqaO1bvTRzJjuOYXpXKm6aFXKA/PwJgD/zH66DzBVC31S/qQRZCLH0sLlmP0CQ==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@rsbuild/core': '>=1 <3'
+      next: '>=14 <17'
+      react: '>=18.2'
+      vite: '>=5 <9'
+    peerDependenciesMeta:
+      '@rsbuild/core':
+        optional: true
+      next:
+        optional: true
+      react:
+        optional: true
+      vite:
+        optional: true
 
   '@biomejs/biome@2.5.14':
     resolution: {integrity: sha512-0FabLIjd4M/dm8VFI86RMaLLdgepzbdfiAL2R8cr7V81OYYrP1w7Z73KfAwPK5h9SrEBXTzNG2y+mBwPo9xRnw==}
@@ -1388,6 +1409,11 @@ snapshots:
     dependencies:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
+
+  '@basilica-digital/maypop-sdk@1.5.0(react@18.3.1)(vite@6.4.3)':
+    optionalDependencies:
+      react: 18.3.1
+      vite: 6.4.3
 
   '@biomejs/biome@2.5.14':
     optionalDependencies:
