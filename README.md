@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://full-form-living-dex.pages.dev">
+  <a href="https://app.maypop.ai/app/8c805aed-7fb7-47a8-9ba8-cf2245bdaa9f">
     <img src="docs/images/logo.svg" alt="Full Form Living Dex" width="400">
   </a>
 </p>
@@ -11,12 +11,12 @@
 <p align="center">
   <a href="https://github.com/hkhan925/full-form-living-dex/actions/workflows/ci.yml"><img src="https://github.com/hkhan925/full-form-living-dex/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/hkhan925/full-form-living-dex/releases/latest"><img src="https://img.shields.io/github/v/release/hkhan925/full-form-living-dex?sort=semver&label=release&color=f2a541" alt="Latest release"></a>
-  <a href="https://full-form-living-dex.pages.dev"><img src="https://img.shields.io/badge/open_the_app-pages.dev-4fd1c5" alt="Open the app"></a>
+  <a href="https://app.maypop.ai/app/8c805aed-7fb7-47a8-9ba8-cf2245bdaa9f"><img src="https://img.shields.io/badge/open_the_app-maypop-4fd1c5" alt="Open the app"></a>
   <img src="https://img.shields.io/badge/games-20_%2B_HOME-5fd08f" alt="20 games and Pokémon HOME">
 </p>
 
 <p align="center">
-  <a href="https://full-form-living-dex.pages.dev"><b>Open the app</b></a> ·
+  <a href="https://app.maypop.ai/app/8c805aed-7fb7-47a8-9ba8-cf2245bdaa9f"><b>Open the app</b></a> ·
   <a href="#features">Features</a> ·
   <a href="#supported-games">Games</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
@@ -82,8 +82,8 @@ whole Box so you can match it against the one on your screen.
   separate shiny tally with shiny artwork throughout.
 - **Take it with you.** Download a CSV for a spreadsheet, or print a checklist
   Box by Box.
-- **Works offline.** Add it to your home screen and it opens without a
-  connection.
+- **Saved to your account.** Caught, shiny, settings and toggles are kept in
+  your Maypop account, private to you, on every device you sign in on.
 
 ## Supported games
 
@@ -97,14 +97,17 @@ Pokémon HOME, plus every main series Game from Red / Blue / Yellow to Legends Z
 
 ## Getting started
 
-Open **<https://full-form-living-dex.pages.dev>**, pick your Game at the top, and
+Open **[the app on Maypop](https://app.maypop.ai/app/8c805aed-7fb7-47a8-9ba8-cf2245bdaa9f)**,
+sign in with the account you were invited on, pick your Game at the top, and
 search for a Pokémon. Press the ⓘ button (or `?`) any time for the keys and
 gestures.
 
-**On a phone,** open the link in Safari and choose **Share → Add to Home
-Screen**. It runs full screen and works offline after the first visit, which
-downloads about 9 MB. Shiny artwork is fetched only once you turn on **Shiny**.
-Updates download in the background and apply the next time you open it.
+What you mark Caught, your settings for each Game and the **Shiny** and tracking
+toggles are saved to your account, so they follow you to every phone and
+computer you sign in on. The light or dark theme is remembered per browser.
+
+The app needs a connection to open. Sprites are kept by your browser once
+they've loaded, and shiny artwork is fetched only once you turn on **Shiny**.
 
 ## How it works
 
@@ -123,6 +126,12 @@ was established are in the [research record](docs/research.md).
 The app is React, Vite and TypeScript in `web/`, built from data that a Python
 pipeline in `pipeline/` generates. [CONTRIBUTING.md](CONTRIBUTING.md) covers
 running it locally, the tests, rebuilding the data, and releases.
+
+### Publishing to Maypop
+
+Run `maypop publish` at the repository root from a clean commit. The build
+settings are in `maypop.toml`, and `.maypop/kv-policy.json` keeps each person's
+saves private to them.
 
 ## Credits
 

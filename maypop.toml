@@ -1,0 +1,13 @@
+[app]
+name = "Full Form Living Dex"
+description = "Find the box and slot for every Pokémon in a living dex where every form gets a slot of its own."
+visibility = "private"
+link_access = "request"
+allow_remixing = true
+tags = []
+
+[build]
+# The app lives in web/ and imports ../data, so the build runs from the repository root.
+framework = "vite"
+command = ["sh", "-c", "pnpm --dir web install --frozen-lockfile && pnpm --dir web run build"]
+output = "web/dist"
