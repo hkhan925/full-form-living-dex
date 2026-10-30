@@ -21,7 +21,7 @@ export default defineConfig({
   reporter: process.env.CI ? [["list"], ["github"]] : "list",
   use: {
     baseURL: `http://localhost:${port}`,
-    // No service worker, the app's or the SDK's, may carry one run into the next.
+    // The SDK's service worker may not carry one run into the next.
     serviceWorkers: "block",
     trace: "retain-on-failure",
   },

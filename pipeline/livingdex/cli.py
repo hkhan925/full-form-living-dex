@@ -70,7 +70,7 @@ def check_links():
 def main():
     parser = argparse.ArgumentParser(prog="livingdex")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("build", help="regenerate data/ and web/public/sprites/")
+    commands.add_parser("build", help="regenerate data/ and web/sprites/")
     commands.add_parser("check-links", help="check Bulbapedia links (network)")
     args = parser.parse_args()
     {"build": build, "check-links": check_links}[args.command]()

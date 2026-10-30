@@ -22,7 +22,8 @@ export interface Entry {
   gender: Gender | null;
   species_name: string;
   display_name: string;
-  /** Under web/public, e.g. "/sprites/other-official-artwork-722.webp". */
+  /** Under web/sprites, e.g. "/sprites/other-official-artwork-722.webp"; src/sprites.ts
+   * resolves it. */
   sprite: string;
   /** The same picture shiny, under /sprites/shiny/. Fetched only while shown. The
    * usual picture for a form that is `never_shiny`. */

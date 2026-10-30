@@ -1,7 +1,7 @@
 import type { Entry, Look } from "../catalog";
 import { formLabel, GENDER_SYMBOL, spokenName } from "../format";
 import type { Layout, PlacedEntry } from "../layout";
-import { Sprite } from "./Sprite";
+import { Picture, Sprite } from "./Sprite";
 
 interface Props {
   layout: Layout;
@@ -84,7 +84,7 @@ function LookList({
                 aria-label={`${m.spoken}: ${note}`}
               >
                 {picture ? (
-                  <img className="look__picture" src={picture} alt="" />
+                  <Picture path={picture} className="look__picture" alt="" />
                 ) : (
                   <Sprite
                     entry={entry}

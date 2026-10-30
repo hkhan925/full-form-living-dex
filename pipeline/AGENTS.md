@@ -17,7 +17,7 @@ Builds everything the web app reads. Python 3.11+, one dependency (Pillow).
    each game's conditions; `evolution.for_game` cuts one file per game from it.
 3. `obtain.methods` tags each entry with how its game gives it (`how`), from
    `encounters.json` and the game's evolution lines.
-4. `sprites.sync` downloads any missing sprite into `web/public/sprites/` as
+4. `sprites.sync` downloads any missing sprite into `web/sprites/` as
    160px WebP and deletes unreferenced ones. It runs before anything is
    written, so a failed download leaves `data/` untouched.
 5. Writes `data/catalog/*.json` (one entry per line, so rule changes diff

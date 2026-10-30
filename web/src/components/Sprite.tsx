@@ -1,28 +1,42 @@
-import { type CSSProperties, createContext, useContext } from "react";
+import { type CSSProperties, createContext, useContext, useRef } from "react";
 import type { Entry } from "../catalog";
+import { useSprite } from "../sprites";
 
 /** Whether sprites show their shiny artwork. */
 export const Shiny = createContext(false);
 
-interface Props {
-  entry: Entry;
+// Holds the sprite's box while its bucket loads, so a reused box cell never
+// shows the previous box's sprite in the meantime.
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+interface PictureProps {
   className?: string;
   alt?: string;
-  /** Only for lists that run off screen. A reused box cell must load eagerly,
-   * or it shows the previous box's sprite until the new one arrives. */
+  /** Only for lists that run off screen: the picture's bucket loads once it
+   * nears the viewport. */
   lazy?: boolean;
   style?: CSSProperties;
 }
 
-export function Sprite({ entry, className, alt, lazy, style }: Props) {
-  const shiny = useContext(Shiny);
+/** A picture from a catalogue, by the path it names ("/sprites/…"). */
+export function Picture({ path, className, alt, lazy, style }: PictureProps & { path: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const src = useSprite(path, lazy ? ref : undefined);
   return (
     <img
+      ref={ref}
       className={className}
-      src={shiny ? entry.shiny : entry.sprite}
-      alt={alt ?? entry.display_name}
+      src={src ?? BLANK}
+      alt={alt}
       loading={lazy ? "lazy" : "eager"}
       style={style}
     />
+  );
+}
+
+export function Sprite({ entry, alt, ...props }: PictureProps & { entry: Entry }) {
+  const shiny = useContext(Shiny);
+  return (
+    <Picture path={shiny ? entry.shiny : entry.sprite} alt={alt ?? entry.display_name} {...props} />
   );
 }

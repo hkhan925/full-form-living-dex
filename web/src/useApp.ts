@@ -4,7 +4,6 @@ import { progress } from "./caught";
 import { spokenResult } from "./components/ResultPanel";
 import { spokenName } from "./format";
 import { computeLayout, type PlacedEntry } from "./layout";
-import { offlineShiny, startOffline } from "./offline";
 import { optionsFor } from "./options";
 import { preloadBoxes } from "./preload";
 import { reveal } from "./reveal";
@@ -139,15 +138,10 @@ export function useApp() {
   const boxes = layout?.boxes ?? 1;
   useEffect(() => dispatch({ type: "fitBoxes", boxes }), [boxes]);
 
-  // The boxes either side load ahead of paging. The first time this settles,
-  // the box on screen is drawn and the offline download can start.
+  // The boxes either side load ahead of paging.
   useEffect(() => {
-    if (layout) preloadBoxes(layout, box, shiny).then(startOffline);
+    if (layout) preloadBoxes(layout, box, shiny);
   }, [layout, box, shiny]);
-  // Before the saves arrive shiny reads as off, which would drop the cached sprites.
-  useEffect(() => {
-    if (loaded) offlineShiny(shiny);
-  }, [loaded, shiny]);
 
   // Actions that need the layout are no-ops before it exists.
   const actions = useMemo(

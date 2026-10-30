@@ -26,15 +26,16 @@ const test = base.extend<{ alone: undefined; app: Frame }>({
 // Kept for looking at, not compared: CI uploads the folder as an artifact. What
 // the player sees, so the viewport, except on load where the whole page helps.
 async function snap(page: Page, app: Frame, info: TestInfo, name: string, fullPage = false) {
-  // Sprites load lazily; a screenshot with half the box blank shows nothing.
-  // The whole dex holds more than the screen, so only the ones on it count.
+  // A sprite is blank until its bucket loads; a screenshot with half the box
+  // blank shows nothing. The whole dex holds more than the screen, so only the
+  // ones on it count.
   await app.waitForFunction(() =>
     [...document.images]
       .filter((img) => {
         const { top, bottom } = img.getBoundingClientRect();
         return img.loading !== "lazy" || (bottom > 0 && top < innerHeight);
       })
-      .every((img) => img.complete && img.naturalWidth > 0),
+      .every((img) => img.complete && img.src.startsWith("data:image/webp")),
   );
   // On a phone a tap scrolls the other half of the page into view, smoothly.
   await app.waitForFunction(
@@ -207,15 +208,21 @@ test("tracking marks slots caught", async ({ page, app }, info) => {
 test("shiny swaps the artwork, fetching it only then", async ({ page }, info) => {
   const shiny: string[] = [];
   page.on("request", (request) => {
-    if (new URL(request.url()).pathname.startsWith("/sprites/shiny/")) shiny.push(request.url());
+    // A shiny bucket's chunk: /assets/shiny-1-25-<hash>.js built, …/shiny-1-25 in dev.
+    if (/\/shiny-\d+-\d+/.test(new URL(request.url()).pathname)) shiny.push(request.url());
   });
   const app = await open(page);
+  const sprite = app.locator(".cell__sprite").first();
+  await expect(sprite).toHaveAttribute("src", /^data:image\/webp/);
+  const usual = (await sprite.getAttribute("src"))!;
   expect(shiny).toEqual([]);
 
   await app.getByRole("button", { name: "Settings" }).click();
   await app.getByText("Shiny", { exact: true }).click();
   await page.keyboard.press("Escape");
-  await expect(app.locator(".cell__sprite").first()).toHaveAttribute("src", /^\/sprites\/shiny\//);
+  await expect(sprite).toHaveAttribute("src", /^data:image\/webp/);
+  await expect(sprite).not.toHaveAttribute("src", usual);
+  expect(shiny).not.toEqual([]);
   await snap(page, app, info, "12-shiny");
 });
 

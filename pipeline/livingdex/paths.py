@@ -16,4 +16,4 @@ FORM_DIFFERENCES = PIPELINE / "form_differences.json"
 # Outputs, all committed.
 CATALOG_DIR = ROOT / "data" / "catalog"
 EVOLUTION_DIR = ROOT / "data" / "evolutions"
-SPRITE_DIR = ROOT / "web" / "public" / "sprites"
+SPRITE_DIR = ROOT / "web" / "sprites"
